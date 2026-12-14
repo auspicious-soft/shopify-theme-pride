@@ -143,6 +143,94 @@
   grid-column: 1 / -1;
 }
 
+/** Announcement bar */
+.announcement-bar {
+  --announcement-gap: 30px;
+
+  direction: ltr;
+  min-width: 0;
+  margin: 10px 10px 0;
+  padding-block: 7px;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+.announcement-bar__track,
+.announcement-bar__set,
+.announcement-bar__item {
+  display: flex;
+  align-items: center;
+}
+.announcement-bar__track {
+  justify-content: center;
+  padding-inline: 16px;
+}
+.announcement-bar__set {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.announcement-bar__text {
+  unicode-bidi: plaintext;
+}
+.announcement-bar__text a:focus-visible {
+  outline-color: currentcolor;
+  outline-offset: -2px;
+}
+.announcement-bar__star {
+  flex: none;
+  width: 16px;
+  margin-inline: var(--announcement-gap);
+}
+/* Still text ends on a message; the loop needs the star to join its ends. */
+.announcement-bar__item:last-child .announcement-bar__star {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar__set[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .announcement-bar--marquee .announcement-bar__track {
+    justify-content: flex-start;
+    width: max-content;
+    padding-inline: 0;
+    animation: announcement-marquee var(--marquee-duration) linear infinite;
+  }
+  .announcement-bar--ltr .announcement-bar__track {
+    animation-direction: reverse;
+  }
+  .announcement-bar--marquee:is(:hover, :focus-within) .announcement-bar__track {
+    animation-play-state: paused;
+  }
+  .announcement-bar--marquee .announcement-bar__set {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+  .announcement-bar--marquee .announcement-bar__item {
+    flex: none;
+    white-space: nowrap;
+  }
+  .announcement-bar--marquee .announcement-bar__item:last-child .announcement-bar__star {
+    display: block;
+  }
+}
+
+/* The track is two identical halves, so moving by one half loops seamlessly. */
+@keyframes announcement-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /** Header */
 header {
   height: 5rem;

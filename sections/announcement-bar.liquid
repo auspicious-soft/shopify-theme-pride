@@ -1,0 +1,157 @@
+{% comment %}
+  Renders the storefront announcement bar: up to four short messages
+  separated by a star. Rendered directly in layout/theme.liquid so it
+  appears on every page that uses the main layout.
+
+  With scrolling on, the messages loop as a marquee in either direction.
+  The loop is CSS only: the track holds two identical halves and moves by
+  exactly one half, so it never jumps. It pauses on hover and keyboard
+  focus. Visitors who prefer reduced motion get the messages as static,
+  wrapped text, as does every visitor when the "Enable animations" master
+  switch in Theme settings is off.
+
+  Renders nothing when every message is empty.
+{% endcomment %}
+
+{%- liquid
+  assign scrolling = false
+  if section.settings.enable_marquee and settings.animations_enabled
+    assign scrolling = true
+  endif
+
+  comment
+    Estimate the width of one set of messages (about 6px per character, plus
+    the star and its gaps) to repeat it enough to fill very wide screens and
+    to keep the speed in pixels per second whatever the text length.
+  endcomment
+  assign set_width = 0
+  for i in (1..4)
+    assign key = 'message_' | append: i
+    assign message = section.settings[key]
+    if message != blank
+      assign message_width = message | strip_html | size | times: 6 | plus: 76
+      assign set_width = set_width | plus: message_width
+    endif
+  endfor
+
+  assign set_count = 1
+  if scrolling and set_width > 0
+    assign repeats = 3200 | divided_by: set_width | plus: 1
+    assign set_count = repeats | times: 2
+    assign duration = set_width | times: repeats | times: 1.0 | divided_by: section.settings.marquee_speed | round: 1
+  endif
+-%}
+
+{%- if set_width > 0 -%}
+  <div
+    class="announcement-bar {% if scrolling %}announcement-bar--marquee announcement-bar--{{ section.settings.marquee_direction }}{% endif %}"
+    role="region"
+    aria-label="{{ 'announcement_bar.label' | t }}"
+    {% if scrolling %}
+      style="--marquee-duration: {{ duration }}s;"
+    {% endif %}
+  >
+    <div class="announcement-bar__track">
+      {%- for set in (1..set_count) -%}
+        <ul
+          class="announcement-bar__set"
+          role="list"
+          {% unless forloop.first %}
+            aria-hidden="true"
+          {% endunless %}
+        >
+          {%- for i in (1..4) -%}
+            {%- liquid
+              assign key = 'message_' | append: i
+              assign message = section.settings[key]
+              if message == blank
+                continue
+              endif
+              unless forloop.parentloop.first
+                assign message = message | replace: '<a ', '<a tabindex="-1" '
+              endunless
+            -%}
+            <li class="announcement-bar__item">
+              <span class="announcement-bar__text">{{ message }}</span>
+              <span class="announcement-bar__star" aria-hidden="true">
+                {{- 'icon-star.svg' | inline_asset_content -}}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:general.announcement_bar",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "message_1",
+      "label": "t:announcement_bar.message_1",
+      "default": "t:announcement_bar.defaults.message_1"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "message_2",
+      "label": "t:announcement_bar.message_2",
+      "default": "t:announcement_bar.defaults.message_2"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "message_3",
+      "label": "t:announcement_bar.message_3",
+      "default": "t:announcement_bar.defaults.message_3"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "message_4",
+      "label": "t:announcement_bar.message_4",
+      "default": "t:announcement_bar.defaults.message_4"
+    },
+    {
+      "type": "header",
+      "content": "t:announcement_bar.marquee"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_marquee",
+      "label": "t:announcement_bar.enable_marquee",
+      "info": "t:announcement_bar.enable_marquee_info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "marquee_direction",
+      "label": "t:announcement_bar.direction",
+      "options": [
+        {
+          "value": "rtl",
+          "label": "t:announcement_bar.directions.right_to_left"
+        },
+        {
+          "value": "ltr",
+          "label": "t:announcement_bar.directions.left_to_right"
+        }
+      ],
+      "default": "rtl",
+      "visible_if": "{{ section.settings.enable_marquee }}"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 20,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "label": "t:announcement_bar.speed",
+      "info": "t:announcement_bar.speed_info",
+      "default": 50,
+      "visible_if": "{{ section.settings.enable_marquee }}"
+    }
+  ]
+}
+{% endschema %}

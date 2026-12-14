@@ -1,6 +1,7 @@
 {
   "general": {
     "404": "Not found",
+    "announcement_bar": "Announcement bar",
     "article": "Article",
     "block": "Block",
     "blog": "Blog",
@@ -32,6 +33,28 @@
     "sidebar": "Sidebar",
     "theme": "Theme",
     "typography": "Typography"
+  },
+  "announcement_bar": {
+    "message_1": "Message 1",
+    "message_2": "Message 2",
+    "message_3": "Message 3",
+    "message_4": "Message 4",
+    "defaults": {
+      "message_1": "Complimentary shipping on orders over $150",
+      "message_2": "30-day easy returns",
+      "message_3": "Free carbon-neutral shipping on orders over $150",
+      "message_4": "Timeless pieces, made to last"
+    },
+    "marquee": "Scrolling",
+    "enable_marquee": "Scroll messages",
+    "enable_marquee_info": "Pauses on hover. Messages stay still for visitors who prefer reduced motion, or when animations are off in Theme settings.",
+    "direction": "Scroll direction",
+    "directions": {
+      "right_to_left": "Right to left",
+      "left_to_right": "Left to right"
+    },
+    "speed": "Scroll speed",
+    "speed_info": "Approximate distance per second."
   },
   "labels": {
     "alignment": "Alignment",

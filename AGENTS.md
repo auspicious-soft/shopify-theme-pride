@@ -1,18 +1,22 @@
 # Skeleton Theme Agent Guide
 
-A minimal Shopify theme that defines page structure directly in Liquid. This
+A minimal Shopify theme moving from direct Liquid pages to sections. This
 file lists the repository conventions that aren't obvious from an individual
 file. The code is the source of truth.
 
 ## Non-negotiables when editing this theme
 
-- **No sections:** no `sections/` folder, no `{% section %}`/`{% sections %}`
-  tags, no JSON templates, no schema `presets`.
+- **New storefront UI is built as sections:** each part of the Figma design
+  gets its own file in `sections/`, built one at a time and only when
+  requested. Page sections declare schema `presets` so merchants can add and
+  reorder them. A page moves from `templates/*.liquid` to a JSON template when
+  its first section is built; until then its Liquid template stays as is.
+  `sections/announcement-bar.liquid` is static: `layout/theme.liquid` renders
+  it with `{% section 'announcement-bar' %}`, so it has no presets.
 - **No Liquid-embedded assets:** no `{% stylesheet %}`, no `{% javascript %}`.
   All CSS and JavaScript live in `assets/`.
-- **Direct Liquid templates:** templates render page content from blocks,
-  snippets, and inline markup. Don't introduce a section for markup that is
-  used by only one page.
+- **Existing Liquid templates:** templates not yet moved to JSON render page
+  content from blocks, snippets, and inline markup.
 - **Template-owned containers:** each `templates/*.liquid` file is the
   composition root and wraps its page content in one or more `container`
   blocks — one per vertical slice. `layout/theme.liquid` wraps only the
@@ -31,7 +35,7 @@ file. The code is the source of truth.
 ## Page structure
 
 ```
-layout/theme.liquid    → {% block 'container' %} (header) + <main> content_for_layout + {% block 'container' %} (footer)
+layout/theme.liquid    → {% section 'announcement-bar' %} + {% block 'container' %} (header) + <main> content_for_layout + {% block 'container' %} (footer)
 layout/password.liquid → <main> content_for_layout
 templates/*.liquid     → {% block 'container' %} → blocks / snippets / inline HTML
 ```
@@ -173,8 +177,9 @@ Current blocks: `container`, `hello-world`, `header`, `footer`,
 
 ```
 blocks/               container, hello-world, header, footer, liquid-tips
-templates/            *.liquid page structure (no JSON templates), incl. page.theme-studio
-layout/               theme.liquid document shell: header/footer container blocks + <main>
+sections/             announcement-bar; new storefront UI goes here
+templates/            *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
+layout/               theme.liquid document shell: announcement-bar section, header/footer container blocks + <main>
 snippets/             css-variables, color-palettes, font-pairings, motion-settings,
                       image, meta-tags, studio-* (Theme Studio panels)
 assets/               CSS, JavaScript (pride-motion.js, theme-studio.js), static assets
