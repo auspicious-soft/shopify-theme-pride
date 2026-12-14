@@ -181,6 +181,6 @@ sections/             announcement-bar; new storefront UI goes here
 templates/            *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar section, header/footer container blocks + <main>
 snippets/             css-variables, color-palettes, font-pairings, motion-settings,
-                      image, meta-tags, studio-* (Theme Studio panels)
-assets/               CSS, JavaScript (pride-motion.js, theme-studio.js), static assets
+                      image, meta-tags, announcement-content, studio-* (Theme Studio panels)
+assets/               CSS, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js), static assets
 ```

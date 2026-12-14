@@ -1,127 +1,330 @@
 {% comment %}
-  Renders the storefront announcement bar: up to four short messages
-  separated by a star. Rendered directly in layout/theme.liquid so it
-  appears on every page that uses the main layout.
+  Renders the storefront announcement bar from announcement blocks. Rendered
+  directly in layout/theme.liquid (a static section), so it appears on every
+  page that uses the main layout. Merchants add, remove, reorder and edit
+  announcements as blocks.
 
-  With scrolling on, the messages loop as a marquee in either direction.
-  The loop is CSS only: the track holds two identical halves and moves by
-  exactly one half, so it never jumps. It pauses on hover and keyboard
-  focus. Visitors who prefer reduced motion get the messages as static,
-  wrapped text, as does every visitor when the "Enable animations" master
-  switch in Theme settings is off.
+  Display modes:
+  - Scrolling: every announcement loops as a marquee, separated by a star.
+    The loop is CSS only: the track holds identical halves and moves by
+    exactly one half, so it never jumps. It pauses on hover and keyboard
+    focus. Visitors who prefer reduced motion get the messages as static,
+    wrapped text, as does every visitor when the "Enable animations" master
+    switch in Theme settings is off.
+  - Slider: one announcement at a time, rotated by assets/announcement-bar.js.
+    Without JavaScript only the first announcement shows and the controls
+    stay hidden.
+  - Static: the first announcement only. Needs no JavaScript.
 
-  Renders nothing when every message is empty.
+  Layout: "Full width" stretches the background across the viewport and keeps
+  the content on the global container column; "Boxed" keeps the background
+  itself inside the container column. Both reuse the .block-container grid.
+
+  Renders nothing when no announcement has text.
 {% endcomment %}
 
 {%- liquid
-  assign scrolling = false
-  if section.settings.enable_marquee and settings.animations_enabled
-    assign scrolling = true
-  endif
+  assign mode = section.settings.display_mode
+  assign icon_width = section.settings.icon_size | plus: 8
 
-  comment
-    Estimate the width of one set of messages (about 6px per character, plus
-    the star and its gaps) to repeat it enough to fill very wide screens and
-    to keep the speed in pixels per second whatever the text length.
-  endcomment
+  assign count = 0
   assign set_width = 0
-  for i in (1..4)
-    assign key = 'message_' | append: i
-    assign message = section.settings[key]
-    if message != blank
-      assign message_width = message | strip_html | size | times: 6 | plus: 76
+  for block in section.blocks
+    if block.settings.text != blank
+      assign count = count | plus: 1
+
+      comment
+        Estimate the width of one set of messages (about 6px per character,
+        plus the star and its gaps, plus any icon) to repeat it enough to fill
+        very wide screens and to keep the speed in pixels per second.
+      endcomment
+      assign message_width = block.settings.text | strip_html | size | times: 6 | plus: 76
+      if block.settings.show_icon and block.settings.icon != 'none'
+        assign message_width = message_width | plus: icon_width
+      endif
       assign set_width = set_width | plus: message_width
     endif
   endfor
 
+  if mode == 'slider' and count < 2
+    assign mode = 'static'
+  endif
+
+  assign scrolling = false
+  if mode == 'marquee' and section.settings.enable_marquee and settings.animations_enabled
+    assign scrolling = true
+  endif
+
   assign set_count = 1
-  if scrolling and set_width > 0
+  if scrolling
     assign repeats = 3200 | divided_by: set_width | plus: 1
     assign set_count = repeats | times: 2
     assign duration = set_width | times: repeats | times: 1.0 | divided_by: section.settings.marquee_speed | round: 1
   endif
+
+  assign autoplay = false
+  if mode == 'slider' and section.settings.autoplay
+    assign autoplay = true
+  endif
+
+  capture bar_style
+    if section.settings.background_color != blank
+      echo '--announcement-bg: ' | append: section.settings.background_color | append: ';'
+    endif
+    if section.settings.text_color != blank
+      echo '--announcement-fg: ' | append: section.settings.text_color | append: ';'
+    endif
+    if section.settings.icon_color != blank
+      echo '--announcement-icon: ' | append: section.settings.icon_color | append: ';'
+    endif
+    echo '--announcement-font-size: ' | append: section.settings.font_size | append: 'px;'
+    if section.settings.font_weight != 'inherit'
+      echo '--announcement-font-weight: ' | append: section.settings.font_weight | append: ';'
+    endif
+    echo '--announcement-padding: ' | append: section.settings.padding_block | append: 'px;'
+    echo '--announcement-icon-size: ' | append: section.settings.icon_size | append: 'px;'
+    echo '--announcement-align: ' | append: section.settings.alignment | append: ';'
+    if scrolling
+      echo '--marquee-duration: ' | append: duration | append: 's;'
+    endif
+  endcapture
 -%}
 
-{%- if set_width > 0 -%}
-  <div
-    class="announcement-bar {% if scrolling %}announcement-bar--marquee announcement-bar--{{ section.settings.marquee_direction }}{% endif %}"
-    role="region"
-    aria-label="{{ 'announcement_bar.label' | t }}"
-    {% if scrolling %}
-      style="--marquee-duration: {{ duration }}s;"
+{%- if count > 0 -%}
+  <announcement-bar
+    class="announcement-section block-container announcement-section--{{ section.settings.layout }}"
+    data-mode="{{ mode }}"
+    {% if autoplay %}
+      data-autoplay data-interval="{{ section.settings.interval | times: 1000 }}"
     {% endif %}
   >
-    <div class="announcement-bar__track">
-      {%- for set in (1..set_count) -%}
-        <ul
-          class="announcement-bar__set"
-          role="list"
-          {% unless forloop.first %}
-            aria-hidden="true"
-          {% endunless %}
-        >
-          {%- for i in (1..4) -%}
-            {%- liquid
-              assign key = 'message_' | append: i
-              assign message = section.settings[key]
-              if message == blank
-                continue
-              endif
-              unless forloop.parentloop.first
-                assign message = message | replace: '<a ', '<a tabindex="-1" '
-              endunless
-            -%}
-            <li class="announcement-bar__item">
-              <span class="announcement-bar__text">{{ message }}</span>
-              <span class="announcement-bar__star" aria-hidden="true">
-                {{- 'icon-star.svg' | inline_asset_content -}}
-              </span>
-            </li>
+    <div
+      class="announcement-bar announcement-bar--{{ mode }}{% if section.settings.layout == 'full' %} full-width{% endif %}{% if section.settings.inset %} announcement-bar--inset{% endif %}{% if scrolling %} announcement-bar--marquee announcement-bar--{{ section.settings.marquee_direction }}{% endif %}"
+      role="region"
+      aria-label="{{ 'announcement_bar.label' | t }}"
+      {% if mode == 'slider' %}
+        aria-roledescription="{{ 'announcement_bar.carousel' | t }}"
+      {% endif %}
+      style="{{ bar_style | strip }}"
+    >
+      {%- case mode -%}
+        {%- when 'marquee' -%}
+          <div class="announcement-bar__track">
+            {%- for set in (1..set_count) -%}
+              <ul
+                class="announcement-bar__set"
+                role="list"
+                {% unless forloop.first %}
+                  aria-hidden="true"
+                {% endunless %}
+              >
+                {%- for block in section.blocks -%}
+                  {%- if block.settings.text == blank -%}
+                    {%- continue -%}
+                  {%- endif -%}
+                  <li
+                    class="announcement-bar__item"
+                    {% if forloop.parentloop.first %}
+                      {{ block.shopify_attributes }}
+                    {% endif %}
+                  >
+                    {%- render 'announcement-content', block: block, tabbable: forloop.parentloop.first -%}
+                    <span class="announcement-bar__star" aria-hidden="true">
+                      {{- 'icon-star.svg' | inline_asset_content -}}
+                    </span>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endfor -%}
+          </div>
+
+        {%- when 'static' -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text == blank -%}
+              {%- continue -%}
+            {%- endif -%}
+            <div class="announcement-bar__inner" {{ block.shopify_attributes }}>
+              {%- render 'announcement-content', block: block -%}
+            </div>
+            {%- break -%}
           {%- endfor -%}
-        </ul>
-      {%- endfor -%}
+
+        {%- when 'slider' -%}
+          <div class="announcement-bar__inner announcement-bar__slider">
+            <button
+              type="button"
+              class="announcement-bar__button announcement-bar__button--prev"
+              data-announcement-prev
+              aria-controls="AnnouncementSlides-{{ section.id }}"
+              aria-label="{{ 'announcement_bar.previous' | t }}"
+              hidden
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+
+            <div class="announcement-bar__slides" id="AnnouncementSlides-{{ section.id }}" aria-live="off">
+              {%- assign index = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.settings.text == blank -%}
+                  {%- continue -%}
+                {%- endif -%}
+                {%- assign index = index | plus: 1 -%}
+                <div
+                  class="announcement-bar__slide{% if index == 1 %} is-active{% endif %}"
+                  role="group"
+                  aria-roledescription="{{ 'announcement_bar.slide' | t }}"
+                  aria-label="{{ 'announcement_bar.slide_label' | t: index: index, count: count }}"
+                  data-announcement-slide
+                  {% if index > 1 %}
+                    hidden
+                  {% endif %}
+                  {{ block.shopify_attributes }}
+                >
+                  {%- render 'announcement-content', block: block -%}
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <div class="announcement-bar__end">
+              <button
+                type="button"
+                class="announcement-bar__button announcement-bar__button--next"
+                data-announcement-next
+                aria-controls="AnnouncementSlides-{{ section.id }}"
+                aria-label="{{ 'announcement_bar.next' | t }}"
+                hidden
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              {%- if autoplay -%}
+                <button
+                  type="button"
+                  class="announcement-bar__button announcement-bar__button--pause"
+                  data-announcement-pause
+                  aria-controls="AnnouncementSlides-{{ section.id }}"
+                  aria-label="{{ 'announcement_bar.pause' | t }}"
+                  data-label-pause="{{ 'announcement_bar.pause' | t }}"
+                  data-label-play="{{ 'announcement_bar.play' | t }}"
+                  hidden
+                >
+                  <svg class="announcement-bar__pause-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <svg class="announcement-bar__play-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.25v9.5L12.5 8Z" fill="currentColor"/></svg>
+                </button>
+              {%- endif -%}
+            </div>
+
+            {%- if section.settings.show_dots -%}
+              <div class="announcement-bar__dots" data-announcement-dots hidden>
+                {%- for i in (1..count) -%}
+                  <button
+                    type="button"
+                    class="announcement-bar__dot"
+                    data-announcement-dot="{{ forloop.index0 }}"
+                    aria-controls="AnnouncementSlides-{{ section.id }}"
+                    aria-label="{{ 'announcement_bar.go_to' | t: index: i, count: count }}"
+                    {% if forloop.first %}
+                      aria-current="true"
+                    {% endif %}
+                  ></button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+      {%- endcase -%}
     </div>
-  </div>
+  </announcement-bar>
+
+  {%- if mode == 'slider' or request.design_mode -%}
+    <script src="{{ 'announcement-bar.js' | asset_url }}" type="module"></script>
+  {%- endif -%}
 {%- endif -%}
 
 {% schema %}
 {
   "name": "t:general.announcement_bar",
+  "max_blocks": 10,
   "settings": [
     {
-      "type": "inline_richtext",
-      "id": "message_1",
-      "label": "t:announcement_bar.message_1",
-      "default": "t:announcement_bar.defaults.message_1"
+      "type": "header",
+      "content": "t:announcement_bar.layout"
     },
     {
-      "type": "inline_richtext",
-      "id": "message_2",
-      "label": "t:announcement_bar.message_2",
-      "default": "t:announcement_bar.defaults.message_2"
+      "type": "select",
+      "id": "layout",
+      "label": "t:announcement_bar.width",
+      "info": "t:announcement_bar.width_info",
+      "options": [
+        {
+          "value": "full",
+          "label": "t:announcement_bar.widths.full"
+        },
+        {
+          "value": "boxed",
+          "label": "t:announcement_bar.widths.boxed"
+        }
+      ],
+      "default": "full"
     },
     {
-      "type": "inline_richtext",
-      "id": "message_3",
-      "label": "t:announcement_bar.message_3",
-      "default": "t:announcement_bar.defaults.message_3"
+      "type": "checkbox",
+      "id": "inset",
+      "label": "t:announcement_bar.inset",
+      "info": "t:announcement_bar.inset_info",
+      "default": true
     },
     {
-      "type": "inline_richtext",
-      "id": "message_4",
-      "label": "t:announcement_bar.message_4",
-      "default": "t:announcement_bar.defaults.message_4"
+      "type": "select",
+      "id": "alignment",
+      "label": "t:announcement_bar.alignment",
+      "info": "t:announcement_bar.alignment_info",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:options.alignment.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.alignment.center"
+        },
+        {
+          "value": "end",
+          "label": "t:options.alignment.right"
+        }
+      ],
+      "default": "center"
     },
     {
       "type": "header",
-      "content": "t:announcement_bar.marquee"
+      "content": "t:announcement_bar.display"
+    },
+    {
+      "type": "select",
+      "id": "display_mode",
+      "label": "t:announcement_bar.display_mode",
+      "info": "t:announcement_bar.display_mode_info",
+      "options": [
+        {
+          "value": "marquee",
+          "label": "t:announcement_bar.display_modes.marquee"
+        },
+        {
+          "value": "slider",
+          "label": "t:announcement_bar.display_modes.slider"
+        },
+        {
+          "value": "static",
+          "label": "t:announcement_bar.display_modes.static"
+        }
+      ],
+      "default": "marquee"
     },
     {
       "type": "checkbox",
       "id": "enable_marquee",
       "label": "t:announcement_bar.enable_marquee",
       "info": "t:announcement_bar.enable_marquee_info",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.display_mode == 'marquee' }}"
     },
     {
       "type": "select",
@@ -138,7 +341,7 @@
         }
       ],
       "default": "rtl",
-      "visible_if": "{{ section.settings.enable_marquee }}"
+      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.enable_marquee }}"
     },
     {
       "type": "range",
@@ -150,8 +353,239 @@
       "label": "t:announcement_bar.speed",
       "info": "t:announcement_bar.speed_info",
       "default": 50,
-      "visible_if": "{{ section.settings.enable_marquee }}"
+      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.enable_marquee }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:announcement_bar.autoplay",
+      "info": "t:announcement_bar.autoplay_info",
+      "default": true,
+      "visible_if": "{{ section.settings.display_mode == 'slider' }}"
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "t:announcement_bar.interval",
+      "default": 5,
+      "visible_if": "{{ section.settings.display_mode == 'slider' and section.settings.autoplay }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "t:announcement_bar.show_dots",
+      "default": false,
+      "visible_if": "{{ section.settings.display_mode == 'slider' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:announcement_bar.style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:announcement_bar.background_color",
+      "info": "t:announcement_bar.color_info"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:announcement_bar.text_color",
+      "info": "t:announcement_bar.color_info"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:announcement_bar.icon_color",
+      "info": "t:announcement_bar.icon_color_info"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "t:announcement_bar.font_size",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "t:announcement_bar.font_weight",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:announcement_bar.font_weights.body"
+        },
+        {
+          "value": "400",
+          "label": "t:announcement_bar.font_weights.regular"
+        },
+        {
+          "value": "500",
+          "label": "t:announcement_bar.font_weights.medium"
+        },
+        {
+          "value": "600",
+          "label": "t:announcement_bar.font_weights.semibold"
+        },
+        {
+          "value": "700",
+          "label": "t:announcement_bar.font_weights.bold"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "padding_block",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "t:announcement_bar.padding_block",
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "t:announcement_bar.icon_size",
+      "default": 16
     }
-  ]
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "t:announcement_bar.block_name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:announcement_bar.text",
+          "default": "t:announcement_bar.defaults.message_1"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:announcement_bar.link",
+          "info": "t:announcement_bar.link_info"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "t:announcement_bar.new_tab",
+          "default": false,
+          "visible_if": "{{ block.settings.link != blank }}"
+        },
+        {
+          "type": "header",
+          "content": "t:announcement_bar.icon"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_icon",
+          "label": "t:announcement_bar.show_icon",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:announcement_bar.icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:announcement_bar.icons.none"
+            },
+            {
+              "value": "shipping",
+              "label": "t:announcement_bar.icons.shipping"
+            },
+            {
+              "value": "discount",
+              "label": "t:announcement_bar.icons.discount"
+            },
+            {
+              "value": "gift",
+              "label": "t:announcement_bar.icons.gift"
+            },
+            {
+              "value": "location",
+              "label": "t:announcement_bar.icons.location"
+            },
+            {
+              "value": "support",
+              "label": "t:announcement_bar.icons.support"
+            },
+            {
+              "value": "lock",
+              "label": "t:announcement_bar.icons.lock"
+            },
+            {
+              "value": "star",
+              "label": "t:announcement_bar.icons.star"
+            },
+            {
+              "value": "custom",
+              "label": "t:announcement_bar.icons.custom"
+            }
+          ],
+          "default": "shipping",
+          "visible_if": "{{ block.settings.show_icon }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "t:announcement_bar.custom_icon",
+          "info": "t:announcement_bar.custom_icon_info",
+          "visible_if": "{{ block.settings.show_icon and block.settings.icon == 'custom' }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "tint_custom_icon",
+          "label": "t:announcement_bar.tint_custom_icon",
+          "info": "t:announcement_bar.tint_custom_icon_info",
+          "default": true,
+          "visible_if": "{{ block.settings.show_icon and block.settings.icon == 'custom' }}"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "t:announcement_bar.defaults.message_1"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "t:announcement_bar.defaults.message_2"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "t:announcement_bar.defaults.message_3"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "t:announcement_bar.defaults.message_4"
+        }
+      }
+    ]
+  }
 }
 {% endschema %}

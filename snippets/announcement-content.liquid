@@ -1,0 +1,86 @@
+{%- doc -%}
+  Renders one announcement: its optional icon and its text, linked when the
+  block has a URL. Shared by every display mode of the announcement bar.
+
+  A block URL wraps the whole message, unless the text already contains its
+  own link: links can't be nested, so the link inside the text wins.
+
+  @param {object} block - The announcement block.
+  @param {boolean} [tabbable] - False removes links from the tab order, for
+    the duplicate copies the scrolling mode repeats. Default: true.
+
+  @example
+  {% render 'announcement-content', block: block %}
+{%- enddoc -%}
+
+{%- liquid
+  assign text = block.settings.text
+  assign link = block.settings.link
+  assign wrap_link = false
+  if link != blank
+    unless text contains '<a '
+      assign wrap_link = true
+    endunless
+  endif
+
+  if tabbable == false
+    assign text = text | replace: '<a ', '<a tabindex="-1" '
+  endif
+
+  assign icon = block.settings.icon
+  assign show_icon = false
+  if block.settings.show_icon and icon != 'none'
+    assign show_icon = true
+    if icon == 'custom' and block.settings.custom_icon == blank
+      assign show_icon = false
+    endif
+  endif
+-%}
+
+{%- capture inner -%}
+  {%- if show_icon -%}
+    {%- if icon == 'custom' -%}
+      {%- assign icon_url = block.settings.custom_icon | image_url: width: 96 -%}
+      {%- if block.settings.tint_custom_icon -%}
+        <span
+          class="announcement-bar__icon announcement-bar__icon--mask"
+          style="--icon-mask: url('{{ icon_url }}');"
+          aria-hidden="true"
+        ></span>
+      {%- else -%}
+        <img
+          class="announcement-bar__icon"
+          src="{{ icon_url }}"
+          alt=""
+          width="96"
+          height="96"
+          loading="lazy"
+        >
+      {%- endif -%}
+    {%- else -%}
+      {%- assign icon_file = 'icon-' | append: icon | append: '.svg' -%}
+      <span class="announcement-bar__icon" aria-hidden="true">{{- icon_file | inline_asset_content -}}</span>
+    {%- endif -%}
+  {%- endif -%}
+  <span class="announcement-bar__text">{{ text }}</span>
+{%- endcapture -%}
+
+{%- if wrap_link -%}
+  <a
+    class="announcement-bar__content announcement-bar__link"
+    href="{{ link }}"
+    {% if block.settings.new_tab %}
+      target="_blank" rel="noopener"
+    {% endif %}
+    {% if tabbable == false %}
+      tabindex="-1"
+    {% endif %}
+  >
+    {{- inner -}}
+    {%- if block.settings.new_tab -%}
+      <span class="announcement-bar__sr">{{ 'announcement_bar.new_tab' | t }}</span>
+    {%- endif -%}
+  </a>
+{%- else -%}
+  <span class="announcement-bar__content">{{ inner }}</span>
+{%- endif -%}

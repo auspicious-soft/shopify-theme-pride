@@ -35,17 +35,26 @@
     "typography": "Typography"
   },
   "announcement_bar": {
-    "message_1": "Message 1",
-    "message_2": "Message 2",
-    "message_3": "Message 3",
-    "message_4": "Message 4",
-    "defaults": {
-      "message_1": "Complimentary shipping on orders over $150",
-      "message_2": "30-day easy returns",
-      "message_3": "Free carbon-neutral shipping on orders over $150",
-      "message_4": "Timeless pieces, made to last"
+    "block_name": "Announcement",
+    "layout": "Layout",
+    "width": "Bar width",
+    "width_info": "Full width stretches the background across the screen. Boxed keeps it inside the page container. Text always lines up with the page content.",
+    "widths": {
+      "full": "Full width",
+      "boxed": "Boxed"
     },
-    "marquee": "Scrolling",
+    "inset": "Inset with rounded corners",
+    "inset_info": "Adds a small gap above the bar and rounds its corners.",
+    "alignment": "Content alignment",
+    "alignment_info": "Applies to the static and slider modes.",
+    "display": "Display",
+    "display_mode": "Display mode",
+    "display_mode_info": "Static shows the first announcement only.",
+    "display_modes": {
+      "marquee": "Scrolling",
+      "slider": "Slider",
+      "static": "Static"
+    },
     "enable_marquee": "Scroll messages",
     "enable_marquee_info": "Pauses on hover. Messages stay still for visitors who prefer reduced motion, or when animations are off in Theme settings.",
     "direction": "Scroll direction",
@@ -54,7 +63,55 @@
       "left_to_right": "Left to right"
     },
     "speed": "Scroll speed",
-    "speed_info": "Approximate distance per second."
+    "speed_info": "Approximate distance per second.",
+    "autoplay": "Auto-rotate",
+    "autoplay_info": "Pauses on hover and focus, and includes a pause button. Doesn’t start on its own for visitors who prefer reduced motion.",
+    "interval": "Rotation interval",
+    "show_dots": "Show pagination dots",
+    "style": "Style",
+    "background_color": "Background color",
+    "text_color": "Text color",
+    "icon_color": "Icon color",
+    "color_info": "Leave empty to follow the theme color palette.",
+    "icon_color_info": "Leave empty to match the text color.",
+    "font_size": "Font size",
+    "font_weight": "Font weight",
+    "font_weights": {
+      "body": "Same as body text",
+      "regular": "Regular",
+      "medium": "Medium",
+      "semibold": "Semibold",
+      "bold": "Bold"
+    },
+    "padding_block": "Vertical padding",
+    "icon_size": "Icon size",
+    "text": "Text",
+    "link": "Link",
+    "link_info": "Makes the whole announcement clickable. Ignored when the text already contains its own link.",
+    "new_tab": "Open link in a new tab",
+    "icon": "Icon",
+    "show_icon": "Show icon",
+    "icons": {
+      "none": "None",
+      "shipping": "Shipping",
+      "discount": "Discount / offer",
+      "gift": "Gift",
+      "location": "Location",
+      "support": "Support",
+      "lock": "Secure payment",
+      "star": "Star",
+      "custom": "Custom image"
+    },
+    "custom_icon": "Custom icon",
+    "custom_icon_info": "Upload an SVG or a PNG with a transparent background. Shown square at the icon size.",
+    "tint_custom_icon": "Use icon color",
+    "tint_custom_icon_info": "Fills the icon shape with the icon color. Turn off to keep the image’s own colors.",
+    "defaults": {
+      "message_1": "Complimentary shipping on orders over $150",
+      "message_2": "30-day easy returns",
+      "message_3": "Free carbon-neutral shipping on orders over $150",
+      "message_4": "Timeless pieces, made to last"
+    }
   },
   "labels": {
     "alignment": "Alignment",

@@ -5,7 +5,16 @@
     "back_to_shopping": "Back to shopping"
   },
   "announcement_bar": {
-    "label": "Announcements"
+    "label": "Announcements",
+    "carousel": "carousel",
+    "slide": "slide",
+    "slide_label": "{{ index }} of {{ count }}",
+    "previous": "Previous announcement",
+    "next": "Next announcement",
+    "pause": "Pause announcements",
+    "play": "Play announcements",
+    "go_to": "Show announcement {{ index }} of {{ count }}",
+    "new_tab": "(opens in a new tab)"
   },
   "blog": {
     "article_comments": "Comments",
