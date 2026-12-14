@@ -71,7 +71,6 @@
     "style": "Style",
     "background_color": "Background color",
     "text_color": "Text color",
-    "icon_color": "Icon color",
     "color_info": "Leave empty to follow the theme color palette.",
     "icon_color_info": "Leave empty to match the text color.",
     "font_size": "Font size",
@@ -84,15 +83,11 @@
       "bold": "Bold"
     },
     "padding_block": "Vertical padding",
-    "icon_size": "Icon size",
     "text": "Text",
     "link": "Link",
     "link_info": "Makes the whole announcement clickable. Ignored when the text already contains its own link.",
     "new_tab": "Open link in a new tab",
-    "icon": "Icon",
-    "show_icon": "Show icon",
     "icons": {
-      "none": "None",
       "shipping": "Shipping",
       "discount": "Discount / offer",
       "gift": "Gift",
@@ -111,7 +106,13 @@
       "message_2": "30-day easy returns",
       "message_3": "Free carbon-neutral shipping on orders over $150",
       "message_4": "Timeless pieces, made to last"
-    }
+    },
+    "separator": "Separator",
+    "show_separator": "Show separator icon",
+    "show_separator_info": "The icon between scrolling messages.",
+    "separator_icon": "Separator icon",
+    "separator_size": "Separator size",
+    "separator_color": "Separator color"
   },
   "labels": {
     "alignment": "Alignment",

@@ -216,6 +216,10 @@ announcement-bar {
   background-color: currentcolor;
   mask: var(--icon-mask) center / contain no-repeat;
 }
+.announcement-bar__text--placeholder {
+  opacity: 0.6;
+  font-style: italic;
+}
 .announcement-bar__text {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -361,9 +365,13 @@ announcement-bar {
   list-style: none;
 }
 .announcement-bar__star {
+  display: flex;
   flex: none;
-  width: 16px;
   margin-inline: var(--announcement-gap);
+}
+/* No separator icon: the gap between messages stays. */
+.announcement-bar__star--none {
+  margin-inline: calc(var(--announcement-gap) / 2);
 }
 /* Still text ends on a message; the loop needs the star to join its ends. */
 .announcement-bar__item:last-child .announcement-bar__star {
@@ -398,7 +406,7 @@ announcement-bar {
     white-space: nowrap;
   }
   .announcement-bar--marquee .announcement-bar__item:last-child .announcement-bar__star {
-    display: block;
+    display: flex;
   }
 }
 

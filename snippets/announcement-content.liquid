@@ -1,11 +1,15 @@
 {%- doc -%}
-  Renders one announcement: its optional icon and its text, linked when the
-  block has a URL. Shared by every display mode of the announcement bar.
+  Renders one announcement's text, linked when the block has a URL. Shared by
+  every display mode of the announcement bar.
+
+  Without text (or without a block, for an empty section) it shows
+  placeholder text instead. The section only renders those in the theme
+  editor, so the empty announcement stays visible and selectable there.
 
   A block URL wraps the whole message, unless the text already contains its
   own link: links can't be nested, so the link inside the text wins.
 
-  @param {object} block - The announcement block.
+  @param {object} [block] - The announcement block. Omit for the empty-section placeholder.
   @param {boolean} [tabbable] - False removes links from the tab order, for
     the duplicate copies the scrolling mode repeats. Default: true.
 
@@ -16,6 +20,12 @@
 {%- liquid
   assign text = block.settings.text
   assign link = block.settings.link
+  assign is_placeholder = false
+  if text == blank
+    assign is_placeholder = true
+    assign link = blank
+  endif
+
   assign wrap_link = false
   if link != blank
     unless text contains '<a '
@@ -26,43 +36,16 @@
   if tabbable == false
     assign text = text | replace: '<a ', '<a tabindex="-1" '
   endif
-
-  assign icon = block.settings.icon
-  assign show_icon = false
-  if block.settings.show_icon and icon != 'none'
-    assign show_icon = true
-    if icon == 'custom' and block.settings.custom_icon == blank
-      assign show_icon = false
-    endif
-  endif
 -%}
 
 {%- capture inner -%}
-  {%- if show_icon -%}
-    {%- if icon == 'custom' -%}
-      {%- assign icon_url = block.settings.custom_icon | image_url: width: 96 -%}
-      {%- if block.settings.tint_custom_icon -%}
-        <span
-          class="announcement-bar__icon announcement-bar__icon--mask"
-          style="--icon-mask: url('{{ icon_url }}');"
-          aria-hidden="true"
-        ></span>
-      {%- else -%}
-        <img
-          class="announcement-bar__icon"
-          src="{{ icon_url }}"
-          alt=""
-          width="96"
-          height="96"
-          loading="lazy"
-        >
-      {%- endif -%}
-    {%- else -%}
-      {%- assign icon_file = 'icon-' | append: icon | append: '.svg' -%}
-      <span class="announcement-bar__icon" aria-hidden="true">{{- icon_file | inline_asset_content -}}</span>
-    {%- endif -%}
+  {%- if is_placeholder -%}
+    <span class="announcement-bar__text announcement-bar__text--placeholder">
+      {{- 'announcement_bar.placeholder' | t -}}
+    </span>
+  {%- else -%}
+    <span class="announcement-bar__text">{{ text }}</span>
   {%- endif -%}
-  <span class="announcement-bar__text">{{ text }}</span>
 {%- endcapture -%}
 
 {%- if wrap_link -%}

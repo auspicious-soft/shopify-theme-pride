@@ -5,7 +5,8 @@
   announcements as blocks.
 
   Display modes:
-  - Scrolling: every announcement loops as a marquee, separated by a star.
+  - Scrolling: every announcement loops as a marquee, separated by the
+    separator icon (a built-in icon, an uploaded image, or none).
     The loop is CSS only: the track holds identical halves and moves by
     exactly one half, so it never jumps. It pauses on hover and keyboard
     focus. Visitors who prefer reduced motion get the messages as static,
@@ -20,31 +21,64 @@
   the content on the global container column; "Boxed" keeps the background
   itself inside the container column. Both reuse the .block-container grid.
 
-  Renders nothing when no announcement has text.
+  On the storefront it renders nothing when no announcement has text. In the
+  theme editor, empty announcements (or an empty section) show placeholder
+  text so they stay visible and selectable.
 {% endcomment %}
 
 {%- liquid
   assign mode = section.settings.display_mode
-  assign icon_width = section.settings.icon_size | plus: 8
+
+  comment
+    In the theme editor, announcements without text still render, showing
+    placeholder text so they can be seen and selected. On the storefront
+    they are skipped.
+  endcomment
+  assign show_empty = request.design_mode
+  assign placeholder = 'announcement_bar.placeholder' | t
+
+  comment
+    The separator between scrolling messages: an icon, or nothing (the gap
+    between messages stays).
+  endcomment
+  assign separator = section.settings.separator_icon
+  if section.settings.show_separator == false
+    assign separator = 'none'
+  elsif separator == 'custom' and section.settings.separator_custom_icon == blank
+    assign separator = 'star'
+  endif
+  assign separator_width = 60
+  if separator != 'none'
+    assign separator_width = section.settings.icon_size | plus: 60
+  endif
 
   assign count = 0
   assign set_width = 0
   for block in section.blocks
-    if block.settings.text != blank
+    if block.settings.text != blank or show_empty
       assign count = count | plus: 1
 
       comment
         Estimate the width of one set of messages (about 6px per character,
-        plus the star and its gaps, plus any icon) to repeat it enough to fill
-        very wide screens and to keep the speed in pixels per second.
+        plus the separator and its gaps) to repeat it enough to fill very
+        wide screens and to keep the speed in pixels per second.
       endcomment
-      assign message_width = block.settings.text | strip_html | size | times: 6 | plus: 76
-      if block.settings.show_icon and block.settings.icon != 'none'
-        assign message_width = message_width | plus: icon_width
-      endif
+      assign message_text = block.settings.text | default: placeholder
+      assign message_width = message_text | strip_html | size | times: 6 | plus: separator_width
       assign set_width = set_width | plus: message_width
     endif
   endfor
+
+  comment
+    A section with no announcements at all shows a single placeholder in the
+    theme editor, so the bar stays visible and selectable.
+  endcomment
+  assign placeholder_only = false
+  if count == 0 and show_empty
+    assign placeholder_only = true
+    assign count = 1
+    assign mode = 'static'
+  endif
 
   if mode == 'slider' and count < 2
     assign mode = 'static'
@@ -119,7 +153,7 @@
                 {% endunless %}
               >
                 {%- for block in section.blocks -%}
-                  {%- if block.settings.text == blank -%}
+                  {%- if block.settings.text == blank and show_empty == false -%}
                     {%- continue -%}
                   {%- endif -%}
                   <li
@@ -129,8 +163,17 @@
                     {% endif %}
                   >
                     {%- render 'announcement-content', block: block, tabbable: forloop.parentloop.first -%}
-                    <span class="announcement-bar__star" aria-hidden="true">
-                      {{- 'icon-star.svg' | inline_asset_content -}}
+                    <span class="announcement-bar__star announcement-bar__star--{{ separator }}" aria-hidden="true">
+                      {%- case separator -%}
+                        {%- when 'none' -%}
+                        {%- when 'custom' -%}
+                          {%- render 'announcement-icon',
+                            image: section.settings.separator_custom_icon,
+                            tint: section.settings.separator_tint
+                          -%}
+                        {%- else -%}
+                          {%- render 'announcement-icon', icon: separator -%}
+                      {%- endcase -%}
                     </span>
                   </li>
                 {%- endfor -%}
@@ -139,8 +182,13 @@
           </div>
 
         {%- when 'static' -%}
+          {%- if placeholder_only -%}
+            <div class="announcement-bar__inner">
+              {%- render 'announcement-content' -%}
+            </div>
+          {%- endif -%}
           {%- for block in section.blocks -%}
-            {%- if block.settings.text == blank -%}
+            {%- if block.settings.text == blank and show_empty == false -%}
               {%- continue -%}
             {%- endif -%}
             <div class="announcement-bar__inner" {{ block.shopify_attributes }}>
@@ -165,7 +213,7 @@
             <div class="announcement-bar__slides" id="AnnouncementSlides-{{ section.id }}" aria-live="off">
               {%- assign index = 0 -%}
               {%- for block in section.blocks -%}
-                {%- if block.settings.text == blank -%}
+                {%- if block.settings.text == blank and show_empty == false -%}
                   {%- continue -%}
                 {%- endif -%}
                 {%- assign index = index | plus: 1 -%}
@@ -383,6 +431,92 @@
     },
     {
       "type": "header",
+      "content": "t:announcement_bar.separator"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_separator",
+      "label": "t:announcement_bar.show_separator",
+      "info": "t:announcement_bar.show_separator_info",
+      "default": true,
+      "visible_if": "{{ section.settings.display_mode == 'marquee' }}"
+    },
+    {
+      "type": "select",
+      "id": "separator_icon",
+      "label": "t:announcement_bar.separator_icon",
+      "options": [
+        {
+          "value": "star",
+          "label": "t:announcement_bar.icons.star"
+        },
+        {
+          "value": "shipping",
+          "label": "t:announcement_bar.icons.shipping"
+        },
+        {
+          "value": "discount",
+          "label": "t:announcement_bar.icons.discount"
+        },
+        {
+          "value": "gift",
+          "label": "t:announcement_bar.icons.gift"
+        },
+        {
+          "value": "location",
+          "label": "t:announcement_bar.icons.location"
+        },
+        {
+          "value": "support",
+          "label": "t:announcement_bar.icons.support"
+        },
+        {
+          "value": "lock",
+          "label": "t:announcement_bar.icons.lock"
+        },
+        {
+          "value": "custom",
+          "label": "t:announcement_bar.icons.custom"
+        }
+      ],
+      "default": "star",
+      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "separator_custom_icon",
+      "label": "t:announcement_bar.custom_icon",
+      "info": "t:announcement_bar.custom_icon_info",
+      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator and section.settings.separator_icon == 'custom' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "separator_tint",
+      "label": "t:announcement_bar.tint_custom_icon",
+      "info": "t:announcement_bar.tint_custom_icon_info",
+      "default": true,
+      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator and section.settings.separator_icon == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "t:announcement_bar.separator_size",
+      "default": 16,
+      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator }}"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:announcement_bar.separator_color",
+      "info": "t:announcement_bar.icon_color_info",
+      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator }}"
+    },
+    {
+      "type": "header",
       "content": "t:announcement_bar.style"
     },
     {
@@ -396,12 +530,6 @@
       "id": "text_color",
       "label": "t:announcement_bar.text_color",
       "info": "t:announcement_bar.color_info"
-    },
-    {
-      "type": "color",
-      "id": "icon_color",
-      "label": "t:announcement_bar.icon_color",
-      "info": "t:announcement_bar.icon_color_info"
     },
     {
       "type": "range",
@@ -450,16 +578,6 @@
       "unit": "px",
       "label": "t:announcement_bar.padding_block",
       "default": 7
-    },
-    {
-      "type": "range",
-      "id": "icon_size",
-      "min": 12,
-      "max": 32,
-      "step": 1,
-      "unit": "px",
-      "label": "t:announcement_bar.icon_size",
-      "default": 16
     }
   ],
   "blocks": [
@@ -485,76 +603,6 @@
           "label": "t:announcement_bar.new_tab",
           "default": false,
           "visible_if": "{{ block.settings.link != blank }}"
-        },
-        {
-          "type": "header",
-          "content": "t:announcement_bar.icon"
-        },
-        {
-          "type": "checkbox",
-          "id": "show_icon",
-          "label": "t:announcement_bar.show_icon",
-          "default": false
-        },
-        {
-          "type": "select",
-          "id": "icon",
-          "label": "t:announcement_bar.icon",
-          "options": [
-            {
-              "value": "none",
-              "label": "t:announcement_bar.icons.none"
-            },
-            {
-              "value": "shipping",
-              "label": "t:announcement_bar.icons.shipping"
-            },
-            {
-              "value": "discount",
-              "label": "t:announcement_bar.icons.discount"
-            },
-            {
-              "value": "gift",
-              "label": "t:announcement_bar.icons.gift"
-            },
-            {
-              "value": "location",
-              "label": "t:announcement_bar.icons.location"
-            },
-            {
-              "value": "support",
-              "label": "t:announcement_bar.icons.support"
-            },
-            {
-              "value": "lock",
-              "label": "t:announcement_bar.icons.lock"
-            },
-            {
-              "value": "star",
-              "label": "t:announcement_bar.icons.star"
-            },
-            {
-              "value": "custom",
-              "label": "t:announcement_bar.icons.custom"
-            }
-          ],
-          "default": "shipping",
-          "visible_if": "{{ block.settings.show_icon }}"
-        },
-        {
-          "type": "image_picker",
-          "id": "custom_icon",
-          "label": "t:announcement_bar.custom_icon",
-          "info": "t:announcement_bar.custom_icon_info",
-          "visible_if": "{{ block.settings.show_icon and block.settings.icon == 'custom' }}"
-        },
-        {
-          "type": "checkbox",
-          "id": "tint_custom_icon",
-          "label": "t:announcement_bar.tint_custom_icon",
-          "info": "t:announcement_bar.tint_custom_icon_info",
-          "default": true,
-          "visible_if": "{{ block.settings.show_icon and block.settings.icon == 'custom' }}"
         }
       ]
     }

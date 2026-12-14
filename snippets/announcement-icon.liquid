@@ -1,0 +1,26 @@
+{%- doc -%}
+  Renders the announcement bar's separator icon: one of the theme's built-in
+  icons, or a merchant-uploaded image. Decorative: the caller hides it from
+  assistive technology.
+
+  @param {string} [icon] - Built-in icon name: star, shipping, discount, gift,
+    location, support or lock. Renders assets/icon-<name>.svg.
+  @param {object} [image] - Uploaded image, used instead of `icon`.
+  @param {boolean} [tint] - Fill the uploaded image's shape with the icon
+    color instead of showing its own colors. Default: false.
+
+  @example
+  {% render 'announcement-icon', icon: 'star' %}
+{%- enddoc -%}
+
+{%- if image != blank -%}
+  {%- assign icon_url = image | image_url: width: 96 -%}
+  {%- if tint -%}
+    <span class="announcement-bar__icon announcement-bar__icon--mask" style="--icon-mask: url('{{ icon_url }}');"></span>
+  {%- else -%}
+    <img class="announcement-bar__icon" src="{{ icon_url }}" alt="" width="96" height="96" loading="lazy">
+  {%- endif -%}
+{%- elsif icon != blank -%}
+  {%- assign icon_file = 'icon-' | append: icon | append: '.svg' -%}
+  <span class="announcement-bar__icon">{{- icon_file | inline_asset_content -}}</span>
+{%- endif -%}

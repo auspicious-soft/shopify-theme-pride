@@ -14,7 +14,8 @@
     "pause": "Pause announcements",
     "play": "Play announcements",
     "go_to": "Show announcement {{ index }} of {{ count }}",
-    "new_tab": "(opens in a new tab)"
+    "new_tab": "(opens in a new tab)",
+    "placeholder": "Add your announcement text"
   },
   "blog": {
     "article_comments": "Comments",
