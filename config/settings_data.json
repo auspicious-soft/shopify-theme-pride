@@ -8,5 +8,74 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "blocks": {
+          "announcement-bar-0": {
+            "type": "announcement",
+            "settings": {
+              "text": "Complimentary shipping on orders over $150",
+              "link": "",
+              "new_tab": false
+            }
+          },
+          "announcement-bar-1": {
+            "type": "announcement",
+            "settings": {
+              "text": "30-day easy returns",
+              "link": "",
+              "new_tab": false
+            }
+          },
+          "announcement-bar-2": {
+            "type": "announcement",
+            "settings": {
+              "text": "Free carbon-neutral shipping on orders over $150",
+              "link": "",
+              "new_tab": false
+            }
+          },
+          "announcement-bar-3": {
+            "type": "announcement",
+            "settings": {
+              "text": "Timeless pieces, made to last",
+              "link": "",
+              "new_tab": false
+            }
+          }
+        },
+        "block_order": [
+          "announcement-bar-0",
+          "announcement-bar-1",
+          "announcement-bar-2",
+          "announcement-bar-3"
+        ],
+        "settings": {
+          "layout": "full",
+          "inset": true,
+          "alignment": "center",
+          "display_mode": "marquee",
+          "enable_marquee": true,
+          "marquee_direction": "rtl",
+          "marquee_speed": 50,
+          "autoplay": true,
+          "interval": 5,
+          "show_dots": false,
+          "show_separator": true,
+          "separator_custom_icon": "shopify://shop_images/logo-icon.svg",
+          "separator_tint": true,
+          "icon_size": 16,
+          "icon_color": "#FFFFFF",
+          "background_color": "#000000",
+          "text_color": "#FFFFFF",
+          "font_size": 12,
+          "font_weight": "inherit",
+          "padding_block": 8
+        }
+      }
+    },
+    "content_for_index": []
+  }
 }
