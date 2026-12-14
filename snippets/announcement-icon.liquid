@@ -1,10 +1,10 @@
 {%- doc -%}
-  Renders the announcement bar's separator icon: one of the theme's built-in
-  icons, or a merchant-uploaded image. Decorative: the caller hides it from
-  assistive technology.
+  Renders the announcement bar's separator icon: the built-in star, or a
+  merchant-uploaded image (PNG, JPG or SVG). Decorative: the caller hides it
+  from assistive technology.
 
-  @param {string} [icon] - Built-in icon name: star, shipping, discount, gift,
-    location, support or lock. Renders assets/icon-<name>.svg.
+  @param {string} [icon] - Built-in icon name. Renders assets/icon-<name>.svg;
+    the theme ships 'star'.
   @param {object} [image] - Uploaded image, used instead of `icon`.
   @param {boolean} [tint] - Fill the uploaded image's shape with the icon
     color instead of showing its own colors. Default: false.

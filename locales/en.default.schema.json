@@ -87,20 +87,9 @@
     "link": "Link",
     "link_info": "Makes the whole announcement clickable. Ignored when the text already contains its own link.",
     "new_tab": "Open link in a new tab",
-    "icons": {
-      "shipping": "Shipping",
-      "discount": "Discount / offer",
-      "gift": "Gift",
-      "location": "Location",
-      "support": "Support",
-      "lock": "Secure payment",
-      "star": "Star",
-      "custom": "Custom image"
-    },
-    "custom_icon": "Custom icon",
-    "custom_icon_info": "Upload an SVG or a PNG with a transparent background. Shown square at the icon size.",
-    "tint_custom_icon": "Use icon color",
-    "tint_custom_icon_info": "Fills the icon shape with the icon color. Turn off to keep the image’s own colors.",
+    "custom_icon_info": "Upload a PNG, JPG or SVG. Shown square at the separator size. Leave empty to use the star.",
+    "tint_custom_icon": "Use separator color",
+    "tint_custom_icon_info": "Fills the icon shape with the separator color. Works best with SVG or transparent PNG. Leave off for photos and multi-color images.",
     "defaults": {
       "message_1": "Complimentary shipping on orders over $150",
       "message_2": "30-day easy returns",

@@ -6,7 +6,7 @@
 
   Display modes:
   - Scrolling: every announcement loops as a marquee, separated by the
-    separator icon (a built-in icon, an uploaded image, or none).
+    separator icon: the star, an uploaded image, or none.
     The loop is CSS only: the track holds identical halves and moves by
     exactly one half, so it never jumps. It pauses on hover and keyboard
     focus. Visitors who prefer reduced motion get the messages as static,
@@ -41,11 +41,11 @@
     The separator between scrolling messages: an icon, or nothing (the gap
     between messages stays).
   endcomment
-  assign separator = section.settings.separator_icon
+  assign separator = 'star'
   if section.settings.show_separator == false
     assign separator = 'none'
-  elsif separator == 'custom' and section.settings.separator_custom_icon == blank
-    assign separator = 'star'
+  elsif section.settings.separator_custom_icon != blank
+    assign separator = 'custom'
   endif
   assign separator_width = 60
   if separator != 'none'
@@ -442,60 +442,19 @@
       "visible_if": "{{ section.settings.display_mode == 'marquee' }}"
     },
     {
-      "type": "select",
-      "id": "separator_icon",
-      "label": "t:announcement_bar.separator_icon",
-      "options": [
-        {
-          "value": "star",
-          "label": "t:announcement_bar.icons.star"
-        },
-        {
-          "value": "shipping",
-          "label": "t:announcement_bar.icons.shipping"
-        },
-        {
-          "value": "discount",
-          "label": "t:announcement_bar.icons.discount"
-        },
-        {
-          "value": "gift",
-          "label": "t:announcement_bar.icons.gift"
-        },
-        {
-          "value": "location",
-          "label": "t:announcement_bar.icons.location"
-        },
-        {
-          "value": "support",
-          "label": "t:announcement_bar.icons.support"
-        },
-        {
-          "value": "lock",
-          "label": "t:announcement_bar.icons.lock"
-        },
-        {
-          "value": "custom",
-          "label": "t:announcement_bar.icons.custom"
-        }
-      ],
-      "default": "star",
-      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator }}"
-    },
-    {
       "type": "image_picker",
       "id": "separator_custom_icon",
-      "label": "t:announcement_bar.custom_icon",
+      "label": "t:announcement_bar.separator_icon",
       "info": "t:announcement_bar.custom_icon_info",
-      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator and section.settings.separator_icon == 'custom' }}"
+      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator }}"
     },
     {
       "type": "checkbox",
       "id": "separator_tint",
       "label": "t:announcement_bar.tint_custom_icon",
       "info": "t:announcement_bar.tint_custom_icon_info",
-      "default": true,
-      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator and section.settings.separator_icon == 'custom' }}"
+      "default": false,
+      "visible_if": "{{ section.settings.display_mode == 'marquee' and section.settings.show_separator and section.settings.separator_custom_icon != blank }}"
     },
     {
       "type": "range",
