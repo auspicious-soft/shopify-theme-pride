@@ -74,8 +74,97 @@ p:empty {
 /** Theme styles below */
 body {
   font-family: var(--font-primary--family);
+  font-style: var(--font-primary--style);
+  font-weight: var(--font-primary--weight);
+  font-size: var(--font-body-size);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
   background-color: var(--color-background);
   color: var(--color-foreground);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: var(--font-heading--weight);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+h2 {
+  font-size: var(--font-size-h2);
+}
+h3 {
+  font-size: var(--font-size-h3);
+}
+h4 {
+  font-size: var(--font-size-h4);
+}
+h5 {
+  font-size: var(--font-size-h5);
+}
+h6 {
+  font-size: var(--font-size-h6);
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+button,
+input[type="submit"] {
+  font: inherit;
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+  border: 1px solid var(--color-button);
+  border-radius: var(--style-border-radius-inputs);
+  padding: 0.6em 1.4em;
+  cursor: pointer;
+}
+
+input:not([type="submit"], [type="checkbox"], [type="radio"]),
+textarea,
+select {
+  border: 1px solid var(--color-border);
+  padding: 0.55em 0.8em;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/** Layout types: boxed frames the page, full width removes the max width (see css-variables). */
+html.layout-boxed {
+  background-color: var(--color-background-secondary);
+}
+
+html.layout-boxed body {
+  width: min(100%, var(--container-width));
+  margin-inline: auto;
+  box-shadow: 0 0 0 1px var(--color-border), 0 40px 80px -48px rgb(0 0 0 / 0.35);
+}
+
+/** Section vertical spacing between the template-owned containers. */
+main > .block-container {
+  padding-block: calc(var(--section-spacing) / 2);
 }
 
 /** Block container layout utilities */

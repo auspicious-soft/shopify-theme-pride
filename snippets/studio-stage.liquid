@@ -1,0 +1,100 @@
+{%- doc -%}
+  Theme Studio animation stage: sample content for one effect, marked with
+  data-motion-target so theme-studio.js can play it through the same
+  pride-motion.js engine the storefront uses. Scroll-linked effects
+  (parallax, horizontal scroll) get their own scroll container that the
+  play button scrubs, and visitors can scroll it themselves.
+
+  @param {string} effect - Effect id, such as 'kinetic' or 'parallax'.
+  @param {string} [kind] - Element the effect applies to: 'heading',
+    'paragraph', 'section', 'card' or 'image'. Chooses the sample content.
+{%- enddoc -%}
+
+{%- liquid
+  assign visual = 'headline'
+  case effect
+    when 'cinematic', 'split', 'circular'
+      assign visual = 'image'
+    when 'layered'
+      assign visual = 'cards'
+    when 'parallax'
+      assign visual = 'parallax'
+    when 'horizontal-scroll'
+      assign visual = 'hscroll'
+  endcase
+
+  if kind == 'paragraph' and visual == 'headline'
+    assign visual = 'paragraph'
+  elsif kind == 'card' and effect != 'layered'
+    assign visual = 'cards'
+  elsif kind == 'image' and effect == 'fade-up'
+    assign visual = 'image'
+  elsif kind == 'section' and effect == 'fade-up'
+    assign visual = 'section'
+  endif
+-%}
+
+<div
+  class="studio-stage studio-stage--{{ visual }}"
+  data-stage
+  data-effect="{{ effect }}"
+  {% if visual == 'parallax' or visual == 'hscroll' %}
+    data-scroll-stage
+  {% endif %}
+>
+  {%- case visual -%}
+    {%- when 'headline' -%}
+      <p class="studio-stage__headline" data-motion-target>{{ 'theme_studio.animation.sample_headline' | t }}</p>
+    {%- when 'paragraph' -%}
+      <p class="studio-stage__copy" data-motion-target>{{ 'theme_studio.animation.sample_paragraph' | t }}</p>
+    {%- when 'image' -%}
+      <div class="studio-stage__frame" data-motion-target>
+        <span class="studio-art studio-art--1"></span>
+      </div>
+    {%- when 'cards' -%}
+      <div class="studio-stage__cards">
+        {%- for i in (1..3) -%}
+          <div class="studio-stage__card" data-motion-target>
+            <span class="studio-art studio-art--{{ i }}"></span>
+            <span class="studio-stage__line"></span>
+            <span class="studio-stage__line studio-stage__line--short"></span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- when 'section' -%}
+      <div class="studio-stage__section" data-motion-target>
+        <span class="studio-stage__line studio-stage__line--title"></span>
+        <span class="studio-stage__line"></span>
+        <span class="studio-stage__line studio-stage__line--short"></span>
+        <span class="studio-stage__strip"><i></i><i></i><i></i></span>
+      </div>
+    {%- when 'parallax' -%}
+      <div class="studio-stage__scroller" data-scroller tabindex="0" aria-label="{{ 'theme_studio.animation.scroll_label' | t }}">
+        <div class="studio-stage__spacer">{{ 'theme_studio.animation.scroll_hint' | t }}</div>
+        {%- for i in (1..2) -%}
+          <div class="studio-stage__frame studio-stage__frame--tall">
+            <span class="studio-art studio-art--{{ i }}" data-motion-target data-motion-image></span>
+          </div>
+          <div class="studio-stage__section studio-stage__section--plain">
+            <span class="studio-stage__line studio-stage__line--title"></span>
+            <span class="studio-stage__line"></span>
+          </div>
+        {%- endfor -%}
+        <div class="studio-stage__spacer"></div>
+      </div>
+    {%- when 'hscroll' -%}
+      <div class="studio-stage__scroller" data-scroller tabindex="0" aria-label="{{ 'theme_studio.animation.scroll_label' | t }}">
+        <div class="studio-stage__spacer">{{ 'theme_studio.animation.scroll_hint' | t }}</div>
+        {%- for i in (1..4) -%}
+          <div class="studio-stage__section studio-stage__section--row" data-motion-target>
+            <span class="studio-art studio-art--{{ i }}"></span>
+            <span>
+              <span class="studio-stage__line studio-stage__line--title"></span>
+              <span class="studio-stage__line"></span>
+            </span>
+          </div>
+        {%- endfor -%}
+        <div class="studio-stage__spacer"></div>
+      </div>
+  {%- endcase -%}
+</div>

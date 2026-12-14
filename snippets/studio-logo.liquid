@@ -1,0 +1,70 @@
+{%- doc -%}
+  Theme Studio panel 01: logo and favicon upload cards, plus header
+  lockups that show both logos at the saved logo width.
+{%- enddoc -%}
+
+<section id="studio-logo" class="studio-panel" aria-labelledby="studio-logo-title">
+  <header class="studio-panel__head">
+    <span class="studio-panel__num" aria-hidden="true">01</span>
+    <div>
+      <p class="studio-eyebrow">{{ 'theme_studio.logo.eyebrow' | t }}</p>
+      <h2 id="studio-logo-title" class="studio-panel__title">{{ 'theme_studio.logo.title' | t }}</h2>
+      <p class="studio-panel__lede">{{ 'theme_studio.logo.lede' | t }}</p>
+    </div>
+    <p class="studio-panel__where">{{ 'theme_studio.logo.where_html' | t }}</p>
+  </header>
+
+  <div class="studio-grid studio-grid--3">
+    {% render 'studio-upload', image: settings.logo, kind: 'default' %}
+    {% render 'studio-upload', image: settings.logo_inverse, kind: 'inverse' %}
+    {% render 'studio-upload', image: settings.favicon, kind: 'favicon' %}
+  </div>
+
+  <article class="studio-card">
+    <header class="studio-card__head">
+      <h3 class="studio-card__title">{{ 'theme_studio.logo.lockups_title' | t }}</h3>
+      <span class="studio-badge">
+        {{- 'theme_studio.logo.width_value' | t: width: settings.logo_width -}}
+      </span>
+    </header>
+
+    <div class="studio-lockups">
+      {%- for variant in (1..2) -%}
+        {%- liquid
+          if variant == 1
+            assign lockup_logo = settings.logo
+            assign lockup_class = 'studio-lockup--light'
+          else
+            assign lockup_logo = settings.logo_inverse | default: settings.logo
+            assign lockup_class = 'studio-lockup--dark'
+          endif
+        -%}
+        <div class="studio-lockup {{ lockup_class }}">
+          <span class="studio-lockup__logo">
+            {%- if lockup_logo -%}
+              {%- assign lockup_height = settings.logo_width | divided_by: lockup_logo.aspect_ratio | round -%}
+              {{
+                lockup_logo
+                | image_url: width: 600
+                | image_tag:
+                  alt: '',
+                  width: settings.logo_width,
+                  height: lockup_height,
+                  loading: 'lazy',
+                  style: 'width: var(--logo-width); height: auto;'
+              }}
+            {%- else -%}
+              {{ shop.name }}
+            {%- endif -%}
+          </span>
+          <span class="studio-lockup__menu" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </div>
+      {%- endfor -%}
+    </div>
+    <p class="studio-card__foot">{{ 'theme_studio.logo.lockups_note' | t }}</p>
+  </article>
+</section>

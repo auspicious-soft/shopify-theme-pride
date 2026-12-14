@@ -1,0 +1,158 @@
+{%- doc -%}
+  Theme Studio panel 04: an interactive, to-scale layout diagram that
+  draws the container width, layout type, gutters and section spacing.
+  The diagram is pure CSS math on unitless custom properties, so it is
+  correct without JavaScript; theme-studio.js only updates the values.
+{%- enddoc -%}
+
+{%- assign mobile_spacing = settings.section_spacing | times: 0.6 | round -%}
+
+<section id="studio-container" class="studio-panel" aria-labelledby="studio-container-title">
+  <header class="studio-panel__head">
+    <span class="studio-panel__num" aria-hidden="true">04</span>
+    <div>
+      <p class="studio-eyebrow">{{ 'theme_studio.container.eyebrow' | t }}</p>
+      <h2 id="studio-container-title" class="studio-panel__title">{{ 'theme_studio.container.title' | t }}</h2>
+      <p class="studio-panel__lede">{{ 'theme_studio.container.lede' | t }}</p>
+    </div>
+    <p class="studio-panel__where">{{ 'theme_studio.container.where_html' | t }}</p>
+  </header>
+
+  <div class="studio-grid studio-grid--diagram">
+    <article class="studio-card">
+      <header class="studio-card__head">
+        <h3 class="studio-card__title">{{ 'theme_studio.container.diagram_title' | t }}</h3>
+        <div class="studio-segmented js-only" role="group" aria-label="{{ 'theme_studio.container.device_label' | t }}">
+          <button type="button" class="studio-segmented__option" data-device="desktop" aria-pressed="true">
+            {{- 'theme_studio.container.desktop' | t -}}
+          </button>
+          <button type="button" class="studio-segmented__option" data-device="mobile" aria-pressed="false">
+            {{- 'theme_studio.container.mobile' | t -}}
+          </button>
+        </div>
+      </header>
+
+      <div
+        class="studio-diagram"
+        data-diagram
+        data-layout="{{ settings.layout_type }}"
+        data-device="desktop"
+        style="--w: {{ settings.container_width }}; --gd: {{ settings.gutter_desktop }}; --gm: {{ settings.gutter_mobile }}; --s: {{ settings.section_spacing }};"
+      >
+        <div class="studio-diagram__browser">
+          <span class="studio-diagram__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="studio-diagram__url">{{ shop.domain }}</span>
+        </div>
+        <div class="studio-diagram__viewport" role="img" aria-label="{{ 'theme_studio.container.diagram_label' | t }}">
+          <div class="studio-diagram__page">
+            <div class="studio-diagram__band studio-diagram__band--header">
+              <div class="studio-diagram__content studio-diagram__row">
+                <i class="studio-diagram__logo"></i><i class="studio-diagram__links"></i>
+              </div>
+            </div>
+            <div class="studio-diagram__gap"><span data-diagram-label="spacing">{{ 'theme_studio.px_value' | t: value: settings.section_spacing }}</span></div>
+            <div class="studio-diagram__band studio-diagram__band--hero">
+              <div class="studio-diagram__content studio-diagram__hero">
+                <i class="studio-diagram__line studio-diagram__line--title"></i>
+                <i class="studio-diagram__line"></i>
+                <i class="studio-diagram__line studio-diagram__line--short"></i>
+              </div>
+            </div>
+            <div class="studio-diagram__gap"><span data-diagram-label="spacing-2">{{ 'theme_studio.px_value' | t: value: settings.section_spacing }}</span></div>
+            <div class="studio-diagram__band">
+              <div class="studio-diagram__content studio-diagram__cards">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="studio-diagram__gap"></div>
+            <div class="studio-diagram__band studio-diagram__band--footer">
+              <div class="studio-diagram__content studio-diagram__row">
+                <i class="studio-diagram__line studio-diagram__line--short"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="studio-diagram__legend">
+          <span><i class="studio-key studio-key--content"></i>{{ 'theme_studio.container.legend_content' | t }} <strong data-diagram-label="width">{{ 'theme_studio.px_value' | t: value: settings.container_width }}</strong></span>
+          <span><i class="studio-key studio-key--gutter"></i>{{ 'theme_studio.container.legend_gutter' | t }} <strong data-diagram-label="gutter">{{ 'theme_studio.px_value' | t: value: settings.gutter_desktop }}</strong></span>
+          <span><i class="studio-key studio-key--spacing"></i>{{ 'theme_studio.container.legend_spacing' | t }} <strong data-diagram-label="spacing-legend">{{ 'theme_studio.px_value' | t: value: settings.section_spacing }}</strong></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="studio-card">
+      <header class="studio-card__head">
+        <h3 class="studio-card__title">{{ 'theme_studio.container.controls_title' | t }}</h3>
+        <button type="button" class="studio-btn studio-btn--ghost js-only" data-layout-reset>
+          {{- 'theme_studio.reset' | t -}}
+        </button>
+      </header>
+
+      <fieldset class="studio-layouts">
+        <legend class="studio-label">{{ 'theme_studio.container.layout_type' | t }}</legend>
+        {%- assign layouts = 'boxed,wide,full' | split: ',' -%}
+        {%- for layout in layouts -%}
+          {%- liquid
+            case layout
+              when 'boxed'
+                assign layout_name = 'theme_studio.container.layouts.boxed' | t
+                assign layout_desc = 'theme_studio.container.layouts.boxed_desc' | t
+              when 'wide'
+                assign layout_name = 'theme_studio.container.layouts.wide' | t
+                assign layout_desc = 'theme_studio.container.layouts.wide_desc' | t
+              when 'full'
+                assign layout_name = 'theme_studio.container.layouts.full' | t
+                assign layout_desc = 'theme_studio.container.layouts.full_desc' | t
+            endcase
+          -%}
+          <label class="studio-layout-option">
+            <input
+              type="radio"
+              name="studio-layout"
+              value="{{ layout }}"
+              data-layout-option
+              {% if settings.layout_type == layout %}
+                checked data-saved
+              {% endif %}
+            >
+            <span class="studio-layout-option__icon studio-layout-option__icon--{{ layout }}" aria-hidden="true"><i></i></span>
+            <span class="studio-layout-option__text">
+              <strong>{{ layout_name }}</strong>
+              <span>{{ layout_desc }}</span>
+            </span>
+            {%- if settings.layout_type == layout -%}
+              <span class="studio-badge">{{ 'theme_studio.saved' | t }}</span>
+            {%- endif -%}
+          </label>
+        {%- endfor -%}
+      </fieldset>
+
+      <div class="studio-controls js-only" data-diagram-controls>
+        {% render 'studio-range', id: 'container_width', var: 'w', min: 960, max: 1920, step: 20, value: settings.container_width, format: 'raw-px', label_key: 'container_width' %}
+        {% render 'studio-range', id: 'gutter_desktop', var: 'gd', min: 0, max: 120, step: 4, value: settings.gutter_desktop, format: 'raw-px', label_key: 'gutter_desktop' %}
+        {% render 'studio-range', id: 'gutter_mobile', var: 'gm', min: 0, max: 60, step: 2, value: settings.gutter_mobile, format: 'raw-px', label_key: 'gutter_mobile' %}
+        {% render 'studio-range', id: 'section_spacing', var: 's', min: 0, max: 200, step: 8, value: settings.section_spacing, format: 'raw-px', label_key: 'section_spacing' %}
+      </div>
+
+      <dl class="studio-meta studio-meta--stack studio-nojs-only">
+        <div>
+          <dt>{{ 'theme_studio.container.width' | t }}</dt>
+          <dd>{{ 'theme_studio.px_value' | t: value: settings.container_width }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'theme_studio.container.gutter_desktop' | t }}</dt>
+          <dd>{{ 'theme_studio.px_value' | t: value: settings.gutter_desktop }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'theme_studio.container.gutter_mobile' | t }}</dt>
+          <dd>{{ 'theme_studio.px_value' | t: value: settings.gutter_mobile }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'theme_studio.container.section_spacing' | t }}</dt>
+          <dd>{{ 'theme_studio.container.spacing_value' | t: desktop: settings.section_spacing, mobile: mobile_spacing }}</dd>
+        </div>
+      </dl>
+      <p class="studio-card__foot">{{ 'theme_studio.container.controls_note' | t }}</p>
+    </article>
+  </div>
+</section>

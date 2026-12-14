@@ -1,0 +1,63 @@
+{%- doc -%}
+  Theme Studio range control. Changes are local previews: theme-studio.js
+  writes the value to a CSS custom property on the nearest preview scope.
+  The saved value is kept in data-saved for the reset buttons.
+
+  @param {string} id - Theme setting id the control mirrors.
+  @param {string} var - Custom property to write, without the leading dashes.
+  @param {number} min - Minimum value.
+  @param {number} max - Maximum value.
+  @param {number} step - Step between values.
+  @param {number} value - Saved setting value.
+  @param {string} format - 'ratio' (value / 100), 'px' (value + px),
+    'percent-em' (value / 100 + em, shown as %) or 'raw-px' (unitless number, shown as px) or 'ms' (value + ms).
+  @param {string} label_key - Which label to show.
+
+  @example
+  {% render 'studio-range', id: 'body_font_size', var: 'font-body-size', min: 14, max: 22, step: 1, value: settings.body_font_size, format: 'px', label_key: 'body_size' %}
+{%- enddoc -%}
+
+{%- liquid
+  case label_key
+    when 'scale'
+      assign label = 'theme_studio.typography.scale' | t
+    when 'body_size'
+      assign label = 'theme_studio.typography.body_size' | t
+    when 'line_height'
+      assign label = 'theme_studio.typography.line_height' | t
+    when 'heading_tracking'
+      assign label = 'theme_studio.typography.heading_tracking' | t
+    when 'body_tracking'
+      assign label = 'theme_studio.typography.body_tracking' | t
+    when 'container_width'
+      assign label = 'theme_studio.container.width' | t
+    when 'gutter_desktop'
+      assign label = 'theme_studio.container.gutter_desktop' | t
+    when 'gutter_mobile'
+      assign label = 'theme_studio.container.gutter_mobile' | t
+    when 'section_spacing'
+      assign label = 'theme_studio.container.section_spacing' | t
+    when 'speed'
+      assign label = 'theme_studio.animation.speed' | t
+    when 'delay'
+      assign label = 'theme_studio.animation.delay' | t
+    when 'stagger'
+      assign label = 'theme_studio.animation.stagger' | t
+  endcase
+-%}
+
+<label class="studio-control">
+  <span class="studio-control__label">{{ label }}</span>
+  <input
+    type="range"
+    min="{{ min }}"
+    max="{{ max }}"
+    step="{{ step }}"
+    value="{{ value }}"
+    data-studio-range="{{ id }}"
+    data-var="{{ var }}"
+    data-format="{{ format }}"
+    data-saved="{{ value }}"
+  >
+  <output class="studio-control__value" data-range-output></output>
+</label>

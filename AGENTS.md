@@ -146,12 +146,36 @@ errors in the Liquid instead of adding configuration exceptions.
 Current blocks: `container`, `hello-world`, `header`, `footer`,
 `liquid-tips`.
 
+## Theme settings, tokens and motion
+
+- `config/settings_schema.json` defines five categories: Logo & favicon,
+  Color palette, Typography, Container, Animation.
+- `snippets/css-variables.liquid` turns every setting into a `:root` custom
+  property. Style the storefront with those tokens (`--color-*`,
+  `--font-*`, `--page-width`, `--page-margin`, `--section-spacing`,
+  `--motion-*`), never with hardcoded values.
+- Curated palettes and font pairings live only in
+  `snippets/color-palettes.liquid` and `snippets/font-pairings.liquid`;
+  both the tokens and the Theme Studio read them.
+- `snippets/motion-settings.liquid` renders nothing unless the master switch
+  `animations_enabled` is on. It owns the animated-element selectors (passed
+  to `assets/pride-motion.js` as JSON) and a pre-paint gate that only applies
+  with scripting enabled and no reduced-motion preference, with a CSS
+  failsafe. Opt an element out with `data-motion="none"`; opt a custom card
+  in with `data-motion-card`.
+- `assets/pride-motion.js` is the single animation engine. It auto-inits on
+  the storefront and exports `MotionRun`/`ScrollEffect` for previews.
+- `templates/page.theme-studio.liquid` (+ `snippets/studio-*`,
+  `assets/theme-studio.*`) is the visual Theme Studio. It previews settings
+  and never writes them; saving stays in the theme editor.
+
 ## Theme map
 
 ```
 blocks/               container, hello-world, header, footer, liquid-tips
-templates/            *.liquid page structure (no JSON templates)
+templates/            *.liquid page structure (no JSON templates), incl. page.theme-studio
 layout/               theme.liquid document shell: header/footer container blocks + <main>
-snippets/             internal utilities (css-variables, image, meta-tags)
-assets/               CSS, JavaScript, and other static assets
+snippets/             css-variables, color-palettes, font-pairings, motion-settings,
+                      image, meta-tags, studio-* (Theme Studio panels)
+assets/               CSS, JavaScript (pride-motion.js, theme-studio.js), static assets
 ```

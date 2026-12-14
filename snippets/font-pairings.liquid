@@ -1,0 +1,78 @@
+{%- doc -%}
+  Curated font pairings built on system font stacks, so they load instantly
+  and never request web fonts. This snippet is the single source of truth
+  for pairing stacks: `css-variables` reads it for the active pairing, and
+  the Theme Studio reads it to draw the pairing cards.
+
+  The 'custom' pairing is not listed here; it uses the heading and body
+  font pickers from the Shopify font library.
+
+  @param {string} format - 'css' outputs the family declarations for one
+    pairing; 'swatches' outputs a preview button for every pairing.
+  @param {string} [pairing] - Pairing id. Required when format is 'css';
+    marks the saved pairing when format is 'swatches'.
+
+  @example
+  {% render 'font-pairings', format: 'css', pairing: settings.font_pairing %}
+{%- enddoc -%}
+
+{%- liquid
+  assign serif_didone = "'Bodoni 72', Didot, 'Bodoni MT', 'Big Caslon', Georgia, serif"
+  assign serif_book = "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif"
+  assign sans_neo = "'Helvetica Neue', Helvetica, Arial, sans-serif"
+  assign sans_system = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+  assign sans_optima = "Optima, Candara, 'Noto Sans', 'Segoe UI', sans-serif"
+  assign sans_gill = "'Gill Sans', 'Gill Sans MT', Seravek, Calibri, 'Trebuchet MS', sans-serif"
+  assign mono = "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+
+  assign ids = 'editorial,classic,modern,humanist,technical' | split: ','
+-%}
+
+{%- for id in ids -%}
+  {%- liquid
+    case id
+      when 'editorial'
+        assign heading_stack = serif_didone
+        assign body_stack = sans_neo
+        assign name = 'theme_studio.typography.pairings.editorial' | t
+      when 'classic'
+        assign heading_stack = serif_book
+        assign body_stack = serif_book
+        assign name = 'theme_studio.typography.pairings.classic' | t
+      when 'modern'
+        assign heading_stack = sans_system
+        assign body_stack = sans_system
+        assign name = 'theme_studio.typography.pairings.modern' | t
+      when 'humanist'
+        assign heading_stack = sans_optima
+        assign body_stack = sans_gill
+        assign name = 'theme_studio.typography.pairings.humanist' | t
+      when 'technical'
+        assign heading_stack = mono
+        assign body_stack = sans_system
+        assign name = 'theme_studio.typography.pairings.technical' | t
+    endcase
+  -%}
+
+  {%- if format == 'css' and id == pairing -%}
+    --font-heading--family: {{ heading_stack }};
+    --font-heading--style: normal;
+    --font-primary--family: {{ body_stack }};
+    --font-primary--style: normal;
+  {%- elsif format == 'swatches' -%}
+    <button
+      type="button"
+      class="studio-pairing"
+      data-pairing="{{ id }}"
+      data-heading="{{ heading_stack | escape }}"
+      data-body="{{ body_stack | escape }}"
+      aria-pressed="{% if id == pairing %}true{% else %}false{% endif %}"
+    >
+      <span class="studio-pairing__sample" style="font-family: {{ heading_stack | escape }};" aria-hidden="true">{{ 'theme_studio.typography.glyph' | t }}</span>
+      <span class="studio-pairing__body" style="font-family: {{ body_stack | escape }};">{{ name }}</span>
+      {%- if id == pairing -%}
+        <span class="studio-badge">{{ 'theme_studio.saved' | t }}</span>
+      {%- endif -%}
+    </button>
+  {%- endif -%}
+{%- endfor -%}

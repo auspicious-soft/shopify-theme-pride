@@ -1,0 +1,201 @@
+{%- doc -%}
+  Theme Studio panel 05: animation status, timing controls, a playable
+  preview for each element's saved effect, and the full preset library.
+  Every preview runs through assets/pride-motion.js, the same engine the
+  storefront uses, and can be replayed. Previews play here even while
+  the master switch is off, so effects can be auditioned before enabling.
+{%- enddoc -%}
+
+{%- liquid
+  assign kinds = 'heading,paragraph,section,card,image' | split: ','
+  assign presets = 'kinetic,word-reveal,line-reveal,cinematic,split,circular,horizontal-scroll,layered,parallax' | split: ','
+-%}
+
+<section id="studio-animation" class="studio-panel" aria-labelledby="studio-animation-title"
+  data-motion-panel
+  data-replay-label="{{ 'theme_studio.animation.replay' | t }}"
+>
+  <header class="studio-panel__head">
+    <span class="studio-panel__num" aria-hidden="true">05</span>
+    <div>
+      <p class="studio-eyebrow">{{ 'theme_studio.animation.eyebrow' | t }}</p>
+      <h2 id="studio-animation-title" class="studio-panel__title">{{ 'theme_studio.animation.title' | t }}</h2>
+      <p class="studio-panel__lede">{{ 'theme_studio.animation.lede' | t }}</p>
+    </div>
+    <p class="studio-panel__where">{{ 'theme_studio.animation.where_html' | t }}</p>
+  </header>
+
+  <div class="studio-status">
+    <div class="studio-status__item">
+      <span class="studio-label">{{ 'theme_studio.animation.master' | t }}</span>
+      {%- if settings.animations_enabled -%}
+        <span class="studio-switch studio-switch--on">{{ 'theme_studio.animation.on' | t }}</span>
+      {%- else -%}
+        <span class="studio-switch">{{ 'theme_studio.animation.off' | t }}</span>
+      {%- endif -%}
+    </div>
+    <div class="studio-status__item">
+      <span class="studio-label">{{ 'theme_studio.animation.mobile' | t }}</span>
+      <strong>
+        {%- case settings.animation_mobile -%}
+          {%- when 'full' -%}
+            {{- 'theme_studio.animation.mobile_options.full' | t -}}
+          {%- when 'off' -%}
+            {{- 'theme_studio.animation.mobile_options.off' | t -}}
+          {%- else -%}
+            {{- 'theme_studio.animation.mobile_options.reduced' | t -}}
+        {%- endcase -%}
+      </strong>
+    </div>
+    <div class="studio-status__item">
+      <span class="studio-label">{{ 'theme_studio.animation.reduced_motion' | t }}</span>
+      <strong>{{ 'theme_studio.animation.reduced_motion_value' | t }}</strong>
+    </div>
+  </div>
+
+  {%- unless settings.animations_enabled -%}
+    <p class="studio-note studio-note--warn">{{ 'theme_studio.animation.off_note' | t }}</p>
+  {%- endunless -%}
+  <p class="studio-note studio-note--warn" data-reduced-notice hidden>{{ 'theme_studio.animation.reduced_note' | t }}</p>
+  <p class="studio-note studio-nojs-only">{{ 'theme_studio.animation.nojs_note' | t }}</p>
+
+  <article class="studio-card js-only">
+    <header class="studio-card__head">
+      <h3 class="studio-card__title">{{ 'theme_studio.animation.timing_title' | t }}</h3>
+      <span class="studio-card__actions">
+        <button type="button" class="studio-btn studio-btn--ghost" data-motion-reset>
+          {{- 'theme_studio.reset' | t -}}
+        </button>
+        <button type="button" class="studio-btn" data-replay-all>
+          {{- 'theme_studio.animation.replay_all' | t -}}
+        </button>
+      </span>
+    </header>
+    <div class="studio-controls studio-controls--row" data-motion-controls>
+      {% render 'studio-range', id: 'animation_speed', var: 'motion-duration', min: 200, max: 2000, step: 50, value: settings.animation_speed, format: 'ms', label_key: 'speed' %}
+      {% render 'studio-range', id: 'animation_delay', var: 'motion-delay', min: 0, max: 1000, step: 50, value: settings.animation_delay, format: 'ms', label_key: 'delay' %}
+      {% render 'studio-range', id: 'animation_stagger', var: 'motion-stagger', min: 0, max: 300, step: 10, value: settings.animation_stagger, format: 'ms', label_key: 'stagger' %}
+      <label class="studio-control">
+        <span class="studio-control__label">{{ 'theme_studio.animation.style' | t }}</span>
+        <select data-motion-style data-saved="{{ settings.animation_style }}">
+          <option value="silk" {% if settings.animation_style == 'silk' %}selected{% endif %}>{{ 'theme_studio.animation.styles.silk' | t }}</option>
+          <option value="editorial" {% if settings.animation_style == 'editorial' %}selected{% endif %}>{{ 'theme_studio.animation.styles.editorial' | t }}</option>
+          <option value="snappy" {% if settings.animation_style == 'snappy' %}selected{% endif %}>{{ 'theme_studio.animation.styles.snappy' | t }}</option>
+          <option value="spring" {% if settings.animation_style == 'spring' %}selected{% endif %}>{{ 'theme_studio.animation.styles.spring' | t }}</option>
+        </select>
+      </label>
+    </div>
+    <p class="studio-card__foot">{{ 'theme_studio.animation.timing_note' | t }}</p>
+  </article>
+
+  <h3 class="studio-subhead">{{ 'theme_studio.animation.elements_title' | t }}</h3>
+  <div class="studio-grid studio-grid--elements">
+    {%- for kind in kinds -%}
+      {%- liquid
+        case kind
+          when 'heading'
+            assign effect = settings.animation_heading
+            assign kind_name = 'theme_studio.animation.kinds.heading' | t
+          when 'paragraph'
+            assign effect = settings.animation_paragraph
+            assign kind_name = 'theme_studio.animation.kinds.paragraph' | t
+          when 'section'
+            assign effect = settings.animation_section
+            assign kind_name = 'theme_studio.animation.kinds.section' | t
+          when 'card'
+            assign effect = settings.animation_card
+            assign kind_name = 'theme_studio.animation.kinds.card' | t
+          when 'image'
+            assign effect = settings.animation_image
+            assign kind_name = 'theme_studio.animation.kinds.image' | t
+        endcase
+      -%}
+      <article class="studio-card studio-motion-card" data-motion-card-preview>
+        <header class="studio-card__head">
+          <h4 class="studio-card__title">{{ kind_name }}</h4>
+          <span class="studio-badge{% if effect == 'none' %} studio-badge--muted{% endif %}">
+            {%- render 'studio-effect-name', effect: effect -%}
+          </span>
+        </header>
+        {%- if effect == 'none' -%}
+          <div class="studio-stage studio-stage--empty">
+            <p>{{ 'theme_studio.animation.none_note' | t }}</p>
+          </div>
+        {%- else -%}
+          {% render 'studio-stage', effect: effect, kind: kind %}
+          <button
+            type="button"
+            class="studio-btn studio-btn--play js-only"
+            data-play
+            aria-label="{{ 'theme_studio.animation.play_label' | t: name: kind_name }}"
+          >
+            {{- 'theme_studio.animation.play' | t -}}
+          </button>
+        {%- endif -%}
+      </article>
+    {%- endfor -%}
+  </div>
+
+  <h3 class="studio-subhead">{{ 'theme_studio.animation.library_title' | t }}</h3>
+  <div class="studio-grid studio-grid--presets">
+    {%- for preset in presets -%}
+      {%- liquid
+        case preset
+          when 'kinetic'
+            assign description = 'theme_studio.animation.descriptions.kinetic' | t
+          when 'word-reveal'
+            assign description = 'theme_studio.animation.descriptions.word_reveal' | t
+          when 'line-reveal'
+            assign description = 'theme_studio.animation.descriptions.line_reveal' | t
+          when 'cinematic'
+            assign description = 'theme_studio.animation.descriptions.cinematic' | t
+          when 'split'
+            assign description = 'theme_studio.animation.descriptions.split' | t
+          when 'circular'
+            assign description = 'theme_studio.animation.descriptions.circular' | t
+          when 'horizontal-scroll'
+            assign description = 'theme_studio.animation.descriptions.horizontal_scroll' | t
+          when 'layered'
+            assign description = 'theme_studio.animation.descriptions.layered' | t
+          when 'parallax'
+            assign description = 'theme_studio.animation.descriptions.parallax' | t
+        endcase
+        capture preset_name
+          render 'studio-effect-name', effect: preset
+        endcapture
+      -%}
+      <article class="studio-card studio-motion-card" data-motion-card-preview>
+        <header class="studio-card__head">
+          <h4 class="studio-card__title">{{ preset_name }}</h4>
+          <span class="studio-card__tags">
+            {%- if settings.animation_heading == preset -%}
+              <span class="studio-badge">{{ 'theme_studio.animation.kinds.heading' | t }}</span>
+            {%- endif -%}
+            {%- if settings.animation_paragraph == preset -%}
+              <span class="studio-badge">{{ 'theme_studio.animation.kinds.paragraph' | t }}</span>
+            {%- endif -%}
+            {%- if settings.animation_section == preset -%}
+              <span class="studio-badge">{{ 'theme_studio.animation.kinds.section' | t }}</span>
+            {%- endif -%}
+            {%- if settings.animation_card == preset -%}
+              <span class="studio-badge">{{ 'theme_studio.animation.kinds.card' | t }}</span>
+            {%- endif -%}
+            {%- if settings.animation_image == preset -%}
+              <span class="studio-badge">{{ 'theme_studio.animation.kinds.image' | t }}</span>
+            {%- endif -%}
+          </span>
+        </header>
+        {% render 'studio-stage', effect: preset %}
+        <p class="studio-card__foot">{{ description }}</p>
+        <button
+          type="button"
+          class="studio-btn studio-btn--play js-only"
+          data-play
+          aria-label="{{ 'theme_studio.animation.play_label' | t: name: preset_name }}"
+        >
+          {{- 'theme_studio.animation.play' | t -}}
+        </button>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>

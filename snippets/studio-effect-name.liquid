@@ -1,0 +1,33 @@
+{%- doc -%}
+  Outputs the translated display name of an animation effect.
+
+  @param {string} effect - Effect id, such as 'word-reveal'.
+
+  @example
+  {% render 'studio-effect-name', effect: settings.animation_heading %}
+{%- enddoc -%}
+
+{%- case effect -%}
+  {%- when 'fade-up' -%}
+    {{- 'theme_studio.animation.effects.fade_up' | t -}}
+  {%- when 'kinetic' -%}
+    {{- 'theme_studio.animation.effects.kinetic' | t -}}
+  {%- when 'word-reveal' -%}
+    {{- 'theme_studio.animation.effects.word_reveal' | t -}}
+  {%- when 'line-reveal' -%}
+    {{- 'theme_studio.animation.effects.line_reveal' | t -}}
+  {%- when 'cinematic' -%}
+    {{- 'theme_studio.animation.effects.cinematic' | t -}}
+  {%- when 'split' -%}
+    {{- 'theme_studio.animation.effects.split' | t -}}
+  {%- when 'circular' -%}
+    {{- 'theme_studio.animation.effects.circular' | t -}}
+  {%- when 'horizontal-scroll' -%}
+    {{- 'theme_studio.animation.effects.horizontal_scroll' | t -}}
+  {%- when 'layered' -%}
+    {{- 'theme_studio.animation.effects.layered' | t -}}
+  {%- when 'parallax' -%}
+    {{- 'theme_studio.animation.effects.parallax' | t -}}
+  {%- else -%}
+    {{- 'theme_studio.animation.effects.none' | t -}}
+{%- endcase -%}

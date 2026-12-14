@@ -1,0 +1,100 @@
+{%- doc -%}
+  Wires the storefront animation system. Renders nothing when the master
+  switch (`settings.animations_enabled`) is off, so no individual animation
+  setting can apply while it is disabled.
+
+  When enabled it outputs:
+  1. A JSON config read by `assets/pride-motion.js` (effects, timing, and
+     the element selectors, which are defined once here).
+  2. A pre-paint gate that hides elements awaiting an entrance animation.
+     The gate applies only when scripting is enabled and the visitor has
+     no reduced-motion preference, and a CSS failsafe reveals content
+     after 2.5s if the script never runs. Without JavaScript the gate never
+     applies and every element is visible.
+  3. The animation module.
+
+  The Theme Studio page (`page.theme-studio`) is skipped: it previews
+  animations on demand instead.
+{%- enddoc -%}
+
+{%- if settings.animations_enabled and template.suffix != 'theme-studio' -%}
+{%- liquid
+  assign card_list = '.highlight, .collection-card, .collection-product, .search-result, [data-motion-card]'
+  assign opt_out = ':not([data-motion="none"], [data-motion="none"] *)'
+
+  assign inside_card = ''
+  if settings.animation_card != 'none'
+    assign inside_card = ':not(:is(' | append: card_list | append: ') *)'
+  endif
+
+  assign sel_heading = 'main :is(h1, h2, h3)' | append: opt_out | append: inside_card
+  assign sel_paragraph = 'main p' | append: opt_out | append: inside_card
+  assign sel_section = 'main > .block-container' | append: opt_out
+  assign sel_card = 'main :is(' | append: card_list | append: ')' | append: opt_out
+  assign sel_image = 'main img' | append: opt_out | append: inside_card
+
+  assign gate = ''
+  if settings.animation_heading != 'none'
+    assign gate = gate | append: sel_heading | append: ','
+  endif
+  if settings.animation_paragraph != 'none'
+    assign gate = gate | append: sel_paragraph | append: ','
+  endif
+  if settings.animation_section == 'fade-up'
+    assign gate = gate | append: sel_section | append: ','
+  endif
+  if settings.animation_card != 'none'
+    assign gate = gate | append: sel_card | append: ','
+  endif
+  if settings.animation_image != 'none' and settings.animation_image != 'parallax'
+    assign gate = gate | append: sel_image | append: ','
+  endif
+  assign gate = gate | remove_last: ','
+
+  assign gate_media = '(scripting: enabled) and (prefers-reduced-motion: no-preference)'
+  if settings.animation_mobile == 'off'
+    assign gate_media = gate_media | append: ' and (min-width: 750px)'
+  endif
+-%}
+
+<script type="application/json" id="pride-motion-config">
+  {
+    "heading": {{ settings.animation_heading | json }},
+    "paragraph": {{ settings.animation_paragraph | json }},
+    "section": {{ settings.animation_section | json }},
+    "card": {{ settings.animation_card | json }},
+    "image": {{ settings.animation_image | json }},
+    "duration": {{ settings.animation_speed }},
+    "delay": {{ settings.animation_delay }},
+    "stagger": {{ settings.animation_stagger }},
+    "style": {{ settings.animation_style | json }},
+    "mobile": {{ settings.animation_mobile | json }},
+    "selectors": {
+      "heading": {{ sel_heading | json }},
+      "paragraph": {{ sel_paragraph | json }},
+      "section": {{ sel_section | json }},
+      "card": {{ sel_card | json }},
+      "image": {{ sel_image | json }}
+    }
+  }
+</script>
+
+{%- if gate != blank -%}
+  {% style %}
+    @media {{ gate_media }} {
+      html:not(.motion-ready) :is({{ gate }}) {
+        opacity: 0;
+        animation: pride-motion-failsafe 0.6s ease 2.5s forwards;
+      }
+    }
+
+    @keyframes pride-motion-failsafe {
+      to {
+        opacity: 1;
+      }
+    }
+  {% endstyle %}
+{%- endif -%}
+
+<script src="{{ 'pride-motion.js' | asset_url }}" type="module"></script>
+{%- endif -%}

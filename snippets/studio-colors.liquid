@@ -1,0 +1,155 @@
+{%- doc -%}
+  Theme Studio panel 02: live palette preview, the ten color roles with
+  contrast checks, curated palette presets and custom color editing.
+  Presets and custom colors preview locally; the saved palette comes
+  from Theme settings.
+{%- enddoc -%}
+
+{%- liquid
+  assign custom_colors = settings.color_primary | append: ',' | append: settings.color_secondary | append: ',' | append: settings.color_accent | append: ',' | append: settings.background_color | append: ',' | append: settings.background_secondary | append: ',' | append: settings.foreground_color | append: ',' | append: settings.foreground_secondary | append: ',' | append: settings.color_border | append: ',' | append: settings.button_background | append: ',' | append: settings.button_text
+  assign custom_chips = custom_colors | split: ','
+  assign roles = 'primary,secondary,accent,background,background-secondary,foreground,foreground-secondary,border,button,button-text' | split: ','
+-%}
+
+<section id="studio-colors" class="studio-panel" aria-labelledby="studio-colors-title">
+  <header class="studio-panel__head">
+    <span class="studio-panel__num" aria-hidden="true">02</span>
+    <div>
+      <p class="studio-eyebrow">{{ 'theme_studio.colors.eyebrow' | t }}</p>
+      <h2 id="studio-colors-title" class="studio-panel__title">{{ 'theme_studio.colors.title' | t }}</h2>
+      <p class="studio-panel__lede">{{ 'theme_studio.colors.lede' | t }}</p>
+    </div>
+    <p class="studio-panel__where">{{ 'theme_studio.colors.where_html' | t }}</p>
+  </header>
+
+  <div class="studio-color-scope" data-color-scope>
+    <div class="studio-grid studio-grid--poster">
+      <article class="studio-card studio-card--flush">
+        <div class="studio-poster" aria-label="{{ 'theme_studio.colors.preview_label' | t }}" role="img">
+          <div class="studio-poster__bar">{{ 'theme_studio.colors.sample_announcement' | t }}</div>
+          <div class="studio-poster__nav">
+            <span class="studio-poster__brand">{{ shop.name }}</span>
+            <span class="studio-poster__links">
+              <span>{{ 'theme_studio.colors.sample_nav_1' | t }}</span>
+              <span>{{ 'theme_studio.colors.sample_nav_2' | t }}</span>
+              <span>{{ 'theme_studio.colors.sample_nav_3' | t }}</span>
+            </span>
+          </div>
+          <div class="studio-poster__hero">
+            <div>
+              <span class="studio-poster__tag">{{ 'theme_studio.colors.sample_tag' | t }}</span>
+              <span class="studio-poster__headline">{{ 'theme_studio.colors.sample_headline' | t }}</span>
+              <span class="studio-poster__copy">{{ 'theme_studio.colors.sample_copy' | t }}</span>
+              <span class="studio-poster__actions">
+                <span class="studio-poster__button">{{ 'theme_studio.colors.sample_cta' | t }}</span>
+                <span class="studio-poster__button studio-poster__button--ghost">{{ 'theme_studio.colors.sample_cta_secondary' | t }}</span>
+              </span>
+            </div>
+            <span class="studio-poster__product">
+              <span class="studio-poster__art"></span>
+              <span class="studio-poster__product-name">{{ 'theme_studio.colors.sample_product' | t }}</span>
+              <span class="studio-poster__price">{{ 'theme_studio.colors.sample_price' | t }}</span>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="studio-card">
+        <header class="studio-card__head">
+          <h3 class="studio-card__title">{{ 'theme_studio.colors.roles_title' | t }}</h3>
+          <span class="studio-badge" data-palette-status>
+            {%- if settings.color_palette == 'custom' -%}
+              {{ 'theme_studio.colors.palettes.custom' | t }}
+            {%- else -%}
+              {{ 'theme_studio.saved' | t }}
+            {%- endif -%}
+          </span>
+        </header>
+        <ul class="studio-roles">
+          {%- for role in roles -%}
+            {%- liquid
+              case role
+                when 'primary'
+                  assign role_name = 'theme_studio.colors.roles.primary' | t
+                when 'secondary'
+                  assign role_name = 'theme_studio.colors.roles.secondary' | t
+                when 'accent'
+                  assign role_name = 'theme_studio.colors.roles.accent' | t
+                when 'background'
+                  assign role_name = 'theme_studio.colors.roles.background' | t
+                when 'background-secondary'
+                  assign role_name = 'theme_studio.colors.roles.background_secondary' | t
+                when 'foreground'
+                  assign role_name = 'theme_studio.colors.roles.foreground' | t
+                when 'foreground-secondary'
+                  assign role_name = 'theme_studio.colors.roles.foreground_secondary' | t
+                when 'border'
+                  assign role_name = 'theme_studio.colors.roles.border' | t
+                when 'button'
+                  assign role_name = 'theme_studio.colors.roles.button' | t
+                when 'button-text'
+                  assign role_name = 'theme_studio.colors.roles.button_text' | t
+              endcase
+            -%}
+            <li class="studio-role">
+              <span class="studio-role__chip" style="background-color: var(--color-{{ role }});"></span>
+              <span class="studio-role__name">{{ role_name }}</span>
+              <code class="studio-role__var">--color-{{ role }}</code>
+              <label class="studio-role__edit js-only">
+                <span class="motion-sr">{{ 'theme_studio.colors.edit_role' | t: role: role_name }}</span>
+                <input type="color" data-color-role="{{ role }}" value="{{ custom_chips[forloop.index0] | downcase }}">
+              </label>
+              <output class="studio-role__hex js-only" data-color-hex="{{ role }}"></output>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div
+          class="studio-contrast js-only"
+          data-contrast
+          data-label-aaa="{{ 'theme_studio.colors.grade_aaa' | t }}"
+          data-label-aa="{{ 'theme_studio.colors.grade_aa' | t }}"
+          data-label-large="{{ 'theme_studio.colors.grade_large' | t }}"
+          data-label-fail="{{ 'theme_studio.colors.grade_fail' | t }}"
+        >
+          <p class="studio-label">{{ 'theme_studio.colors.contrast_title' | t }}</p>
+          <ul>
+            <li data-contrast-pair="foreground:background">{{ 'theme_studio.colors.contrast_text' | t }} <strong></strong></li>
+            <li data-contrast-pair="foreground-secondary:background">{{ 'theme_studio.colors.contrast_secondary' | t }} <strong></strong></li>
+            <li data-contrast-pair="button-text:button">{{ 'theme_studio.colors.contrast_button' | t }} <strong></strong></li>
+            <li data-contrast-pair="accent:background">{{ 'theme_studio.colors.contrast_accent' | t }} <strong></strong></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <article class="studio-card">
+    <header class="studio-card__head">
+      <h3 class="studio-card__title">{{ 'theme_studio.colors.presets_title' | t }}</h3>
+      <button type="button" class="studio-btn studio-btn--ghost js-only" data-color-reset>
+        {{- 'theme_studio.reset' | t -}}
+      </button>
+    </header>
+    <div class="studio-palettes">
+      {% render 'color-palettes', format: 'swatches', palette: settings.color_palette %}
+      <button
+        type="button"
+        class="studio-palette"
+        data-palette="custom"
+        data-colors="{{ custom_colors }}"
+        aria-pressed="{% if settings.color_palette == 'custom' %}true{% else %}false{% endif %}"
+      >
+        <span class="studio-palette__chips" aria-hidden="true">
+          {%- for value in custom_chips limit: 5 -%}
+            <span style="background-color: {{ value }};"></span>
+          {%- endfor -%}
+        </span>
+        <span class="studio-palette__name">{{ 'theme_studio.colors.palettes.custom' | t }}</span>
+        {%- if settings.color_palette == 'custom' -%}
+          <span class="studio-badge">{{ 'theme_studio.saved' | t }}</span>
+        {%- endif -%}
+      </button>
+    </div>
+    <p class="studio-card__foot">{{ 'theme_studio.colors.presets_note' | t }}</p>
+  </article>
+</section>

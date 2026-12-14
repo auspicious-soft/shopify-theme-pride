@@ -1,0 +1,86 @@
+{% comment %}
+  Theme Studio — a visual companion to Theme settings.
+
+  Create a page, assign it this template and open it in the theme editor:
+  the native setting controls sit beside a visual studio that reflects the
+  saved values (the editor refreshes the preview on every change) and lets
+  merchants audition palettes, pairings, layouts and animations before
+  committing them. Nothing here writes settings; saving stays in the
+  theme editor, so every value persists through Shopify's own pipeline.
+{% endcomment %}
+
+{% block 'container', tag: 'div' %}
+  {{ 'theme-studio.css' | asset_url | stylesheet_tag }}
+
+  {% style %}
+    {% comment %} Load the font library faces so the Custom pairing card previews correctly even when a curated pairing is saved. {% endcomment %}
+    {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+    {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {% endstyle %}
+
+  <div
+    class="studio full-width"
+    data-studio
+    data-motion-module="{{ 'pride-motion.js' | asset_url }}"
+  >
+    <header class="studio-hero">
+      <p class="studio-eyebrow">{{ 'theme_studio.eyebrow' | t }}</p>
+      <h1 class="studio-hero__title">{{ 'theme_studio.title' | t }}</h1>
+      <p class="studio-hero__lede">{{ 'theme_studio.lede' | t }}</p>
+      <p class="studio-note">
+        {%- if request.design_mode -%}
+          {{ 'theme_studio.editor_note_html' | t }}
+        {%- else -%}
+          {{ 'theme_studio.storefront_note_html' | t }}
+        {%- endif -%}
+      </p>
+    </header>
+
+    <div class="studio__layout">
+      <nav class="studio-nav" aria-label="{{ 'theme_studio.nav_label' | t }}">
+        <ol>
+          <li>
+            <a href="#studio-logo" data-studio-nav>
+              <span class="studio-nav__num">01</span>
+              {{- 'theme_studio.logo.title' | t -}}
+            </a>
+          </li>
+          <li>
+            <a href="#studio-colors" data-studio-nav>
+              <span class="studio-nav__num">02</span>
+              {{- 'theme_studio.colors.title' | t -}}
+            </a>
+          </li>
+          <li>
+            <a href="#studio-typography" data-studio-nav>
+              <span class="studio-nav__num">03</span>
+              {{- 'theme_studio.typography.title' | t -}}
+            </a>
+          </li>
+          <li>
+            <a href="#studio-container" data-studio-nav>
+              <span class="studio-nav__num">04</span>
+              {{- 'theme_studio.container.title' | t -}}
+            </a>
+          </li>
+          <li>
+            <a href="#studio-animation" data-studio-nav>
+              <span class="studio-nav__num">05</span>
+              {{- 'theme_studio.animation.title' | t -}}
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="studio__panels">
+        {% render 'studio-logo' %}
+        {% render 'studio-colors' %}
+        {% render 'studio-typography' %}
+        {% render 'studio-container' %}
+        {% render 'studio-animation' %}
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ 'theme-studio.js' | asset_url }}" type="module"></script>
+{% endblock %}

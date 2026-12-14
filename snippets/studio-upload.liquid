@@ -1,0 +1,131 @@
+{%- doc -%}
+  Theme Studio upload card: previews one image setting with its file
+  details and explains how to replace or remove it. Replacing and
+  removing use the theme editor's native image picker, so the change is
+  saved through Shopify.
+
+  @param {image} [image] - The image setting value. Blank when no file is uploaded.
+  @param {string} kind - 'default', 'inverse' or 'favicon'.
+{%- enddoc -%}
+
+{%- liquid
+  case kind
+    when 'default'
+      assign title = 'theme_studio.logo.default_title' | t
+      assign hint = 'theme_studio.logo.default_hint' | t
+      assign setting_name = 'theme_studio.logo.default_setting' | t
+    when 'inverse'
+      assign title = 'theme_studio.logo.inverse_title' | t
+      assign hint = 'theme_studio.logo.inverse_hint' | t
+      assign setting_name = 'theme_studio.logo.inverse_setting' | t
+    when 'favicon'
+      assign title = 'theme_studio.logo.favicon_title' | t
+      assign hint = 'theme_studio.logo.favicon_hint' | t
+      assign setting_name = 'theme_studio.logo.favicon_setting' | t
+  endcase
+
+  if image
+    assign file_name = image.src | split: '?' | first | split: '/' | last
+    assign file_format = file_name | split: '.' | last | upcase
+    assign aspect = image.aspect_ratio | round: 2
+  endif
+-%}
+
+<article class="studio-card studio-upload studio-upload--{{ kind }}">
+  <header class="studio-card__head">
+    <h3 class="studio-card__title">{{ title }}</h3>
+    {%- if image -%}
+      <span class="studio-badge studio-badge--ok">{{ 'theme_studio.logo.uploaded' | t }}</span>
+    {%- else -%}
+      <span class="studio-badge studio-badge--muted">{{ 'theme_studio.logo.empty' | t }}</span>
+    {%- endif -%}
+  </header>
+
+  <div class="studio-upload__stage">
+    {%- if image -%}
+      {%- if kind == 'favicon' -%}
+        <div class="studio-favicon">
+          <div class="studio-favicon__tab">
+            {{ image | image_url: width: 32, height: 32 | image_tag: alt: '', width: 16, height: 16, loading: 'lazy' }}
+            <span>{{ shop.name }}</span>
+          </div>
+          <div class="studio-favicon__sizes">
+            {%- for size in (1..4) -%}
+              {%- assign px = size | times: 16 -%}
+              {%- assign src_px = px | times: 2 -%}
+              <figure>
+                {{ image | image_url: width: src_px, height: src_px | image_tag: alt: '', width: px, height: px, loading: 'lazy' }}
+                <figcaption>{{ 'theme_studio.logo.size_px' | t: size: px }}</figcaption>
+              </figure>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- else -%}
+        {{
+          image
+          | image_url: width: 800
+          | image_tag:
+            alt: image.alt,
+            loading: 'lazy',
+            widths: '300, 500, 800',
+            sizes: '(min-width: 990px) 25vw, 90vw',
+            class: 'studio-upload__image'
+        }}
+      {%- endif -%}
+    {%- else -%}
+      <div class="studio-upload__empty">
+        <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+          <rect x="6" y="10" width="36" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17" cy="20" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 34l10-9 7 6 6-5 9 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <p>{{ hint }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if image -%}
+    <dl class="studio-meta">
+      <div>
+        <dt>{{ 'theme_studio.logo.file' | t }}</dt>
+        <dd title="{{ file_name | escape }}">{{ file_name }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'theme_studio.logo.format' | t }}</dt>
+        <dd>{{ file_format }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'theme_studio.logo.dimensions' | t }}</dt>
+        <dd>{{ 'theme_studio.logo.dimensions_value' | t: width: image.width, height: image.height }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'theme_studio.logo.aspect' | t }}</dt>
+        <dd>{{ 'theme_studio.logo.aspect_value' | t: ratio: aspect }}</dd>
+      </div>
+      <div class="studio-meta__wide">
+        <dt>{{ 'theme_studio.logo.alt' | t }}</dt>
+        <dd>
+          {%- if image.alt != blank -%}
+            {{ image.alt }}
+          {%- else -%}
+            <span class="studio-warn">{{ 'theme_studio.logo.alt_missing' | t }}</span>
+          {%- endif -%}
+        </dd>
+      </div>
+    </dl>
+
+    {%- if kind == 'favicon' -%}
+      {%- if image.width != image.height or image.width < 32 -%}
+        <p class="studio-warn studio-warn--block">{{ 'theme_studio.logo.favicon_warning' | t }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  <footer class="studio-upload__actions">
+    <span class="studio-chip">{{ 'theme_studio.logo.replace' | t }}</span>
+    {%- if image -%}
+      <span class="studio-chip">{{ 'theme_studio.logo.remove' | t }}</span>
+    {%- endif -%}
+    <p>{{ 'theme_studio.logo.manage_html' | t: setting: setting_name }}</p>
+  </footer>
+</article>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+<html lang="{{ request.locale.iso_code }}" class="layout-{{ settings.layout_type }}">
   <head>
     {% # Inlined CSS Variables %}
     {% render 'css-variables' %}
@@ -10,19 +10,29 @@
       2. Preload only the critical font variant (base weight)
       3. Additional variants load on-demand via @font-face
     {% endcomment %}
-    {% unless settings.type_primary_font.system? %}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {% if settings.font_pairing == 'custom' %}
+      {% unless settings.type_primary_font.system? and settings.type_heading_font.system? %}
+        <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {% endunless %}
 
-      {% comment %} Preload the base font variant for initial page render {% endcomment %}
-      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {% endunless %}
+      {% comment %} Preload the base font variants for initial page render {% endcomment %}
+      {% unless settings.type_primary_font.system? %}
+        {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+      {% endunless %}
+      {% unless settings.type_heading_font.system? %}
+        {{ settings.type_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+      {% endunless %}
+    {% endif %}
 
     {% # Load and preload the critical CSS %}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
-    {% # Social, title, etc. %}
+    {% # Social, title, favicon, etc. %}
     {% render 'meta-tags' %}
+
+    {% # Animation config, pre-paint gate and module (renders nothing when animations are off) %}
+    {% render 'motion-settings' %}
 
     {{ content_for_header }}
   </head>

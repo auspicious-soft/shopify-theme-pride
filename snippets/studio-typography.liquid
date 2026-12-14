@@ -1,0 +1,155 @@
+{%- doc -%}
+  Theme Studio panel 03: font pairing presets, a live type specimen with
+  the full heading scale, and local controls to audition scale, size,
+  line height, letter spacing and weights.
+{%- enddoc -%}
+
+{%- liquid
+  assign scale = settings.heading_scale | divided_by: 100.0
+  assign size_h6 = settings.body_font_size
+  assign size_h5 = size_h6 | times: scale
+  assign size_h4 = size_h5 | times: scale
+  assign size_h3 = size_h4 | times: scale
+  assign size_h2 = size_h3 | times: scale
+  assign size_h1 = size_h2 | times: scale
+  assign custom_heading = settings.type_heading_font.family | append: ', ' | append: settings.type_heading_font.fallback_families
+  assign custom_body = settings.type_primary_font.family | append: ', ' | append: settings.type_primary_font.fallback_families
+-%}
+
+<section id="studio-typography" class="studio-panel" aria-labelledby="studio-typography-title">
+  <header class="studio-panel__head">
+    <span class="studio-panel__num" aria-hidden="true">03</span>
+    <div>
+      <p class="studio-eyebrow">{{ 'theme_studio.typography.eyebrow' | t }}</p>
+      <h2 id="studio-typography-title" class="studio-panel__title">{{ 'theme_studio.typography.title' | t }}</h2>
+      <p class="studio-panel__lede">{{ 'theme_studio.typography.lede' | t }}</p>
+    </div>
+    <p class="studio-panel__where">{{ 'theme_studio.typography.where_html' | t }}</p>
+  </header>
+
+  <article class="studio-card">
+    <header class="studio-card__head">
+      <h3 class="studio-card__title">{{ 'theme_studio.typography.pairings_title' | t }}</h3>
+    </header>
+    <div class="studio-pairings">
+      <button
+        type="button"
+        class="studio-pairing"
+        data-pairing="custom"
+        data-heading="{{ custom_heading | escape }}"
+        data-body="{{ custom_body | escape }}"
+        aria-pressed="{% if settings.font_pairing == 'custom' %}true{% else %}false{% endif %}"
+      >
+        <span class="studio-pairing__sample" style="font-family: {{ custom_heading | escape }};" aria-hidden="true">
+          {{- 'theme_studio.typography.glyph' | t -}}
+        </span>
+        <span class="studio-pairing__body" style="font-family: {{ custom_body | escape }};">
+          {{- settings.type_heading_font.family }} &amp; {{ settings.type_primary_font.family -}}
+        </span>
+        {%- if settings.font_pairing == 'custom' -%}
+          <span class="studio-badge">{{ 'theme_studio.saved' | t }}</span>
+        {%- endif -%}
+      </button>
+      {% render 'font-pairings', format: 'swatches', pairing: settings.font_pairing %}
+    </div>
+  </article>
+
+  <div class="studio-grid studio-grid--specimen">
+    <article class="studio-card studio-specimen" data-type-scope>
+      <header class="studio-card__head">
+        <h3 class="studio-card__title">{{ 'theme_studio.typography.specimen_title' | t }}</h3>
+        <span class="studio-badge">
+          {{- 'theme_studio.typography.ratio_value' | t: ratio: scale -}}
+        </span>
+      </header>
+
+      <ol class="studio-ladder">
+        {%- for level in (1..6) -%}
+          {%- liquid
+            case level
+              when 1
+                assign level_size = size_h1
+              when 2
+                assign level_size = size_h2
+              when 3
+                assign level_size = size_h3
+              when 4
+                assign level_size = size_h4
+              when 5
+                assign level_size = size_h5
+              when 6
+                assign level_size = size_h6
+            endcase
+            assign level_px = level_size | round: 1
+          -%}
+          <li class="studio-ladder__row">
+            <span class="studio-ladder__meta">
+              <span>{{ 'theme_studio.typography.level' | t: level: level }}</span>
+              <span data-type-size="{{ level }}">{{ 'theme_studio.px_value' | t: value: level_px }}</span>
+            </span>
+            <span class="studio-ladder__sample studio-ladder__sample--h{{ level }}">
+              {{- 'theme_studio.typography.sample_heading' | t -}}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ol>
+
+      <div class="studio-specimen__body">
+        <p class="studio-label">{{ 'theme_studio.typography.body_label' | t }}</p>
+        <p class="studio-specimen__paragraph">{{ 'theme_studio.typography.sample_body' | t }}</p>
+      </div>
+    </article>
+
+    <article class="studio-card">
+      <header class="studio-card__head">
+        <h3 class="studio-card__title">{{ 'theme_studio.typography.details_title' | t }}</h3>
+        <button type="button" class="studio-btn studio-btn--ghost js-only" data-type-reset>
+          {{- 'theme_studio.reset' | t -}}
+        </button>
+      </header>
+
+      <dl class="studio-meta studio-meta--stack">
+        <div>
+          <dt>{{ 'theme_studio.typography.heading_family' | t }}</dt>
+          <dd data-type-family="heading">
+            {%- if settings.font_pairing == 'custom' %}{{ settings.type_heading_font.family }}{% else %}{{ 'theme_studio.typography.system_stack' | t }}{% endif -%}
+          </dd>
+        </div>
+        <div>
+          <dt>{{ 'theme_studio.typography.body_family' | t }}</dt>
+          <dd data-type-family="body">
+            {%- if settings.font_pairing == 'custom' %}{{ settings.type_primary_font.family }}{% else %}{{ 'theme_studio.typography.system_stack' | t }}{% endif -%}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="studio-controls js-only">
+        {% render 'studio-range', id: 'heading_scale', var: 'type-scale', min: 110, max: 160, step: 1, value: settings.heading_scale, format: 'ratio', label_key: 'scale' %}
+        {% render 'studio-range', id: 'body_font_size', var: 'font-body-size', min: 14, max: 22, step: 1, value: settings.body_font_size, format: 'px', label_key: 'body_size' %}
+        {% render 'studio-range', id: 'body_line_height', var: 'line-height-body', min: 100, max: 200, step: 5, value: settings.body_line_height, format: 'ratio', label_key: 'line_height' %}
+        {% render 'studio-range', id: 'heading_letter_spacing', var: 'letter-spacing-heading', min: -10, max: 20, step: 1, value: settings.heading_letter_spacing, format: 'percent-em', label_key: 'heading_tracking' %}
+        {% render 'studio-range', id: 'body_letter_spacing', var: 'letter-spacing-body', min: -5, max: 15, step: 1, value: settings.body_letter_spacing, format: 'percent-em', label_key: 'body_tracking' %}
+
+        <label class="studio-control">
+          <span class="studio-control__label">{{ 'theme_studio.typography.heading_weight' | t }}</span>
+          <select data-type-weight="heading" data-saved="{{ settings.heading_font_weight }}">
+            {%- for weight in (3..9) -%}
+              {%- assign w = weight | times: 100 | append: '' -%}
+              <option value="{{ w }}" {% if w == settings.heading_font_weight %}selected{% endif %}>{{ w }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+        <label class="studio-control">
+          <span class="studio-control__label">{{ 'theme_studio.typography.body_weight' | t }}</span>
+          <select data-type-weight="body" data-saved="{{ settings.body_font_weight }}">
+            {%- for weight in (3..7) -%}
+              {%- assign w = weight | times: 100 | append: '' -%}
+              <option value="{{ w }}" {% if w == settings.body_font_weight %}selected{% endif %}>{{ w }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+      </div>
+      <p class="studio-card__foot">{{ 'theme_studio.typography.controls_note' | t }}</p>
+    </article>
+  </div>
+</section>

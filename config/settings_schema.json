@@ -1,72 +1,316 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Skeleton",
-    "theme_version": "0.1.0",
-    "theme_author": "Shopify",
+    "theme_name": "Pride",
+    "theme_version": "1.0.0",
+    "theme_author": "Pride",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
   },
   {
-    "name": "t:general.typography",
+    "name": "t:theme_settings.categories.logo",
     "settings": [
       {
+        "type": "paragraph",
+        "content": "t:theme_settings.studio_hint"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "t:theme_settings.logo.default_logo",
+        "info": "t:theme_settings.logo.default_logo_info"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_inverse",
+        "label": "t:theme_settings.logo.inverse_logo",
+        "info": "t:theme_settings.logo.inverse_logo_info"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 40,
+        "max": 300,
+        "step": 5,
+        "unit": "px",
+        "label": "t:theme_settings.logo.logo_width",
+        "default": 120
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:theme_settings.logo.favicon",
+        "info": "t:theme_settings.logo.favicon_info"
+      }
+    ]
+  },
+  {
+    "name": "t:theme_settings.categories.colors",
+    "settings": [
+      {
+        "type": "select",
+        "id": "color_palette",
+        "label": "t:theme_settings.colors.palette",
+        "info": "t:theme_settings.colors.palette_info",
+        "options": [
+          { "value": "noir", "label": "t:theme_settings.colors.palettes.noir" },
+          { "value": "spectrum", "label": "t:theme_settings.colors.palettes.spectrum" },
+          { "value": "sage", "label": "t:theme_settings.colors.palettes.sage" },
+          { "value": "terracotta", "label": "t:theme_settings.colors.palettes.terracotta" },
+          { "value": "coastal", "label": "t:theme_settings.colors.palettes.coastal" },
+          { "value": "midnight", "label": "t:theme_settings.colors.palettes.midnight" },
+          { "value": "custom", "label": "t:theme_settings.colors.palettes.custom" }
+        ],
+        "default": "noir"
+      },
+      {
         "type": "header",
-        "content": "t:general.fonts"
+        "content": "t:theme_settings.colors.brand"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "t:theme_settings.colors.primary",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "t:theme_settings.colors.secondary",
+        "default": "#3A3A3A"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "t:theme_settings.colors.accent",
+        "default": "#E4572E"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.colors.surfaces"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "t:theme_settings.colors.background_primary",
+        "default": "#FAF7F2"
+      },
+      {
+        "type": "color",
+        "id": "background_secondary",
+        "label": "t:theme_settings.colors.background_secondary",
+        "default": "#EFE9E1"
+      },
+      {
+        "type": "color",
+        "id": "foreground_color",
+        "label": "t:theme_settings.colors.text_primary",
+        "default": "#141414"
+      },
+      {
+        "type": "color",
+        "id": "foreground_secondary",
+        "label": "t:theme_settings.colors.text_secondary",
+        "default": "#5C5752"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "t:theme_settings.colors.border",
+        "default": "#D9D2C7"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.colors.buttons"
+      },
+      {
+        "type": "color",
+        "id": "button_background",
+        "label": "t:theme_settings.colors.button_background",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "button_text",
+        "label": "t:theme_settings.colors.button_text",
+        "default": "#FAF7F2"
+      }
+    ]
+  },
+  {
+    "name": "t:theme_settings.categories.typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_pairing",
+        "label": "t:theme_settings.typography.pairing",
+        "info": "t:theme_settings.typography.pairing_info",
+        "options": [
+          { "value": "custom", "label": "t:theme_settings.typography.pairings.custom" },
+          { "value": "editorial", "label": "t:theme_settings.typography.pairings.editorial" },
+          { "value": "classic", "label": "t:theme_settings.typography.pairings.classic" },
+          { "value": "modern", "label": "t:theme_settings.typography.pairings.modern" },
+          { "value": "humanist", "label": "t:theme_settings.typography.pairings.humanist" },
+          { "value": "technical", "label": "t:theme_settings.typography.pairings.technical" }
+        ],
+        "default": "custom"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.typography.families"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "default": "playfair_display_n4",
+        "label": "t:theme_settings.typography.heading_font"
       },
       {
         "type": "font_picker",
         "id": "type_primary_font",
         "default": "work_sans_n4",
-        "label": "t:general.primary"
-      }
-    ]
-  },
-  {
-    "name": "t:general.layout",
-    "settings": [
+        "label": "t:theme_settings.typography.body_font"
+      },
       {
         "type": "select",
-        "id": "max_page_width",
-        "label": "t:labels.page_width",
+        "id": "heading_font_weight",
+        "label": "t:theme_settings.typography.heading_weight",
         "options": [
-          {
-            "value": "90rem",
-            "label": "t:options.page_width.narrow"
-          },
-          {
-            "value": "110rem",
-            "label": "t:options.page_width.wide"
-          }
+          { "value": "300", "label": "t:theme_settings.typography.weights.light" },
+          { "value": "400", "label": "t:theme_settings.typography.weights.regular" },
+          { "value": "500", "label": "t:theme_settings.typography.weights.medium" },
+          { "value": "600", "label": "t:theme_settings.typography.weights.semibold" },
+          { "value": "700", "label": "t:theme_settings.typography.weights.bold" },
+          { "value": "800", "label": "t:theme_settings.typography.weights.extrabold" },
+          { "value": "900", "label": "t:theme_settings.typography.weights.black" }
         ],
-        "default": "90rem"
+        "default": "400"
+      },
+      {
+        "type": "select",
+        "id": "body_font_weight",
+        "label": "t:theme_settings.typography.body_weight",
+        "options": [
+          { "value": "300", "label": "t:theme_settings.typography.weights.light" },
+          { "value": "400", "label": "t:theme_settings.typography.weights.regular" },
+          { "value": "500", "label": "t:theme_settings.typography.weights.medium" },
+          { "value": "600", "label": "t:theme_settings.typography.weights.semibold" },
+          { "value": "700", "label": "t:theme_settings.typography.weights.bold" }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.typography.scale"
       },
       {
         "type": "range",
-        "id": "min_page_margin",
-        "min": 10,
-        "max": 100,
+        "id": "heading_scale",
+        "min": 110,
+        "max": 160,
+        "step": 1,
+        "label": "t:theme_settings.typography.heading_scale",
+        "info": "t:theme_settings.typography.heading_scale_info",
+        "default": 125
+      },
+      {
+        "type": "range",
+        "id": "body_font_size",
+        "min": 14,
+        "max": 22,
         "step": 1,
         "unit": "px",
-        "label": "t:labels.page_margin",
-        "default": 20
+        "label": "t:theme_settings.typography.body_size",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "body_line_height",
+        "min": 100,
+        "max": 200,
+        "step": 5,
+        "label": "t:theme_settings.typography.line_height",
+        "info": "t:theme_settings.typography.line_height_info",
+        "default": 155
+      },
+      {
+        "type": "range",
+        "id": "heading_letter_spacing",
+        "min": -10,
+        "max": 20,
+        "step": 1,
+        "unit": "%",
+        "label": "t:theme_settings.typography.heading_letter_spacing",
+        "info": "t:theme_settings.typography.letter_spacing_info",
+        "default": -2
+      },
+      {
+        "type": "range",
+        "id": "body_letter_spacing",
+        "min": -5,
+        "max": 15,
+        "step": 1,
+        "unit": "%",
+        "label": "t:theme_settings.typography.body_letter_spacing",
+        "default": 0
       }
     ]
   },
   {
-    "name": "t:general.colors",
+    "name": "t:theme_settings.categories.container",
     "settings": [
       {
-        "type": "color",
-        "id": "background_color",
-        "default": "#FFFFFF",
-        "label": "t:labels.background"
+        "type": "select",
+        "id": "layout_type",
+        "label": "t:theme_settings.container.layout_type",
+        "info": "t:theme_settings.container.layout_type_info",
+        "options": [
+          { "value": "boxed", "label": "t:theme_settings.container.layouts.boxed" },
+          { "value": "wide", "label": "t:theme_settings.container.layouts.wide" },
+          { "value": "full", "label": "t:theme_settings.container.layouts.full" }
+        ],
+        "default": "wide"
       },
       {
-        "type": "color",
-        "id": "foreground_color",
-        "default": "#333333",
-        "label": "t:labels.foreground"
+        "type": "range",
+        "id": "container_width",
+        "min": 960,
+        "max": 1920,
+        "step": 20,
+        "unit": "px",
+        "label": "t:theme_settings.container.width",
+        "default": 1440
+      },
+      {
+        "type": "range",
+        "id": "gutter_desktop",
+        "min": 0,
+        "max": 120,
+        "step": 4,
+        "unit": "px",
+        "label": "t:theme_settings.container.gutter_desktop",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "gutter_mobile",
+        "min": 0,
+        "max": 60,
+        "step": 2,
+        "unit": "px",
+        "label": "t:theme_settings.container.gutter_mobile",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "min": 0,
+        "max": 200,
+        "step": 8,
+        "unit": "px",
+        "label": "t:theme_settings.container.section_spacing",
+        "info": "t:theme_settings.container.section_spacing_info",
+        "default": 64
       },
       {
         "type": "range",
@@ -77,6 +321,144 @@
         "unit": "px",
         "label": "t:labels.input_corner_radius",
         "default": 4
+      }
+    ]
+  },
+  {
+    "name": "t:theme_settings.categories.animation",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "animations_enabled",
+        "label": "t:theme_settings.animation.enabled",
+        "info": "t:theme_settings.animation.enabled_info",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.animation.elements"
+      },
+      {
+        "type": "select",
+        "id": "animation_heading",
+        "label": "t:theme_settings.animation.heading",
+        "options": [
+          { "value": "none", "label": "t:theme_settings.animation.effects.none" },
+          { "value": "fade-up", "label": "t:theme_settings.animation.effects.fade_up" },
+          { "value": "kinetic", "label": "t:theme_settings.animation.effects.kinetic" },
+          { "value": "word-reveal", "label": "t:theme_settings.animation.effects.word_reveal" },
+          { "value": "line-reveal", "label": "t:theme_settings.animation.effects.line_reveal" }
+        ],
+        "default": "line-reveal"
+      },
+      {
+        "type": "select",
+        "id": "animation_paragraph",
+        "label": "t:theme_settings.animation.paragraph",
+        "options": [
+          { "value": "none", "label": "t:theme_settings.animation.effects.none" },
+          { "value": "fade-up", "label": "t:theme_settings.animation.effects.fade_up" },
+          { "value": "word-reveal", "label": "t:theme_settings.animation.effects.word_reveal" },
+          { "value": "line-reveal", "label": "t:theme_settings.animation.effects.line_reveal" }
+        ],
+        "default": "fade-up"
+      },
+      {
+        "type": "select",
+        "id": "animation_section",
+        "label": "t:theme_settings.animation.section",
+        "options": [
+          { "value": "none", "label": "t:theme_settings.animation.effects.none" },
+          { "value": "fade-up", "label": "t:theme_settings.animation.effects.fade_up" },
+          { "value": "parallax", "label": "t:theme_settings.animation.effects.parallax" },
+          { "value": "horizontal-scroll", "label": "t:theme_settings.animation.effects.horizontal_scroll" }
+        ],
+        "default": "none"
+      },
+      {
+        "type": "select",
+        "id": "animation_card",
+        "label": "t:theme_settings.animation.card",
+        "options": [
+          { "value": "none", "label": "t:theme_settings.animation.effects.none" },
+          { "value": "fade-up", "label": "t:theme_settings.animation.effects.fade_up" },
+          { "value": "layered", "label": "t:theme_settings.animation.effects.layered" },
+          { "value": "circular", "label": "t:theme_settings.animation.effects.circular" }
+        ],
+        "default": "layered"
+      },
+      {
+        "type": "select",
+        "id": "animation_image",
+        "label": "t:theme_settings.animation.image",
+        "options": [
+          { "value": "none", "label": "t:theme_settings.animation.effects.none" },
+          { "value": "fade-up", "label": "t:theme_settings.animation.effects.fade_up" },
+          { "value": "cinematic", "label": "t:theme_settings.animation.effects.cinematic" },
+          { "value": "split", "label": "t:theme_settings.animation.effects.split" },
+          { "value": "circular", "label": "t:theme_settings.animation.effects.circular" },
+          { "value": "parallax", "label": "t:theme_settings.animation.effects.parallax" }
+        ],
+        "default": "cinematic"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.animation.timing"
+      },
+      {
+        "type": "range",
+        "id": "animation_speed",
+        "min": 200,
+        "max": 2000,
+        "step": 50,
+        "unit": "ms",
+        "label": "t:theme_settings.animation.speed",
+        "default": 900
+      },
+      {
+        "type": "range",
+        "id": "animation_delay",
+        "min": 0,
+        "max": 1000,
+        "step": 50,
+        "unit": "ms",
+        "label": "t:theme_settings.animation.delay",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "animation_stagger",
+        "min": 0,
+        "max": 300,
+        "step": 10,
+        "unit": "ms",
+        "label": "t:theme_settings.animation.stagger",
+        "info": "t:theme_settings.animation.stagger_info",
+        "default": 60
+      },
+      {
+        "type": "select",
+        "id": "animation_style",
+        "label": "t:theme_settings.animation.style",
+        "options": [
+          { "value": "silk", "label": "t:theme_settings.animation.styles.silk" },
+          { "value": "editorial", "label": "t:theme_settings.animation.styles.editorial" },
+          { "value": "snappy", "label": "t:theme_settings.animation.styles.snappy" },
+          { "value": "spring", "label": "t:theme_settings.animation.styles.spring" }
+        ],
+        "default": "editorial"
+      },
+      {
+        "type": "select",
+        "id": "animation_mobile",
+        "label": "t:theme_settings.animation.mobile",
+        "info": "t:theme_settings.animation.mobile_info",
+        "options": [
+          { "value": "full", "label": "t:theme_settings.animation.mobile_options.full" },
+          { "value": "reduced", "label": "t:theme_settings.animation.mobile_options.reduced" },
+          { "value": "off", "label": "t:theme_settings.animation.mobile_options.off" }
+        ],
+        "default": "reduced"
       }
     ]
   }

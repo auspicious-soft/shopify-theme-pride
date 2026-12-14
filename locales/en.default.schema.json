@@ -46,7 +46,9 @@
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
-    "show_payment_icons": "Show payment icons"
+    "show_payment_icons": "Show payment icons",
+    "logo_style": "Header style",
+    "logo_style_info": "Inverse uses a dark header with the inverse logo. Auto switches to the inverse logo on dark palettes."
   },
   "options": {
     "alignment": {
@@ -65,6 +67,147 @@
     "size": {
       "large": "Large",
       "small": "Small"
+    },
+    "logo_style": {
+      "auto": "Auto",
+      "default": "Default",
+      "inverse": "Inverse"
+    }
+  },
+  "theme_settings": {
+    "studio_hint": "Tip: create a page, assign it the \"page.theme-studio\" template and open it in this editor to see a visual studio of every setting with live previews.",
+    "categories": {
+      "logo": "Logo & favicon",
+      "colors": "Color palette",
+      "typography": "Typography",
+      "container": "Container",
+      "animation": "Animation"
+    },
+    "logo": {
+      "default_logo": "Default logo",
+      "default_logo_info": "Used on light backgrounds. SVG or transparent PNG recommended.",
+      "inverse_logo": "Inverse logo",
+      "inverse_logo_info": "Used on dark backgrounds, such as the dark header style or the Midnight palette.",
+      "logo_width": "Logo width",
+      "favicon": "Favicon",
+      "favicon_info": "Square image, at least 32 × 32 px. PNG recommended."
+    },
+    "colors": {
+      "palette": "Palette",
+      "palette_info": "Choose a curated palette, or Custom to use the colors below.",
+      "brand": "Brand colors",
+      "surfaces": "Surfaces & text",
+      "buttons": "Buttons",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "accent": "Accent",
+      "background_primary": "Primary background",
+      "background_secondary": "Secondary background",
+      "text_primary": "Primary text",
+      "text_secondary": "Secondary text",
+      "border": "Border",
+      "button_background": "Button background",
+      "button_text": "Button text",
+      "palettes": {
+        "noir": "Noir editorial",
+        "spectrum": "Spectrum",
+        "sage": "Sage linen",
+        "terracotta": "Terracotta",
+        "coastal": "Coastal",
+        "midnight": "Midnight (dark)",
+        "custom": "Custom"
+      }
+    },
+    "typography": {
+      "pairing": "Font pairing",
+      "pairing_info": "Curated pairings use fast system fonts. Choose Custom to use the font pickers below.",
+      "pairings": {
+        "custom": "Custom (font library)",
+        "editorial": "Editorial — Didone & Grotesk",
+        "classic": "Classic — Old style serif",
+        "modern": "Modern — System sans",
+        "humanist": "Humanist — Optima & Gill",
+        "technical": "Technical — Mono & sans"
+      },
+      "families": "Font families",
+      "heading_font": "Heading font",
+      "body_font": "Body font",
+      "heading_weight": "Heading weight",
+      "body_weight": "Body weight",
+      "weights": {
+        "light": "Light",
+        "regular": "Regular",
+        "medium": "Medium",
+        "semibold": "Semibold",
+        "bold": "Bold",
+        "extrabold": "Extra bold",
+        "black": "Black"
+      },
+      "scale": "Scale & rhythm",
+      "heading_scale": "Heading size scale",
+      "heading_scale_info": "Ratio between heading levels. 125 means each level is 1.25× the one below.",
+      "body_size": "Body font size",
+      "line_height": "Body line height",
+      "line_height_info": "150 means 1.5× the font size.",
+      "heading_letter_spacing": "Heading letter spacing",
+      "body_letter_spacing": "Body letter spacing",
+      "letter_spacing_info": "Percent of the font size."
+    },
+    "container": {
+      "layout_type": "Layout type",
+      "layout_type_info": "Boxed frames the whole page; Wide constrains content but lets backgrounds bleed; Full width removes the maximum width.",
+      "layouts": {
+        "boxed": "Boxed",
+        "wide": "Wide",
+        "full": "Full width"
+      },
+      "width": "Container width",
+      "gutter_desktop": "Desktop page gutter",
+      "gutter_mobile": "Mobile page gutter",
+      "section_spacing": "Section vertical spacing",
+      "section_spacing_info": "Mobile uses 60% of this value."
+    },
+    "animation": {
+      "enabled": "Enable animations",
+      "enabled_info": "When off, every animation below is disabled. Visitors who prefer reduced motion never see animations.",
+      "elements": "Elements",
+      "heading": "Heading animation",
+      "paragraph": "Paragraph animation",
+      "section": "Section animation",
+      "card": "Card animation",
+      "image": "Image animation",
+      "effects": {
+        "none": "None",
+        "fade_up": "Fade up",
+        "kinetic": "Kinetic typography",
+        "word_reveal": "Word reveal",
+        "line_reveal": "Line reveal",
+        "cinematic": "Cinematic image reveal",
+        "split": "Split image reveal",
+        "circular": "Circular reveal",
+        "horizontal_scroll": "Horizontal scroll",
+        "layered": "Layered card transitions",
+        "parallax": "Parallax"
+      },
+      "timing": "Timing",
+      "speed": "Animation speed (duration)",
+      "delay": "Animation delay",
+      "stagger": "Stagger",
+      "stagger_info": "Delay between items in a group, such as words or cards.",
+      "style": "Animation style",
+      "styles": {
+        "silk": "Silk — smooth & subtle",
+        "editorial": "Editorial — expressive",
+        "snappy": "Snappy — quick & tight",
+        "spring": "Spring — playful overshoot"
+      },
+      "mobile": "Mobile behavior",
+      "mobile_info": "Applies below 750 px wide.",
+      "mobile_options": {
+        "full": "Full animations",
+        "reduced": "Simple fades only",
+        "off": "No animations"
+      }
     }
   }
 }
