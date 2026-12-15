@@ -69,9 +69,6 @@
     "interval": "Rotation interval",
     "show_dots": "Show pagination dots",
     "style": "Style",
-    "background_color": "Background color",
-    "text_color": "Text color",
-    "color_info": "Leave empty to follow the theme color palette.",
     "icon_color_info": "Leave empty to match the text color.",
     "font_size": "Font size",
     "font_weight": "Font weight",
@@ -101,7 +98,8 @@
     "show_separator_info": "The icon between scrolling messages.",
     "separator_icon": "Separator icon",
     "separator_size": "Separator size",
-    "separator_color": "Separator color"
+    "separator_color": "Separator color",
+    "color_scheme": "Color scheme"
   },
   "header": {
     "layout": "Layout",
@@ -118,7 +116,15 @@
     "show_search": "Show search link",
     "style": "Style",
     "show_language": "Show language selector",
-    "show_language_info": "Shows when more than one language is published."
+    "show_language_info": "Shows when more than one language is published.",
+    "color_scheme": "Color scheme",
+    "sticky": "Sticky header",
+    "sticky_info": "On scroll up hides the header while scrolling down and shows it again when scrolling up.",
+    "sticky_options": {
+      "none": "Off",
+      "always": "Always",
+      "scroll_up": "On scroll up"
+    }
   },
   "labels": {
     "alignment": "Alignment",
@@ -133,9 +139,7 @@
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
-    "show_payment_icons": "Show payment icons",
-    "logo_style": "Header style",
-    "logo_style_info": "Inverse uses a dark header with the inverse logo. Auto switches to the inverse logo on dark palettes."
+    "show_payment_icons": "Show payment icons"
   },
   "options": {
     "alignment": {
@@ -154,18 +158,13 @@
     "size": {
       "large": "Large",
       "small": "Small"
-    },
-    "logo_style": {
-      "auto": "Auto",
-      "default": "Default",
-      "inverse": "Inverse"
     }
   },
   "theme_settings": {
     "studio_hint": "Tip: create a page, assign it the \"page.theme-studio\" template and open it in this editor to see a visual studio of every setting with live previews.",
     "categories": {
       "logo": "Logo & favicon",
-      "colors": "Color palette",
+      "colors": "Colors",
       "typography": "Typography",
       "container": "Container",
       "animation": "Animation"
@@ -174,17 +173,12 @@
       "default_logo": "Default logo",
       "default_logo_info": "Used on light backgrounds. SVG or transparent PNG recommended.",
       "inverse_logo": "Inverse logo",
-      "inverse_logo_info": "Used on dark backgrounds, such as the dark header style or the Midnight palette.",
+      "inverse_logo_info": "Used when a section's color scheme has a dark background, such as a dark header.",
       "logo_width": "Logo width",
       "favicon": "Favicon",
       "favicon_info": "Square image, at least 32 × 32 px. PNG recommended."
     },
     "colors": {
-      "palette": "Palette",
-      "palette_info": "Choose a curated palette, or Custom to use the colors below.",
-      "brand": "Brand colors",
-      "surfaces": "Surfaces & text",
-      "buttons": "Buttons",
       "primary": "Primary",
       "secondary": "Secondary",
       "accent": "Accent",
@@ -194,16 +188,7 @@
       "text_secondary": "Secondary text",
       "border": "Border",
       "button_background": "Button background",
-      "button_text": "Button text",
-      "palettes": {
-        "noir": "Noir editorial",
-        "spectrum": "Spectrum",
-        "sage": "Sage linen",
-        "terracotta": "Terracotta",
-        "coastal": "Coastal",
-        "midnight": "Midnight (dark)",
-        "custom": "Custom"
-      }
+      "button_text": "Button text"
     },
     "typography": {
       "pairing": "Font pairing",

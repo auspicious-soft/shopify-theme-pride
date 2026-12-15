@@ -1,13 +1,13 @@
 {%- doc -%}
-  Theme Studio panel 02: live palette preview, the ten color roles with
-  contrast checks, curated palette presets and custom color editing.
-  Presets and custom colors preview locally; the saved palette comes
-  from Theme settings.
+  Theme Studio panel 02: live preview of the default color scheme, the ten
+  color roles with contrast checks, every color scheme from Theme settings
+  as a preset, and custom color editing. Presets and custom colors preview
+  locally; schemes are edited in Theme settings › Colors.
 {%- enddoc -%}
 
 {%- liquid
-  assign custom_colors = settings.color_primary | append: ',' | append: settings.color_secondary | append: ',' | append: settings.color_accent | append: ',' | append: settings.background_color | append: ',' | append: settings.background_secondary | append: ',' | append: settings.foreground_color | append: ',' | append: settings.foreground_secondary | append: ',' | append: settings.color_border | append: ',' | append: settings.button_background | append: ',' | append: settings.button_text
-  assign custom_chips = custom_colors | split: ','
+  assign default_scheme = settings.color_schemes | first
+  assign custom_chips = default_scheme.settings.primary | append: ',' | append: default_scheme.settings.secondary | append: ',' | append: default_scheme.settings.accent | append: ',' | append: default_scheme.settings.background | append: ',' | append: default_scheme.settings.background_secondary | append: ',' | append: default_scheme.settings.foreground | append: ',' | append: default_scheme.settings.foreground_secondary | append: ',' | append: default_scheme.settings.border | append: ',' | append: default_scheme.settings.button | append: ',' | append: default_scheme.settings.button_text | split: ','
   assign roles = 'primary,secondary,accent,background,background-secondary,foreground,foreground-secondary,border,button,button-text' | split: ','
 -%}
 
@@ -57,13 +57,7 @@
       <article class="studio-card">
         <header class="studio-card__head">
           <h3 class="studio-card__title">{{ 'theme_studio.colors.roles_title' | t }}</h3>
-          <span class="studio-badge" data-palette-status>
-            {%- if settings.color_palette == 'custom' -%}
-              {{ 'theme_studio.colors.palettes.custom' | t }}
-            {%- else -%}
-              {{ 'theme_studio.saved' | t }}
-            {%- endif -%}
-          </span>
+          <span class="studio-badge" data-palette-status>{{ 'theme_studio.saved' | t }}</span>
         </header>
         <ul class="studio-roles">
           {%- for role in roles -%}
@@ -131,24 +125,30 @@
       </button>
     </header>
     <div class="studio-palettes">
-      {% render 'color-palettes', format: 'swatches', palette: settings.color_palette %}
-      <button
-        type="button"
-        class="studio-palette"
-        data-palette="custom"
-        data-colors="{{ custom_colors }}"
-        aria-pressed="{% if settings.color_palette == 'custom' %}true{% else %}false{% endif %}"
-      >
-        <span class="studio-palette__chips" aria-hidden="true">
-          {%- for value in custom_chips limit: 5 -%}
-            <span style="background-color: {{ value }};"></span>
-          {%- endfor -%}
-        </span>
-        <span class="studio-palette__name">{{ 'theme_studio.colors.palettes.custom' | t }}</span>
-        {%- if settings.color_palette == 'custom' -%}
-          <span class="studio-badge">{{ 'theme_studio.saved' | t }}</span>
-        {%- endif -%}
-      </button>
+      {%- for scheme in settings.color_schemes -%}
+        {%- liquid
+          assign scheme_colors = scheme.settings
+          assign colors = scheme_colors.primary | append: ',' | append: scheme_colors.secondary | append: ',' | append: scheme_colors.accent | append: ',' | append: scheme_colors.background | append: ',' | append: scheme_colors.background_secondary | append: ',' | append: scheme_colors.foreground | append: ',' | append: scheme_colors.foreground_secondary | append: ',' | append: scheme_colors.border | append: ',' | append: scheme_colors.button | append: ',' | append: scheme_colors.button_text
+          assign chips = colors | split: ','
+        -%}
+        <button
+          type="button"
+          class="studio-palette"
+          data-palette="{{ scheme.id }}"
+          data-colors="{{ colors }}"
+          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+        >
+          <span class="studio-palette__chips" aria-hidden="true">
+            {%- for value in chips limit: 5 -%}
+              <span style="background-color: {{ value }};"></span>
+            {%- endfor -%}
+          </span>
+          <span class="studio-palette__name">{{ 'theme_studio.colors.scheme_name' | t: number: forloop.index }}</span>
+          {%- if forloop.first -%}
+            <span class="studio-badge">{{ 'theme_studio.colors.default_scheme' | t }}</span>
+          {%- endif -%}
+        </button>
+      {%- endfor -%}
     </div>
     <p class="studio-card__foot">{{ 'theme_studio.colors.presets_note' | t }}</p>
   </article>

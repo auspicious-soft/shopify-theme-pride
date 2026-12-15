@@ -102,12 +102,6 @@
   endif
 
   capture bar_style
-    if section.settings.background_color != blank
-      echo '--announcement-bg: ' | append: section.settings.background_color | append: ';'
-    endif
-    if section.settings.text_color != blank
-      echo '--announcement-fg: ' | append: section.settings.text_color | append: ';'
-    endif
     if section.settings.icon_color != blank
       echo '--announcement-icon: ' | append: section.settings.icon_color | append: ';'
     endif
@@ -135,7 +129,7 @@
     {% endif %}
   >
     <div
-      class="announcement-bar announcement-bar--{{ mode }}{% if section.settings.layout == 'full' %} full-width{% endif %}{% if section.settings.inset %} announcement-bar--inset{% endif %}{% if scrolling %} announcement-bar--marquee announcement-bar--{{ section.settings.marquee_direction }}{% endif %}"
+      class="announcement-bar color-{{ section.settings.color_scheme.id }} announcement-bar--{{ mode }}{% if section.settings.layout == 'full' %} full-width{% endif %}{% if section.settings.inset %} announcement-bar--inset{% endif %}{% if scrolling %} announcement-bar--marquee announcement-bar--{{ section.settings.marquee_direction }}{% endif %}"
       role="region"
       aria-label="{{ 'announcement_bar.label' | t }}"
       {% if mode == 'slider' %}
@@ -481,16 +475,10 @@
       "content": "t:announcement_bar.style"
     },
     {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:announcement_bar.background_color",
-      "info": "t:announcement_bar.color_info"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "t:announcement_bar.text_color",
-      "info": "t:announcement_bar.color_info"
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:announcement_bar.color_scheme",
+      "default": "scheme-2"
     },
     {
       "type": "range",

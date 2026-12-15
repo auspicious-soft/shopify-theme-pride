@@ -157,14 +157,21 @@ Current blocks: `container`, `hello-world`, `footer`,
 ## Theme settings, tokens and motion
 
 - `config/settings_schema.json` defines five categories: Logo & favicon,
-  Color palette, Typography, Container, Animation.
+  Colors (a `color_scheme_group`), Typography, Container, Animation.
 - `snippets/css-variables.liquid` turns every setting into a `:root` custom
   property. Style the storefront with those tokens (`--color-*`,
   `--font-*`, `--page-width`, `--page-margin`, `--section-spacing`,
   `--motion-*`), never with hardcoded values.
-- Curated palettes and font pairings live only in
-  `snippets/color-palettes.liquid` and `snippets/font-pairings.liquid`;
-  both the tokens and the Theme Studio read them.
+- **Color schemes:** every section with a background gets a `color_scheme`
+  setting and adds `color-{{ section.settings.color_scheme.id }}` to its root
+  element. `css-variables` outputs each scheme as `.color-<scheme id>`, which
+  re-declares the ten `--color-*` roles and sets background and text color;
+  the first scheme is also `:root`. Inside a section, always use the
+  `--color-*` tokens so the chosen scheme applies. Default schemes (scheme-1
+  light, scheme-2 dark, then curated palettes) live in
+  `config/settings_data.json`.
+- Curated font pairings live only in `snippets/font-pairings.liquid`; both
+  the tokens and the Theme Studio read them.
 - `snippets/motion-settings.liquid` renders nothing unless the master switch
   `animations_enabled` is on. It owns the animated-element selectors (passed
   to `assets/pride-motion.js` as JSON) and a pre-paint gate that only applies
@@ -184,7 +191,7 @@ blocks/               container, hello-world, footer, liquid-tips
 sections/             announcement-bar, header; new storefront UI goes here
 templates/            *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections, footer container block + <main>
-snippets/             css-variables, color-palettes, font-pairings, motion-settings,
+snippets/             css-variables, font-pairings, motion-settings,
                       image, meta-tags, announcement-content, header-localization, studio-* (Theme Studio panels)
 assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js), static assets
 ```

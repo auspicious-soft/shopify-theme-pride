@@ -7,6 +7,8 @@
  *   method="dialog" form, so it works without JavaScript. This adds the slide
  *   out animation, closing on a backdrop click, aria-expanded on the menu
  *   button, and a click handler for browsers without Invoker Commands.
+ *   With the "On scroll up" sticky setting it hides the header wrapper while
+ *   the visitor scrolls down and shows it again when they scroll up.
  * - <localization-form>: submits the country selector as soon as a country
  *   is picked. Without JavaScript a submit button shows.
  *
@@ -19,12 +21,14 @@ const supportsInvokers = "commandForElement" in HTMLButtonElement.prototype;
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
+    this.controller = new AbortController();
+    const { signal } = this.controller;
+
+    if (this.dataset.sticky === "scroll-up") this.setupScrollUp(signal);
+
     this.drawer = this.querySelector("dialog.menu-drawer");
     this.toggle = this.querySelector("[data-drawer-open]");
     if (!this.drawer || !this.toggle) return;
-
-    this.controller = new AbortController();
-    const { signal } = this.controller;
 
     if (!supportsInvokers) {
       this.toggle.addEventListener("click", () => this.open(), { signal });
@@ -76,6 +80,42 @@ class SiteHeader extends HTMLElement {
   disconnectedCallback() {
     this.controller?.abort();
     clearTimeout(this.closeTimer);
+    this.wrapper?.classList.remove("is-hidden");
+  }
+
+  /** Hide the sticky header while scrolling down; show it when scrolling up. */
+  setupScrollUp(signal) {
+    this.wrapper = this.closest(".header-wrapper") || this;
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const y = Math.max(window.scrollY, 0);
+      // Hide only once the page has scrolled well past the header.
+      const pastHeader = y > this.wrapper.offsetHeight * 2;
+      const keepVisible =
+        this.drawer?.open || this.contains(document.activeElement);
+      const hide = pastHeader && y > lastY && !keepVisible;
+      this.wrapper.classList.toggle("is-hidden", hide);
+      lastY = y;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+      },
+      { passive: true, signal },
+    );
+    // Show the header when keyboard focus moves into it.
+    this.addEventListener(
+      "focusin",
+      () => this.wrapper.classList.remove("is-hidden"),
+      { signal },
+    );
   }
 
   open() {

@@ -9,7 +9,106 @@
  */
 {
   "current": {
-    "color_palette": "custom",
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "primary": "#111111",
+          "secondary": "#3A3A3A",
+          "accent": "#E4572E",
+          "background": "#FAF7F2",
+          "background_secondary": "#EFE9E1",
+          "foreground": "#141414",
+          "foreground_secondary": "#5C5752",
+          "border": "#D9D2C7",
+          "button": "#111111",
+          "button_text": "#FAF7F2"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "primary": "#FAF7F2",
+          "secondary": "#D9D2C7",
+          "accent": "#E4572E",
+          "background": "#111111",
+          "background_secondary": "#1E1E1E",
+          "foreground": "#FAF7F2",
+          "foreground_secondary": "#B5AFA6",
+          "border": "#2E2E2E",
+          "button": "#FAF7F2",
+          "button_text": "#111111"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "primary": "#5B2A86",
+          "secondary": "#E83F6F",
+          "accent": "#FFBF00",
+          "background": "#FFFDF8",
+          "background_secondary": "#F4EEFB",
+          "foreground": "#1D1A22",
+          "foreground_secondary": "#5E5868",
+          "border": "#E1D8EC",
+          "button": "#5B2A86",
+          "button_text": "#FFFFFF"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "primary": "#2F4A3A",
+          "secondary": "#7A8F6E",
+          "accent": "#C9894B",
+          "background": "#F6F4EE",
+          "background_secondary": "#E7E9DF",
+          "foreground": "#1F2A22",
+          "foreground_secondary": "#5B665D",
+          "border": "#D3D8CB",
+          "button": "#2F4A3A",
+          "button_text": "#F6F4EE"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "primary": "#9C3D25",
+          "secondary": "#D98E5F",
+          "accent": "#2B5D6B",
+          "background": "#FBF5EF",
+          "background_secondary": "#F2E4D8",
+          "foreground": "#2A1A14",
+          "foreground_secondary": "#6B554B",
+          "border": "#E4D2C3",
+          "button": "#9C3D25",
+          "button_text": "#FFFFFF"
+        }
+      },
+      "scheme-6": {
+        "settings": {
+          "primary": "#133C55",
+          "secondary": "#386FA4",
+          "accent": "#F2A541",
+          "background": "#F7FAFC",
+          "background_secondary": "#E6EEF4",
+          "foreground": "#0F2233",
+          "foreground_secondary": "#4F6475",
+          "border": "#CFDCE6",
+          "button": "#133C55",
+          "button_text": "#FFFFFF"
+        }
+      },
+      "scheme-7": {
+        "settings": {
+          "primary": "#F2EDE4",
+          "secondary": "#A99BFF",
+          "accent": "#FF6B9A",
+          "background": "#0E0F13",
+          "background_secondary": "#181A21",
+          "foreground": "#F2EDE4",
+          "foreground_secondary": "#A6A3AE",
+          "border": "#2A2D37",
+          "button": "#F2EDE4",
+          "button_text": "#0E0F13"
+        }
+      }
+    },
     "type_heading_font": "unbounded_n4",
     "type_primary_font": "dm_sans_n4",
     "heading_letter_spacing": 0,
@@ -73,12 +172,10 @@
           "separator_custom_icon": "",
           "separator_tint": true,
           "icon_size": 16,
-          "icon_color": "#ffffff",
-          "background_color": "#000000",
-          "text_color": "#ffffff",
           "font_size": 12,
           "font_weight": "inherit",
-          "padding_block": 8
+          "padding_block": 8,
+          "color_scheme": "scheme-2"
         }
       },
       "header": {
@@ -89,7 +186,8 @@
           "menu": "main-menu",
           "show_localization": true,
           "show_search": true,
-          "logo_style": "auto"
+          "sticky": "none",
+          "color_scheme": "scheme-1"
         }
       }
     },

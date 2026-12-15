@@ -15,10 +15,6 @@
   font-size: 0.75rem;
   line-height: 1.75;
 }
-.site-header--inverse {
-  background-color: var(--color-foreground);
-  color: var(--color-background);
-}
 .site-header__inner {
   grid-column: 2;
   display: grid;
@@ -68,11 +64,9 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas: "toggle logo actions";
 }
-/* Centered logo with an inline menu: the menu gets its own centered row. */
+/* Centered logo with an inline menu: the menu takes the left column. */
 .site-header--logo-center.site-header--menu-inline .site-header__inner {
-  grid-template-areas:
-    "toggle logo actions"
-    "nav nav nav";
+  grid-template-areas: "nav logo actions";
 }
 
 /* Menu button */
@@ -131,8 +125,8 @@
   margin-inline: calc(40px - var(--header-gap));
 }
 .site-header--logo-center .site-header__nav {
-  justify-self: center;
-  margin-inline: 0;
+  justify-self: start;
+  margin-inline: -12px 0;
 }
 .site-header__menu {
   display: flex;
@@ -150,9 +144,6 @@
   height: var(--header-height);
   padding-inline: 12px;
   white-space: nowrap;
-}
-.site-header--logo-center .site-header__menu-link {
-  height: 44px;
 }
 .site-header__menu-link > span:first-child,
 .site-header__utility {
@@ -207,10 +198,6 @@
   font-family: var(--font-primary--family);
   font-size: 0.75rem;
   line-height: 1;
-}
-.site-header--inverse .site-header__count {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
 }
 
 /* Country selector (snippets/header-localization.liquid): the transparent native select covers the visible value. */
@@ -395,6 +382,29 @@
 @keyframes menu-drawer-fade {
   from {
     opacity: 0;
+  }
+}
+
+/*
+ * Sticky header (setting "Sticky header"). The section wrapper sticks, so the
+ * header stays below the announcement bar until that scrolls away.
+ * Always: CSS only. On scroll up: assets/header.js sets .is-hidden while the
+ * visitor scrolls down and removes it when they scroll up.
+ */
+.header-wrapper:has(> site-header:is([data-sticky="always"], [data-sticky="scroll-up"])) {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-wrapper:has(> site-header[data-sticky="scroll-up"]) {
+  transition: transform min(var(--motion-duration), 400ms) var(--motion-ease);
+}
+.header-wrapper.is-hidden {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-wrapper {
+    transition: none;
   }
 }
 

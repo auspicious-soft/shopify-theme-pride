@@ -92,22 +92,6 @@
     --font-size-h2: calc(var(--font-size-h3) * var(--type-ratio));
     --font-size-h1: calc(var(--font-size-h2) * var(--type-ratio));
 
-    /* Colors */
-    {% if settings.color_palette == 'custom' -%}
-      --color-primary: {{ settings.color_primary }};
-      --color-secondary: {{ settings.color_secondary }};
-      --color-accent: {{ settings.color_accent }};
-      --color-background: {{ settings.background_color }};
-      --color-background-secondary: {{ settings.background_secondary }};
-      --color-foreground: {{ settings.foreground_color }};
-      --color-foreground-secondary: {{ settings.foreground_secondary }};
-      --color-border: {{ settings.color_border }};
-      --color-button: {{ settings.button_background }};
-      --color-button-text: {{ settings.button_text }};
-    {%- else -%}
-      {% render 'color-palettes', format: 'css', palette: settings.color_palette %}
-    {%- endif %}
-
     /* Container */
     --container-width: {{ settings.container_width }}px;
     --page-width: {{ page_width }};
@@ -121,6 +105,30 @@
     --motion-delay: {{ settings.animation_delay }}ms;
     --motion-stagger: {{ settings.animation_stagger }}ms;
     --motion-ease: {{ motion_ease }};
+  }
+
+  /* Colors: the first color scheme is the page default; .color-<scheme id> applies any scheme to a section. */
+  {%- for scheme in settings.color_schemes %}
+    {% if forloop.first %}:root,
+    {% endif %}.color-{{ scheme.id }} {
+      --color-primary: {{ scheme.settings.primary }};
+      --color-secondary: {{ scheme.settings.secondary }};
+      --color-accent: {{ scheme.settings.accent }};
+      --color-background: {{ scheme.settings.background }};
+      --color-background-secondary: {{ scheme.settings.background_secondary }};
+      --color-foreground: {{ scheme.settings.foreground }};
+      --color-foreground-secondary: {{ scheme.settings.foreground_secondary }};
+      --color-border: {{ scheme.settings.border }};
+      --color-button: {{ scheme.settings.button }};
+      --color-button-text: {{ scheme.settings.button_text }};
+    }
+  {%- endfor %}
+
+  {% for scheme in settings.color_schemes -%}
+    .color-{{ scheme.id }}{% unless forloop.last %},{% endunless %}
+  {%- endfor %} {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
   }
 
   @media screen and (max-width: 749px) {

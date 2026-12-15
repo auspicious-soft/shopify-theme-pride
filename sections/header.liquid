@@ -5,14 +5,19 @@
   uses the main layout.
 
   Logo: the Default logo from Theme settings, or the Inverse logo when the
-  header sits on a dark surface (the Inverse style, or the Auto style with a
-  dark palette). Without an uploaded logo it shows the shop name as text.
+  header's color scheme has a dark background. Without an uploaded logo it
+  shows the shop name as text.
 
   Settings:
   - Logo position: Left (logo, then the menu) or Center (logo in the middle;
-    an inline menu moves to a centered second row).
+    an inline menu sits on the left of the same row).
   - Desktop menu: Inline (links in the header) or Drawer (a menu button opens
     the menu drawer). Below 990px the drawer is always used.
+  - Sticky header: Off (scrolls away), Always (stays at the top) or On scroll
+    up (hides while scrolling down, returns when scrolling up). Always is CSS
+    only; On scroll up uses assets/header.js. The section wrapper carries the
+    header-wrapper class (schema "class") so it can stick to the viewport.
+  - Color scheme: applies to the header bar and the menu drawer.
 
   Menu drawer: a modal <dialog>. The menu button opens it with the Invoker
   Commands API and its close button submits a method="dialog" form, so it
@@ -29,20 +34,12 @@
 {% endcomment %}
 
 {%- liquid
+  assign scheme = section.settings.color_scheme
+  assign background_brightness = scheme.settings.background | color_brightness
   assign inverse = false
-  case section.settings.logo_style
-    when 'inverse'
-      assign inverse = true
-    when 'auto'
-      if settings.color_palette == 'midnight'
-        assign inverse = true
-      elsif settings.color_palette == 'custom'
-        assign background_brightness = settings.background_color | color_brightness
-        if background_brightness < 128
-          assign inverse = true
-        endif
-      endif
-  endcase
+  if background_brightness < 128
+    assign inverse = true
+  endif
 
   assign logo = settings.logo
   if inverse and settings.logo_inverse
@@ -80,9 +77,9 @@
 
 {{ 'header.css' | asset_url | stylesheet_tag }}
 
-<site-header class="header-section block-container">
+<site-header class="header-section block-container" data-sticky="{{ section.settings.sticky }}">
   <header
-    class="site-header full-width site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}{% if section.settings.logo_style == 'inverse' %} site-header--inverse{% endif %}"
+    class="site-header full-width color-{{ scheme.id }} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
   >
     <div class="site-header__inner">
       {%- if has_menu -%}
@@ -189,7 +186,7 @@
   {%- if has_menu -%}
     <dialog
       id="{{ drawer_id }}"
-      class="menu-drawer{% if settings.animations_enabled %} menu-drawer--animated{% endif %}"
+      class="menu-drawer color-{{ scheme.id }}{% if settings.animations_enabled %} menu-drawer--animated{% endif %}"
       aria-label="{{ 'header.menu' | t }}"
       scroll-lock
     >
@@ -309,6 +306,7 @@
 {% schema %}
 {
   "name": "t:general.header",
+  "class": "header-wrapper",
   "settings": [
     {
       "type": "header",
@@ -383,24 +381,30 @@
     },
     {
       "type": "select",
-      "id": "logo_style",
-      "label": "t:labels.logo_style",
-      "info": "t:labels.logo_style_info",
+      "id": "sticky",
+      "label": "t:header.sticky",
+      "info": "t:header.sticky_info",
       "options": [
         {
-          "value": "auto",
-          "label": "t:options.logo_style.auto"
+          "value": "none",
+          "label": "t:header.sticky_options.none"
         },
         {
-          "value": "default",
-          "label": "t:options.logo_style.default"
+          "value": "always",
+          "label": "t:header.sticky_options.always"
         },
         {
-          "value": "inverse",
-          "label": "t:options.logo_style.inverse"
+          "value": "scroll-up",
+          "label": "t:header.sticky_options.scroll_up"
         }
       ],
-      "default": "auto"
+      "default": "none"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:header.color_scheme",
+      "default": "scheme-1"
     }
   ]
 }

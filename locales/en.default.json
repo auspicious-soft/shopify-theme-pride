@@ -117,7 +117,7 @@
       "default_hint": "Upload a logo for light backgrounds. SVG or transparent PNG works best.",
       "default_setting": "Default logo",
       "inverse_title": "Inverse logo",
-      "inverse_hint": "Upload a light version of your logo for dark headers and dark palettes.",
+      "inverse_hint": "Upload a light version of your logo for color schemes with a dark background.",
       "inverse_setting": "Inverse logo",
       "favicon_title": "Favicon",
       "favicon_hint": "Upload a square image, at least 32 × 32 px.",
@@ -143,10 +143,10 @@
     },
     "colors": {
       "eyebrow": "Colour",
-      "title": "Color palette",
-      "lede": "Ten roles drive every surface of the storefront. Try a curated palette or tune each role, then save your choice in Theme settings.",
-      "where_html": "Edit in <strong>Theme settings › Color palette</strong>",
-      "preview_label": "Storefront preview using the active palette",
+      "title": "Color schemes",
+      "lede": "Ten roles drive every surface of the storefront. Each color scheme sets all ten; sections choose a scheme. Preview a scheme or tune each role here, then edit your schemes in Theme settings.",
+      "where_html": "Edit in <strong>Theme settings › Colors</strong>",
+      "preview_label": "Storefront preview using the default color scheme",
       "sample_announcement": "Free shipping on orders over $75",
       "sample_nav_1": "Shop",
       "sample_nav_2": "Stories",
@@ -181,17 +181,10 @@
       "grade_aa": "AA",
       "grade_large": "AA large text",
       "grade_fail": "Fails",
-      "presets_title": "Curated palettes",
-      "presets_note": "Click a palette to preview it above. To use it, choose the same palette in Theme settings › Color palette and save. Pick Custom there to use your own colors.",
-      "palettes": {
-        "noir": "Noir editorial",
-        "spectrum": "Spectrum",
-        "sage": "Sage linen",
-        "terracotta": "Terracotta",
-        "coastal": "Coastal",
-        "midnight": "Midnight",
-        "custom": "Custom"
-      }
+      "presets_title": "Color schemes",
+      "presets_note": "Click a scheme to preview it above. Scheme 1 is the page default; each section picks its own scheme in its settings. Edit schemes in Theme settings › Colors.",
+      "scheme_name": "Scheme {{ number }}",
+      "default_scheme": "Default"
     },
     "typography": {
       "eyebrow": "Type",
