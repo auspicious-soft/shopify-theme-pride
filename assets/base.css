@@ -1,4 +1,4 @@
-/** Base CSS for the theme: reset, layout utilities and shared styles. Included on every page. */
+/* Base styles */
 
 /** Critical CSS for the theme. This file is included on every page. */
 
@@ -195,7 +195,7 @@ select {
   outline-offset: 2px;
 }
 
-/** Layout types: boxed frames the page, full width removes the max width (see css-variables). */
+/* Layout types */
 html.layout-boxed {
   background-color: var(--color-background-secondary);
 }
@@ -213,17 +213,6 @@ main > .block-container {
 
 /** Block container layout utilities */
 
-/**
- * Setup a grid that enables both full-width and constrained layouts
- * depending on the class of the child elements.
- *
- * By default, a minimum content margin is set on the left and right
- * sides of the container and the content is centered in the viewport
- * to not exceed the maximum page width.
- *
- * When a child element is given the `full-width` class, it will span
- * the entire viewport.
- */
 .block-container {
   --content-width: min(
     calc(var(--page-width) - var(--page-margin) * 2),
@@ -315,11 +304,7 @@ main > .block-container {
   flex: 1 1;
 }
 
-/**
- * Flashes a liquid-tip after the "show another tip" button swaps in fresh
- * content through partial rendering. The brief highlight pulse draws the
- * eye to the new tip so the change is noticeable without a page reload.
- */
+/* Liquid tip highlight */
 @keyframes highlight-flash {
   from {
     background-color: #c9d9ff;
@@ -437,11 +422,7 @@ footer .footer__payment {
   display: unset;
 }
 
-/**
- * Animation helpers (assets/pride-motion.js).
- * Split text keeps the original string for assistive technology in
- * .motion-sr and hides the animated copy with aria-hidden.
- */
+/* Animation helpers */
 .motion-split {
   display: inline;
 }

@@ -1,6 +1,5 @@
-/** Announcement bar (sections/announcement-bar.liquid). Loaded by the section. */
+/* Announcement bar */
 
-/* The wrapper reuses the .block-container grid, so the bar lines up with the header and page content. */
 announcement-bar {
   display: grid;
 }
@@ -21,7 +20,7 @@ announcement-bar {
   margin-block-start: 10px;
   border-radius: 4px;
 }
-/* Full width: the background spans the viewport; content keeps the container column. */
+/* Full width */
 .announcement-section--full .announcement-bar {
   display: grid;
   grid-template-columns: subgrid;
@@ -35,12 +34,12 @@ announcement-bar {
 .announcement-section--full .announcement-bar--marquee > * {
   grid-column: 1 / -1;
 }
-/* Boxed: the background stays inside the container column, so the content needs its own padding. */
+/* Boxed */
 .announcement-section--boxed .announcement-bar__inner {
   padding-inline: 16px;
 }
 
-/* One announcement: optional icon, then text, vertically centred. */
+/* Announcement */
 .announcement-bar__content {
   display: inline-flex;
   align-items: center;
@@ -101,7 +100,7 @@ announcement-bar {
   text-align: var(--announcement-align, center);
 }
 
-/* Slider: [prev] [slides] [next + pause], dots below. Controls sit in their own columns, so they never cover text. */
+/* Slider */
 .announcement-bar__slider {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -169,7 +168,7 @@ announcement-bar {
 .announcement-bar__dots[hidden] {
   display: none;
 }
-/* 24px hit area around a 6px dot. */
+/* Dots */
 .announcement-bar__dot {
   display: grid;
   place-items: center;
@@ -224,11 +223,10 @@ announcement-bar {
   flex: none; 
   margin-inline: var(--announcement-gap);
 }
-/* No separator icon: the gap between messages stays. */
+/* No separator */
 .announcement-bar__star--none {
   margin-inline: calc(var(--announcement-gap) / 2);
 }
-/* Still text ends on a message; the loop needs the star to join its ends. */
 .announcement-bar__item:last-child .announcement-bar__star {
   display: none;
 }
@@ -265,7 +263,6 @@ announcement-bar {
   }
 }
 
-/* The track is two identical halves, so moving by one half loops seamlessly. */
 @keyframes announcement-marquee {
   to {
     transform: translateX(-50%);

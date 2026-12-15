@@ -253,7 +253,6 @@
         "type": "select",
         "id": "layout_type",
         "label": "t:theme_settings.container.layout_type",
-        "info": "t:theme_settings.container.layout_type_info",
         "options": [
           { "value": "boxed", "label": "t:theme_settings.container.layouts.boxed" },
           { "value": "wide", "label": "t:theme_settings.container.layouts.wide" },

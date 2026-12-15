@@ -38,15 +38,13 @@
     "block_name": "Announcement",
     "layout": "Layout",
     "width": "Bar width",
-    "width_info": "Full width stretches the background across the screen. Boxed keeps it inside the page container. Text always lines up with the page content.",
     "widths": {
       "full": "Full width",
       "boxed": "Boxed"
     },
     "inset": "Inset with rounded corners",
-    "inset_info": "Adds a small gap above the bar and rounds its corners.",
     "alignment": "Content alignment",
-    "alignment_info": "Applies to the static and slider modes.",
+    "alignment_info": "For static and slider modes.",
     "display": "Display",
     "display_mode": "Display mode",
     "display_mode_info": "Static shows the first announcement only.",
@@ -56,20 +54,17 @@
       "static": "Static"
     },
     "enable_marquee": "Scroll messages",
-    "enable_marquee_info": "Pauses on hover. Messages stay still for visitors who prefer reduced motion, or when animations are off in Theme settings.",
     "direction": "Scroll direction",
     "directions": {
       "right_to_left": "Right to left",
       "left_to_right": "Left to right"
     },
     "speed": "Scroll speed",
-    "speed_info": "Approximate distance per second.",
     "autoplay": "Auto-rotate",
-    "autoplay_info": "Pauses on hover and focus, and includes a pause button. Doesn’t start on its own for visitors who prefer reduced motion.",
     "interval": "Rotation interval",
     "show_dots": "Show pagination dots",
     "style": "Style",
-    "icon_color_info": "Leave empty to match the text color.",
+    "icon_color_info": "Leave empty to match the text.",
     "font_size": "Font size",
     "font_weight": "Font weight",
     "font_weights": {
@@ -82,11 +77,10 @@
     "padding_block": "Vertical padding",
     "text": "Text",
     "link": "Link",
-    "link_info": "Makes the whole announcement clickable. Ignored when the text already contains its own link.",
     "new_tab": "Open link in a new tab",
-    "custom_icon_info": "Upload a PNG, JPG or SVG. Shown square at the separator size. Leave empty to use the star.",
+    "custom_icon_info": "Leave empty to use the star.",
     "tint_custom_icon": "Use separator color",
-    "tint_custom_icon_info": "Fills the icon shape with the separator color. Works best with SVG or transparent PNG. Leave off for photos and multi-color images.",
+    "tint_custom_icon_info": "Best with SVG or transparent PNG.",
     "defaults": {
       "message_1": "Welcome to our store",
       "message_2": "Free shipping on eligible orders",
@@ -95,7 +89,6 @@
     },
     "separator": "Separator",
     "show_separator": "Show separator icon",
-    "show_separator_info": "The icon between scrolling messages.",
     "separator_icon": "Separator icon",
     "separator_size": "Separator size",
     "separator_color": "Separator color",
@@ -105,40 +98,37 @@
     "layout": "Layout",
     "logo_position": "Logo position",
     "menu_type": "Desktop menu",
-    "menu_type_info": "Drawer shows a menu button that opens the menu. Below 990px the drawer is always used.",
+    "menu_type_info": "Mobile always uses the drawer.",
     "menu_types": {
       "inline": "Inline",
       "drawer": "Drawer"
     },
     "navigation": "Navigation",
     "show_localization": "Show country selector",
-    "show_localization_info": "Shows when more than one country is active in Markets.",
+    "show_localization_info": "Needs more than one country.",
     "show_search": "Show search link",
     "style": "Style",
     "show_language": "Show language selector",
-    "show_language_info": "Shows when more than one language is published.",
+    "show_language_info": "Needs more than one language.",
     "color_scheme": "Color scheme",
     "sticky": "Sticky header",
-    "sticky_info": "On scroll up hides the header while scrolling down and shows it again when scrolling up.",
     "sticky_options": {
       "none": "Off",
       "always": "Always",
       "scroll_up": "On scroll up"
     },
     "sticky_color_scheme": "Color scheme when sticky",
-    "sticky_color_scheme_info": "Used once the page scrolls and the header sticks to the top.",
     "sticky_inverse_logo": "Show inverse logo when sticky",
-    "sticky_inverse_logo_info": "Uses the Inverse logo from Theme settings › Logo & favicon. Pick a dark color scheme above to match.",
+    "sticky_inverse_logo_info": "Set it in Theme settings › Logo.",
     "show_border": "Show bottom border",
     "padding_block": "Top and bottom padding",
     "padding_block_mobile": "Top and bottom padding on mobile",
     "transparent": "Transparent header & announcement bar",
-    "transparent_info": "Shows the header and announcement bar over the first section of a template, without a background. Turn it on or off for each template in the \"Transparent header and announcement bar\" setting of that template's first section.",
+    "transparent_info": "Shows over the first section. Turn it on per template in that section's settings.",
     "transparent_enabled": "Enable transparent header and announcement bar",
     "transparent_home": "Enable on homepage",
-    "transparent_home_info": "Applies when the homepage's first section is set to \"Use header setting\".",
     "transparent_color_scheme": "Color scheme when transparent",
-    "transparent_color_scheme_info": "Text, icon and border colors over the first section. Its background is not used. A scheme with light text shows the Inverse logo."
+    "transparent_color_scheme_info": "Text and icon colors over the banner."
   },
   "transparent_header": {
     "label": "Transparent header and announcement bar",
@@ -184,7 +174,7 @@
     }
   },
   "theme_settings": {
-    "studio_hint": "Tip: create a page, assign it the \"page.theme-studio\" template and open it in this editor to see a visual studio of every setting with live previews.",
+    "studio_hint": "Tip: assign the \"page.theme-studio\" template to a page to preview every setting.",
     "categories": {
       "logo": "Logo & favicon",
       "colors": "Colors",
@@ -194,12 +184,12 @@
     },
     "logo": {
       "default_logo": "Default logo",
-      "default_logo_info": "Used on light backgrounds. SVG or transparent PNG recommended.",
+      "default_logo_info": "SVG or transparent PNG.",
       "inverse_logo": "Inverse logo",
-      "inverse_logo_info": "Used when a section's color scheme has a dark background, such as a dark header.",
+      "inverse_logo_info": "Used on dark color schemes.",
       "logo_width": "Logo width",
       "favicon": "Favicon",
-      "favicon_info": "Square image, at least 32 × 32 px. PNG recommended."
+      "favicon_info": "Square PNG, at least 32 × 32px."
     },
     "colors": {
       "primary": "Primary",
@@ -215,7 +205,7 @@
     },
     "typography": {
       "pairing": "Font pairing",
-      "pairing_info": "Curated pairings use fast system fonts. Choose Custom to use the font pickers below.",
+      "pairing_info": "Choose Custom to use the font pickers below.",
       "pairings": {
         "custom": "Custom (font library)",
         "editorial": "Editorial — Didone & Grotesk",
@@ -240,17 +230,16 @@
       },
       "scale": "Scale & rhythm",
       "heading_scale": "Heading size scale",
-      "heading_scale_info": "Ratio between heading levels. 125 means each level is 1.25× the one below.",
+      "heading_scale_info": "125 = each level 1.25× larger.",
       "body_size": "Body font size",
       "line_height": "Body line height",
-      "line_height_info": "150 means 1.5× the font size.",
+      "line_height_info": "150 = 1.5× the font size.",
       "heading_letter_spacing": "Heading letter spacing",
       "body_letter_spacing": "Body letter spacing",
       "letter_spacing_info": "Percent of the font size."
     },
     "container": {
       "layout_type": "Layout type",
-      "layout_type_info": "Boxed frames the whole page; Wide constrains content but lets backgrounds bleed; Full width removes the maximum width.",
       "layouts": {
         "boxed": "Boxed",
         "wide": "Wide",
@@ -260,11 +249,11 @@
       "gutter_desktop": "Desktop page gutter",
       "gutter_mobile": "Mobile page gutter",
       "section_spacing": "Section vertical spacing",
-      "section_spacing_info": "Mobile uses 60% of this value."
+      "section_spacing_info": "Mobile uses 60%."
     },
     "animation": {
       "enabled": "Enable animations",
-      "enabled_info": "When off, every animation below is disabled. Visitors who prefer reduced motion never see animations.",
+      "enabled_info": "Turns all animations on or off.",
       "elements": "Elements",
       "heading": "Heading animation",
       "paragraph": "Paragraph animation",
@@ -288,7 +277,7 @@
       "speed": "Animation speed (duration)",
       "delay": "Animation delay",
       "stagger": "Stagger",
-      "stagger_info": "Delay between items in a group, such as words or cards.",
+      "stagger_info": "Delay between items in a group.",
       "style": "Animation style",
       "styles": {
         "silk": "Silk — smooth & subtle",
@@ -297,7 +286,7 @@
         "spring": "Spring — playful overshoot"
       },
       "mobile": "Mobile behavior",
-      "mobile_info": "Applies below 750 px wide.",
+      "mobile_info": "Below 750px.",
       "mobile_options": {
         "full": "Full animations",
         "reduced": "Simple fades only",

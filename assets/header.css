@@ -1,6 +1,5 @@
-/** Header (sections/header.liquid). Loaded by the section. */
+/* Header */
 
-/* The wrapper reuses the .block-container grid; the header spans the viewport. */
 .site-header {
   --header-gap: 22px;
   display: grid;
@@ -51,22 +50,22 @@
   height: 16px;
 }
 
-/* Layout: left logo with an inline menu (the design). */
+/* Left logo, inline menu */
 .site-header--logo-left.site-header--menu-inline .site-header__inner {
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "logo nav actions";
 }
-/* Left logo with a menu drawer: menu button, logo, then the actions. */
+/* Left logo, drawer menu */
 .site-header--logo-left.site-header--menu-drawer .site-header__inner {
   grid-template-columns: auto auto minmax(0, 1fr);
   grid-template-areas: "toggle logo actions";
 }
-/* Centered logo: equal side columns keep it in the middle. */
+/* Centered logo */
 .site-header--logo-center .site-header__inner {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas: "toggle logo actions";
 }
-/* Centered logo with an inline menu: the menu takes the left column. */
+/* Centered logo, inline menu */
 .site-header--logo-center.site-header--menu-inline .site-header__inner {
   grid-template-areas: "nav logo actions";
 }
@@ -120,7 +119,7 @@
   line-height: 1.2;
 }
 
-/* Inline menu: 40px from the logo and the actions, as in the design. */
+/* Inline menu */
 .site-header__nav {
   grid-area: nav;
   min-width: 0;
@@ -161,7 +160,7 @@
   text-decoration-color: currentcolor;
 }
 
-/* Actions: country selector, Search, Account, Bag. */
+/* Actions */
 .site-header__actions {
   grid-area: actions;
   justify-self: end;
@@ -186,7 +185,7 @@
 .site-header__bag {
   gap: 6px;
 }
-/* The badge is the text color; its number is the header background. */
+/* Cart count */
 .site-header__count {
   display: flex;
   align-items: center;
@@ -202,7 +201,7 @@
   line-height: 1;
 }
 
-/* Country selector (snippets/header-localization.liquid): the transparent native select covers the visible value. */
+/* Country and language selectors */
 .header-localization {
   display: flex;
   align-items: center;
@@ -349,14 +348,14 @@
   align-items: center;
   min-height: 44px;
 }
-/* The header bar shows Account and the country selector from 750px up. */
+/* Drawer footer: mobile only */
 @media screen and (min-width: 750px) {
   .menu-drawer__footer {
     display: none;
   }
 }
 
-/* Slide in from the left; only when animations are on and motion is welcome. */
+/* Drawer animation */
 @media (prefers-reduced-motion: no-preference) {
   .menu-drawer--animated[open] {
     animation: menu-drawer-in min(var(--motion-duration), 400ms) var(--motion-ease);
@@ -387,12 +386,7 @@
   }
 }
 
-/*
- * Sticky header (setting "Sticky header"). The section wrapper sticks, so the
- * header stays below the announcement bar until that scrolls away.
- * Always: CSS only. On scroll up: assets/header.js sets .is-hidden while the
- * visitor scrolls down and removes it when they scroll up.
- */
+/* Sticky header */
 .header-wrapper:has(> site-header:is([data-sticky="always"], [data-sticky="scroll-up"])) {
   position: sticky;
   top: 0;
@@ -404,7 +398,7 @@
 .header-wrapper.is-hidden {
   transform: translateY(-100%);
 }
-/* Stuck: the sticky color scheme fades in and the sticky logo replaces the default one. */
+/* Stuck state */
 .header-wrapper:has(> site-header:is([data-sticky="always"], [data-sticky="scroll-up"])) .site-header {
   transition:
     background-color min(var(--motion-duration), 400ms) var(--motion-ease),
@@ -426,7 +420,7 @@
   }
 }
 
-/* Below 990px the drawer replaces the inline menu in every layout. */
+/* Tablet: drawer menu */
 @media screen and (max-width: 989px) {
   .site-header--logo-left .site-header__inner,
   .site-header--logo-left.site-header--menu-inline .site-header__inner {
@@ -445,7 +439,7 @@
   }
 }
 
-/* Mobile: Account and the country selector move into the drawer. */
+/* Mobile */
 @media screen and (max-width: 749px) {
   .site-header {
     --header-gap: 14px;
