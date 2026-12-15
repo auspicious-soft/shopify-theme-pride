@@ -88,8 +88,8 @@
           "show_localization": true,
           "show_language": true,
           "show_search": true,
-          "sticky": "none",
-          "color_scheme": "scheme-2"
+          "sticky": "always",
+          "color_scheme": "scheme-1"
         }
       }
     },
