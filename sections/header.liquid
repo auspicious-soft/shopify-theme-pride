@@ -103,6 +103,7 @@
   <header
     data-scheme="color-{{ scheme.id }}"
     data-sticky-scheme="color-{{ sticky_scheme.id }}"
+    style="--header-padding: {{ section.settings.padding_block }}px; --header-padding-mobile: {{ section.settings.padding_block_mobile }}px;"
     class="site-header full-width color-{{ scheme.id }}{% if sticky_logo %} site-header--sticky-logo{% endif %}{% if transparent_logo %} site-header--transparent-logo{% endif %}{% unless section.settings.show_border %} site-header--no-border{% endunless %} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
   >
     <div class="site-header__inner">
@@ -461,6 +462,26 @@
       "id": "show_border",
       "label": "t:header.show_border",
       "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_block",
+      "label": "t:header.padding_block",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_block_mobile",
+      "label": "t:header.padding_block_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 10
     },
     {
       "type": "color_scheme",

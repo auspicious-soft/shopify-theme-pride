@@ -130,6 +130,8 @@
     "sticky_inverse_logo": "Show inverse logo when sticky",
     "sticky_inverse_logo_info": "Uses the Inverse logo from Theme settings › Logo & favicon. Pick a dark color scheme above to match.",
     "show_border": "Show bottom border",
+    "padding_block": "Top and bottom padding",
+    "padding_block_mobile": "Top and bottom padding on mobile",
     "transparent": "Transparent header & announcement bar",
     "transparent_info": "Shows the header and announcement bar over the first section of a template, without a background. Turn it on or off for each template in the \"Transparent header and announcement bar\" setting of that template's first section.",
     "transparent_enabled": "Enable transparent header and announcement bar",

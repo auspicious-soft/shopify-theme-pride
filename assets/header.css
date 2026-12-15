@@ -2,7 +2,6 @@
 
 /* The wrapper reuses the .block-container grid; the header spans the viewport. */
 .site-header {
-  --header-height: 64px;
   --header-gap: 22px;
   display: grid;
   grid-template-columns: subgrid;
@@ -23,7 +22,7 @@
   display: grid;
   align-items: center;
   column-gap: var(--header-gap);
-  min-height: var(--header-height);
+  padding-block: var(--header-padding, 10px);
 }
 .site-header a,
 .menu-drawer a {
@@ -108,7 +107,7 @@
 .site-header__logo-link {
   display: flex;
   align-items: center;
-  min-height: 56px;
+  min-height: 44px;
 }
 .site-header__logo-image {
   width: var(--logo-width);
@@ -144,7 +143,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: var(--header-height);
+  min-height: 44px;
   padding-inline: 12px;
   white-space: nowrap;
 }
@@ -281,7 +280,7 @@
 .menu-drawer__head {
   display: flex;
   align-items: center;
-  min-height: var(--header-height, 64px);
+  min-height: 64px;
   padding-inline: var(--page-margin);
   border-bottom: 1px solid var(--color-border);
 }
@@ -450,6 +449,9 @@
 @media screen and (max-width: 749px) {
   .site-header {
     --header-gap: 14px;
+  }
+  .site-header__inner {
+    padding-block: var(--header-padding-mobile, 10px);
   }
   .site-header:has(.site-header__menu-toggle) :is(.site-header__localization, .site-header__account) {
     display: none;
