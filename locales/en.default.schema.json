@@ -91,10 +91,10 @@
     "tint_custom_icon": "Use separator color",
     "tint_custom_icon_info": "Fills the icon shape with the separator color. Works best with SVG or transparent PNG. Leave off for photos and multi-color images.",
     "defaults": {
-      "message_1": "Complimentary shipping on orders over $150",
-      "message_2": "30-day easy returns",
-      "message_3": "Free carbon-neutral shipping on orders over $150",
-      "message_4": "Timeless pieces, made to last"
+      "message_1": "Welcome to our store",
+      "message_2": "Free shipping on eligible orders",
+      "message_3": "Easy returns and exchanges",
+      "message_4": "New arrivals every week"
     },
     "separator": "Separator",
     "show_separator": "Show separator icon",
@@ -116,7 +116,9 @@
     "show_localization": "Show country selector",
     "show_localization_info": "Shows when more than one country is active in Markets.",
     "show_search": "Show search link",
-    "style": "Style"
+    "style": "Style",
+    "show_language": "Show language selector",
+    "show_language_info": "Shows when more than one language is published."
   },
   "labels": {
     "alignment": "Alignment",

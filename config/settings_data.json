@@ -20,7 +20,7 @@
           "announcement-bar-0": {
             "type": "announcement",
             "settings": {
-              "text": "Complimentary shipping on orders over $150",
+              "text": "Welcome to our store",
               "link": "",
               "new_tab": false
             }
@@ -28,7 +28,7 @@
           "announcement-bar-1": {
             "type": "announcement",
             "settings": {
-              "text": "30-day easy returns",
+              "text": "Free shipping on eligible orders",
               "link": "",
               "new_tab": false
             }
@@ -36,7 +36,7 @@
           "announcement-bar-2": {
             "type": "announcement",
             "settings": {
-              "text": "Free carbon-neutral shipping on orders over $150",
+              "text": "Easy returns and exchanges",
               "link": "",
               "new_tab": false
             }
@@ -44,7 +44,7 @@
           "announcement-bar-3": {
             "type": "announcement",
             "settings": {
-              "text": "Timeless pieces, made to last",
+              "text": "New arrivals every week",
               "link": "",
               "new_tab": false
             }
@@ -68,7 +68,7 @@
           "interval": 5,
           "show_dots": false,
           "show_separator": true,
-          "separator_custom_icon": "shopify://shop_images/logo-icon.svg",
+          "separator_custom_icon": "",
           "separator_tint": true,
           "icon_size": 16,
           "icon_color": "#ffffff",

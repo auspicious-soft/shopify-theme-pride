@@ -53,7 +53,7 @@
   "header": {
     "main_menu": "Main menu",
     "country_label": "Country/region",
-    "country_submit": "Update country",
+    "country_submit": "Update",
     "search": "Search",
     "account": "Account",
     "bag": "Bag",
@@ -64,7 +64,8 @@
     "menu": "Menu",
     "open_menu": "Open menu",
     "close_menu": "Close menu",
-    "view_all": "View all"
+    "view_all": "View all",
+    "language_label": "Language"
   },
   "hello_world": {
     "title": "Hello, World!",

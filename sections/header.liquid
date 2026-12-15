@@ -1,5 +1,5 @@
 {% comment %}
-  Renders the storefront header: logo, main menu, country/currency selector,
+  Renders the storefront header: logo, main menu, country/currency and language selectors,
   and the Search, Account and Bag links. Rendered directly in
   layout/theme.liquid (a static section), so it appears on every page that
   uses the main layout.
@@ -60,8 +60,18 @@
     assign has_menu = true
   endif
 
-  assign show_localization = false
+  assign show_country = false
   if section.settings.show_localization and localization.available_countries.size > 1
+    assign show_country = true
+  endif
+
+  assign show_language = false
+  if section.settings.show_language and localization.available_languages.size > 1
+    assign show_language = true
+  endif
+
+  assign show_localization = false
+  if show_country or show_language
     assign show_localization = true
   endif
 
@@ -72,7 +82,7 @@
 
 <site-header class="header-section block-container">
   <header
-    class="site-header full-width site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}{% if section.settings.logo_style == 'inverse' %} site-header--inverse{% endif %}{% if inverse %} site-header--dark{% endif %}"
+    class="site-header full-width site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}{% if section.settings.logo_style == 'inverse' %} site-header--inverse{% endif %}"
   >
     <div class="site-header__inner">
       {%- if has_menu -%}
@@ -141,7 +151,12 @@
 
       <div class="site-header__actions">
         {%- if show_localization -%}
-          {%- render 'header-localization', id: 'HeaderLocalization', class: 'site-header__localization' -%}
+          {%- render 'header-localization',
+            id: 'HeaderLocalization',
+            show_country: show_country,
+            show_language: show_language,
+            class: 'site-header__localization'
+          -%}
         {%- endif -%}
 
         <ul class="site-header__utilities" role="list">
@@ -277,7 +292,12 @@
           </a>
         {%- endif -%}
         {%- if show_localization -%}
-          {%- render 'header-localization', id: 'DrawerLocalization', class: 'menu-drawer__localization' -%}
+          {%- render 'header-localization',
+            id: 'DrawerLocalization',
+            show_country: show_country,
+            show_language: show_language,
+            class: 'menu-drawer__localization'
+          -%}
         {%- endif -%}
       </div>
     </dialog>
@@ -342,6 +362,13 @@
       "id": "show_localization",
       "label": "t:header.show_localization",
       "info": "t:header.show_localization_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language",
+      "label": "t:header.show_language",
+      "info": "t:header.show_language_info",
       "default": true
     },
     {

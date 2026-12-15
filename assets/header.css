@@ -52,10 +52,6 @@
   width: 16px;
   height: 16px;
 }
-/* The chevron artwork is black; on dark surfaces it takes the text color. */
-:is(.site-header--dark, .site-header--inverse) .site-header__chevron [stroke="black"] {
-  stroke: currentcolor;
-}
 
 /* Layout: left logo with an inline menu (the design). */
 .site-header--logo-left.site-header--menu-inline .site-header__inner {
@@ -226,7 +222,7 @@
 .header-localization__form {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 16px;
 }
 .header-localization__field {
   position: relative;
