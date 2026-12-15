@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "logo": "shopify://shop_images/logo.svg",
     "color_palette": "custom",
     "type_heading_font": "unbounded_n4",
     "type_primary_font": "dm_sans_n4",
@@ -77,6 +78,15 @@
           "font_size": 12,
           "font_weight": "inherit",
           "padding_block": 8
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "menu": "main-menu",
+          "show_localization": true,
+          "show_search": true,
+          "logo_style": "auto"
         }
       }
     },
