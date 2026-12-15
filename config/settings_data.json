@@ -65,7 +65,7 @@
           "announcement-bar-3"
         ],
         "settings": {
-          "layout": "boxed",
+          "layout": "full",
           "inset": true,
           "alignment": "center",
           "display_mode": "marquee",
