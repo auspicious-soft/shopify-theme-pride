@@ -129,7 +129,23 @@
     "sticky_color_scheme_info": "Used once the page scrolls and the header sticks to the top.",
     "sticky_inverse_logo": "Show inverse logo when sticky",
     "sticky_inverse_logo_info": "Uses the Inverse logo from Theme settings › Logo & favicon. Pick a dark color scheme above to match.",
-    "show_border": "Show bottom border"
+    "show_border": "Show bottom border",
+    "transparent": "Transparent header & announcement bar",
+    "transparent_info": "Shows the header and announcement bar over the first section of a template, without a background. Turn it on or off for each template in the \"Transparent header and announcement bar\" setting of that template's first section.",
+    "transparent_enabled": "Enable transparent header and announcement bar",
+    "transparent_home": "Enable on homepage",
+    "transparent_home_info": "Applies when the homepage's first section is set to \"Use header setting\".",
+    "transparent_color_scheme": "Color scheme when transparent",
+    "transparent_color_scheme_info": "Text, icon and border colors over the first section. Its background is not used. A scheme with light text shows the Inverse logo."
+  },
+  "transparent_header": {
+    "label": "Transparent header and announcement bar",
+    "info": "Shows the header and announcement bar over this section when it is first on the template. Turn the feature on in Header settings.",
+    "options": {
+      "default": "Use header setting",
+      "on": "On",
+      "off": "Off"
+    }
   },
   "labels": {
     "alignment": "Alignment",

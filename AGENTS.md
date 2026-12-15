@@ -170,6 +170,14 @@ Current blocks: `container`, `hello-world`, `footer`,
   `--color-*` tokens so the chosen scheme applies. Default schemes (scheme-1
   light, scheme-2 dark, then curated palettes) live in
   `config/settings_data.json`.
+- **Transparent header:** `layout/theme.liquid` wraps the announcement bar
+  and header in `.site-top` (`display: contents` unless transparent).
+  Template-level control lives in each JSON template's first section: a
+  banner-style section adds the `transparent_header` select (schema shown
+  in `snippets/header-overlay.liquid`, labels `t:transparent_header.*`)
+  and renders that snippet on its root element. The header's settings hold
+  the master switch, the homepage default and the transparent color scheme;
+  `assets/base.css` combines both sides with `:has()`, without JavaScript.
 - Curated font pairings live only in `snippets/font-pairings.liquid`; both
   the tokens and the Theme Studio read them.
 - `snippets/motion-settings.liquid` renders nothing unless the master switch
@@ -192,6 +200,6 @@ sections/             announcement-bar, header; new storefront UI goes here
 templates/            *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections, footer container block + <main>
 snippets/             css-variables, font-pairings, motion-settings,
-                      image, meta-tags, announcement-content, header-localization, studio-* (Theme Studio panels)
+                      image, meta-tags, announcement-content, header-localization, header-overlay, studio-* (Theme Studio panels)
 assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js), static assets
 ```

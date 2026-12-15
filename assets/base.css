@@ -19,6 +19,71 @@ html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
   overflow: hidden;
 }
 
+/**
+ * Transparent header & announcement bar (Header settings group of the same name).
+ *
+ * layout/theme.liquid wraps both static sections in .site-top. Normally it is
+ * display: contents, so the page lays out as if it were not there.
+ *
+ * Transparent mode needs both sides to agree:
+ * - the header allows it: site-header[data-transparent] holds "on" when the
+ *   master toggle is on, plus "home" when "Enable on homepage" is on;
+ * - the template's first section asks for it with data-header-overlay
+ *   (snippets/header-overlay.liquid): "on" on any template, or "home" on the
+ *   homepage when the section follows the header setting.
+ * It is CSS only, so it follows sections as they are added, moved or hidden
+ * in the theme editor. Liquid templates and other first sections are unchanged.
+ *
+ * In transparent mode .site-top covers the whole page (inset: 0), so the first
+ * section starts at the top behind both bars and the sticky header can still
+ * stick all the way down. It ignores the pointer; its children take it back.
+ * Both bars drop their background and use the colors of "Color scheme when
+ * transparent", which sections/header.liquid writes to .site-top as
+ * --transparent-color-*. Once the sticky header is stuck (.is-stuck, set by
+ * assets/header.js) it shows its own color scheme again.
+ */
+.site-top {
+  display: contents;
+}
+body:is(
+  :has(site-header[data-transparent~="on"]):has(main .shopify-section:first-child [data-header-overlay="on"]),
+  :has(site-header[data-transparent~="home"]):has(main .shopify-section:first-child [data-header-overlay="home"])
+) {
+  position: relative;
+
+  & .site-top {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+  & .site-top > * {
+    pointer-events: auto;
+  }
+  & .site-top :is(.announcement-bar, .site-header:not(.is-stuck)) {
+    --color-primary: var(--transparent-color-primary);
+    --color-secondary: var(--transparent-color-secondary);
+    --color-accent: var(--transparent-color-accent);
+    --color-background: var(--transparent-color-background);
+    --color-background-secondary: var(--transparent-color-background-secondary);
+    --color-foreground: var(--transparent-color-foreground);
+    --color-foreground-secondary: var(--transparent-color-foreground-secondary);
+    --color-border: var(--transparent-color-border);
+    --color-button: var(--transparent-color-button);
+    --color-button-text: var(--transparent-color-button-text);
+
+    background-color: transparent;
+    color: var(--color-foreground);
+  }
+  & .site-header--transparent-logo:not(.is-stuck) .site-header__logo-image:not(.site-header__logo-image--transparent) {
+    display: none;
+  }
+  & .site-header--transparent-logo:not(.is-stuck) .site-header__logo-image--transparent {
+    display: block;
+  }
+}
+
 img,
 picture,
 video,
