@@ -6,18 +6,26 @@
 
   Logo: the Default logo from Theme settings, or the Inverse logo when the
   header sits on a dark surface (the Inverse style, or the Auto style with a
-  dark palette). Without an uploaded logo it shows the bundled Pride wordmark.
+  dark palette). Without an uploaded logo it shows the shop name as text.
 
-  No drawers or popups yet: menu items with child links show a chevron and
-  link to their own URL, Search links to the search page, Account to the
-  account page and Bag to the cart page. The country selector is a native
-  select; assets/header.js submits it on change. Without JavaScript a submit
-  button shows.
+  Settings:
+  - Logo position: Left (logo, then the menu) or Center (logo in the middle;
+    an inline menu moves to a centered second row).
+  - Desktop menu: Inline (links in the header) or Drawer (a menu button opens
+    the menu drawer). Below 990px the drawer is always used.
+
+  Menu drawer: a modal <dialog>. The menu button opens it with the Invoker
+  Commands API and its close button submits a method="dialog" form, so it
+  opens and closes without JavaScript. assets/header.js adds the slide
+  animation, closing on backdrop click, and support for browsers without
+  Invoker Commands. Child links open as accordions (two levels).
+
+  Search links to the search page, Account to the account page and Bag to the
+  cart page. Below 750px the Account link and the country selector move into
+  the drawer.
 
   Layout: the background and bottom border span the viewport, and the content
   sits on the global container column (it reuses the .block-container grid).
-  Below 990px the menu moves to a second row that scrolls sideways; below
-  750px the country selector joins that row.
 {% endcomment %}
 
 {%- liquid
@@ -46,17 +54,43 @@
     assign logo_tag = 'h1'
   endif
 
+  assign menu = section.settings.menu
+  assign has_menu = false
+  if menu.links.size > 0
+    assign has_menu = true
+  endif
+
   assign show_localization = false
   if section.settings.show_localization and localization.available_countries.size > 1
     assign show_localization = true
   endif
+
+  assign drawer_id = 'MenuDrawer-' | append: section.id
 -%}
 
-<div class="header-section block-container">
+{{ 'header.css' | asset_url | stylesheet_tag }}
+
+<site-header class="header-section block-container">
   <header
-    class="site-header full-width{% if section.settings.logo_style == 'inverse' %} site-header--inverse{% endif %}{% if inverse %} site-header--dark{% endif %}"
+    class="site-header full-width site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}{% if section.settings.logo_style == 'inverse' %} site-header--inverse{% endif %}{% if inverse %} site-header--dark{% endif %}"
   >
     <div class="site-header__inner">
+      {%- if has_menu -%}
+        <button
+          type="button"
+          class="site-header__menu-toggle"
+          commandfor="{{ drawer_id }}"
+          command="show-modal"
+          aria-controls="{{ drawer_id }}"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          data-drawer-open
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="site-header__sr">{{ 'header.open_menu' | t }}</span>
+        </button>
+      {%- endif -%}
+
       <{{ logo_tag }} class="site-header__logo">
         <a href="{{ routes.root_url }}" class="site-header__logo-link">
           {%- if logo -%}
@@ -75,18 +109,15 @@
                 loading: 'eager'
             }}
           {%- else -%}
-            <span class="site-header__wordmark" aria-hidden="true">
-              {{- 'logo-pride.svg' | inline_asset_content -}}
-            </span>
-            <span class="site-header__sr">{{ shop.name }}</span>
+            <span class="site-header__logo-text">{{ shop.name }}</span>
           {%- endif -%}
         </a>
       </{{ logo_tag }}>
 
-      {%- if section.settings.menu.links.size > 0 -%}
+      {%- if has_menu and section.settings.menu_type == 'inline' -%}
         <nav class="site-header__nav" aria-label="{{ 'header.main_menu' | t }}">
           <ul class="site-header__menu" role="list">
-            {%- for link in section.settings.menu.links -%}
+            {%- for link in menu.links -%}
               <li class="site-header__menu-item">
                 <a
                   href="{{ link.url }}"
@@ -108,88 +139,194 @@
         </nav>
       {%- endif -%}
 
-      {%- if show_localization -%}
-        <localization-form class="site-header__localization">
-          {%- form 'localization', id: 'HeaderLocalization', class: 'site-header__localization-form' -%}
-            <input type="hidden" name="return_to" value="{{ request.path }}">
-            <div class="site-header__localization-field">
-              {{
-                localization.country
-                | image_url: width: 40
-                | image_tag: alt: '', width: 20, height: 20, class: 'site-header__flag', loading: 'eager'
-              }}
-              <span class="site-header__localization-value" aria-hidden="true">
-                {{- localization.country.currency.iso_code }}
-                {{ localization.country.currency.symbol -}}
-              </span>
-              <span class="site-header__chevron" aria-hidden="true">
-                {{- 'icon-chevron.svg' | inline_asset_content -}}
-              </span>
-              <label class="site-header__sr" for="HeaderLocalization-Country">
-                {{- 'header.country_label' | t -}}
-              </label>
-              <select
-                id="HeaderLocalization-Country"
-                class="site-header__localization-select"
-                name="country_code"
-                data-localization-select
-              >
-                {%- for country in localization.available_countries -%}
-                  <option
-                    value="{{ country.iso_code }}"
-                    {% if country.iso_code == localization.country.iso_code %}
-                      selected
-                    {% endif %}
-                  >
-                    {{- country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol -}})
-                  </option>
-                {%- endfor -%}
-              </select>
-            </div>
-            <noscript>
-              <button type="submit" class="site-header__localization-submit">
-                {{- 'header.country_submit' | t -}}
-              </button>
-            </noscript>
-          {%- endform -%}
-        </localization-form>
-      {%- endif -%}
+      <div class="site-header__actions">
+        {%- if show_localization -%}
+          {%- render 'header-localization', id: 'HeaderLocalization', class: 'site-header__localization' -%}
+        {%- endif -%}
 
-      <ul class="site-header__utilities" role="list">
-        {%- if section.settings.show_search -%}
+        <ul class="site-header__utilities" role="list">
+          {%- if section.settings.show_search -%}
+            <li>
+              <a href="{{ routes.search_url }}" class="site-header__utility">
+                {{- 'header.search' | t -}}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- if shop.customer_accounts_enabled -%}
+            <li class="site-header__account">
+              <a href="{{ routes.account_url }}" class="site-header__utility">
+                {{- 'header.account' | t -}}
+              </a>
+            </li>
+          {%- endif -%}
           <li>
-            <a href="{{ routes.search_url }}" class="site-header__utility">
-              {{- 'header.search' | t -}}
+            <a href="{{ routes.cart_url }}" class="site-header__utility site-header__bag">
+              <span>{{ 'header.bag' | t }}</span>
+              <span class="site-header__count" aria-hidden="true">{{ cart.item_count }}</span>
+              <span class="site-header__sr">{{ 'header.cart_count' | t: count: cart.item_count }}</span>
             </a>
           </li>
-        {%- endif -%}
-        {%- if shop.customer_accounts_enabled -%}
-          <li>
-            <a href="{{ routes.account_url }}" class="site-header__utility">
-              {{- 'header.account' | t -}}
-            </a>
-          </li>
-        {%- endif -%}
-        <li>
-          <a href="{{ routes.cart_url }}" class="site-header__utility site-header__bag">
-            <span>{{ 'header.bag' | t }}</span>
-            <span class="site-header__count" aria-hidden="true">{{ cart.item_count }}</span>
-            <span class="site-header__sr">{{ 'header.cart_count' | t: count: cart.item_count }}</span>
-          </a>
-        </li>
-      </ul>
+        </ul>
+      </div>
     </div>
   </header>
-</div>
 
-{%- if show_localization -%}
-  <script src="{{ 'header.js' | asset_url }}" type="module"></script>
-{%- endif -%}
+  {%- if has_menu -%}
+    <dialog
+      id="{{ drawer_id }}"
+      class="menu-drawer{% if settings.animations_enabled %} menu-drawer--animated{% endif %}"
+      aria-label="{{ 'header.menu' | t }}"
+      scroll-lock
+    >
+      <div class="menu-drawer__head">
+        <form method="dialog">
+          <button type="submit" class="menu-drawer__close" data-drawer-close>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span class="site-header__sr">{{ 'header.close_menu' | t }}</span>
+          </button>
+        </form>
+      </div>
+
+      <nav class="menu-drawer__nav" aria-label="{{ 'header.main_menu' | t }}">
+        <ul class="menu-drawer__menu" role="list">
+          {%- for link in menu.links -%}
+            <li class="menu-drawer__item">
+              {%- if link.links.size > 0 -%}
+                <details class="menu-drawer__details" {% if link.child_active %}open{% endif %}>
+                  <summary class="menu-drawer__link">
+                    <span>{{ link.title | escape }}</span>
+                    <span class="site-header__chevron" aria-hidden="true">
+                      {{- 'icon-chevron.svg' | inline_asset_content -}}
+                    </span>
+                  </summary>
+                  <ul class="menu-drawer__submenu" role="list">
+                    {%- unless link.url == '#' -%}
+                      <li>
+                        <a
+                          href="{{ link.url }}"
+                          class="menu-drawer__sublink"
+                          {% if link.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{- 'header.view_all' | t -}}
+                        </a>
+                      </li>
+                    {%- endunless -%}
+                    {%- for child in link.links -%}
+                      <li>
+                        {%- if child.links.size > 0 -%}
+                          <details class="menu-drawer__details" {% if child.child_active %}open{% endif %}>
+                            <summary class="menu-drawer__sublink">
+                              <span>{{ child.title | escape }}</span>
+                              <span class="site-header__chevron" aria-hidden="true">
+                                {{- 'icon-chevron.svg' | inline_asset_content -}}
+                              </span>
+                            </summary>
+                            <ul class="menu-drawer__submenu" role="list">
+                              {%- for grandchild in child.links -%}
+                                <li>
+                                  <a
+                                    href="{{ grandchild.url }}"
+                                    class="menu-drawer__sublink"
+                                    {% if grandchild.current %}
+                                      aria-current="page"
+                                    {% endif %}
+                                  >
+                                    {{- grandchild.title | escape -}}
+                                  </a>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          </details>
+                        {%- else -%}
+                          <a
+                            href="{{ child.url }}"
+                            class="menu-drawer__sublink"
+                            {% if child.current %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {{- child.title | escape -}}
+                          </a>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              {%- else -%}
+                <a
+                  href="{{ link.url }}"
+                  class="menu-drawer__link"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <div class="menu-drawer__footer">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="menu-drawer__footer-link">
+            {{- 'header.account' | t -}}
+          </a>
+        {%- endif -%}
+        {%- if show_localization -%}
+          {%- render 'header-localization', id: 'DrawerLocalization', class: 'menu-drawer__localization' -%}
+        {%- endif -%}
+      </div>
+    </dialog>
+  {%- endif -%}
+</site-header>
+
+<script src="{{ 'header.js' | asset_url }}" type="module"></script>
 
 {% schema %}
 {
   "name": "t:general.header",
   "settings": [
+    {
+      "type": "header",
+      "content": "t:header.layout"
+    },
+    {
+      "type": "select",
+      "id": "logo_position",
+      "label": "t:header.logo_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.alignment.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.alignment.center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "menu_type",
+      "label": "t:header.menu_type",
+      "info": "t:header.menu_type_info",
+      "options": [
+        {
+          "value": "inline",
+          "label": "t:header.menu_types.inline"
+        },
+        {
+          "value": "drawer",
+          "label": "t:header.menu_types.drawer"
+        }
+      ],
+      "default": "inline"
+    },
     {
       "type": "header",
       "content": "t:header.navigation"

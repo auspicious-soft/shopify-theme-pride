@@ -15,7 +15,10 @@ file. The code is the source of truth.
   `layout/theme.liquid` renders them with `{% section %}`, so they have no
   presets.
 - **No Liquid-embedded assets:** no `{% stylesheet %}`, no `{% javascript %}`.
-  All CSS and JavaScript live in `assets/`.
+  All CSS and JavaScript live in `assets/`. Each section has its own
+  stylesheet, `assets/<section-name>.css`, which the section loads with
+  `stylesheet_tag`; `assets/base.css` (loaded by the layouts) holds the reset,
+  layout utilities and shared styles. There is no `critical.css`.
 - **Existing Liquid templates:** templates not yet moved to JSON render page
   content from blocks, snippets, and inline markup.
 - **Template-owned containers:** each `templates/*.liquid` file is the
@@ -182,6 +185,6 @@ sections/             announcement-bar, header; new storefront UI goes here
 templates/            *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections, footer container block + <main>
 snippets/             css-variables, color-palettes, font-pairings, motion-settings,
-                      image, meta-tags, announcement-content, studio-* (Theme Studio panels)
-assets/               CSS, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js), static assets
+                      image, meta-tags, announcement-content, header-localization, studio-* (Theme Studio panels)
+assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js), static assets
 ```

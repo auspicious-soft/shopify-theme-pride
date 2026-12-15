@@ -104,6 +104,14 @@
     "separator_color": "Separator color"
   },
   "header": {
+    "layout": "Layout",
+    "logo_position": "Logo position",
+    "menu_type": "Desktop menu",
+    "menu_type_info": "Drawer shows a menu button that opens the menu. Below 990px the drawer is always used.",
+    "menu_types": {
+      "inline": "Inline",
+      "drawer": "Drawer"
+    },
     "navigation": "Navigation",
     "show_localization": "Show country selector",
     "show_localization_info": "Shows when more than one country is active in Markets.",

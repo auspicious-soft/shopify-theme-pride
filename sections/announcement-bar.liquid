@@ -124,6 +124,8 @@
   endcapture
 -%}
 
+{{ 'announcement-bar.css' | asset_url | stylesheet_tag }}
+
 {%- if count > 0 -%}
   <announcement-bar
     class="announcement-section block-container announcement-section--{{ section.settings.layout }}"

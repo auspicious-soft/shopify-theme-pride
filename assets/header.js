@@ -1,11 +1,118 @@
 /**
- * Header country selector (sections/header.liquid).
+ * Header behaviour (sections/header.liquid).
  *
- * Progressive enhancement: the localization form works without JavaScript
- * through its <noscript> submit button. This element submits the form as soon
- * as a country is picked. As a custom element it sets itself up again
- * whenever the theme editor re-renders the section.
+ * Progressive enhancement throughout:
+ * - <site-header>: the menu drawer is a modal <dialog>. Its menu button opens
+ *   it with the Invoker Commands API and its close button submits a
+ *   method="dialog" form, so it works without JavaScript. This adds the slide
+ *   out animation, closing on a backdrop click, aria-expanded on the menu
+ *   button, and a click handler for browsers without Invoker Commands.
+ * - <localization-form>: submits the country selector as soon as a country
+ *   is picked. Without JavaScript a submit button shows.
+ *
+ * As custom elements they set themselves up again whenever the theme editor
+ * re-renders the section.
  */
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const supportsInvokers = "commandForElement" in HTMLButtonElement.prototype;
+
+class SiteHeader extends HTMLElement {
+  connectedCallback() {
+    this.drawer = this.querySelector("dialog.menu-drawer");
+    this.toggle = this.querySelector("[data-drawer-open]");
+    if (!this.drawer || !this.toggle) return;
+
+    this.controller = new AbortController();
+    const { signal } = this.controller;
+
+    if (!supportsInvokers) {
+      this.toggle.addEventListener("click", () => this.open(), { signal });
+    }
+
+    // Animate the close button and the Escape key instead of closing at once.
+    this.querySelector("[data-drawer-close]")?.addEventListener(
+      "click",
+      (event) => {
+        event.preventDefault();
+        this.close();
+      },
+      { signal },
+    );
+    this.drawer.addEventListener(
+      "cancel",
+      (event) => {
+        event.preventDefault();
+        this.close();
+      },
+      { signal },
+    );
+
+    // A click on the backdrop lands on the dialog element itself.
+    this.drawer.addEventListener(
+      "click",
+      (event) => {
+        if (event.target === this.drawer) this.close();
+      },
+      { signal },
+    );
+
+    this.drawer.addEventListener("toggle", () => this.sync(), { signal });
+    this.drawer.addEventListener("close", () => this.sync(), { signal });
+
+    // Close when the viewport grows past the breakpoint with an inline menu.
+    const wide = window.matchMedia("(min-width: 990px)");
+    wide.addEventListener(
+      "change",
+      () => {
+        if (wide.matches && this.querySelector(".site-header__nav")) {
+          this.drawer.close();
+        }
+      },
+      { signal },
+    );
+  }
+
+  disconnectedCallback() {
+    this.controller?.abort();
+    clearTimeout(this.closeTimer);
+  }
+
+  open() {
+    if (this.drawer.open) return;
+    this.drawer.classList.remove("is-closing");
+    this.drawer.showModal();
+    this.sync();
+  }
+
+  close() {
+    if (!this.drawer.open || this.drawer.classList.contains("is-closing")) return;
+
+    const animated =
+      this.drawer.classList.contains("menu-drawer--animated") &&
+      !reducedMotion.matches;
+    if (!animated) {
+      this.drawer.close();
+      return;
+    }
+
+    const finish = (event) => {
+      if (event && event.target !== this.drawer) return;
+      clearTimeout(this.closeTimer);
+      this.drawer.removeEventListener("animationend", finish);
+      this.drawer.classList.remove("is-closing");
+      this.drawer.close();
+    };
+    this.drawer.classList.add("is-closing");
+    this.drawer.addEventListener("animationend", finish);
+    // Fallback if the animation never runs.
+    this.closeTimer = setTimeout(finish, 600);
+  }
+
+  sync() {
+    this.toggle.setAttribute("aria-expanded", String(this.drawer.open));
+  }
+}
 
 class LocalizationForm extends HTMLElement {
   connectedCallback() {
@@ -27,6 +134,9 @@ class LocalizationForm extends HTMLElement {
   }
 }
 
+if (!customElements.get("site-header")) {
+  customElements.define("site-header", SiteHeader);
+}
 if (!customElements.get("localization-form")) {
   customElements.define("localization-form", LocalizationForm);
 }

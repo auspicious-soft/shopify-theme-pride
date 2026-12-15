@@ -1,0 +1,273 @@
+/** Announcement bar (sections/announcement-bar.liquid). Loaded by the section. */
+
+/* The wrapper reuses the .block-container grid, so the bar lines up with the header and page content. */
+announcement-bar {
+  display: grid;
+}
+.announcement-bar {
+  --announcement-gap: 30px;
+
+  direction: ltr;
+  min-width: 0;
+  padding-block: var(--announcement-padding, 7px);
+  overflow: hidden;
+  background-color: var(--announcement-bg, var(--color-foreground));
+  color: var(--announcement-fg, var(--color-background));
+  font-size: var(--announcement-font-size, 0.75rem);
+  font-weight: var(--announcement-font-weight, inherit);
+  line-height: 1.6;
+}
+.announcement-bar--inset {
+  margin-block-start: 10px;
+  border-radius: 4px;
+}
+/* Full width: the background spans the viewport; content keeps the container column. */
+.announcement-section--full .announcement-bar {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.announcement-section--full .announcement-bar--inset {
+  margin-inline: 10px;
+}
+.announcement-section--full .announcement-bar > * {
+  grid-column: 2;
+}
+.announcement-section--full .announcement-bar--marquee > * {
+  grid-column: 1 / -1;
+}
+/* Boxed: the background stays inside the container column, so the content needs its own padding. */
+.announcement-section--boxed .announcement-bar__inner {
+  padding-inline: 16px;
+}
+
+/* One announcement: optional icon, then text, vertically centred. */
+.announcement-bar__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: inherit;
+}
+.announcement-bar__link {
+  text-decoration: none;
+}
+.announcement-bar__link:hover .announcement-bar__text {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.announcement-bar__icon {
+  display: flex;
+  flex: none;
+  width: var(--announcement-icon-size, 16px);
+  height: var(--announcement-icon-size, 16px);
+  color: var(--announcement-icon, currentcolor);
+  object-fit: contain;
+}
+.announcement-bar__icon svg {
+  width: 100%;
+  height: 100%;
+}
+.announcement-bar__icon--mask {
+  background-color: currentcolor;
+  mask: var(--icon-mask) center / contain no-repeat;
+}
+.announcement-bar__text--placeholder {
+  opacity: 0.6;
+  font-style: italic;
+}
+.announcement-bar__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.announcement-bar :is(a, button):focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+.announcement-bar__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Static and slider */
+.announcement-bar__inner {
+  display: flex;
+  justify-content: var(--announcement-align, center);
+  min-width: 0;
+  text-align: var(--announcement-align, center);
+}
+
+/* Slider: [prev] [slides] [next + pause], dots below. Controls sit in their own columns, so they never cover text. */
+.announcement-bar__slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+}
+.announcement-bar__slides {
+  display: grid;
+  grid-column: 2;
+  min-width: 0;
+}
+.announcement-bar__slide {
+  display: flex;
+  grid-area: 1 / 1;
+  justify-content: var(--announcement-align, center);
+  min-width: 0;
+}
+.announcement-bar__slide[hidden] {
+  display: none;
+}
+.is-enhanced .announcement-bar__slide:not(.is-active) {
+  visibility: hidden;
+  opacity: 0;
+}
+.announcement-bar__end {
+  display: flex;
+  grid-column: 3;
+  align-items: center;
+}
+.announcement-bar__button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.announcement-bar__button[hidden] {
+  display: none;
+}
+.announcement-bar__button svg {
+  width: 14px;
+  height: 14px;
+}
+.announcement-bar__button--prev {
+  grid-column: 1;
+}
+.announcement-bar__play-icon,
+.announcement-bar__button--pause.is-paused .announcement-bar__pause-icon {
+  display: none;
+}
+.announcement-bar__button--pause.is-paused .announcement-bar__play-icon {
+  display: block;
+}
+.announcement-bar__dots {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: center;
+  gap: 2px;
+}
+.announcement-bar__dots[hidden] {
+  display: none;
+}
+/* 24px hit area around a 6px dot. */
+.announcement-bar__dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.announcement-bar__dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentcolor;
+  opacity: 0.4;
+}
+.announcement-bar__dot[aria-current="true"]::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-enhanced .announcement-bar__slide {
+    transition:
+      opacity 400ms ease,
+      visibility 400ms;
+  }
+}
+
+/* Scrolling */
+.announcement-bar__track,
+.announcement-bar__set,
+.announcement-bar__item {
+  display: flex;
+  align-items: center;
+}
+.announcement-bar__track {
+  justify-content: center;
+  padding-inline: 16px;
+}
+.announcement-bar__set {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.announcement-bar__star {
+  display: flex;
+  flex: none;
+  margin-inline: var(--announcement-gap);
+}
+/* No separator icon: the gap between messages stays. */
+.announcement-bar__star--none {
+  margin-inline: calc(var(--announcement-gap) / 2);
+}
+/* Still text ends on a message; the loop needs the star to join its ends. */
+.announcement-bar__item:last-child .announcement-bar__star {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar__set[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .announcement-bar--marquee .announcement-bar__track {
+    justify-content: flex-start;
+    width: max-content;
+    padding-inline: 0;
+    animation: announcement-marquee var(--marquee-duration) linear infinite;
+  }
+  .announcement-bar--ltr .announcement-bar__track {
+    animation-direction: reverse;
+  }
+  .announcement-bar--marquee:is(:hover, :focus-within) .announcement-bar__track {
+    animation-play-state: paused;
+  }
+  .announcement-bar--marquee .announcement-bar__set {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+  .announcement-bar--marquee .announcement-bar__item {
+    flex: none;
+    white-space: nowrap;
+  }
+  .announcement-bar--marquee .announcement-bar__item:last-child .announcement-bar__star {
+    display: flex;
+  }
+}
+
+/* The track is two identical halves, so moving by one half loops seamlessly. */
+@keyframes announcement-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

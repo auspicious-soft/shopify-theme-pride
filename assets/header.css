@@ -1,0 +1,432 @@
+/** Header (sections/header.liquid). Loaded by the section. */
+
+/* The wrapper reuses the .block-container grid; the header spans the viewport. */
+.site-header {
+  --header-height: 64px;
+  --header-gap: 22px;
+  display: grid;
+  grid-template-columns: subgrid;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.75;
+}
+.site-header--inverse {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+.site-header__inner {
+  grid-column: 2;
+  display: grid;
+  align-items: center;
+  column-gap: var(--header-gap);
+  min-height: var(--header-height);
+}
+.site-header a,
+.menu-drawer a {
+  color: inherit;
+  text-decoration: none;
+}
+:is(.site-header, .menu-drawer) :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.site-header__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.site-header__chevron {
+  display: flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+/* The chevron artwork is black; on dark surfaces it takes the text color. */
+:is(.site-header--dark, .site-header--inverse) .site-header__chevron [stroke="black"] {
+  stroke: currentcolor;
+}
+
+/* Layout: left logo with an inline menu (the design). */
+.site-header--logo-left.site-header--menu-inline .site-header__inner {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "logo nav actions";
+}
+/* Left logo with a menu drawer: menu button, logo, then the actions. */
+.site-header--logo-left.site-header--menu-drawer .site-header__inner {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas: "toggle logo actions";
+}
+/* Centered logo: equal side columns keep it in the middle. */
+.site-header--logo-center .site-header__inner {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "toggle logo actions";
+}
+/* Centered logo with an inline menu: the menu gets its own centered row. */
+.site-header--logo-center.site-header--menu-inline .site-header__inner {
+  grid-template-areas:
+    "toggle logo actions"
+    "nav nav nav";
+}
+
+/* Menu button */
+.site-header__menu-toggle,
+.menu-drawer__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.site-header__menu-toggle {
+  grid-area: toggle;
+  justify-self: start;
+}
+.site-header__menu-toggle svg,
+.menu-drawer__close svg {
+  width: 24px;
+  height: 24px;
+}
+.site-header--menu-inline .site-header__menu-toggle {
+  display: none;
+}
+
+/* Logo */
+.site-header__logo {
+  grid-area: logo;
+  font: inherit;
+}
+.site-header__logo-link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+}
+.site-header__logo-image {
+  width: var(--logo-width);
+  height: auto;
+}
+.site-header__logo-text {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-heading--weight);
+  letter-spacing: var(--letter-spacing-heading);
+  line-height: 1.2;
+}
+
+/* Inline menu: 40px from the logo and the actions, as in the design. */
+.site-header__nav {
+  grid-area: nav;
+  min-width: 0;
+  margin-inline: calc(40px - var(--header-gap));
+}
+.site-header--logo-center .site-header__nav {
+  justify-self: center;
+  margin-inline: 0;
+}
+.site-header__menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header__menu-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--header-height);
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+.site-header--logo-center .site-header__menu-link {
+  height: 44px;
+}
+.site-header__menu-link > span:first-child,
+.site-header__utility {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--motion-duration) var(--motion-ease);
+}
+.site-header__menu-link:hover > span:first-child,
+.site-header__menu-link[aria-current="page"] > span:first-child,
+.site-header__utility:hover {
+  text-decoration-color: currentcolor;
+}
+
+/* Actions: country selector, Search, Account, Bag. */
+.site-header__actions {
+  grid-area: actions;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--header-gap);
+}
+.site-header__utilities {
+  display: flex;
+  align-items: center;
+  gap: var(--header-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header__utility {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  white-space: nowrap;
+}
+.site-header__bag {
+  gap: 6px;
+}
+/* The badge is the text color; its number is the header background. */
+.site-header__count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 5px;
+  border-radius: 9px;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-family: var(--font-primary--family);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+.site-header--inverse .site-header__count {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Country selector (snippets/header-localization.liquid): the transparent native select covers the visible value. */
+.header-localization {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.header-localization__form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-localization__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+.header-localization__field:has(select:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.header-localization__flag {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.header-localization__value {
+  white-space: nowrap;
+}
+.header-localization__select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.header-localization__submit {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid currentcolor;
+  border-radius: var(--style-border-radius-inputs);
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+/* Menu drawer */
+.menu-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(400px, calc(100vw - 48px));
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.menu-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.menu-drawer::backdrop {
+  background-color: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+}
+.menu-drawer__head {
+  display: flex;
+  align-items: center;
+  min-height: var(--header-height, 64px);
+  padding-inline: var(--page-margin);
+  border-bottom: 1px solid var(--color-border);
+}
+.menu-drawer__nav {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 12px;
+}
+.menu-drawer__menu,
+.menu-drawer__submenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu-drawer__link,
+.menu-drawer__sublink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding-inline: var(--page-margin);
+  cursor: pointer;
+}
+.menu-drawer__sublink {
+  min-height: 40px;
+  font-size: 0.8125rem;
+  color: var(--color-foreground-secondary);
+}
+.menu-drawer__submenu {
+  padding-bottom: 8px;
+}
+.menu-drawer__submenu .menu-drawer__submenu .menu-drawer__sublink {
+  padding-inline-start: calc(var(--page-margin) + 16px);
+}
+.menu-drawer summary {
+  list-style: none;
+}
+.menu-drawer summary::-webkit-details-marker {
+  display: none;
+}
+.menu-drawer__details[open] > summary .site-header__chevron {
+  transform: rotate(180deg);
+}
+.menu-drawer :is(.menu-drawer__link, .menu-drawer__sublink)[aria-current="page"] {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.menu-drawer__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 22px;
+  padding: 16px var(--page-margin);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.75rem;
+}
+.menu-drawer__footer:not(:has(*)) {
+  display: none;
+}
+.menu-drawer__footer-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* The header bar shows Account and the country selector from 750px up. */
+@media screen and (min-width: 750px) {
+  .menu-drawer__footer {
+    display: none;
+  }
+}
+
+/* Slide in from the left; only when animations are on and motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-drawer--animated[open] {
+    animation: menu-drawer-in min(var(--motion-duration), 400ms) var(--motion-ease);
+  }
+  .menu-drawer--animated[open]::backdrop {
+    animation: menu-drawer-fade min(var(--motion-duration), 400ms) ease;
+  }
+  .menu-drawer--animated.is-closing {
+    animation: menu-drawer-out min(var(--motion-duration), 300ms) ease-in forwards;
+  }
+  .menu-drawer--animated.is-closing::backdrop {
+    animation: menu-drawer-fade min(var(--motion-duration), 300ms) ease-in reverse forwards;
+  }
+}
+@keyframes menu-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes menu-drawer-out {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes menu-drawer-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Below 990px the drawer replaces the inline menu in every layout. */
+@media screen and (max-width: 989px) {
+  .site-header--logo-left .site-header__inner,
+  .site-header--logo-left.site-header--menu-inline .site-header__inner {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas: "toggle logo actions";
+  }
+  .site-header--logo-center .site-header__inner,
+  .site-header--logo-center.site-header--menu-inline .site-header__inner {
+    grid-template-areas: "toggle logo actions";
+  }
+  .site-header--menu-inline .site-header__menu-toggle {
+    display: flex;
+  }
+  .site-header__nav {
+    display: none;
+  }
+}
+
+/* Mobile: Account and the country selector move into the drawer. */
+@media screen and (max-width: 749px) {
+  .site-header {
+    --header-gap: 14px;
+  }
+  .site-header:has(.site-header__menu-toggle) :is(.site-header__localization, .site-header__account) {
+    display: none;
+  }
+}

@@ -1,3 +1,213 @@
+/** Base CSS for the theme: reset, layout utilities and shared styles. Included on every page. */
+
+/** Critical CSS for the theme. This file is included on every page. */
+
+/* Reset styles inspired by https://www.joshwcomeau.com/css/custom-css-reset/ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 100svh;
+}
+
+html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
+  overflow: hidden;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  border-radius: var(--style-border-radius-inputs);
+}
+
+select {
+  background-color: var(--color-background);
+  color: currentcolor;
+}
+
+dialog {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+p {
+  text-wrap: pretty;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p:empty {
+  display: none;
+}
+
+:is(p, h1, h2, h3, h4, h5, h6):first-child,
+:empty:first-child + :where(p, h1, h2, h3, h4, h5, h6) {
+  margin-block-start: 0;
+}
+
+:is(p, h1, h2, h3, h4, h5, h6):last-child,
+:where(p, h1, h2, h3, h4, h5, h6) + :has(+ :empty:last-child) {
+  margin-block-end: 0;
+}
+
+/** Theme styles below */
+body {
+  font-family: var(--font-primary--family);
+  font-style: var(--font-primary--style);
+  font-weight: var(--font-primary--weight);
+  font-size: var(--font-body-size);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: var(--font-heading--weight);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+h2 {
+  font-size: var(--font-size-h2);
+}
+h3 {
+  font-size: var(--font-size-h3);
+}
+h4 {
+  font-size: var(--font-size-h4);
+}
+h5 {
+  font-size: var(--font-size-h5);
+}
+h6 {
+  font-size: var(--font-size-h6);
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+button,
+input[type="submit"] {
+  font: inherit;
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+  border: 1px solid var(--color-button);
+  border-radius: var(--style-border-radius-inputs);
+  padding: 0.6em 1.4em;
+  cursor: pointer;
+}
+
+input:not([type="submit"], [type="checkbox"], [type="radio"]),
+textarea,
+select {
+  border: 1px solid var(--color-border);
+  padding: 0.55em 0.8em;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/** Layout types: boxed frames the page, full width removes the max width (see css-variables). */
+html.layout-boxed {
+  background-color: var(--color-background-secondary);
+}
+
+html.layout-boxed body {
+  width: min(100%, var(--container-width));
+  margin-inline: auto;
+  box-shadow: 0 0 0 1px var(--color-border), 0 40px 80px -48px rgb(0 0 0 / 0.35);
+}
+
+/** Section vertical spacing between the template-owned containers. */
+main > .block-container {
+  padding-block: calc(var(--section-spacing) / 2);
+}
+
+/** Block container layout utilities */
+
+/**
+ * Setup a grid that enables both full-width and constrained layouts
+ * depending on the class of the child elements.
+ *
+ * By default, a minimum content margin is set on the left and right
+ * sides of the container and the content is centered in the viewport
+ * to not exceed the maximum page width.
+ *
+ * When a child element is given the `full-width` class, it will span
+ * the entire viewport.
+ */
+.block-container {
+  --content-width: min(
+    calc(var(--page-width) - var(--page-margin) * 2),
+    calc(100% - var(--page-margin) * 2)
+  );
+  --content-margin: minmax(var(--page-margin), 1fr);
+  --content-grid: var(--content-margin) var(--content-width) var(--content-margin);
+
+  /* This is required to make <img> elements work as background images */
+  position: relative;
+  grid-template-columns: var(--content-grid);
+  display: grid;
+  text-align: var(--text-align, left);
+  width: 100%;
+}
+
+/* Child elements, by default, are constrained to the central column of the grid. */
+.block-container > * {
+  grid-column: 2;
+}
+
+/* Child elements that use the full-width utility class span the entire viewport. */
+.block-container > .full-width {
+  grid-column: 1 / -1;
+}
+
 /** Hello world block */
 .welcome {
   display: grid;
@@ -141,528 +351,6 @@
 .search-results .page,
 .search-results .next {
   grid-column: 1 / -1;
-}
-
-/** Announcement bar (sections/announcement-bar.liquid) */
-
-/* The wrapper reuses the .block-container grid, so the bar lines up with the header and page content. */
-announcement-bar {
-  display: grid;
-}
-.announcement-bar {
-  --announcement-gap: 30px;
-
-  direction: ltr;
-  min-width: 0;
-  padding-block: var(--announcement-padding, 7px);
-  overflow: hidden;
-  background-color: var(--announcement-bg, var(--color-foreground));
-  color: var(--announcement-fg, var(--color-background));
-  font-size: var(--announcement-font-size, 0.75rem);
-  font-weight: var(--announcement-font-weight, inherit);
-  line-height: 1.6;
-}
-.announcement-bar--inset {
-  margin-block-start: 10px;
-  border-radius: 4px;
-}
-/* Full width: the background spans the viewport; content keeps the container column. */
-.announcement-section--full .announcement-bar {
-  display: grid;
-  grid-template-columns: subgrid;
-}
-.announcement-section--full .announcement-bar--inset {
-  margin-inline: 10px;
-}
-.announcement-section--full .announcement-bar > * {
-  grid-column: 2;
-}
-.announcement-section--full .announcement-bar--marquee > * {
-  grid-column: 1 / -1;
-}
-/* Boxed: the background stays inside the container column, so the content needs its own padding. */
-.announcement-section--boxed .announcement-bar__inner {
-  padding-inline: 16px;
-}
-
-/* One announcement: optional icon, then text, vertically centred. */
-.announcement-bar__content {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  color: inherit;
-}
-.announcement-bar__link {
-  text-decoration: none;
-}
-.announcement-bar__link:hover .announcement-bar__text {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.announcement-bar__icon {
-  display: flex;
-  flex: none;
-  width: var(--announcement-icon-size, 16px);
-  height: var(--announcement-icon-size, 16px);
-  color: var(--announcement-icon, currentcolor);
-  object-fit: contain;
-}
-.announcement-bar__icon svg {
-  width: 100%;
-  height: 100%;
-}
-.announcement-bar__icon--mask {
-  background-color: currentcolor;
-  mask: var(--icon-mask) center / contain no-repeat;
-}
-.announcement-bar__text--placeholder {
-  opacity: 0.6;
-  font-style: italic;
-}
-.announcement-bar__text {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  unicode-bidi: plaintext;
-}
-.announcement-bar :is(a, button):focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: -2px;
-}
-.announcement-bar__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Static and slider */
-.announcement-bar__inner {
-  display: flex;
-  justify-content: var(--announcement-align, center);
-  min-width: 0;
-  text-align: var(--announcement-align, center);
-}
-
-/* Slider: [prev] [slides] [next + pause], dots below. Controls sit in their own columns, so they never cover text. */
-.announcement-bar__slider {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 8px;
-}
-.announcement-bar__slides {
-  display: grid;
-  grid-column: 2;
-  min-width: 0;
-}
-.announcement-bar__slide {
-  display: flex;
-  grid-area: 1 / 1;
-  justify-content: var(--announcement-align, center);
-  min-width: 0;
-}
-.announcement-bar__slide[hidden] {
-  display: none;
-}
-.is-enhanced .announcement-bar__slide:not(.is-active) {
-  visibility: hidden;
-  opacity: 0;
-}
-.announcement-bar__end {
-  display: flex;
-  grid-column: 3;
-  align-items: center;
-}
-.announcement-bar__button {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-.announcement-bar__button[hidden] {
-  display: none;
-}
-.announcement-bar__button svg {
-  width: 14px;
-  height: 14px;
-}
-.announcement-bar__button--prev {
-  grid-column: 1;
-}
-.announcement-bar__play-icon,
-.announcement-bar__button--pause.is-paused .announcement-bar__pause-icon {
-  display: none;
-}
-.announcement-bar__button--pause.is-paused .announcement-bar__play-icon {
-  display: block;
-}
-.announcement-bar__dots {
-  display: flex;
-  grid-column: 1 / -1;
-  justify-content: center;
-  gap: 2px;
-}
-.announcement-bar__dots[hidden] {
-  display: none;
-}
-/* 24px hit area around a 6px dot. */
-.announcement-bar__dot {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 16px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-.announcement-bar__dot::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: currentcolor;
-  opacity: 0.4;
-}
-.announcement-bar__dot[aria-current="true"]::before {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .is-enhanced .announcement-bar__slide {
-    transition:
-      opacity 400ms ease,
-      visibility 400ms;
-  }
-}
-
-/* Scrolling */
-.announcement-bar__track,
-.announcement-bar__set,
-.announcement-bar__item {
-  display: flex;
-  align-items: center;
-}
-.announcement-bar__track {
-  justify-content: center;
-  padding-inline: 16px;
-}
-.announcement-bar__set {
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.announcement-bar__star {
-  display: flex;
-  flex: none;
-  margin-inline: var(--announcement-gap);
-}
-/* No separator icon: the gap between messages stays. */
-.announcement-bar__star--none {
-  margin-inline: calc(var(--announcement-gap) / 2);
-}
-/* Still text ends on a message; the loop needs the star to join its ends. */
-.announcement-bar__item:last-child .announcement-bar__star {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .announcement-bar__set[aria-hidden="true"] {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .announcement-bar--marquee .announcement-bar__track {
-    justify-content: flex-start;
-    width: max-content;
-    padding-inline: 0;
-    animation: announcement-marquee var(--marquee-duration) linear infinite;
-  }
-  .announcement-bar--ltr .announcement-bar__track {
-    animation-direction: reverse;
-  }
-  .announcement-bar--marquee:is(:hover, :focus-within) .announcement-bar__track {
-    animation-play-state: paused;
-  }
-  .announcement-bar--marquee .announcement-bar__set {
-    flex: none;
-    flex-wrap: nowrap;
-  }
-  .announcement-bar--marquee .announcement-bar__item {
-    flex: none;
-    white-space: nowrap;
-  }
-  .announcement-bar--marquee .announcement-bar__item:last-child .announcement-bar__star {
-    display: flex;
-  }
-}
-
-/* The track is two identical halves, so moving by one half loops seamlessly. */
-@keyframes announcement-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/** Header (sections/header.liquid) */
-
-/* The wrapper reuses the .block-container grid; the header spans the viewport. */
-.site-header {
-  --header-height: 64px;
-  --header-gap: 22px;
-  display: grid;
-  grid-template-columns: subgrid;
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  border-bottom: 1px solid var(--color-border);
-  font-family: var(--font-heading--family);
-  font-style: var(--font-heading--style);
-  font-weight: 400;
-  font-size: 0.75rem;
-  line-height: 1.75;
-}
-.site-header--inverse {
-  background-color: var(--color-foreground);
-  color: var(--color-background);
-}
-.site-header__inner {
-  grid-column: 2;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
-  grid-template-areas: "logo nav locale utilities";
-  align-items: center;
-  column-gap: var(--header-gap);
-  min-height: var(--header-height);
-}
-.site-header a {
-  color: inherit;
-  text-decoration: none;
-}
-.site-header a:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-.site-header__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-.site-header__chevron {
-  display: flex;
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-
-/* Logo */
-.site-header__logo {
-  grid-area: logo;
-  font: inherit;
-}
-.site-header__logo-link {
-  display: flex;
-  align-items: center;
-  min-height: 56px;
-}
-.site-header__logo-image {
-  width: var(--logo-width);
-  height: auto;
-}
-.site-header__wordmark {
-  display: flex;
-}
-/* On dark headers the bundled black artwork takes the text color; the logo star keeps the brand color. */
-.site-header--dark .site-header__wordmark [fill="black"] {
-  fill: currentcolor;
-}
-.site-header--dark .site-header__chevron [stroke="black"] {
-  stroke: currentcolor;
-}
-
-/* Menu: 40px from the logo and the utilities, as in the design. */
-.site-header__nav {
-  grid-area: nav;
-  min-width: 0;
-  margin-inline: calc(40px - var(--header-gap));
-}
-.site-header__menu {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.site-header__menu-link {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: var(--header-height);
-  padding-inline: 12px;
-  white-space: nowrap;
-}
-.site-header__menu-link > span:first-child,
-.site-header__utility {
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color var(--motion-duration) var(--motion-ease);
-}
-.site-header__menu-link:hover > span:first-child,
-.site-header__menu-link[aria-current="page"] > span:first-child,
-.site-header__utility:hover {
-  text-decoration-color: currentcolor;
-}
-
-/* Country selector: the transparent native select covers the visible value. */
-.site-header__localization {
-  grid-area: locale;
-  display: flex;
-  align-items: center;
-  height: 44px;
-}
-.site-header__localization-form {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.site-header__localization-field {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 24px;
-}
-.site-header__localization-field:has(select:focus-visible) {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-.site-header__flag {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-.site-header__localization-value {
-  white-space: nowrap;
-}
-.site-header__localization-select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
-  font-size: 1rem;
-}
-.site-header__localization-submit {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 1px solid currentcolor;
-  border-radius: var(--style-border-radius-inputs);
-  padding: 2px 8px;
-  cursor: pointer;
-}
-
-/* Search, Account, Bag */
-.site-header__utilities {
-  grid-area: utilities;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--header-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.site-header__utility {
-  display: flex;
-  align-items: center;
-  height: 44px;
-  white-space: nowrap;
-}
-.site-header__bag {
-  gap: 6px;
-}
-/* The badge is the text color; its number is the header background. */
-.site-header__count {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding-inline: 5px;
-  border-radius: 9px;
-  background-color: var(--color-foreground);
-  color: var(--color-background);
-  font-family: var(--font-primary--family);
-  font-size: 0.75rem;
-  line-height: 1;
-}
-.site-header--inverse .site-header__count {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-}
-
-/* Tablet: the menu moves to its own row and scrolls sideways. */
-@media screen and (max-width: 989px) {
-  .site-header__inner {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "logo locale utilities"
-      "nav nav nav";
-  }
-  .site-header__localization {
-    justify-self: end;
-  }
-  .site-header__nav {
-    margin-inline: -12px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .site-header__nav::-webkit-scrollbar {
-    display: none;
-  }
-  .site-header__menu-link {
-    height: 44px;
-  }
-}
-
-/* Mobile: the country selector joins the menu row. */
-@media screen and (max-width: 749px) {
-  .site-header {
-    --header-gap: 14px;
-  }
-  .site-header__inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "logo utilities"
-      "nav locale";
-  }
-  .site-header__nav {
-    margin-inline-end: 0;
-  }
 }
 
 /** Footer */

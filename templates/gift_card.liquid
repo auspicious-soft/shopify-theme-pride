@@ -6,8 +6,7 @@
     {% # Inlined CSS Variables %}
     {% render 'css-variables' %}
 
-    {% # Load and preload the critical CSS %}
-    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+    {% # Base styles: reset, layout utilities and shared styles %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
     {% # Social, title, etc. %}

@@ -60,7 +60,11 @@
     "cart_count": {
       "one": "{{ count }} item",
       "other": "{{ count }} items"
-    }
+    },
+    "menu": "Menu",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "view_all": "View all"
   },
   "hello_world": {
     "title": "Hello, World!",
