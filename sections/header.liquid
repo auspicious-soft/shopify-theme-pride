@@ -1,0 +1,243 @@
+{% comment %}
+  Renders the storefront header: logo, main menu, country/currency selector,
+  and the Search, Account and Bag links. Rendered directly in
+  layout/theme.liquid (a static section), so it appears on every page that
+  uses the main layout.
+
+  Logo: the Default logo from Theme settings, or the Inverse logo when the
+  header sits on a dark surface (the Inverse style, or the Auto style with a
+  dark palette). Without an uploaded logo it shows the bundled Pride wordmark.
+
+  No drawers or popups yet: menu items with child links show a chevron and
+  link to their own URL, Search links to the search page, Account to the
+  account page and Bag to the cart page. The country selector is a native
+  select; assets/header.js submits it on change. Without JavaScript a submit
+  button shows.
+
+  Layout: the background and bottom border span the viewport, and the content
+  sits on the global container column (it reuses the .block-container grid).
+  Below 990px the menu moves to a second row that scrolls sideways; below
+  750px the country selector joins that row.
+{% endcomment %}
+
+{%- liquid
+  assign inverse = false
+  case section.settings.logo_style
+    when 'inverse'
+      assign inverse = true
+    when 'auto'
+      if settings.color_palette == 'midnight'
+        assign inverse = true
+      elsif settings.color_palette == 'custom'
+        assign background_brightness = settings.background_color | color_brightness
+        if background_brightness < 128
+          assign inverse = true
+        endif
+      endif
+  endcase
+
+  assign logo = settings.logo
+  if inverse and settings.logo_inverse
+    assign logo = settings.logo_inverse
+  endif
+
+  assign logo_tag = 'div'
+  if request.page_type == 'index'
+    assign logo_tag = 'h1'
+  endif
+
+  assign show_localization = false
+  if section.settings.show_localization and localization.available_countries.size > 1
+    assign show_localization = true
+  endif
+-%}
+
+<div class="header-section block-container">
+  <header
+    class="site-header full-width{% if section.settings.logo_style == 'inverse' %} site-header--inverse{% endif %}{% if inverse %} site-header--dark{% endif %}"
+  >
+    <div class="site-header__inner">
+      <{{ logo_tag }} class="site-header__logo">
+        <a href="{{ routes.root_url }}" class="site-header__logo-link">
+          {%- if logo -%}
+            {%- liquid
+              assign logo_height = settings.logo_width | divided_by: logo.aspect_ratio | round
+              assign logo_src_width = settings.logo_width | times: 2
+            -%}
+            {{
+              logo
+              | image_url: width: logo_src_width
+              | image_tag:
+                alt: shop.name,
+                width: settings.logo_width,
+                height: logo_height,
+                class: 'site-header__logo-image',
+                loading: 'eager'
+            }}
+          {%- else -%}
+            <span class="site-header__wordmark" aria-hidden="true">
+              {{- 'logo-pride.svg' | inline_asset_content -}}
+            </span>
+            <span class="site-header__sr">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+      </{{ logo_tag }}>
+
+      {%- if section.settings.menu.links.size > 0 -%}
+        <nav class="site-header__nav" aria-label="{{ 'header.main_menu' | t }}">
+          <ul class="site-header__menu" role="list">
+            {%- for link in section.settings.menu.links -%}
+              <li class="site-header__menu-item">
+                <a
+                  href="{{ link.url }}"
+                  class="site-header__menu-link"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  <span>{{ link.title | escape }}</span>
+                  {%- if link.links.size > 0 -%}
+                    <span class="site-header__chevron" aria-hidden="true">
+                      {{- 'icon-chevron.svg' | inline_asset_content -}}
+                    </span>
+                  {%- endif -%}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if show_localization -%}
+        <localization-form class="site-header__localization">
+          {%- form 'localization', id: 'HeaderLocalization', class: 'site-header__localization-form' -%}
+            <input type="hidden" name="return_to" value="{{ request.path }}">
+            <div class="site-header__localization-field">
+              {{
+                localization.country
+                | image_url: width: 40
+                | image_tag: alt: '', width: 20, height: 20, class: 'site-header__flag', loading: 'eager'
+              }}
+              <span class="site-header__localization-value" aria-hidden="true">
+                {{- localization.country.currency.iso_code }}
+                {{ localization.country.currency.symbol -}}
+              </span>
+              <span class="site-header__chevron" aria-hidden="true">
+                {{- 'icon-chevron.svg' | inline_asset_content -}}
+              </span>
+              <label class="site-header__sr" for="HeaderLocalization-Country">
+                {{- 'header.country_label' | t -}}
+              </label>
+              <select
+                id="HeaderLocalization-Country"
+                class="site-header__localization-select"
+                name="country_code"
+                data-localization-select
+              >
+                {%- for country in localization.available_countries -%}
+                  <option
+                    value="{{ country.iso_code }}"
+                    {% if country.iso_code == localization.country.iso_code %}
+                      selected
+                    {% endif %}
+                  >
+                    {{- country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol -}})
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+            <noscript>
+              <button type="submit" class="site-header__localization-submit">
+                {{- 'header.country_submit' | t -}}
+              </button>
+            </noscript>
+          {%- endform -%}
+        </localization-form>
+      {%- endif -%}
+
+      <ul class="site-header__utilities" role="list">
+        {%- if section.settings.show_search -%}
+          <li>
+            <a href="{{ routes.search_url }}" class="site-header__utility">
+              {{- 'header.search' | t -}}
+            </a>
+          </li>
+        {%- endif -%}
+        {%- if shop.customer_accounts_enabled -%}
+          <li>
+            <a href="{{ routes.account_url }}" class="site-header__utility">
+              {{- 'header.account' | t -}}
+            </a>
+          </li>
+        {%- endif -%}
+        <li>
+          <a href="{{ routes.cart_url }}" class="site-header__utility site-header__bag">
+            <span>{{ 'header.bag' | t }}</span>
+            <span class="site-header__count" aria-hidden="true">{{ cart.item_count }}</span>
+            <span class="site-header__sr">{{ 'header.cart_count' | t: count: cart.item_count }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+</div>
+
+{%- if show_localization -%}
+  <script src="{{ 'header.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:general.header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:header.navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "t:header.show_localization",
+      "info": "t:header.show_localization_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "t:header.show_search",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:header.style"
+    },
+    {
+      "type": "select",
+      "id": "logo_style",
+      "label": "t:labels.logo_style",
+      "info": "t:labels.logo_style_info",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:options.logo_style.auto"
+        },
+        {
+          "value": "default",
+          "label": "t:options.logo_style.default"
+        },
+        {
+          "value": "inverse",
+          "label": "t:options.logo_style.inverse"
+        }
+      ],
+      "default": "auto"
+    }
+  ]
+}
+{% endschema %}

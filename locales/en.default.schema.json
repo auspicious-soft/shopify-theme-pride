@@ -103,6 +103,13 @@
     "separator_size": "Separator size",
     "separator_color": "Separator color"
   },
+  "header": {
+    "navigation": "Navigation",
+    "show_localization": "Show country selector",
+    "show_localization_info": "Shows when more than one country is active in Markets.",
+    "show_search": "Show search link",
+    "style": "Style"
+  },
   "labels": {
     "alignment": "Alignment",
     "background": "Background",

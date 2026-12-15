@@ -50,6 +50,18 @@
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this gift card at checkout"
   },
+  "header": {
+    "main_menu": "Main menu",
+    "country_label": "Country/region",
+    "country_submit": "Update country",
+    "search": "Search",
+    "account": "Account",
+    "bag": "Bag",
+    "cart_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
+  },
   "hello_world": {
     "title": "Hello, World!",
     "intro": "The Skeleton theme is a minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.",
