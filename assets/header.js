@@ -7,8 +7,9 @@
  *   method="dialog" form, so it works without JavaScript. This adds the slide
  *   out animation, closing on a backdrop click, aria-expanded on the menu
  *   button, and a click handler for browsers without Invoker Commands.
- *   With the "On scroll up" sticky setting it hides the header wrapper while
- *   the visitor scrolls down and shows it again when they scroll up.
+ *   With a sticky setting it marks the header as stuck once the page
+ *   scrolls (swapping the sticky color scheme and logo), and with "On scroll
+ *   up" it hides the header while scrolling down and shows it on scroll up.
  * - <localization-form>: submits the country selector as soon as a country
  *   is picked. Without JavaScript a submit button shows.
  *
@@ -24,7 +25,9 @@ class SiteHeader extends HTMLElement {
     this.controller = new AbortController();
     const { signal } = this.controller;
 
-    if (this.dataset.sticky === "scroll-up") this.setupScrollUp(signal);
+    if (this.dataset.sticky === "always" || this.dataset.sticky === "scroll-up") {
+      this.setupSticky(signal);
+    }
 
     this.drawer = this.querySelector("dialog.menu-drawer");
     this.toggle = this.querySelector("[data-drawer-open]");
@@ -83,39 +86,69 @@ class SiteHeader extends HTMLElement {
     this.wrapper?.classList.remove("is-hidden");
   }
 
-  /** Hide the sticky header while scrolling down; show it when scrolling up. */
-  setupScrollUp(signal) {
+  /**
+   * Sticky header (Always or On scroll up). Sets .is-stuck on the header once
+   * the page scrolls past its starting position, swapping in the sticky color
+   * scheme (and, through CSS, the sticky logo). With On scroll up it also hides
+   * the header wrapper while scrolling down and shows it when scrolling up.
+   */
+  setupSticky(signal) {
     this.wrapper = this.closest(".header-wrapper") || this;
+    this.header = this.querySelector(".site-header");
+    const scrollUp = this.dataset.sticky === "scroll-up";
+    const { scheme, stickyScheme } = this.header?.dataset ?? {};
     let lastY = window.scrollY;
     let ticking = false;
+
+    // Where the header starts: the bottom of whatever sits above it (the
+    // announcement bar). A sticky element's own offsetTop moves while stuck.
+    const startY = () => {
+      const previous = this.wrapper.previousElementSibling;
+      return previous ? previous.offsetTop + previous.offsetHeight : 0;
+    };
 
     const update = () => {
       ticking = false;
       const y = Math.max(window.scrollY, 0);
-      // Hide only once the page has scrolled well past the header.
-      const pastHeader = y > this.wrapper.offsetHeight * 2;
-      const keepVisible =
-        this.drawer?.open || this.contains(document.activeElement);
-      const hide = pastHeader && y > lastY && !keepVisible;
-      this.wrapper.classList.toggle("is-hidden", hide);
+
+      const stuck = y > startY();
+      if (this.header && stuck !== this.header.classList.contains("is-stuck")) {
+        this.header.classList.toggle("is-stuck", stuck);
+        if (scheme && stickyScheme && scheme !== stickyScheme) {
+          this.header.classList.remove(stuck ? scheme : stickyScheme);
+          this.header.classList.add(stuck ? stickyScheme : scheme);
+        }
+      }
+
+      if (scrollUp) {
+        // Hide only once the page has scrolled well past the header.
+        const pastHeader = y > startY() + this.wrapper.offsetHeight * 2;
+        const keepVisible =
+          this.drawer?.open || this.contains(document.activeElement);
+        this.wrapper.classList.toggle(
+          "is-hidden",
+          pastHeader && y > lastY && !keepVisible,
+        );
+      }
       lastY = y;
     };
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(update);
-      },
-      { passive: true, signal },
-    );
+    const schedule = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", schedule, { passive: true, signal });
+    window.addEventListener("resize", schedule, { passive: true, signal });
+
     // Show the header when keyboard focus moves into it.
     this.addEventListener(
       "focusin",
       () => this.wrapper.classList.remove("is-hidden"),
       { signal },
     );
+
+    update();
   }
 
   open() {

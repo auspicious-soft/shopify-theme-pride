@@ -18,6 +18,10 @@
     only; On scroll up uses assets/header.js. The section wrapper carries the
     header-wrapper class (schema "class") so it can stick to the viewport.
   - Color scheme: applies to the header bar and the menu drawer.
+  - When sticky (Always or On scroll up), once the page scrolls past the
+    header's starting position: "Color scheme when sticky" swaps the header
+    bar's scheme, and "Show inverse logo when sticky" swaps in the Inverse
+    logo. assets/header.js sets the .is-stuck class that drives both.
 
   Menu drawer: a modal <dialog>. The menu button opens it with the Invoker
   Commands API and its close button submits a method="dialog" form, so it
@@ -44,6 +48,19 @@
   assign logo = settings.logo
   if inverse and settings.logo_inverse
     assign logo = settings.logo_inverse
+  endif
+
+  assign sticky = section.settings.sticky
+  assign sticky_scheme = section.settings.sticky_color_scheme
+  if sticky == 'none'
+    assign sticky_scheme = scheme
+  endif
+
+  assign sticky_logo = nil
+  if sticky != 'none' and section.settings.sticky_inverse_logo and settings.logo_inverse and logo
+    if settings.logo_inverse.id != logo.id
+      assign sticky_logo = settings.logo_inverse
+    endif
   endif
 
   assign logo_tag = 'div'
@@ -77,9 +94,11 @@
 
 {{ 'header.css' | asset_url | stylesheet_tag }}
 
-<site-header class="header-section block-container" data-sticky="{{ section.settings.sticky }}">
+<site-header class="header-section block-container" data-sticky="{{ sticky }}">
   <header
-    class="site-header full-width color-{{ scheme.id }} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
+    data-scheme="color-{{ scheme.id }}"
+    data-sticky-scheme="color-{{ sticky_scheme.id }}"
+    class="site-header full-width color-{{ scheme.id }}{% if sticky_logo %} site-header--sticky-logo{% endif %} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
   >
     <div class="site-header__inner">
       {%- if has_menu -%}
@@ -115,6 +134,19 @@
                 class: 'site-header__logo-image',
                 loading: 'eager'
             }}
+            {%- if sticky_logo -%}
+              {%- assign sticky_logo_height = settings.logo_width | divided_by: sticky_logo.aspect_ratio | round -%}
+              {{
+                sticky_logo
+                | image_url: width: logo_src_width
+                | image_tag:
+                  alt: '',
+                  width: settings.logo_width,
+                  height: sticky_logo_height,
+                  class: 'site-header__logo-image site-header__logo-image--sticky',
+                  loading: 'lazy'
+              }}
+            {%- endif -%}
           {%- else -%}
             <span class="site-header__logo-text">{{ shop.name }}</span>
           {%- endif -%}
@@ -405,6 +437,22 @@
       "id": "color_scheme",
       "label": "t:header.color_scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "sticky_color_scheme",
+      "label": "t:header.sticky_color_scheme",
+      "info": "t:header.sticky_color_scheme_info",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.sticky != 'none' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_inverse_logo",
+      "label": "t:header.sticky_inverse_logo",
+      "info": "t:header.sticky_inverse_logo_info",
+      "default": false,
+      "visible_if": "{{ section.settings.sticky != 'none' }}"
     }
   ]
 }

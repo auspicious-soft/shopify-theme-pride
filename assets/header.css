@@ -402,8 +402,23 @@
 .header-wrapper.is-hidden {
   transform: translateY(-100%);
 }
+/* Stuck: the sticky color scheme fades in and the sticky logo replaces the default one. */
+.header-wrapper:has(> site-header:is([data-sticky="always"], [data-sticky="scroll-up"])) .site-header {
+  transition:
+    background-color min(var(--motion-duration), 400ms) var(--motion-ease),
+    color min(var(--motion-duration), 400ms) var(--motion-ease),
+    border-color min(var(--motion-duration), 400ms) var(--motion-ease);
+}
+.site-header__logo-image--sticky,
+.site-header--sticky-logo.is-stuck .site-header__logo-image:not(.site-header__logo-image--sticky) {
+  display: none;
+}
+.site-header--sticky-logo.is-stuck .site-header__logo-image--sticky {
+  display: block;
+}
 @media (prefers-reduced-motion: reduce) {
-  .header-wrapper {
+  .header-wrapper,
+  .header-wrapper .site-header {
     transition: none;
   }
 }

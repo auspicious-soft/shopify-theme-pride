@@ -11,8 +11,8 @@ announcement-bar {
   min-width: 0;
   padding-block: var(--announcement-padding, 7px);
   overflow: hidden;
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  background-color: var(--announcement-bg, var(--color-foreground));
+  color: var(--announcement-fg, var(--color-background));
   font-size: var(--announcement-font-size, 0.75rem);
   font-weight: var(--announcement-font-weight, inherit);
   line-height: 1.6;
