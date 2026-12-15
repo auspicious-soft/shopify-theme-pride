@@ -21,6 +21,7 @@
     "animation_heading": "line-reveal",
     "animation_paragraph": "line-reveal",
     "animation_section": "horizontal-scroll",
+    "animation_image": "parallax",
     "sections": {
       "announcement-bar": {
         "type": "announcement-bar",
