@@ -221,7 +221,7 @@ announcement-bar {
 }
 .announcement-bar__star {
   display: flex;
-  flex: none;
+  flex: none; 
   margin-inline: var(--announcement-gap);
 }
 /* No separator icon: the gap between messages stays. */
