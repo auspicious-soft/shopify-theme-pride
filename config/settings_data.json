@@ -18,6 +18,8 @@
     "layout_type": "wide",
     "container_width": 1920,
     "gutter_desktop": 48,
+    "animation_heading": "line-reveal",
+    "animation_paragraph": "line-reveal",
     "animation_section": "horizontal-scroll",
     "sections": {
       "announcement-bar": {
