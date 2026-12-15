@@ -242,7 +242,7 @@ announcement-bar {
 @media (prefers-reduced-motion: no-preference) {
   .announcement-bar--marquee .announcement-bar__track {
     justify-content: flex-start;
-    width: max-content;
+    width: max-content; 
     padding-inline: 0;
     animation: announcement-marquee var(--marquee-duration) linear infinite;
   }
