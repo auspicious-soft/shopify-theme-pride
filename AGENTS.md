@@ -173,8 +173,8 @@ Current blocks: `container`, `hello-world`, `footer`,
 - **Transparent header:** `layout/theme.liquid` wraps the announcement bar
   and header in `.site-top` (`display: contents` unless transparent).
   Template-level control lives in each JSON template's first section: a
-  banner-style section adds the `transparent_header` select (schema shown
-  in `snippets/header-overlay.liquid`, labels `t:transparent_header.*`)
+  banner-style section adds the `transparent_header` select (options
+  default / on / off, labels `t:transparent_header.*`)
   and renders that snippet on its root element. The header's settings hold
   the master switch, the homepage default and the transparent color scheme;
   `assets/base.css` combines both sides with `:has()`, without JavaScript.

@@ -1,35 +1,4 @@
 {% doc %}
-  Lets the transparent header and announcement bar sit over a section. Outputs
-  the data-header-overlay attribute that assets/base.css looks for in the first
-  section of a template; it outputs nothing when the section stays solid.
-
-  This is the template-level switch: each JSON template keeps its own copy of
-  the section's setting, so every template (including ones merchants create
-  later) is turned on or off independently. The master switch, the homepage
-  default and the colors live in the header's "Transparent header &
-  announcement bar" settings.
-
-  - "on": transparent on this template.
-  - "default" ("Use header setting"): transparent on the homepage when the
-    header's "Enable on homepage" is on; solid on other templates.
-  - "off": solid.
-
-  A banner-style section adds this setting to its schema and renders the
-  snippet on its root element:
-
-  {
-    "type": "select",
-    "id": "transparent_header",
-    "label": "t:transparent_header.label",
-    "info": "t:transparent_header.info",
-    "options": [
-      { "value": "default", "label": "t:transparent_header.options.default" },
-      { "value": "on", "label": "t:transparent_header.options.on" },
-      { "value": "off", "label": "t:transparent_header.options.off" }
-    ],
-    "default": "default"
-  }
-
   @param {string} setting - The section's transparent_header setting: default, on or off.
 
   @example

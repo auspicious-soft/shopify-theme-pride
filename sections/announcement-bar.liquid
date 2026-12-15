@@ -1,46 +1,9 @@
-{% comment %}
-  Renders the storefront announcement bar from announcement blocks. Rendered
-  directly in layout/theme.liquid (a static section), so it appears on every
-  page that uses the main layout. Merchants add, remove, reorder and edit
-  announcements as blocks.
-
-  Display modes:
-  - Scrolling: every announcement loops as a marquee, separated by the
-    separator icon: the star, an uploaded image, or none.
-    The loop is CSS only: the track holds identical halves and moves by
-    exactly one half, so it never jumps. It pauses on hover and keyboard
-    focus. Visitors who prefer reduced motion get the messages as static,
-    wrapped text, as does every visitor when the "Enable animations" master
-    switch in Theme settings is off.
-  - Slider: one announcement at a time, rotated by assets/announcement-bar.js.
-    Without JavaScript only the first announcement shows and the controls
-    stay hidden.
-  - Static: the first announcement only. Needs no JavaScript.
-
-  Layout: "Full width" stretches the background across the viewport and keeps
-  the content on the global container column; "Boxed" keeps the background
-  itself inside the container column. Both reuse the .block-container grid.
-
-  On the storefront it renders nothing when no announcement has text. In the
-  theme editor, empty announcements (or an empty section) show placeholder
-  text so they stay visible and selectable.
-{% endcomment %}
-
 {%- liquid
   assign mode = section.settings.display_mode
 
-  comment
-    In the theme editor, announcements without text still render, showing
-    placeholder text so they can be seen and selected. On the storefront
-    they are skipped.
-  endcomment
   assign show_empty = request.design_mode
   assign placeholder = 'announcement_bar.placeholder' | t
 
-  comment
-    The separator between scrolling messages: an icon, or nothing (the gap
-    between messages stays).
-  endcomment
   assign separator = 'star'
   if section.settings.show_separator == false
     assign separator = 'none'
@@ -58,21 +21,12 @@
     if block.settings.text != blank or show_empty
       assign count = count | plus: 1
 
-      comment
-        Estimate the width of one set of messages (about 6px per character,
-        plus the separator and its gaps) to repeat it enough to fill very
-        wide screens and to keep the speed in pixels per second.
-      endcomment
       assign message_text = block.settings.text | default: placeholder
       assign message_width = message_text | strip_html | size | times: 6 | plus: separator_width
       assign set_width = set_width | plus: message_width
     endif
   endfor
 
-  comment
-    A section with no announcements at all shows a single placeholder in the
-    theme editor, so the bar stays visible and selectable.
-  endcomment
   assign placeholder_only = false
   if count == 0 and show_empty
     assign placeholder_only = true

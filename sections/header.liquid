@@ -1,54 +1,3 @@
-{% comment %}
-  Renders the storefront header: logo, main menu, country/currency and language selectors,
-  and the Search, Account and Bag links. Rendered directly in
-  layout/theme.liquid (a static section), so it appears on every page that
-  uses the main layout.
-
-  Logo: the Default logo from Theme settings, or the Inverse logo when the
-  header's color scheme has a dark background. Without an uploaded logo it
-  shows the shop name as text.
-
-  Settings:
-  - Logo position: Left (logo, then the menu) or Center (logo in the middle;
-    an inline menu sits on the left of the same row).
-  - Desktop menu: Inline (links in the header) or Drawer (a menu button opens
-    the menu drawer). Below 990px the drawer is always used.
-  - Sticky header: Off (scrolls away), Always (stays at the top) or On scroll
-    up (hides while scrolling down, returns when scrolling up). Always is CSS
-    only; On scroll up uses assets/header.js. The section wrapper carries the
-    header-wrapper class (schema "class") so it can stick to the viewport.
-  - Color scheme: applies to the header bar and the menu drawer.
-  - Show bottom border: the 1px line under the header, in the scheme's border color.
-  - When sticky (Always or On scroll up), once the page scrolls past the
-    header's starting position: "Color scheme when sticky" swaps the header
-    bar's scheme, and "Show inverse logo when sticky" swaps in the Inverse
-    logo. assets/header.js sets the .is-stuck class that drives both.
-  - Transparent header & announcement bar: lays both bars over the first
-    section of a template, without a background. "Enable transparent header
-    and announcement bar" is the master switch. Each template turns it on or
-    off in its first section's own "Transparent header and announcement bar"
-    setting (sections opt in with snippets/header-overlay.liquid), so every
-    template, including new ones, has its own switch. A section left on "Use
-    header setting" is transparent on the homepage when "Enable on homepage"
-    is on, and solid on other templates. "Color scheme when transparent" gives
-    the text, icon and border colors (and the Inverse logo when its text is
-    light). The sticky header turns solid again once it sticks. The layout and
-    rules live in assets/base.css; no JavaScript.
-
-  Menu drawer: a modal <dialog>. The menu button opens it with the Invoker
-  Commands API and its close button submits a method="dialog" form, so it
-  opens and closes without JavaScript. assets/header.js adds the slide
-  animation, closing on backdrop click, and support for browsers without
-  Invoker Commands. Child links open as accordions (two levels).
-
-  Search links to the search page, Account to the account page and Bag to the
-  cart page. Below 750px the Account link and the country selector move into
-  the drawer.
-
-  Layout: the background and bottom border span the viewport, and the content
-  sits on the global container column (it reuses the .block-container grid).
-{% endcomment %}
-
 {%- liquid
   assign scheme = section.settings.color_scheme
   assign background_brightness = scheme.settings.background | color_brightness
@@ -75,11 +24,6 @@
     endif
   endif
 
-  comment
-    Transparent mode: data-transparent tells assets/base.css what the header
-    allows ("on", plus "home" for the homepage default). The logo follows the
-    transparent color scheme: the Inverse logo when its text is light.
-  endcomment
   assign transparent = ''
   assign transparent_scheme = section.settings.transparent_color_scheme
   assign transparent_logo = nil
