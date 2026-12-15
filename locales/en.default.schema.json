@@ -293,5 +293,58 @@
         "off": "No animations"
       }
     }
+  },
+  "hero_banner": {
+    "name": "Hero banner",
+    "big_logo_header": "Big logo",
+    "big_logo": "Logo image",
+    "big_logo_text": "Logo text",
+    "big_logo_text_info": "Leave empty to use the store name.",
+    "big_logo_size": "Text size",
+    "big_logo_width": "Image width",
+    "image_header": "Image",
+    "image": "Image",
+    "image_info": "A cut-out PNG with a transparent background works best.",
+    "image_height": "Image height",
+    "height": "Section height",
+    "content_header": "Content",
+    "heading": "Heading",
+    "heading_size": "Heading size",
+    "text": "Text",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "button_style": "Button style",
+    "button_styles": {
+      "solid": "Solid",
+      "outline": "Outline"
+    },
+    "badge_header": "Badge",
+    "show_badge": "Show badge",
+    "badge_text": "Badge text",
+    "badge_text_2": "Second badge text",
+    "badge_link": "Badge link",
+    "look_header": "Shop the look",
+    "look_info": "Add a Hotspot block for each product and place its area over the person wearing it.",
+    "look_heading": "Heading",
+    "look_button": "Button label",
+    "show_markers": "Show hotspot dots",
+    "style_header": "Style",
+    "color_scheme": "Color scheme",
+    "hotspot": {
+      "name": "Hotspot",
+      "product": "Product",
+      "area_info": "Hotspot area, in % of the image.",
+      "position_x": "Left",
+      "position_y": "Top",
+      "width": "Width",
+      "height": "Height"
+    },
+    "defaults": {
+      "heading": "Good clothes, Easy days",
+      "text": "Breathable cottons and soft wools, made for everyday wear.",
+      "badge": "Explore",
+      "look_heading": "Shop the look",
+      "look_button": "View product"
+    }
   }
 }

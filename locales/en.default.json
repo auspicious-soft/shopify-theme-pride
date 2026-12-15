@@ -323,5 +323,8 @@
         "parallax": "Images drift against the scroll for depth."
       }
     }
+  },
+  "hero_banner": {
+    "product_placeholder": "Product name"
   }
 }

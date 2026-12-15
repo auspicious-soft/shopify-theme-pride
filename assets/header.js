@@ -28,6 +28,7 @@ class SiteHeader extends HTMLElement {
     if (this.dataset.sticky === "always" || this.dataset.sticky === "scroll-up") {
       this.setupSticky(signal);
     }
+    if (this.dataset.transparent) this.trackHeight();
 
     this.drawer = this.querySelector("dialog.menu-drawer");
     this.toggle = this.querySelector("[data-drawer-open]");
@@ -80,8 +81,23 @@ class SiteHeader extends HTMLElement {
     );
   }
 
+  // Publishes the announcement bar + header height so a section under the
+  // transparent header can keep its content clear of them.
+  trackHeight() {
+    const top = this.closest(".site-top");
+    if (!top || !("ResizeObserver" in window)) return;
+    const update = () => {
+      const height = [...top.children].reduce((sum, el) => sum + el.offsetHeight, 0);
+      document.documentElement.style.setProperty("--site-top-height", `${height}px`);
+    };
+    this.resizeObserver = new ResizeObserver(update);
+    for (const el of top.children) this.resizeObserver.observe(el);
+    update();
+  }
+
   disconnectedCallback() {
     this.controller?.abort();
+    this.resizeObserver?.disconnect();
     clearTimeout(this.closeTimer);
     this.wrapper?.classList.remove("is-hidden");
   }

@@ -103,7 +103,7 @@
           "sticky_inverse_logo": false,
           "transparent_enabled": true,
           "transparent_home": true,
-          "transparent_color_scheme": "scheme-2"
+          "transparent_color_scheme": "scheme-8"
         }
       }
     },
@@ -205,6 +205,20 @@
           "border": "#2a2d37",
           "button": "#f2ede4",
           "button_text": "#0e0f13"
+        }
+      },
+      "scheme-8": {
+        "settings": {
+          "primary": "#000000",
+          "secondary": "#1b1b1b",
+          "accent": "#6b2230",
+          "background": "#dcd4cc",
+          "background_secondary": "#ffffff",
+          "foreground": "#000000",
+          "foreground_secondary": "#1b1b1b",
+          "border": "#b5b5b5",
+          "button": "#6b2230",
+          "button_text": "#ffffff"
         }
       }
     }

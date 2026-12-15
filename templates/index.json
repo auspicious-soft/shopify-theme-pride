@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "blocks": {
+        "hotspot_1": {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 8,
+            "position_y": 2,
+            "width": 28,
+            "height": 70
+          }
+        },
+        "hotspot_2": {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 36,
+            "position_y": 0,
+            "width": 26,
+            "height": 45
+          }
+        },
+        "hotspot_3": {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 22,
+            "position_y": 45,
+            "width": 52,
+            "height": 55
+          }
+        },
+        "hotspot_4": {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 64,
+            "position_y": 2,
+            "width": 26,
+            "height": 62
+          }
+        }
+      },
+      "block_order": ["hotspot_1", "hotspot_2", "hotspot_3", "hotspot_4"],
+      "settings": {
+        "color_scheme": "scheme-8",
+        "transparent_header": "default"
+      }
+    }
+  },
+  "order": ["hero"]
+}

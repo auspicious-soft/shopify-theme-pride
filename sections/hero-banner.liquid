@@ -1,0 +1,512 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign image = section.settings.image
+  assign big_logo_text = section.settings.big_logo_text | default: shop.name
+  assign badge_text_1 = section.settings.badge_text | default: shop.name
+  assign badge_text_2 = section.settings.badge_text_2 | default: shop.name
+
+  assign looks = 0
+  for block in section.blocks
+    if block.settings.product != blank or request.design_mode
+      assign looks = looks | plus: 1
+    endif
+  endfor
+
+  assign image_ratio = 1
+  if image
+    assign image_ratio = image.aspect_ratio
+  endif
+-%}
+
+{{ 'hero-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'hero-banner.js' | asset_url }}" type="module"></script>
+
+<hero-banner
+  class="hero-banner block-container color-{{ scheme.id }}{% if settings.animations_enabled %} hero-banner--animated{% endif %}{% if request.design_mode %} hero-banner--editor{% endif %}{% if section.settings.show_markers %} hero-banner--markers{% endif %}"
+  style="--hero-height: {{ section.settings.height }}px; --hero-image-height: {{ section.settings.image_height }}; --hero-logo-width: {{ section.settings.big_logo_width }}%; --hero-logo-size: {{ section.settings.big_logo_size }}vw; --hero-heading-size: {{ section.settings.heading_size }}px;"
+  {% render 'header-overlay', setting: section.settings.transparent_header %}
+>
+  <div class="hero-banner__stage full-width">
+    <div class="hero-banner__logo" aria-hidden="true">
+      {%- if section.settings.big_logo -%}
+        {{
+          section.settings.big_logo
+          | image_url: width: 2800
+          | image_tag:
+            alt: '',
+            class: 'hero-banner__logo-image',
+            sizes: '(min-width: 750px) 92vw, 100vw',
+            loading: 'eager'
+        }}
+      {%- else -%}
+        <span class="hero-banner__logo-text">{{ big_logo_text | escape }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="hero-banner__media">
+      <div class="hero-banner__figure" style="--hero-image-ratio: {{ image_ratio }};">
+        {%- if image -%}
+          {{
+            image
+            | image_url: width: 2000
+            | image_tag:
+              alt: image.alt,
+              class: 'hero-banner__image',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              widths: '600, 900, 1200, 1600, 2000',
+              loading: 'eager',
+              fetchpriority: 'high'
+          }}
+        {%- else -%}
+          {{ 'hero-apparel-1' | placeholder_svg_tag: 'hero-banner__image hero-banner__image--placeholder' }}
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- assign product = block.settings.product -%}
+          {%- if product == blank and request.design_mode == false -%}
+            {%- continue -%}
+          {%- endif -%}
+          <a
+            href="{{ product.url | default: '#' }}"
+            class="hero-banner__spot"
+            style="--spot-x: {{ block.settings.position_x }}%; --spot-y: {{ block.settings.position_y }}%; --spot-w: {{ block.settings.width }}%; --spot-h: {{ block.settings.height }}%;"
+            data-look-index="{{ block.id }}"
+            tabindex="-1"
+            aria-hidden="true"
+            {{ block.shopify_attributes }}
+          >
+            <span class="hero-banner__marker"></span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="hero-banner__content">
+      <div class="hero-banner__intro">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="hero-banner__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        <div class="hero-banner__row">
+          {%- if section.settings.show_badge -%}
+            {%- capture badge -%}
+              <svg class="hero-banner__badge-ring" viewBox="0 0 118 118" aria-hidden="true" focusable="false">
+                <defs>
+                  <path id="HeroBadgePath-{{ section.id }}" d="M 9 59 A 50 50 0 1 1 109 59 A 50 50 0 1 1 9 59"/>
+                </defs>
+                <text transform="rotate(45 59 59)">
+                  <textPath href="#HeroBadgePath-{{ section.id }}" textLength="312" lengthAdjust="spacing">
+                    {{- badge_text_1 | escape }} • {{ badge_text_2 | escape }} • {{ badge_text_1 | escape }} • {{ badge_text_2 | escape }} • </textPath>
+                </text>
+              </svg>
+              <span class="hero-banner__badge-core">{{ 'icon-star.svg' | inline_asset_content }}</span>
+            {%- endcapture -%}
+            {%- if section.settings.badge_link != blank -%}
+              <a href="{{ section.settings.badge_link }}" class="hero-banner__badge" aria-label="{{ badge_text_1 | escape }}">{{ badge }}</a>
+            {%- else -%}
+              <span class="hero-banner__badge">{{ badge }}</span>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if section.settings.text != blank or section.settings.button_label != blank -%}
+            <div class="hero-banner__body">
+              {%- if section.settings.text != blank -%}
+                <p class="hero-banner__text">{{ section.settings.text }}</p>
+              {%- endif -%}
+              {%- if section.settings.button_label != blank -%}
+                <a
+                  href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+                  class="hero-banner__button hero-banner__button--{{ section.settings.button_style }}"
+                >
+                  {{- section.settings.button_label | escape -}}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if looks > 0 -%}
+        <div class="hero-banner__look">
+          {%- if section.settings.look_heading != blank -%}
+            <h3 class="hero-banner__look-heading">{{ section.settings.look_heading | escape }}</h3>
+          {%- endif -%}
+
+          <ul class="hero-banner__thumbs" role="list">
+            {%- assign first = true -%}
+            {%- for block in section.blocks -%}
+              {%- assign product = block.settings.product -%}
+              {%- if product == blank and request.design_mode == false -%}
+                {%- continue -%}
+              {%- endif -%}
+              <li>
+                <a
+                  href="{{ product.url | default: '#' }}"
+                  class="hero-banner__thumb{% if first %} is-active{% endif %}"
+                  data-look-index="{{ block.id }}"
+                >
+                  {%- if product.featured_image -%}
+                    {{
+                      product.featured_image
+                      | image_url: width: 160
+                      | image_tag: alt: '', class: 'hero-banner__thumb-image', loading: 'lazy'
+                    }}
+                  {%- else -%}
+                    {{ 'product-apparel-1' | placeholder_svg_tag: 'hero-banner__thumb-image' }}
+                  {%- endif -%}
+                  <span class="hero-banner__sr">
+                    {%- if product -%}{{ product.title | escape }}{%- else -%}{{ 'hero_banner.product_placeholder' | t }}{%- endif -%}
+                  </span>
+                </a>
+              </li>
+              {%- assign first = false -%}
+            {%- endfor -%}
+          </ul>
+
+          {%- assign first = true -%}
+          {%- for block in section.blocks -%}
+            {%- assign product = block.settings.product -%}
+            {%- if product == blank and request.design_mode == false -%}
+              {%- continue -%}
+            {%- endif -%}
+            <div
+              class="hero-banner__card"
+              data-look-card="{{ block.id }}"
+              {% unless first %}
+                hidden
+              {% endunless %}
+            >
+              <div class="hero-banner__card-info">
+                <p class="hero-banner__card-title">
+                  {%- if product -%}{{ product.title | escape }}{%- else -%}{{ 'hero_banner.product_placeholder' | t }}{%- endif -%}
+                </p>
+                <p class="hero-banner__card-price">
+                  <span class="hero-banner__dot" aria-hidden="true"></span>
+                  {%- if product -%}{{ product.price | money }}{%- else -%}{{ 9900 | money }}{%- endif -%}
+                </p>
+              </div>
+              {%- if section.settings.look_button != blank -%}
+                <a href="{{ product.url | default: '#' }}" class="hero-banner__button hero-banner__button--solid hero-banner__button--small">
+                  {{- section.settings.look_button | escape -}}
+                </a>
+              {%- endif -%}
+            </div>
+            {%- assign first = false -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</hero-banner>
+
+{% schema %}
+{
+  "name": "t:hero_banner.name",
+  "tag": "section",
+  "class": "hero-banner-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:hero_banner.big_logo_header"
+    },
+    {
+      "type": "image_picker",
+      "id": "big_logo",
+      "label": "t:hero_banner.big_logo"
+    },
+    {
+      "type": "text",
+      "id": "big_logo_text",
+      "label": "t:hero_banner.big_logo_text",
+      "info": "t:hero_banner.big_logo_text_info"
+    },
+    {
+      "type": "range",
+      "id": "big_logo_size",
+      "label": "t:hero_banner.big_logo_size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "vw",
+      "default": 26
+    },
+    {
+      "type": "range",
+      "id": "big_logo_width",
+      "label": "t:hero_banner.big_logo_width",
+      "min": 30,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 92
+    },
+    {
+      "type": "header",
+      "content": "t:hero_banner.image_header"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:hero_banner.image",
+      "info": "t:hero_banner.image_info"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "t:hero_banner.image_height",
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:hero_banner.height",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 730
+    },
+    {
+      "type": "header",
+      "content": "t:hero_banner.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:hero_banner.heading",
+      "default": "t:hero_banner.defaults.heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "t:hero_banner.heading_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:hero_banner.text",
+      "default": "t:hero_banner.defaults.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:hero_banner.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:hero_banner.button_link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:hero_banner.button_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:hero_banner.button_styles.solid"
+        },
+        {
+          "value": "outline",
+          "label": "t:hero_banner.button_styles.outline"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "header",
+      "content": "t:hero_banner.badge_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "t:hero_banner.show_badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:hero_banner.badge_text",
+      "default": "t:hero_banner.defaults.badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_text_2",
+      "label": "t:hero_banner.badge_text_2",
+      "info": "t:hero_banner.big_logo_text_info"
+    },
+    {
+      "type": "url",
+      "id": "badge_link",
+      "label": "t:hero_banner.badge_link"
+    },
+    {
+      "type": "header",
+      "content": "t:hero_banner.look_header"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:hero_banner.look_info"
+    },
+    {
+      "type": "text",
+      "id": "look_heading",
+      "label": "t:hero_banner.look_heading",
+      "default": "t:hero_banner.defaults.look_heading"
+    },
+    {
+      "type": "text",
+      "id": "look_button",
+      "label": "t:hero_banner.look_button",
+      "default": "t:hero_banner.defaults.look_button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_markers",
+      "label": "t:hero_banner.show_markers",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:hero_banner.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:hero_banner.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "transparent_header",
+      "label": "t:transparent_header.label",
+      "info": "t:transparent_header.info",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:transparent_header.options.default"
+        },
+        {
+          "value": "on",
+          "label": "t:transparent_header.options.on"
+        },
+        {
+          "value": "off",
+          "label": "t:transparent_header.options.off"
+        }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "t:hero_banner.hotspot.name",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:hero_banner.hotspot.product"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:hero_banner.hotspot.area_info"
+        },
+        {
+          "type": "range",
+          "id": "position_x",
+          "label": "t:hero_banner.hotspot.position_x",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "position_y",
+          "label": "t:hero_banner.hotspot.position_y",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "label": "t:hero_banner.hotspot.width",
+          "min": 5,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 25
+        },
+        {
+          "type": "range",
+          "id": "height",
+          "label": "t:hero_banner.hotspot.height",
+          "min": 5,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 60
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:hero_banner.name",
+      "blocks": [
+        {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 8,
+            "position_y": 2,
+            "width": 28,
+            "height": 70
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 36,
+            "position_y": 0,
+            "width": 26,
+            "height": 45
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 22,
+            "position_y": 45,
+            "width": 52,
+            "height": 55
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "position_x": 64,
+            "position_y": 2,
+            "width": 26,
+            "height": 62
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
