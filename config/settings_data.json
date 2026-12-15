@@ -9,7 +9,6 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/logo.svg",
     "color_palette": "custom",
     "type_heading_font": "unbounded_n4",
     "type_primary_font": "dm_sans_n4",
