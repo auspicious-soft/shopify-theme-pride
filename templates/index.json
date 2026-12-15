@@ -17,16 +17,16 @@
           "settings": {
             "product": "the-classic-bifold-wallet",
             "position_x": 8,
-            "position_y": 2,
-            "width": 28,
-            "height": 70
+            "position_y": 4,
+            "width": 34,
+            "height": 94
           }
         },
         "hotspot_2": {
           "type": "hotspot",
           "settings": {
             "product": "the-cropped-knit-cardigan",
-            "position_x": 36,
+            "position_x": 40,
             "position_y": 0,
             "width": 26,
             "height": 45
@@ -36,9 +36,9 @@
           "type": "hotspot",
           "settings": {
             "product": "the-everyday-barrel-pants",
-            "position_x": 22,
+            "position_x": 18,
             "position_y": 45,
-            "width": 52,
+            "width": 58,
             "height": 55
           }
         },
@@ -46,10 +46,10 @@
           "type": "hotspot",
           "settings": {
             "product": "the-everyday-crewneck",
-            "position_x": 64,
-            "position_y": 2,
-            "width": 26,
-            "height": 62
+            "position_x": 66,
+            "position_y": 0,
+            "width": 34,
+            "height": 100
           }
         }
       },
