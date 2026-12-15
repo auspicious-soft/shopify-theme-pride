@@ -18,6 +18,7 @@
     only; On scroll up uses assets/header.js. The section wrapper carries the
     header-wrapper class (schema "class") so it can stick to the viewport.
   - Color scheme: applies to the header bar and the menu drawer.
+  - Show bottom border: the 1px line under the header, in the scheme's border color.
   - When sticky (Always or On scroll up), once the page scrolls past the
     header's starting position: "Color scheme when sticky" swaps the header
     bar's scheme, and "Show inverse logo when sticky" swaps in the Inverse
@@ -98,7 +99,7 @@
   <header
     data-scheme="color-{{ scheme.id }}"
     data-sticky-scheme="color-{{ sticky_scheme.id }}"
-    class="site-header full-width color-{{ scheme.id }}{% if sticky_logo %} site-header--sticky-logo{% endif %} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
+    class="site-header full-width color-{{ scheme.id }}{% if sticky_logo %} site-header--sticky-logo{% endif %}{% unless section.settings.show_border %} site-header--no-border{% endunless %} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
   >
     <div class="site-header__inner">
       {%- if has_menu -%}
@@ -437,6 +438,12 @@
       "id": "color_scheme",
       "label": "t:header.color_scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "t:header.show_border",
+      "default": true
     },
     {
       "type": "color_scheme",

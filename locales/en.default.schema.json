@@ -128,7 +128,8 @@
     "sticky_color_scheme": "Color scheme when sticky",
     "sticky_color_scheme_info": "Used once the page scrolls and the header sticks to the top.",
     "sticky_inverse_logo": "Show inverse logo when sticky",
-    "sticky_inverse_logo_info": "Uses the Inverse logo from Theme settings › Logo & favicon. Pick a dark color scheme above to match."
+    "sticky_inverse_logo_info": "Uses the Inverse logo from Theme settings › Logo & favicon. Pick a dark color scheme above to match.",
+    "show_border": "Show bottom border"
   },
   "labels": {
     "alignment": "Alignment",
