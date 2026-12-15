@@ -18,6 +18,7 @@
     "layout_type": "wide",
     "container_width": 1920,
     "gutter_desktop": 48,
+    "animation_section": "horizontal-scroll",
     "sections": {
       "announcement-bar": {
         "type": "announcement-bar",
