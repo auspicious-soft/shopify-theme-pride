@@ -41,7 +41,7 @@ body:is(
   & main .shopify-section:first-child [data-header-overlay] {
     --header-offset: var(--site-top-height, 100px);
   }
-  & .site-top :is(.announcement-bar, .site-header:not(.is-stuck)) {
+  & .site-top .site-header:not(.is-stuck) {
     --color-primary: var(--transparent-color-primary);
     --color-secondary: var(--transparent-color-secondary);
     --color-accent: var(--transparent-color-accent);
