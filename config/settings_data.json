@@ -91,8 +91,8 @@
           "sticky": "always",
           "color_scheme": "scheme-1",
           "show_border": true,
-          "sticky_color_scheme": "scheme-2",
-          "sticky_inverse_logo": true
+          "sticky_color_scheme": "scheme-1",
+          "sticky_inverse_logo": false
         }
       }
     },
