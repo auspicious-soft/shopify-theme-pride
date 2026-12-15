@@ -12,20 +12,10 @@
     "hero": {
       "type": "hero-banner",
       "blocks": {
-        "hotspot_L6MnDk": {
-          "type": "hotspot",
-          "settings": {
-            "product": "",
-            "position_x": 30,
-            "position_y": 10,
-            "width": 25,
-            "height": 60
-          }
-        },
         "hotspot_1": {
           "type": "hotspot",
           "settings": {
-            "product": "",
+            "product": "the-classic-bifold-wallet",
             "position_x": 8,
             "position_y": 2,
             "width": 28,
@@ -35,7 +25,7 @@
         "hotspot_2": {
           "type": "hotspot",
           "settings": {
-            "product": "",
+            "product": "the-cropped-knit-cardigan",
             "position_x": 36,
             "position_y": 0,
             "width": 26,
@@ -45,7 +35,7 @@
         "hotspot_3": {
           "type": "hotspot",
           "settings": {
-            "product": "",
+            "product": "the-everyday-barrel-pants",
             "position_x": 22,
             "position_y": 45,
             "width": 52,
@@ -55,7 +45,7 @@
         "hotspot_4": {
           "type": "hotspot",
           "settings": {
-            "product": "",
+            "product": "the-everyday-crewneck",
             "position_x": 64,
             "position_y": 2,
             "width": 26,
@@ -64,7 +54,6 @@
         }
       },
       "block_order": [
-        "hotspot_L6MnDk",
         "hotspot_1",
         "hotspot_2",
         "hotspot_3",
