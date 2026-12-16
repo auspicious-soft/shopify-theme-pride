@@ -186,7 +186,7 @@
         "heading": "THE PRIDE SALE",
         "heading_size": 56,
         "button_label": "Shop Now",
-        "button_link": "",
+        "button_link": "shopify://collections/all",
         "button_style": "secondary",
         "button_size": "medium",
         "image": "shopify://shop_images/Container.png",
