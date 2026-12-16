@@ -208,6 +208,7 @@
             "collection": "all",
             "tab_label": "All",
             "show_banner": true,
+            "banner_image": "shopify://shop_images/Default_edbcb574-9e62-4ad7-b987-30eaa378ca71.png",
             "banner_title": "Explore Products",
             "banner_button_label": "Shop Now",
             "banner_link": "shopify://collections/all"
@@ -255,14 +256,14 @@
         "image_ratio": 136,
         "show_vendor": true,
         "show_sale_badge": true,
-        "sale_badge_color": "#AE0000",
+        "sale_badge_color": "#ae0000",
         "sale_badge_text_color": "#ffffff",
-        "highlight_tag": "best-seller",
-        "highlight_label": "Best Selling",
-        "color_scheme": "scheme-9",
         "show_quick_add": true,
         "quick_add_style": "primary",
-        "quick_add_size": "small"
+        "quick_add_size": "small",
+        "highlight_tag": "best-seller",
+        "highlight_label": "Best Selling",
+        "color_scheme": "scheme-9"
       }
     }
   },
