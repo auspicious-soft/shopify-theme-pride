@@ -78,6 +78,8 @@
         "badge_text": "Explore",
         "badge_text_2": "",
         "badge_link": "",
+        "badge_circle_color": "",
+        "badge_icon_color": "",
         "look_heading": "Shop the look",
         "look_button": "View product",
         "look_button_style": "primary",
@@ -272,10 +274,13 @@
         "image_1": {
           "type": "image",
           "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/6010467_4k_Beautiful_1920x1080 1 (1).mp4",
+            "video_url": "",
+            "video_alt": "",
             "link": "",
             "link_label": "",
-            "column_span": "2",
-            "media_type": "image"
+            "column_span": "2"
           }
         },
         "text_1": {
@@ -292,10 +297,13 @@
         "image_2": {
           "type": "image",
           "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Frame_78.png",
+            "video_url": "",
+            "video_alt": "",
             "link": "",
             "link_label": "",
-            "column_span": "1",
-            "media_type": "image"
+            "column_span": "1"
           }
         },
         "text_2": {
@@ -312,10 +320,13 @@
         "image_3": {
           "type": "image",
           "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Frame_81.png",
+            "video_url": "",
+            "video_alt": "",
             "link": "",
             "link_label": "",
-            "column_span": "1",
-            "media_type": "image"
+            "column_span": "1"
           }
         }
       },
