@@ -105,8 +105,9 @@
         "category_9FcdRD": {
           "type": "category",
           "settings": {
-            "collection": "",
-            "image_source": "collection",
+            "collection": "mens",
+            "image_source": "custom",
+            "image": "shopify://shop_images/Link_-_products-items.png",
             "image_ratio": 148,
             "title": "Menswear",
             "text": "Men’s clothing, shirts, trousers & everyday essentials",
