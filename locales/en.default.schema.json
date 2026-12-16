@@ -140,6 +140,13 @@
     }
   },
   "labels": {
+    "heading_size_info": "Sizes follow the Typography settings.",
+    "heading_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "xlarge": "Extra large"
+    },
     "alignment": "Alignment",
     "background": "Background",
     "foreground": "Foreground",

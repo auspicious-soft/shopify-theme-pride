@@ -184,6 +184,22 @@ input[type="submit"] {
   cursor: pointer;
 }
 
+/* Heading size presets: sections offer a heading_size select (small,
+   medium, large, xlarge) mapped to the theme type scale, so headings follow
+   the Typography settings and shrink on mobile with the scale. */
+.heading-size--small {
+  font-size: var(--font-size-h3);
+}
+.heading-size--medium {
+  font-size: var(--font-size-h2);
+}
+.heading-size--large {
+  font-size: var(--font-size-h1);
+}
+.heading-size--xlarge {
+  font-size: calc(var(--font-size-h1) * var(--type-ratio));
+}
+
 /* Buttons: primary (fill wipes out to the right on hover), secondary
    (transparent; fill sweeps in from the left on hover) and link (underlined
    text). Sizes small / medium / large (default) come from the Buttons theme

@@ -164,6 +164,10 @@ Current blocks: `container`, `hello-world`, `footer`,
   the Buttons theme settings as `--button-<size>-*` tokens. A section that
   renders a button exposes `button_style` and `button_size` selects instead
   of styling its own button.
+- **Heading sizes:** a section heading exposes a `heading_size` select
+  (small / medium / large / xlarge, labels `t:labels.heading_sizes.*`) and
+  adds `heading-size--<value>` from `assets/base.css`, which maps to the
+  `--font-size-h*` type scale. No px font-size sliders for headings.
 - `snippets/css-variables.liquid` turns every setting into a `:root` custom
   property. Style the storefront with those tokens (`--color-*`,
   `--font-*`, `--page-width`, `--page-margin`, `--section-spacing`,

@@ -123,7 +123,6 @@ hero-banner {
   font-family: var(--font-heading--family);
   font-style: var(--font-heading--style);
   font-weight: var(--font-heading--weight);
-  font-size: var(--hero-heading-size);
   line-height: 1.2;
 }
 .hero-banner__row {
@@ -335,9 +334,6 @@ hero-banner {
   .hero-banner__intro {
     max-width: 320px;
   }
-  .hero-banner__heading {
-    font-size: min(var(--hero-heading-size), 4.5vw);
-  }
   .hero-banner__look {
     width: 280px;
   }
@@ -373,9 +369,6 @@ hero-banner {
   }
   .hero-banner__intro {
     max-width: none;
-  }
-  .hero-banner__heading {
-    font-size: min(var(--hero-heading-size), 8vw);
   }
   .hero-banner__badge {
     scale: 0.8;
