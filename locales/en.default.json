@@ -351,7 +351,9 @@
     "add_to_cart": "Add to cart",
     "choose_options": "Choose options",
     "sold_out": "Sold out",
-    "added": "Added to cart"
+    "added": "Added to cart",
+    "save_percent": "Save {{ percent }}%",
+    "sale": "Sale"
   },
   "multi_collection": {
     "tabs_label": "Collections",

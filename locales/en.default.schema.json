@@ -217,7 +217,8 @@
       "container": "Container",
       "buttons": "Buttons",
       "animation": "Animation",
-      "corners": "Corner radius"
+      "corners": "Corner radius",
+      "badges": "Product badges"
     },
     "logo": {
       "default_logo": "Default logo",
@@ -347,6 +348,32 @@
       "card_info": "Rounds the corners of product cards, category cards, editorial tiles and collection banners. 0 = square corners. Mobile uses 75%.",
       "banner": "Banner corner radius",
       "banner_info": "Rounds the corners of the boxed banner carousel and sale countdown banner. 0 = square corners. Mobile uses 75%."
+    },
+    "badges": {
+      "info": "Badges appear on the image of every product card. Tag a product in Shopify admin to give it a New or highlight badge.",
+      "position": "Badge position",
+      "positions": {
+        "top_left": "Top left",
+        "top_right": "Top right"
+      },
+      "sale_header": "Sale badge",
+      "show_sale": "Show sale badge",
+      "sale_text": "Sale badge text",
+      "sale_texts": {
+        "amount": "Amount saved (Save $10)",
+        "percent": "Percent saved (Save 20%)",
+        "text": "Sale"
+      },
+      "sold_out_header": "Sold out badge",
+      "show_sold_out": "Show sold out badge",
+      "show_sold_out_info": "Replaces the sale badge when a product is out of stock.",
+      "new_header": "New badge",
+      "highlight_header": "Highlight badge",
+      "tag": "Product tag",
+      "tag_info": "Products with this tag get the badge. Leave empty to turn it off.",
+      "label": "Badge text",
+      "background": "Background color",
+      "text_color": "Text color"
     }
   },
   "hero_banner": {
@@ -553,12 +580,6 @@
     "card_header": "Product cards",
     "image_ratio": "Product image height",
     "show_vendor": "Show vendor",
-    "show_sale_badge": "Show savings badge",
-    "sale_badge_color": "Savings badge color",
-    "sale_badge_text_color": "Savings badge text color",
-    "highlight_tag": "Highlight badge product tag",
-    "highlight_tag_info": "Products with this tag show the highlight badge.",
-    "highlight_label": "Highlight badge text",
     "style_header": "Style",
     "color_scheme": "Color scheme",
     "color_scheme_info": "Cards, banner and tabs use the scheme’s secondary background; prices use the accent.",
@@ -579,7 +600,6 @@
     },
     "defaults": {
       "heading": "Explore the Wardrobe",
-      "highlight_label": "Best Selling",
       "banner_button_label": "Shop Now",
       "tab_all": "All",
       "tab_women": "Women",

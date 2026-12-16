@@ -1,6 +1,6 @@
 {%- doc -%}
   Renders a product card: vendor, title, price (with compare-at price),
-  badges, the featured image, a thumbnail strip that swaps the image and a
+  badges (Theme settings › Product badges), the featured image, a thumbnail strip that swaps the image and a
   quick-add button shown on hover: "Add to cart" for a product without
   options, "Choose options" (opens the quick view) for one with options.
 
@@ -11,9 +11,6 @@
   @param {product} [product] - The product. Leave blank for a placeholder card.
   @param {number} [index] - Card position, used to vary the placeholder artwork.
   @param {boolean} [show_vendor] - Show the vendor above the title.
-  @param {boolean} [show_sale_badge] - Show the "Save" badge on discounted products.
-  @param {string} [highlight_tag] - Products with this tag get the highlight badge.
-  @param {string} [highlight_label] - Highlight badge text.
   @param {boolean} [show_quick_add] - Show the quick-add button on hover.
   @param {string} [button_style] - Quick-add button style: primary, secondary or link. Defaults to primary.
   @param {string} [button_size] - Quick-add button size: small, medium or large. Defaults to small.
@@ -46,18 +43,46 @@
   if compare_price > price
     assign on_sale = true
     assign saving = compare_price | minus: price | money_without_trailing_zeros
+    assign saving_percent = compare_price | minus: price | times: 100.0 | divided_by: compare_price | round
   endif
 
-  assign highlighted = false
-  if highlight_tag != blank and highlight_label != blank
-    if product == blank or product.tags contains highlight_tag
-      assign highlighted = true
-    endif
+  # Badges come from Theme settings › Product badges. A placeholder card
+  # (no product) previews the sale and highlight badges.
+  assign sold_out = false
+  if product and product.available == false
+    assign sold_out = true
+  endif
+
+  assign sold_out_badge = false
+  if sold_out and settings.show_sold_out_badge
+    assign sold_out_badge = true
   endif
 
   assign sale_badge = false
-  if on_sale and show_sale_badge
+  if on_sale and settings.show_sale_badge and sold_out_badge == false
     assign sale_badge = true
+    case settings.sale_badge_text
+      when 'percent'
+        assign sale_label = 'product_card.save_percent' | t: percent: saving_percent
+      when 'text'
+        assign sale_label = 'product_card.sale' | t
+      else
+        assign sale_label = 'product_card.save' | t: amount: saving
+    endcase
+  endif
+
+  assign new_badge = false
+  if product and settings.new_badge_tag != blank and settings.new_badge_label != blank
+    if product.tags contains settings.new_badge_tag
+      assign new_badge = true
+    endif
+  endif
+
+  assign highlighted = false
+  if settings.highlight_badge_tag != blank and settings.highlight_badge_label != blank
+    if product == blank or product.tags contains settings.highlight_badge_tag
+      assign highlighted = true
+    endif
   endif
 
   assign image_count = 0
@@ -90,13 +115,19 @@
   </div>
 
   <div class="product-card__media">
-    {%- if sale_badge or highlighted -%}
-      <div class="product-card__badges">
+    {%- if sold_out_badge or sale_badge or new_badge or highlighted -%}
+      <div class="product-card__badges{% if settings.badge_position == 'top_right' %} product-card__badges--right{% endif %}">
+        {%- if sold_out_badge -%}
+          <span class="product-card__badge product-card__badge--sold-out">{{ 'product_card.sold_out' | t }}</span>
+        {%- endif -%}
         {%- if sale_badge -%}
-          <span class="product-card__badge product-card__badge--sale">{{ 'product_card.save' | t: amount: saving }}</span>
+          <span class="product-card__badge product-card__badge--sale">{{ sale_label }}</span>
+        {%- endif -%}
+        {%- if new_badge -%}
+          <span class="product-card__badge product-card__badge--new">{{ settings.new_badge_label | escape }}</span>
         {%- endif -%}
         {%- if highlighted -%}
-          <span class="product-card__badge product-card__badge--highlight">{{ highlight_label | escape }}</span>
+          <span class="product-card__badge product-card__badge--highlight">{{ settings.highlight_badge_label | escape }}</span>
         {%- endif -%}
       </div>
     {%- endif -%}

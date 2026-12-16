@@ -4,7 +4,6 @@
   if section.blocks.size > 1
     assign show_tabs = true
   endif
-  assign highlight_label = section.settings.highlight_label
 -%}
 
 {{ 'product-card.css' | asset_url | stylesheet_tag }}
@@ -16,7 +15,7 @@
 
 <multi-collection
   class="multi-collection block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_banner %} multi-collection--sticky{% endif %}"
-  style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;  --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }}; --product-card-sale-bg: {{ section.settings.sale_badge_color }}; --product-card-sale-text: {{ section.settings.sale_badge_text_color }};"
+  style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;  --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }};"
 >
   {%- if section.settings.heading != blank or show_tabs -%}
     <div class="multi-collection__header">
@@ -128,9 +127,6 @@
                   product: product,
                   index: forloop.index,
                   show_vendor: section.settings.show_vendor,
-                  show_sale_badge: section.settings.show_sale_badge,
-                  highlight_tag: section.settings.highlight_tag,
-                  highlight_label: highlight_label,
                   show_quick_add: section.settings.show_quick_add,
                   button_style: section.settings.quick_add_style,
                   button_size: section.settings.quick_add_size
@@ -143,9 +139,6 @@
                 {%- render 'product-card',
                   index: i,
                   show_vendor: false,
-                  show_sale_badge: section.settings.show_sale_badge,
-                  highlight_tag: section.settings.highlight_tag,
-                  highlight_label: highlight_label,
                   show_quick_add: section.settings.show_quick_add,
                   button_style: section.settings.quick_add_style,
                   button_size: section.settings.quick_add_size
@@ -376,24 +369,6 @@
     },
     {
       "type": "checkbox",
-      "id": "show_sale_badge",
-      "label": "t:multi_collection.show_sale_badge",
-      "default": true
-    },
-    {
-      "type": "color",
-      "id": "sale_badge_color",
-      "label": "t:multi_collection.sale_badge_color",
-      "default": "#AE0000"
-    },
-    {
-      "type": "color",
-      "id": "sale_badge_text_color",
-      "label": "t:multi_collection.sale_badge_text_color",
-      "default": "#FFFFFF"
-    },
-    {
-      "type": "checkbox",
       "id": "show_quick_add",
       "label": "t:multi_collection.show_quick_add",
       "info": "t:multi_collection.show_quick_add_info",
@@ -438,19 +413,6 @@
         }
       ],
       "default": "small"
-    },
-    {
-      "type": "text",
-      "id": "highlight_tag",
-      "label": "t:multi_collection.highlight_tag",
-      "info": "t:multi_collection.highlight_tag_info",
-      "default": "best-seller"
-    },
-    {
-      "type": "text",
-      "id": "highlight_label",
-      "label": "t:multi_collection.highlight_label",
-      "default": "t:multi_collection.defaults.highlight_label"
     },
     {
       "type": "header",

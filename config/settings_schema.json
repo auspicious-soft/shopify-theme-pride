@@ -591,6 +591,154 @@
     ]
   },
   {
+    "name": "t:theme_settings.categories.badges",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:theme_settings.badges.info"
+      },
+      {
+        "type": "select",
+        "id": "badge_position",
+        "label": "t:theme_settings.badges.position",
+        "options": [
+          {
+            "value": "top_left",
+            "label": "t:theme_settings.badges.positions.top_left"
+          },
+          {
+            "value": "top_right",
+            "label": "t:theme_settings.badges.positions.top_right"
+          }
+        ],
+        "default": "top_left"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.badges.sale_header"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_sale_badge",
+        "label": "t:theme_settings.badges.show_sale",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "sale_badge_text",
+        "label": "t:theme_settings.badges.sale_text",
+        "options": [
+          {
+            "value": "amount",
+            "label": "t:theme_settings.badges.sale_texts.amount"
+          },
+          {
+            "value": "percent",
+            "label": "t:theme_settings.badges.sale_texts.percent"
+          },
+          {
+            "value": "text",
+            "label": "t:theme_settings.badges.sale_texts.text"
+          }
+        ],
+        "default": "amount"
+      },
+      {
+        "type": "color",
+        "id": "sale_badge_bg",
+        "label": "t:theme_settings.badges.background",
+        "default": "#AE0000"
+      },
+      {
+        "type": "color",
+        "id": "sale_badge_color",
+        "label": "t:theme_settings.badges.text_color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.badges.sold_out_header"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_sold_out_badge",
+        "label": "t:theme_settings.badges.show_sold_out",
+        "info": "t:theme_settings.badges.show_sold_out_info",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "sold_out_badge_bg",
+        "label": "t:theme_settings.badges.background",
+        "default": "#6B6B6B"
+      },
+      {
+        "type": "color",
+        "id": "sold_out_badge_color",
+        "label": "t:theme_settings.badges.text_color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.badges.new_header"
+      },
+      {
+        "type": "text",
+        "id": "new_badge_tag",
+        "label": "t:theme_settings.badges.tag",
+        "info": "t:theme_settings.badges.tag_info",
+        "default": "new"
+      },
+      {
+        "type": "text",
+        "id": "new_badge_label",
+        "label": "t:theme_settings.badges.label",
+        "default": "New"
+      },
+      {
+        "type": "color",
+        "id": "new_badge_bg",
+        "label": "t:theme_settings.badges.background",
+        "default": "#2F5D50"
+      },
+      {
+        "type": "color",
+        "id": "new_badge_color",
+        "label": "t:theme_settings.badges.text_color",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.badges.highlight_header"
+      },
+      {
+        "type": "text",
+        "id": "highlight_badge_tag",
+        "label": "t:theme_settings.badges.tag",
+        "info": "t:theme_settings.badges.tag_info",
+        "default": "best-seller"
+      },
+      {
+        "type": "text",
+        "id": "highlight_badge_label",
+        "label": "t:theme_settings.badges.label",
+        "default": "Best selling"
+      },
+      {
+        "type": "color",
+        "id": "highlight_badge_bg",
+        "label": "t:theme_settings.badges.background",
+        "default": "#121212"
+      },
+      {
+        "type": "color",
+        "id": "highlight_badge_color",
+        "label": "t:theme_settings.badges.text_color",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
     "name": "t:theme_settings.categories.animation",
     "settings": [
       {

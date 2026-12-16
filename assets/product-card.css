@@ -1,6 +1,6 @@
 /* Product card (snippets/product-card.liquid). Loaded by every section that
-   renders the card; the section sets --product-card-ratio and, optionally,
-   --product-card-sale-bg / --product-card-sale-text. */
+   renders the card; the section sets --product-card-ratio. Badge colors
+   come from Theme settings › Product badges. */
 product-card {
   --product-card-radius: var(--card-radius);
   --product-card-padding: 10px;
@@ -122,13 +122,27 @@ product-card:hover .product-card__image {
   font-size: var(--text-size-small);
   line-height: 1.2;
 }
+.product-card__badges--right {
+  right: 10px;
+  left: auto;
+  justify-items: end;
+}
+/* Colors: Theme settings › Product badges */
 .product-card__badge--sale {
-  background-color: var(--product-card-sale-bg, var(--color-accent));
-  color: var(--product-card-sale-text, var(--color-background-secondary));
+  background-color: var(--badge-sale-bg);
+  color: var(--badge-sale-text);
+}
+.product-card__badge--sold-out {
+  background-color: var(--badge-sold-out-bg);
+  color: var(--badge-sold-out-text);
+}
+.product-card__badge--new {
+  background-color: var(--badge-new-bg);
+  color: var(--badge-new-text);
 }
 .product-card__badge--highlight {
-  background-color: var(--color-foreground);
-  color: var(--color-background-secondary);
+  background-color: var(--badge-highlight-bg);
+  color: var(--badge-highlight-text);
 }
 
 /* Quick add: slides up from below the image on hover or keyboard focus;
