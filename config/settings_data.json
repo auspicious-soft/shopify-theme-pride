@@ -240,6 +240,20 @@
           "button": "#6b2230",
           "button_text": "#ffffff"
         }
+      },
+      "scheme-10": {
+        "settings": {
+          "primary": "#ffffff",
+          "secondary": "#f6f5f2",
+          "accent": "#6b2230",
+          "background": "#000000",
+          "background_secondary": "#ffffff",
+          "foreground": "#ffffff",
+          "foreground_secondary": "#f6f5f2",
+          "border": "#ffffff",
+          "button": "#ffffff",
+          "button_text": "#6b2230"
+        }
       }
     }
   }

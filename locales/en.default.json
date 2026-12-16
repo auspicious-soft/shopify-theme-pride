@@ -329,5 +329,12 @@
   },
   "browse_by_category": {
     "placeholder_title": "Category"
+  },
+  "sale_countdown": {
+    "timer_label": "Time left in the sale",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
   }
 }

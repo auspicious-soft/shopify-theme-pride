@@ -206,10 +206,10 @@ Current blocks: `container`, `hello-world`, `footer`,
 
 ```
 blocks/               container, hello-world, footer, liquid-tips
-sections/             announcement-bar, header, hero-banner, browse-by-category (homepage); new storefront UI goes here
+sections/             announcement-bar, header, hero-banner, browse-by-category, sale-countdown (homepage); new storefront UI goes here
 templates/            index.json (sections); other *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections, footer container block + <main>
 snippets/             css-variables, font-pairings, motion-settings,
                       image, meta-tags, announcement-content, header-localization, header-overlay, studio-* (Theme Studio panels)
-assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js), static assets
+assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js), static assets
 ```

@@ -174,10 +174,34 @@
         "sticky_offset": 100,
         "color_scheme": "scheme-9"
       }
+    },
+    "sale_countdown": {
+      "type": "sale-countdown",
+      "settings": {
+        "end_date": "2027-01-08",
+        "end_time": "18:00",
+        "ended_behavior": "hide_timer",
+        "ended_text": "The sale has ended.",
+        "eyebrow": "LIMITED TIME · EXCLUSIVE OFFERS",
+        "heading": "THE PRIDE SALE",
+        "heading_size": 56,
+        "button_label": "Shop Now",
+        "button_link": "",
+        "button_style": "secondary",
+        "button_size": "medium",
+        "overlay_opacity": 40,
+        "height": 540,
+        "height_mobile": 480,
+        "color_scheme": "scheme-9",
+        "banner_color_scheme": "scheme-10",
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
     "hero",
-    "browse_by_category_8Aa6RB"
+    "browse_by_category_8Aa6RB",
+    "sale_countdown"
   ]
 }

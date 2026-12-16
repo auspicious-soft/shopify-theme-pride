@@ -1,0 +1,381 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign banner_scheme = section.settings.banner_color_scheme
+  assign behavior = section.settings.ended_behavior
+
+  assign end_epoch = 0
+  if section.settings.end_date != blank
+    assign end_string = section.settings.end_date | strip | append: ' ' | append: section.settings.end_time | strip
+    assign end_epoch = end_string | date: '%s' | plus: 0
+  endif
+
+  assign now_epoch = 'now' | date: '%s' | plus: 0
+  assign remaining = end_epoch | minus: now_epoch | at_least: 0
+  assign ended = false
+  if remaining == 0
+    assign ended = true
+  endif
+
+  assign days = remaining | divided_by: 86400
+  assign hours = remaining | modulo: 86400 | divided_by: 3600
+  assign minutes = remaining | modulo: 3600 | divided_by: 60
+  assign seconds = remaining | modulo: 60
+
+  assign hide_section = false
+  if ended and behavior == 'hide_section' and request.design_mode == false
+    assign hide_section = true
+  endif
+  assign hide_timer = false
+  if ended and behavior == 'hide_timer'
+    assign hide_timer = true
+  endif
+
+  # Without an end date, the editor keeps the timer visible for styling.
+  if end_epoch == 0 and request.design_mode
+    assign ended = false
+    assign hide_timer = false
+  endif
+-%}
+
+{%- unless hide_section -%}
+  {{ 'sale-countdown.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'sale-countdown.js' | asset_url }}" type="module"></script>
+
+  <sale-countdown
+    class="sale-countdown block-container color-{{ scheme.id }}"
+    data-end="{{ end_epoch }}"
+    data-ended-behavior="{{ behavior }}"
+    {% if request.design_mode %}
+      data-design-mode
+    {% endif %}
+    style="--sale-height: {{ section.settings.height }}px; --sale-height-mobile: {{ section.settings.height_mobile }}px; --sale-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --sale-heading-size: {{ section.settings.heading_size }}px; --sale-padding-top: {{ section.settings.padding_top }}px; --sale-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="sale-countdown__banner color-{{ banner_scheme.id }}">
+      <div class="sale-countdown__media">
+        {%- if section.settings.image -%}
+          {%- liquid
+            assign desktop_class = 'sale-countdown__image'
+            if section.settings.image_mobile
+              assign desktop_class = 'sale-countdown__image sale-countdown__image--desktop'
+            endif
+          -%}
+          {{
+            section.settings.image
+            | image_url: width: 2800
+            | image_tag:
+              alt: section.settings.image.alt,
+              class: desktop_class,
+              sizes: '100vw',
+              widths: '750, 1100, 1500, 2000, 2800',
+              loading: 'lazy'
+          }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'sale-countdown__image sale-countdown__image--placeholder' }}
+        {%- endif -%}
+        {%- if section.settings.image_mobile -%}
+          {{
+            section.settings.image_mobile
+            | image_url: width: 1500
+            | image_tag:
+              alt: section.settings.image_mobile.alt,
+              class: 'sale-countdown__image sale-countdown__image--mobile',
+              sizes: '100vw',
+              widths: '500, 750, 1100, 1500',
+              loading: 'lazy'
+          }}
+        {%- endif -%}
+      </div>
+
+      <div class="sale-countdown__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="sale-countdown__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="sale-countdown__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        <div
+          class="sale-countdown__timer"
+          role="timer"
+          aria-label="{{ 'sale_countdown.timer_label' | t }}"
+          data-countdown-timer
+          {% if hide_timer %}
+            hidden
+          {% endif %}
+        >
+          {%- for unit in (1..4) -%}
+            {%- liquid
+              case unit
+                when 1
+                  assign key = 'days'
+                  assign value = days
+                  assign label = 'sale_countdown.days' | t
+                when 2
+                  assign key = 'hours'
+                  assign value = hours
+                  assign label = 'sale_countdown.hours' | t
+                when 3
+                  assign key = 'minutes'
+                  assign value = minutes
+                  assign label = 'sale_countdown.minutes' | t
+                when 4
+                  assign key = 'seconds'
+                  assign value = seconds
+                  assign label = 'sale_countdown.seconds' | t
+              endcase
+              if value < 10
+                assign value = value | prepend: '0'
+              endif
+            -%}
+            <div class="sale-countdown__unit">
+              <span class="sale-countdown__value" data-countdown-{{ key }}>{{ value }}</span>
+              <span class="sale-countdown__label">{{ label }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.ended_text != blank -%}
+          <p
+            class="sale-countdown__ended"
+            data-countdown-ended
+            {% unless ended %}
+              hidden
+            {% endunless %}
+          >
+            {{ section.settings.ended_text }}
+          </p>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a
+            href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+            class="sale-countdown__button button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </sale-countdown>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:sale_countdown.name",
+  "tag": "section",
+  "class": "sale-countdown-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sale_countdown.timer_header"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "t:sale_countdown.end_date",
+      "info": "t:sale_countdown.end_date_info",
+      "placeholder": "2027-01-31"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "t:sale_countdown.end_time",
+      "info": "t:sale_countdown.end_time_info",
+      "placeholder": "23:59",
+      "default": "23:59"
+    },
+    {
+      "type": "select",
+      "id": "ended_behavior",
+      "label": "t:sale_countdown.ended_behavior",
+      "options": [
+        {
+          "value": "zeros",
+          "label": "t:sale_countdown.ended_behaviors.zeros"
+        },
+        {
+          "value": "hide_timer",
+          "label": "t:sale_countdown.ended_behaviors.hide_timer"
+        },
+        {
+          "value": "hide_section",
+          "label": "t:sale_countdown.ended_behaviors.hide_section"
+        }
+      ],
+      "default": "hide_timer"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "ended_text",
+      "label": "t:sale_countdown.ended_text",
+      "info": "t:sale_countdown.ended_text_info",
+      "default": "t:sale_countdown.defaults.ended_text"
+    },
+    {
+      "type": "header",
+      "content": "t:sale_countdown.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "eyebrow",
+      "label": "t:sale_countdown.eyebrow",
+      "default": "t:sale_countdown.defaults.eyebrow"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sale_countdown.heading",
+      "default": "t:sale_countdown.defaults.heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "t:sale_countdown.heading_size",
+      "min": 24,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sale_countdown.button_label",
+      "default": "t:sale_countdown.defaults.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sale_countdown.button_link",
+      "info": "t:sale_countdown.button_link_info"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:sale_countdown.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sale_countdown.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sale_countdown.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:sale_countdown.button_styles.link"
+        }
+      ],
+      "default": "secondary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:sale_countdown.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sale_countdown.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:sale_countdown.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:sale_countdown.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:sale_countdown.image_header"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sale_countdown.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sale_countdown.image_mobile",
+      "info": "t:sale_countdown.image_mobile_info"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:sale_countdown.overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:sale_countdown.height",
+      "min": 300,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 540
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "t:sale_countdown.height_mobile",
+      "min": 300,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 480
+    },
+    {
+      "type": "header",
+      "content": "t:sale_countdown.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sale_countdown.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "banner_color_scheme",
+      "label": "t:sale_countdown.banner_color_scheme",
+      "info": "t:sale_countdown.banner_color_scheme_info",
+      "default": "scheme-2"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sale_countdown.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sale_countdown.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sale_countdown.name"
+    }
+  ]
+}
+{% endschema %}

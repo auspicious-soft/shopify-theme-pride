@@ -444,5 +444,59 @@
       "autumn": "Autumn Collection",
       "autumn_text": "Warm layers and timeless styles for the autumn season."
     }
+  },
+  "sale_countdown": {
+    "name": "Sale countdown",
+    "timer_header": "Countdown",
+    "end_date": "End date",
+    "end_date_info": "Format YYYY-MM-DD, for example 2027-01-31. Uses your store’s time zone.",
+    "end_time": "End time",
+    "end_time_info": "24-hour format HH:MM, for example 23:59.",
+    "ended_behavior": "When the countdown ends",
+    "ended_behaviors": {
+      "zeros": "Show zeros",
+      "hide_timer": "Hide the timer",
+      "hide_section": "Hide the section"
+    },
+    "ended_text": "Ended message",
+    "ended_text_info": "Shown when the countdown ends, unless the section is hidden.",
+    "content_header": "Content",
+    "eyebrow": "Subheading",
+    "heading": "Heading",
+    "heading_size": "Heading size",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "button_link_info": "Leave empty to link to all products.",
+    "button_style": "Button style",
+    "button_size": "Button size",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "image_header": "Image",
+    "image": "Image",
+    "image_mobile": "Mobile image",
+    "image_mobile_info": "Optional. Shown below 750px instead of the image.",
+    "overlay_opacity": "Overlay opacity",
+    "height": "Banner height",
+    "height_mobile": "Banner height on mobile",
+    "style_header": "Style",
+    "color_scheme": "Section color scheme",
+    "banner_color_scheme": "Banner color scheme",
+    "banner_color_scheme_info": "Background sets the overlay color, secondary background the timer boxes, accent the timer numbers.",
+    "padding_top": "Top padding",
+    "padding_bottom": "Bottom padding",
+    "defaults": {
+      "eyebrow": "LIMITED TIME · EXCLUSIVE OFFERS",
+      "heading": "THE PRIDE SALE",
+      "button_label": "Shop Now",
+      "ended_text": "The sale has ended."
+    }
   }
 }
