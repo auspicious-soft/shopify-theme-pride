@@ -165,7 +165,7 @@
       "name": "t:browse_by_category.name",
       "settings": {
         "heading": "Browse by Category",
-        "heading_size": "small",
+        "heading_size": "medium",
         "heading_tag": "h2",
         "button_label": "View Collections",
         "button_link": "",
