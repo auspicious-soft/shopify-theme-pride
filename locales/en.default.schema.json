@@ -734,5 +734,46 @@
     "color_info": "Leave empty to use the section's default color.",
     "icon_color": "Icon color",
     "icon_color_info": "Applies to the default star icon."
+  },
+  "footer": {
+    "color_scheme": "Color scheme",
+    "newsletter_header": "Newsletter",
+    "show_newsletter": "Show newsletter signup",
+    "newsletter_heading": "Heading",
+    "newsletter_text": "Text",
+    "button_label": "Button label",
+    "button_style": "Button style",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary"
+    },
+    "button_size": "Button size",
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "brand_header": "Brand",
+    "logo": "Logo",
+    "logo_width": "Logo width",
+    "brand_text": "Text",
+    "brand_text_size": "Text size",
+    "bottom_header": "Bottom bar",
+    "show_policies": "Show policy links",
+    "show_powered_by": "Show “Powered by Shopify”",
+    "spacing_header": "Spacing",
+    "menu_block": "Menu",
+    "menu_heading": "Heading",
+    "defaults": {
+      "newsletter_heading": "Don’t miss the next drop.",
+      "newsletter_text": "<p>Get early access to fresh collections, exclusive drops, special offers, and the latest updates from Pride, delivered straight to your inbox.</p>",
+      "button_label": "Subscribe",
+      "brand_text": "<p>Every piece is crafted with attention to detail, quality materials, and a belief that true style never needs to be complicated. Made to be worn, lived in, and loved beyond seasons.</p>",
+      "menu_heading": "Menu",
+      "collections": "Collections",
+      "pages": "Pages",
+      "quick_links": "Quick Links",
+      "follow_us": "Follow us on"
+    }
   }
 }
