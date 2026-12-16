@@ -259,7 +259,7 @@
         "heading_tag": "h2",
         "products_to_show": 6,
         "banner_ratio": 149,
-        "banner_title_size": "medium",
+        "banner_title_size": "small",
         "button_style": "primary",
         "button_size": "medium",
         "sticky_banner": true,
