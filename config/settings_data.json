@@ -121,6 +121,66 @@
           "transparent_home": true,
           "transparent_color_scheme": "scheme-8"
         }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "footer-0": {
+            "type": "menu",
+            "settings": {
+              "heading": "Collections",
+              "menu": "main-menu"
+            }
+          },
+          "footer-1": {
+            "type": "menu",
+            "settings": {
+              "heading": "Pages",
+              "menu": "main-menu"
+            }
+          },
+          "footer-2": {
+            "type": "menu",
+            "settings": {
+              "heading": "Quick Links",
+              "menu": "footer"
+            }
+          },
+          "footer-3": {
+            "type": "menu",
+            "settings": {
+              "heading": "Follow us on",
+              "menu": ""
+            }
+          }
+        },
+        "block_order": [
+          "footer-0",
+          "footer-1",
+          "footer-2",
+          "footer-3"
+        ],
+        "settings": {
+          "color_scheme": "",
+          "show_newsletter": true,
+          "newsletter_heading": "Don’t miss the next drop.",
+          "heading_size": "small",
+          "heading_tag": "h2",
+          "newsletter_text": "<p>Get early access to fresh collections, exclusive drops, special offers, and the latest updates from Pride, delivered straight to your inbox.</p>",
+          "text_size": "large",
+          "button_label": "Subscribe",
+          "button_style": "primary",
+          "button_size": "medium",
+          "logo": "shopify://shop_images/Link_-_Halcy_home.svg",
+          "logo_width": 110,
+          "brand_text": "<p>Every piece is crafted with attention to detail, quality materials, and a belief that true style never needs to be complicated. Made to be worn, lived in, and loved beyond seasons.</p>",
+          "brand_text_size": "medium",
+          "show_policies": true,
+          "show_payment_icons": true,
+          "show_powered_by": false,
+          "padding_top": 48,
+          "padding_bottom": 32
+        }
       }
     },
     "content_for_index": [],
