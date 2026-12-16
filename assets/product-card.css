@@ -183,21 +183,27 @@ product-card:focus-within .product-card__action {
   cursor: progress;
 }
 
-/* Thumbnail strip */
+/* A slider of at most --thumbs-visible thumbnails, centred, with the arrows
+   pinned to the card edges (they only show when there is more to scroll). */
 .product-card__thumbs {
+  --thumb-size: 40px;
+  --thumb-gap: 4px;
+  --thumbs-visible: 6;
   position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 8px;
   padding: 16px var(--product-card-padding) 20px;
 }
 .product-card__thumb-list {
   display: flex;
-  flex: 1;
+  flex: 0 1 auto;
   /* Without min-width: 0 the list grows to fit every thumbnail and never scrolls. */
   min-width: 0;
-  gap: 4px;
+  max-width: calc(var(--thumbs-visible) * var(--thumb-size) + (var(--thumbs-visible) - 1) * var(--thumb-gap));
+  gap: var(--thumb-gap);
   margin: 0;
   padding: 0;
   overflow-x: auto;
@@ -211,13 +217,11 @@ product-card:focus-within .product-card__action {
   flex: none;
   scroll-snap-align: start;
 }
-/* Auto margins centre a short strip but, unlike justify-content: center,
-   keep the first thumbnail reachable when the strip overflows. */
-.product-card__thumb-list > li:first-child {
-  margin-inline-start: auto;
-}
-.product-card__thumb-list > li:last-child {
+.product-card__arrow--prev {
   margin-inline-end: auto;
+}
+.product-card__arrow--next {
+  margin-inline-start: auto;
 }
 .product-card__thumb-list::-webkit-scrollbar {
   display: none;
@@ -225,8 +229,8 @@ product-card:focus-within .product-card__action {
 .product-card__thumb {
   display: block;
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
   padding: 0 0 2px;
   overflow: hidden;
   border: 0;
