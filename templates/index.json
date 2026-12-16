@@ -141,8 +141,9 @@
         "category_YVxeEk": {
           "type": "category",
           "settings": {
-            "collection": "",
-            "image_source": "collection",
+            "collection": "autumn",
+            "image_source": "custom",
+            "image": "shopify://shop_images/Link_-_items.png",
             "image_ratio": 106,
             "title": "Autumn Collection",
             "text": "Warm layers and timeless styles for the autumn season.",
