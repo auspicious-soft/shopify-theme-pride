@@ -210,7 +210,7 @@
             "show_banner": true,
             "banner_title": "Explore Products",
             "banner_button_label": "Shop Now",
-            "banner_link": ""
+            "banner_link": "shopify://collections/all"
           }
         },
         "women": {
