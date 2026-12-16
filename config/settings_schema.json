@@ -575,6 +575,98 @@
     ]
   },
   {
+    "name": "t:theme_settings.categories.product_cards",
+    "settings": [
+      {
+        "type": "range",
+        "id": "product_card_image_ratio",
+        "label": "t:theme_settings.product_cards.image_ratio",
+        "min": 80,
+        "max": 180,
+        "step": 2,
+        "unit": "%",
+        "default": 136
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_show_vendor",
+        "label": "t:theme_settings.product_cards.show_vendor",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "product_card_title_size",
+        "label": "t:theme_settings.product_cards.title_size",
+        "options": [
+          { "value": "small", "label": "t:theme_settings.product_cards.sizes.small" },
+          { "value": "medium", "label": "t:theme_settings.product_cards.sizes.medium" },
+          { "value": "large", "label": "t:theme_settings.product_cards.sizes.large" }
+        ],
+        "default": "medium"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.product_cards.thumbnails_header"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_show_thumbnails",
+        "label": "t:theme_settings.product_cards.show_thumbnails",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "product_card_thumbnails_max",
+        "label": "t:theme_settings.product_cards.thumbnails_max",
+        "min": 2,
+        "max": 12,
+        "step": 1,
+        "default": 8
+      },
+      {
+        "type": "range",
+        "id": "product_card_thumbnails_visible",
+        "label": "t:theme_settings.product_cards.thumbnails_visible",
+        "min": 3,
+        "max": 8,
+        "step": 1,
+        "default": 6
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.product_cards.quick_add_header"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_show_quick_add",
+        "label": "t:theme_settings.product_cards.show_quick_add",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "product_card_quick_add_style",
+        "label": "t:theme_settings.product_cards.quick_add_style",
+        "options": [
+          { "value": "primary", "label": "t:theme_settings.product_cards.button_styles.primary" },
+          { "value": "secondary", "label": "t:theme_settings.product_cards.button_styles.secondary" },
+          { "value": "link", "label": "t:theme_settings.product_cards.button_styles.link" }
+        ],
+        "default": "primary"
+      },
+      {
+        "type": "select",
+        "id": "product_card_quick_add_size",
+        "label": "t:theme_settings.product_cards.quick_add_size",
+        "options": [
+          { "value": "small", "label": "t:theme_settings.product_cards.sizes.small" },
+          { "value": "medium", "label": "t:theme_settings.product_cards.sizes.medium" },
+          { "value": "large", "label": "t:theme_settings.product_cards.sizes.large" }
+        ],
+        "default": "small"
+      }
+    ]
+  },
+  {
     "name": "t:theme_settings.categories.badges",
     "settings": [
       {

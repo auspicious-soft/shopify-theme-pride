@@ -1,6 +1,6 @@
 /* Product card (snippets/product-card.liquid). Loaded by every section that
-   renders the card; the section sets --product-card-ratio. Badge colors
-   come from Theme settings › Product badges. */
+   renders the card. --product-card-ratio and --product-card-thumbs-visible
+   come from Theme settings › Product cards, badge colors from Product badges. */
 product-card {
   --product-card-radius: var(--card-radius);
   --product-card-padding: 10px;
@@ -44,11 +44,21 @@ product-card {
 }
 .product-card__title {
   margin: 0;
-  font-size: var(--text-size-large);
+  font-size: var(--text-size-medium);
   line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* title_size param: the body text sizes (Theme settings › Typography). */
+.product-card__title--small {
+  font-size: var(--text-size-small);
+}
+.product-card__title--medium {
+  font-size: var(--text-size-medium);
+}
+.product-card__title--large {
+  font-size: var(--text-size-large);
 }
 .product-card__link {
   color: inherit;
@@ -189,7 +199,7 @@ product-card:focus-within .product-card__action {
 .product-card__thumbs {
   --thumb-size: 40px;
   --thumb-gap: 4px;
-  --thumbs-visible: 6;
+  --thumbs-visible: var(--product-card-thumbs-visible, 6);
   position: relative;
   z-index: 2;
   display: flex;

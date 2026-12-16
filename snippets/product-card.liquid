@@ -4,25 +4,27 @@
   quick-add button shown on hover: "Add to cart" for a product without
   options, "Choose options" (opens the quick view) for one with options.
 
+  Every option (image height, vendor, title size, thumbnails, quick add) comes
+  from Theme settings › Product cards, so the card looks the same on every
+  page; sections pass only the product.
+
   The section that renders it loads `product-card.css`, `quick-view.css`
-  and the `product-card.js` and `quick-view.js` modules, and sets
-  `--product-card-ratio` (image height in % of its width) on an ancestor.
+  and the `product-card.js` and `quick-view.js` modules.
 
   @param {product} [product] - The product. Leave blank for a placeholder card.
   @param {number} [index] - Card position, used to vary the placeholder artwork.
-  @param {boolean} [show_vendor] - Show the vendor above the title.
-  @param {boolean} [show_quick_add] - Show the quick-add button on hover.
-  @param {string} [button_style] - Quick-add button style: primary, secondary or link. Defaults to primary.
-  @param {string} [button_size] - Quick-add button size: small, medium or large. Defaults to small.
 
   @example
-  {% render 'product-card', product: product, index: forloop.index, show_vendor: true %}
+  {% render 'product-card', product: product, index: forloop.index %}
 {%- enddoc -%}
 
 {%- liquid
-  assign max_thumbs = 8
-  assign button_style = button_style | default: 'primary'
-  assign button_size = button_size | default: 'small'
+  assign max_thumbs = settings.product_card_thumbnails_max
+  assign show_vendor = settings.product_card_show_vendor
+  assign title_size = settings.product_card_title_size
+  assign show_quick_add = settings.product_card_show_quick_add
+  assign button_style = settings.product_card_quick_add_style
+  assign button_size = settings.product_card_quick_add_size
   assign placeholder_index = index | default: 1 | minus: 1 | modulo: 4 | plus: 1
 
   if product
@@ -87,7 +89,9 @@
 
   assign image_count = 0
   if product
-    assign image_count = product.images.size | at_most: max_thumbs
+    if settings.product_card_show_thumbnails
+      assign image_count = product.images.size | at_most: max_thumbs
+    endif
     assign quick_view_url = routes.root_url | append: '/products/' | append: product.handle | replace: '//', '/'
   endif
 -%}
@@ -98,7 +102,7 @@
       {%- if show_vendor and product.vendor != blank -%}
         <p class="product-card__vendor">{{ product.vendor | escape }}</p>
       {%- endif -%}
-      <h3 class="product-card__title">
+      <h3 class="product-card__title product-card__title--{{ title_size }}">
         <a href="{{ url }}" class="product-card__link" title="{{ title | escape }}">{{ title | escape }}</a>
       </h3>
     </div>

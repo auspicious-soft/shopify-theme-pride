@@ -15,7 +15,7 @@
 
 <multi-collection
   class="multi-collection block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_banner %} multi-collection--sticky{% endif %}"
-  style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;  --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }};"
+  style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-sticky-top: {{ section.settings.sticky_offset }}px;"
 >
   {%- if section.settings.heading != blank or show_tabs -%}
     <div class="multi-collection__header">
@@ -125,11 +125,7 @@
               <li class="multi-collection__item">
                 {%- render 'product-card',
                   product: product,
-                  index: forloop.index,
-                  show_vendor: section.settings.show_vendor,
-                  show_quick_add: section.settings.show_quick_add,
-                  button_style: section.settings.quick_add_style,
-                  button_size: section.settings.quick_add_size
+                  index: forloop.index
                 -%}
               </li>
             {%- endfor -%}
@@ -137,11 +133,7 @@
             {%- for i in (1..products_to_show) -%}
               <li class="multi-collection__item">
                 {%- render 'product-card',
-                  index: i,
-                  show_vendor: false,
-                  show_quick_add: section.settings.show_quick_add,
-                  button_style: section.settings.quick_add_style,
-                  button_size: section.settings.quick_add_size
+                  index: i
                 -%}
               </li>
             {%- endfor -%}
@@ -329,17 +321,6 @@
     },
     {
       "type": "range",
-      "id": "image_ratio",
-      "label": "t:multi_collection.image_ratio",
-      "info": "t:multi_collection.ratio_info",
-      "min": 80,
-      "max": 180,
-      "step": 1,
-      "unit": "%",
-      "default": 136
-    },
-    {
-      "type": "range",
       "id": "card_gap_x",
       "label": "t:labels.card_gap_x",
       "min": 0,
@@ -357,59 +338,6 @@
       "step": 2,
       "unit": "px",
       "default": 30
-    },
-    {
-      "type": "checkbox",
-      "id": "show_vendor",
-      "label": "t:multi_collection.show_vendor",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_quick_add",
-      "label": "t:multi_collection.show_quick_add",
-      "info": "t:multi_collection.show_quick_add_info",
-      "default": true
-    },
-    {
-      "type": "select",
-      "id": "quick_add_style",
-      "label": "t:multi_collection.quick_add_style",
-      "options": [
-        {
-          "value": "primary",
-          "label": "t:multi_collection.button_styles.primary"
-        },
-        {
-          "value": "secondary",
-          "label": "t:multi_collection.button_styles.secondary"
-        },
-        {
-          "value": "link",
-          "label": "t:multi_collection.button_styles.link"
-        }
-      ],
-      "default": "primary"
-    },
-    {
-      "type": "select",
-      "id": "quick_add_size",
-      "label": "t:multi_collection.quick_add_size",
-      "options": [
-        {
-          "value": "small",
-          "label": "t:multi_collection.button_sizes.small"
-        },
-        {
-          "value": "medium",
-          "label": "t:multi_collection.button_sizes.medium"
-        },
-        {
-          "value": "large",
-          "label": "t:multi_collection.button_sizes.large"
-        }
-      ],
-      "default": "small"
     },
     {
       "type": "header",

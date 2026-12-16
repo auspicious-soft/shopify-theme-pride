@@ -264,13 +264,8 @@
         "button_size": "medium",
         "sticky_banner": true,
         "sticky_offset": 100,
-        "image_ratio": 136,
         "card_gap_x": 16,
         "card_gap_y": 30,
-        "show_vendor": true,
-        "show_quick_add": true,
-        "quick_add_style": "primary",
-        "quick_add_size": "small",
         "color_scheme": "scheme-9",
         "padding_top": 64,
         "padding_bottom": 64
