@@ -131,29 +131,50 @@
     "name": "t:theme_settings.categories.typography",
     "settings": [
       {
-        "type": "select",
-        "id": "font_pairing",
-        "label": "t:theme_settings.typography.pairing",
-        "info": "t:theme_settings.typography.pairing_info",
-        "options": [
-          { "value": "custom", "label": "t:theme_settings.typography.pairings.custom" },
-          { "value": "editorial", "label": "t:theme_settings.typography.pairings.editorial" },
-          { "value": "classic", "label": "t:theme_settings.typography.pairings.classic" },
-          { "value": "modern", "label": "t:theme_settings.typography.pairings.modern" },
-          { "value": "humanist", "label": "t:theme_settings.typography.pairings.humanist" },
-          { "value": "technical", "label": "t:theme_settings.typography.pairings.technical" }
-        ],
-        "default": "custom"
-      },
-      {
         "type": "header",
-        "content": "t:theme_settings.typography.families"
+        "content": "t:theme_settings.typography.fonts"
       },
       {
         "type": "font_picker",
         "id": "type_heading_font",
         "default": "playfair_display_n4",
         "label": "t:theme_settings.typography.heading_font"
+      },
+      {
+        "type": "select",
+        "id": "heading_font_weight",
+        "label": "t:theme_settings.typography.heading_weight",
+        "options": [
+          {
+            "value": "300",
+            "label": "t:theme_settings.typography.weights.light"
+          },
+          {
+            "value": "400",
+            "label": "t:theme_settings.typography.weights.regular"
+          },
+          {
+            "value": "500",
+            "label": "t:theme_settings.typography.weights.medium"
+          },
+          {
+            "value": "600",
+            "label": "t:theme_settings.typography.weights.semibold"
+          },
+          {
+            "value": "700",
+            "label": "t:theme_settings.typography.weights.bold"
+          },
+          {
+            "value": "800",
+            "label": "t:theme_settings.typography.weights.extrabold"
+          },
+          {
+            "value": "900",
+            "label": "t:theme_settings.typography.weights.black"
+          }
+        ],
+        "default": "400"
       },
       {
         "type": "font_picker",
@@ -163,55 +184,132 @@
       },
       {
         "type": "select",
-        "id": "heading_font_weight",
-        "label": "t:theme_settings.typography.heading_weight",
-        "options": [
-          { "value": "300", "label": "t:theme_settings.typography.weights.light" },
-          { "value": "400", "label": "t:theme_settings.typography.weights.regular" },
-          { "value": "500", "label": "t:theme_settings.typography.weights.medium" },
-          { "value": "600", "label": "t:theme_settings.typography.weights.semibold" },
-          { "value": "700", "label": "t:theme_settings.typography.weights.bold" },
-          { "value": "800", "label": "t:theme_settings.typography.weights.extrabold" },
-          { "value": "900", "label": "t:theme_settings.typography.weights.black" }
-        ],
-        "default": "400"
-      },
-      {
-        "type": "select",
         "id": "body_font_weight",
         "label": "t:theme_settings.typography.body_weight",
         "options": [
-          { "value": "300", "label": "t:theme_settings.typography.weights.light" },
-          { "value": "400", "label": "t:theme_settings.typography.weights.regular" },
-          { "value": "500", "label": "t:theme_settings.typography.weights.medium" },
-          { "value": "600", "label": "t:theme_settings.typography.weights.semibold" },
-          { "value": "700", "label": "t:theme_settings.typography.weights.bold" }
+          {
+            "value": "300",
+            "label": "t:theme_settings.typography.weights.light"
+          },
+          {
+            "value": "400",
+            "label": "t:theme_settings.typography.weights.regular"
+          },
+          {
+            "value": "500",
+            "label": "t:theme_settings.typography.weights.medium"
+          },
+          {
+            "value": "600",
+            "label": "t:theme_settings.typography.weights.semibold"
+          },
+          {
+            "value": "700",
+            "label": "t:theme_settings.typography.weights.bold"
+          }
         ],
         "default": "400"
       },
       {
         "type": "header",
-        "content": "t:theme_settings.typography.scale"
+        "content": "t:theme_settings.typography.heading_sizes"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:theme_settings.typography.heading_sizes_info"
       },
       {
         "type": "range",
-        "id": "heading_scale",
-        "min": 110,
-        "max": 160,
-        "step": 1,
-        "label": "t:theme_settings.typography.heading_scale",
-        "info": "t:theme_settings.typography.heading_scale_info",
-        "default": 125
-      },
-      {
-        "type": "range",
-        "id": "body_font_size",
-        "min": 14,
-        "max": 22,
+        "id": "heading_size_small",
+        "min": 16,
+        "max": 48,
         "step": 1,
         "unit": "px",
-        "label": "t:theme_settings.typography.body_size",
-        "default": 16
+        "label": "t:theme_settings.typography.sizes.small",
+        "default": 28
+      },
+      {
+        "type": "range",
+        "id": "heading_size_medium",
+        "min": 24,
+        "max": 72,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.typography.sizes.medium",
+        "default": 42
+      },
+      {
+        "type": "range",
+        "id": "heading_size_large",
+        "min": 32,
+        "max": 96,
+        "step": 2,
+        "unit": "px",
+        "label": "t:theme_settings.typography.sizes.large",
+        "default": 56
+      },
+      {
+        "type": "range",
+        "id": "heading_size_xlarge",
+        "min": 40,
+        "max": 120,
+        "step": 2,
+        "unit": "px",
+        "label": "t:theme_settings.typography.sizes.xlarge",
+        "default": 72
+      },
+      {
+        "type": "range",
+        "id": "heading_mobile_scale",
+        "min": 50,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "t:theme_settings.typography.heading_mobile_scale",
+        "info": "t:theme_settings.typography.heading_mobile_scale_info",
+        "default": 70
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.typography.text_sizes"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:theme_settings.typography.text_sizes_info"
+      },
+      {
+        "type": "range",
+        "id": "text_size_small",
+        "min": 10,
+        "max": 16,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.typography.sizes.small",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "text_size_medium",
+        "min": 12,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.typography.sizes.medium_body",
+        "default": 14
+      },
+      {
+        "type": "range",
+        "id": "text_size_large",
+        "min": 14,
+        "max": 26,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.typography.sizes.large",
+        "default": 18
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.typography.spacing"
       },
       {
         "type": "range",

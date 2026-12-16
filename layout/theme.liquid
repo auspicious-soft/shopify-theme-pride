@@ -10,19 +10,17 @@
       2. Preload only the critical font variant (base weight)
       3. Additional variants load on-demand via @font-face
     {% endcomment %}
-    {% if settings.font_pairing == 'custom' %}
-      {% unless settings.type_primary_font.system? and settings.type_heading_font.system? %}
-        <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-      {% endunless %}
+    {% unless settings.type_primary_font.system? and settings.type_heading_font.system? %}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {% endunless %}
 
-      {% comment %} Preload the base font variants for initial page render {% endcomment %}
-      {% unless settings.type_primary_font.system? %}
-        {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-      {% endunless %}
-      {% unless settings.type_heading_font.system? %}
-        {{ settings.type_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-      {% endunless %}
-    {% endif %}
+    {% comment %} Preload the base font variants for initial page render {% endcomment %}
+    {% unless settings.type_primary_font.system? %}
+      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+    {% endunless %}
+    {% unless settings.type_heading_font.system? %}
+      {{ settings.type_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+    {% endunless %}
 
     {% # Base styles: reset, layout utilities and shared styles %}
     {{ 'base.css' | asset_url | stylesheet_tag }}

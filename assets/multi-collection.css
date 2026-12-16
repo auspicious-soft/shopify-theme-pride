@@ -40,7 +40,7 @@
   background: none;
   color: var(--color-foreground);
   font: inherit;
-  font-size: calc(var(--font-body-size) * 0.875);
+  font-size: var(--text-size-medium);
   line-height: 1.6;
   cursor: pointer;
   transition:

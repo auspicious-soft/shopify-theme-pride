@@ -212,17 +212,6 @@
       "button_text": "Button text"
     },
     "typography": {
-      "pairing": "Font pairing",
-      "pairing_info": "Choose Custom to use the font pickers below.",
-      "pairings": {
-        "custom": "Custom (font library)",
-        "editorial": "Editorial — Didone & Grotesk",
-        "classic": "Classic — Old style serif",
-        "modern": "Modern — System sans",
-        "humanist": "Humanist — Optima & Gill",
-        "technical": "Technical — Mono & sans"
-      },
-      "families": "Font families",
       "heading_font": "Heading font",
       "body_font": "Body font",
       "heading_weight": "Heading weight",
@@ -236,15 +225,26 @@
         "extrabold": "Extra bold",
         "black": "Black"
       },
-      "scale": "Scale & rhythm",
-      "heading_scale": "Heading size scale",
-      "heading_scale_info": "125 = each level 1.25× larger.",
-      "body_size": "Body font size",
       "line_height": "Body line height",
       "line_height_info": "150 = 1.5× the font size.",
       "heading_letter_spacing": "Heading letter spacing",
       "body_letter_spacing": "Body letter spacing",
-      "letter_spacing_info": "Percent of the font size."
+      "letter_spacing_info": "Percent of the font size.",
+      "fonts": "Fonts",
+      "heading_sizes": "Heading sizes",
+      "heading_sizes_info": "Sections choose Small, Medium, Large or Extra large for their headings. Set the desktop size of each one here.",
+      "heading_mobile_scale": "Mobile heading size",
+      "heading_mobile_scale_info": "Percent of the desktop size. Headings never get smaller than large body text.",
+      "text_sizes": "Body text sizes",
+      "text_sizes_info": "Regular body text uses Medium. Sections can choose Small or Large for smaller or larger text.",
+      "sizes": {
+        "small": "Small",
+        "medium": "Medium",
+        "medium_body": "Medium (body text)",
+        "large": "Large",
+        "xlarge": "Extra large"
+      },
+      "spacing": "Spacing"
     },
     "container": {
       "layout_type": "Layout type",

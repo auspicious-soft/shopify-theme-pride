@@ -19,7 +19,7 @@
   color: var(--color-foreground);
 }
 .editorial-grid__text {
-  font-size: calc(var(--font-body-size) * 1.06);
+  font-size: var(--text-size-large);
   line-height: 1.7;
   color: var(--color-foreground);
 }
@@ -171,7 +171,7 @@
   color: var(--color-foreground);
 }
 .editorial-grid__card-text {
-  font-size: calc(var(--font-body-size) * 0.875);
+  font-size: var(--text-size-medium);
   line-height: 1.6;
   color: var(--color-foreground-secondary);
 }

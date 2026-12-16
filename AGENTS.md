@@ -164,10 +164,14 @@ Current blocks: `container`, `hello-world`, `footer`,
   the Buttons theme settings as `--button-<size>-*` tokens. A section that
   renders a button exposes `button_style` and `button_size` selects instead
   of styling its own button.
-- **Heading sizes:** a section heading exposes a `heading_size` select
-  (small / medium / large / xlarge, labels `t:labels.heading_sizes.*`) and
-  adds `heading-size--<value>` from `assets/base.css`, which maps to the
-  `--font-size-h*` type scale. No px font-size sliders for headings.
+- **Type sizes:** Theme settings › Typography holds the px size of every
+  preset: headings small / medium / large / xlarge (plus a mobile percent)
+  and body text small / medium / large (body text uses medium). They become
+  `--heading-size-*` and `--text-size-*`. A section heading exposes a
+  `heading_size` select (labels `t:labels.heading_sizes.*`) and adds
+  `heading-size--<value>`; text uses `text-size--<value>` or the
+  `--text-size-*` tokens. No px font-size sliders in sections, and no
+  multiples of `--font-body-size`.
 - `snippets/css-variables.liquid` turns every setting into a `:root` custom
   property. Style the storefront with those tokens (`--color-*`,
   `--font-*`, `--page-width`, `--page-margin`, `--section-spacing`,
@@ -188,8 +192,6 @@ Current blocks: `container`, `hello-world`, `footer`,
   and renders that snippet on its root element. The header's settings hold
   the master switch, the homepage default and the transparent color scheme;
   `assets/base.css` combines both sides with `:has()`, without JavaScript.
-- Curated font pairings live only in `snippets/font-pairings.liquid`; both
-  the tokens and the Theme Studio read them.
 - `snippets/motion-settings.liquid` renders nothing unless the master switch
   `animations_enabled` is on. It owns the animated-element selectors (passed
   to `assets/pride-motion.js` as JSON) and a pre-paint gate that only applies
@@ -209,7 +211,7 @@ blocks/               container, hello-world, footer, liquid-tips
 sections/             announcement-bar, header, hero-banner, browse-by-category, sale-countdown, multi-collection, editorial-grid, banner-carousel (homepage), quick-view (no presets: fetched by quick-view.js via the Section Rendering API); new storefront UI goes here
 templates/            index.json (sections); other *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections, footer container block + <main>
-snippets/             css-variables, font-pairings, motion-settings,
+snippets/             css-variables, motion-settings,
                       badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, studio-* (Theme Studio panels)
 assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js, multi-collection.js, product-card.js, quick-view.js, editorial-grid.js, banner-carousel.js), static assets
 ```

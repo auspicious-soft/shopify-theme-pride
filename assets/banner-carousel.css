@@ -82,7 +82,7 @@ banner-carousel {
   max-width: 540px;
 }
 .banner-carousel__text {
-  font-size: calc(var(--font-body-size) * 1.06);
+  font-size: var(--text-size-large);
   line-height: 1.7;
   color: var(--color-foreground);
 }
@@ -107,7 +107,7 @@ banner-carousel {
   gap: 14px;
   translate: 0 -50%;
   color: var(--color-foreground);
-  font-size: calc(var(--font-body-size) * 1.06);
+  font-size: var(--text-size-large);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }

@@ -99,7 +99,7 @@
 }
 .browse-by-category__text {
   margin: 0;
-  font-size: calc(var(--font-body-size) * 0.875);
+  font-size: var(--text-size-medium);
   line-height: 1.5;
   color: var(--color-foreground-secondary);
 }

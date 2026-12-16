@@ -6,32 +6,26 @@
 {%- enddoc -%}
 
 {%- liquid
-  assign pairing = settings.font_pairing
   assign heading_font = settings.type_heading_font
   assign body_font = settings.type_primary_font
 
-  if pairing == 'custom'
-    assign heading_variant = heading_font | font_modify: 'weight', settings.heading_font_weight
-    assign body_variant = body_font | font_modify: 'weight', settings.body_font_weight
-    assign body_bold = body_font | font_modify: 'weight', 'bold'
-    assign body_italic = body_font | font_modify: 'style', 'italic'
-    assign body_bold_italic = body_bold | font_modify: 'style', 'italic'
+  assign heading_variant = heading_font | font_modify: 'weight', settings.heading_font_weight
+  assign body_variant = body_font | font_modify: 'weight', settings.body_font_weight
+  assign body_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_italic = body_font | font_modify: 'style', 'italic'
+  assign body_bold_italic = body_bold | font_modify: 'style', 'italic'
 
-    assign heading_weight = heading_font.weight
-    if heading_variant
-      assign heading_weight = settings.heading_font_weight
-    endif
-
-    assign body_weight = body_font.weight
-    if body_variant
-      assign body_weight = settings.body_font_weight
-    endif
-  else
+  assign heading_weight = heading_font.weight
+  if heading_variant
     assign heading_weight = settings.heading_font_weight
+  endif
+
+  assign body_weight = body_font.weight
+  if body_variant
     assign body_weight = settings.body_font_weight
   endif
 
-  assign type_scale = settings.heading_scale | divided_by: 100.0
+  assign heading_mobile = settings.heading_mobile_scale | divided_by: 100.0
   assign line_height_body = settings.body_line_height | divided_by: 100.0
   assign line_height_heading = settings.body_line_height | minus: 45 | at_least: 100 | at_most: 130 | divided_by: 100.0
   assign tracking_heading = settings.heading_letter_spacing | divided_by: 100.0
@@ -56,41 +50,43 @@
 -%}
 
 {% style %}
-  {%- if pairing == 'custom' -%}
-    {{ body_font | font_face: font_display: 'swap' }}
-    {%- if body_variant %}{{ body_variant | font_face: font_display: 'swap' }}{% endif -%}
-    {%- if body_bold %}{{ body_bold | font_face: font_display: 'swap' }}{% endif -%}
-    {%- if body_italic %}{{ body_italic | font_face: font_display: 'swap' }}{% endif -%}
-    {%- if body_bold_italic %}{{ body_bold_italic | font_face: font_display: 'swap' }}{% endif -%}
-    {{ heading_font | font_face: font_display: 'swap' }}
-    {%- if heading_variant %}{{ heading_variant | font_face: font_display: 'swap' }}{% endif -%}
-  {%- endif %}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {%- if body_variant %}{{ body_variant | font_face: font_display: 'swap' }}{% endif -%}
+  {%- if body_bold %}{{ body_bold | font_face: font_display: 'swap' }}{% endif -%}
+  {%- if body_italic %}{{ body_italic | font_face: font_display: 'swap' }}{% endif -%}
+  {%- if body_bold_italic %}{{ body_bold_italic | font_face: font_display: 'swap' }}{% endif -%}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {%- if heading_variant %}{{ heading_variant | font_face: font_display: 'swap' }}{% endif %}
 
   :root {
     /* Typography */
-    {% if pairing == 'custom' -%}
-      --font-heading--family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
-      --font-heading--style: {{ heading_font.style }};
-      --font-primary--family: {{ body_font.family }}, {{ body_font.fallback_families }};
-      --font-primary--style: {{ body_font.style }};
-    {%- else -%}
-      {% render 'font-pairings', format: 'css', pairing: pairing %}
-    {%- endif %}
+    --font-heading--family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --font-heading--style: {{ heading_font.style }};
+    --font-primary--family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-primary--style: {{ body_font.style }};
     --font-heading--weight: {{ heading_weight }};
     --font-primary--weight: {{ body_weight }};
-    --font-body-size: {{ settings.body_font_size }}px;
+    /* Body text sizes (Theme settings › Typography); body text uses medium */
+    --text-size-small: {{ settings.text_size_small }}px;
+    --text-size-medium: {{ settings.text_size_medium }}px;
+    --text-size-large: {{ settings.text_size_large }}px;
+    --font-body-size: var(--text-size-medium);
     --line-height-body: {{ line_height_body }};
     --line-height-heading: {{ line_height_heading }};
     --letter-spacing-heading: {{ tracking_heading }}em;
     --letter-spacing-body: {{ tracking_body }}em;
-    --type-scale: {{ type_scale }};
-    --type-ratio: calc(1 + (var(--type-scale) - 1) * var(--type-ratio-factor, 1));
-    --font-size-h6: var(--font-body-size);
-    --font-size-h5: calc(var(--font-size-h6) * var(--type-ratio));
-    --font-size-h4: calc(var(--font-size-h5) * var(--type-ratio));
-    --font-size-h3: calc(var(--font-size-h4) * var(--type-ratio));
-    --font-size-h2: calc(var(--font-size-h3) * var(--type-ratio));
-    --font-size-h1: calc(var(--font-size-h2) * var(--type-ratio));
+
+    /* Heading sizes: sections pick one with heading-size--<size> (base.css) */
+    --heading-size-small: {{ settings.heading_size_small }}px;
+    --heading-size-medium: {{ settings.heading_size_medium }}px;
+    --heading-size-large: {{ settings.heading_size_large }}px;
+    --heading-size-xlarge: {{ settings.heading_size_xlarge }}px;
+    --font-size-h1: var(--heading-size-large);
+    --font-size-h2: var(--heading-size-medium);
+    --font-size-h3: var(--heading-size-small);
+    --font-size-h4: max(calc(var(--heading-size-small) * 0.8), var(--text-size-large));
+    --font-size-h5: var(--text-size-large);
+    --font-size-h6: var(--text-size-medium);
 
     /* Container */
     --container-width: {{ settings.container_width }}px;
@@ -145,9 +141,13 @@
     color: var(--color-foreground);
   }
 
+  /* Mobile headings: the Mobile heading size percent, never below large body text */
   @media screen and (max-width: 749px) {
     :root {
-      --type-ratio-factor: 0.72;
+      --heading-size-small: max({{ settings.heading_size_small | times: heading_mobile | round: 1 }}px, var(--text-size-large));
+      --heading-size-medium: max({{ settings.heading_size_medium | times: heading_mobile | round: 1 }}px, var(--text-size-large));
+      --heading-size-large: max({{ settings.heading_size_large | times: heading_mobile | round: 1 }}px, var(--text-size-large));
+      --heading-size-xlarge: max({{ settings.heading_size_xlarge | times: heading_mobile | round: 1 }}px, var(--text-size-large));
     }
   }
 

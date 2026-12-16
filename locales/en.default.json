@@ -189,35 +189,38 @@
     "typography": {
       "eyebrow": "Type",
       "title": "Typography",
-      "lede": "A specimen of your heading scale and body text, set in your saved fonts, sizes and rhythm.",
+      "lede": "A specimen of your heading sizes and body text sizes, set in your saved fonts and spacing.",
       "where_html": "Edit in <strong>Theme settings › Typography</strong>",
-      "glyph": "Aa",
-      "pairings_title": "Font pairings",
-      "pairings": {
-        "editorial": "Editorial — Didone & Grotesk",
-        "classic": "Classic — Old style serif",
-        "modern": "Modern — System sans",
-        "humanist": "Humanist — Optima & Gill",
-        "technical": "Technical — Mono & sans"
-      },
       "specimen_title": "Specimen",
-      "ratio_value": "Scale × {{ ratio }}",
-      "level": "H{{ level }}",
       "sample_heading": "Proud, bold & beautifully made",
-      "body_label": "Body",
+      "body_label": "Body text",
       "sample_body": "Pride is built for brands with something to say. Body copy is set for comfortable reading, with generous line height and measured letter spacing, so product stories, care guides and long-form editorials all feel considered.",
       "details_title": "Details & tuning",
       "heading_family": "Heading font",
       "body_family": "Body font",
-      "system_stack": "System font stack",
-      "scale": "Heading size scale",
-      "body_size": "Body font size",
       "line_height": "Line height",
       "heading_tracking": "Heading letter spacing",
       "body_tracking": "Body letter spacing",
       "heading_weight": "Heading weight",
       "body_weight": "Body weight",
-      "controls_note": "Pairings and sliders preview here only. Save the values in Theme settings › Typography."
+      "controls_note": "Sliders preview here only. Save the values in Theme settings › Typography.",
+      "headings_label": "Headings",
+      "sizes": {
+        "small": "Small",
+        "medium": "Medium",
+        "medium_body": "Medium (body)",
+        "large": "Large",
+        "xlarge": "Extra large"
+      },
+      "controls": {
+        "heading_xlarge": "Heading: extra large",
+        "heading_large": "Heading: large",
+        "heading_medium": "Heading: medium",
+        "heading_small": "Heading: small",
+        "text_large": "Body text: large",
+        "text_medium": "Body text: medium",
+        "text_small": "Body text: small"
+      }
     },
     "container": {
       "eyebrow": "Layout",

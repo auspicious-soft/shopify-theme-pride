@@ -14,15 +14,25 @@
   @param {string} label_key - Which label to show.
 
   @example
-  {% render 'studio-range', id: 'body_font_size', var: 'font-body-size', min: 14, max: 22, step: 1, value: settings.body_font_size, format: 'px', label_key: 'body_size' %}
+  {% render 'studio-range', id: 'text_size_medium', var: 'text-size-medium', min: 12, max: 20, step: 1, value: settings.text_size_medium, format: 'px', label_key: 'text_medium' %}
 {%- enddoc -%}
 
 {%- liquid
   case label_key
-    when 'scale'
-      assign label = 'theme_studio.typography.scale' | t
-    when 'body_size'
-      assign label = 'theme_studio.typography.body_size' | t
+    when 'heading_xlarge'
+      assign label = 'theme_studio.typography.controls.heading_xlarge' | t
+    when 'heading_large'
+      assign label = 'theme_studio.typography.controls.heading_large' | t
+    when 'heading_medium'
+      assign label = 'theme_studio.typography.controls.heading_medium' | t
+    when 'heading_small'
+      assign label = 'theme_studio.typography.controls.heading_small' | t
+    when 'text_large'
+      assign label = 'theme_studio.typography.controls.text_large' | t
+    when 'text_medium'
+      assign label = 'theme_studio.typography.controls.text_medium' | t
+    when 'text_small'
+      assign label = 'theme_studio.typography.controls.text_small' | t
     when 'line_height'
       assign label = 'theme_studio.typography.line_height' | t
     when 'heading_tracking'

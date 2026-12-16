@@ -977,15 +977,13 @@
   color: var(--st-fail);
 }
 
-.studio-palettes,
-.studio-pairings {
+.studio-palettes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 12px;
 }
 
-.studio-palette,
-.studio-pairing {
+.studio-palette {
   position: relative;
   display: grid;
   gap: 10px;
@@ -999,18 +997,15 @@
     transform 0.2s ease;
 }
 
-.studio-palette:hover,
-.studio-pairing:hover {
+.studio-palette:hover {
   transform: translateY(-2px);
 }
 
-.studio-palette[aria-pressed="true"],
-.studio-pairing[aria-pressed="true"] {
+.studio-palette[aria-pressed="true"] {
   box-shadow: 0 0 0 2px var(--st-ink);
 }
 
-.studio-palette .studio-badge,
-.studio-pairing .studio-badge {
+.studio-palette .studio-badge {
   position: absolute;
   top: 8px;
   right: 8px;
@@ -1041,26 +1036,7 @@
 /* 03 Typography                                                       */
 /* ------------------------------------------------------------------ */
 
-.studio-pairing__sample {
-  font-size: 2.6rem;
-  line-height: 1;
-}
-
-.studio-pairing__body {
-  font-size: 13px;
-  color: var(--st-muted);
-}
-
-/* Recompute the heading scale here so local overrides of the inputs apply. */
 .studio-specimen {
-  --type-ratio: calc(1 + (var(--type-scale) - 1) * var(--type-ratio-factor, 1));
-  --font-size-h6: var(--font-body-size);
-  --font-size-h5: calc(var(--font-size-h6) * var(--type-ratio));
-  --font-size-h4: calc(var(--font-size-h5) * var(--type-ratio));
-  --font-size-h3: calc(var(--font-size-h4) * var(--type-ratio));
-  --font-size-h2: calc(var(--font-size-h3) * var(--type-ratio));
-  --font-size-h1: calc(var(--font-size-h2) * var(--type-ratio));
-
   background: var(--color-background);
   color: var(--color-foreground);
 }
@@ -1102,39 +1078,39 @@
   text-overflow: ellipsis;
 }
 
-.studio-ladder__sample--h1 {
-  font-size: var(--font-size-h1);
+.studio-ladder__sample--heading-xlarge {
+  font-size: var(--heading-size-xlarge);
 }
-.studio-ladder__sample--h2 {
-  font-size: var(--font-size-h2);
+.studio-ladder__sample--heading-large {
+  font-size: var(--heading-size-large);
 }
-.studio-ladder__sample--h3 {
-  font-size: var(--font-size-h3);
+.studio-ladder__sample--heading-medium {
+  font-size: var(--heading-size-medium);
 }
-.studio-ladder__sample--h4 {
-  font-size: var(--font-size-h4);
+.studio-ladder__sample--heading-small {
+  font-size: var(--heading-size-small);
 }
-.studio-ladder__sample--h5 {
-  font-size: var(--font-size-h5);
+.studio-ladder__sample--text {
+  font-family: var(--font-primary--family);
+  font-style: var(--font-primary--style);
+  font-weight: var(--font-primary--weight);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
 }
-.studio-ladder__sample--h6 {
-  font-size: var(--font-size-h6);
+.studio-ladder__sample--text-large {
+  font-size: var(--text-size-large);
+}
+.studio-ladder__sample--text-medium {
+  font-size: var(--text-size-medium);
+}
+.studio-ladder__sample--text-small {
+  font-size: var(--text-size-small);
 }
 
 .studio-specimen__body {
   display: grid;
   gap: 10px;
   margin-top: 24px;
-}
-
-.studio-specimen__paragraph {
-  max-width: 62ch;
-  font-family: var(--font-primary--family);
-  font-style: var(--font-primary--style);
-  font-weight: var(--font-primary--weight);
-  font-size: var(--font-body-size);
-  line-height: var(--line-height-body);
-  letter-spacing: var(--letter-spacing-body);
 }
 
 /* ------------------------------------------------------------------ */

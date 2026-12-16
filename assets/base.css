@@ -184,20 +184,29 @@ input[type="submit"] {
   cursor: pointer;
 }
 
-/* Heading size presets: sections offer a heading_size select (small,
-   medium, large, xlarge) mapped to the theme type scale, so headings follow
-   the Typography settings and shrink on mobile with the scale. */
+/* Size presets: sections offer a heading_size select (small, medium,
+   large, xlarge) and a text_size select (small, medium, large). The px
+   values come from Theme settings › Typography; headings shrink on mobile. */
 .heading-size--small {
-  font-size: var(--font-size-h3);
+  font-size: var(--heading-size-small);
 }
 .heading-size--medium {
-  font-size: var(--font-size-h2);
+  font-size: var(--heading-size-medium);
 }
 .heading-size--large {
-  font-size: var(--font-size-h1);
+  font-size: var(--heading-size-large);
 }
 .heading-size--xlarge {
-  font-size: calc(var(--font-size-h1) * var(--type-ratio));
+  font-size: var(--heading-size-xlarge);
+}
+.text-size--small {
+  font-size: var(--text-size-small);
+}
+.text-size--medium {
+  font-size: var(--text-size-medium);
+}
+.text-size--large {
+  font-size: var(--text-size-large);
 }
 
 /* Ring badge (snippets/badge.liquid): text around a ring that circles an

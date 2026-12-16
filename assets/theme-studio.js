@@ -211,36 +211,13 @@ if (studio) {
     const scope = studio.querySelector("[data-type-scope]");
     if (!scope) return;
     const panel = scope.closest(".studio-panel");
-    const pairings = Array.from(panel.querySelectorAll("[data-pairing]"));
-    const savedPairing = pairings.find((p) => p.getAttribute("aria-pressed") === "true");
-    const families = {
-      heading: panel.querySelector('[data-type-family="heading"]'),
-      body: panel.querySelector('[data-type-family="body"]'),
-    };
-    const savedFamilies = {
-      heading: families.heading?.textContent,
-      body: families.body?.textContent,
-    };
 
     function updateSizes() {
       scope.querySelectorAll("[data-type-size]").forEach((label) => {
-        const sample = scope.querySelector(`.studio-ladder__sample--h${label.dataset.typeSize}`);
-        label.textContent = `${parseFloat(getComputedStyle(sample).fontSize).toFixed(1)}px`;
+        const sample = scope.querySelector(`.studio-ladder__sample--${label.dataset.typeSize}`);
+        if (sample) label.textContent = `${parseFloat(getComputedStyle(sample).fontSize).toFixed(1)}px`;
       });
     }
-
-    const firstFamily = (stack) => stack.split(",")[0].replace(/['"]/g, "").trim();
-
-    pairings.forEach((button) =>
-      button.addEventListener("click", () => {
-        scope.style.setProperty("--font-heading--family", button.dataset.heading);
-        scope.style.setProperty("--font-primary--family", button.dataset.body);
-        if (families.heading) families.heading.textContent = firstFamily(button.dataset.heading);
-        if (families.body) families.body.textContent = firstFamily(button.dataset.body);
-        setPressed(pairings, button);
-        requestAnimationFrame(updateSizes);
-      }),
-    );
 
     bindRangesTo(panel, scope, () => requestAnimationFrame(updateSizes));
 
@@ -253,18 +230,12 @@ if (studio) {
 
     panel.querySelector("[data-type-reset]")?.addEventListener("click", () => {
       resetRanges(panel);
-      [
-        "--font-heading--family",
-        "--font-primary--family",
-        "--font-heading--weight",
-        "--font-primary--weight",
-      ].forEach((prop) => scope.style.removeProperty(prop));
+      ["--font-heading--weight", "--font-primary--weight"].forEach((prop) =>
+        scope.style.removeProperty(prop),
+      );
       panel
         .querySelectorAll("[data-type-weight]")
         .forEach((select) => (select.value = select.dataset.saved));
-      if (families.heading) families.heading.textContent = savedFamilies.heading;
-      if (families.body) families.body.textContent = savedFamilies.body;
-      setPressed(pairings, savedPairing);
       requestAnimationFrame(updateSizes);
     });
 
