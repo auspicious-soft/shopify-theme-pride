@@ -20,7 +20,7 @@
     "gutter_desktop": 48,
     "animation_heading": "kinetic",
     "animation_paragraph": "kinetic",
-    "animation_section": "none",
+    "animation_section": "fade-up",
     "animation_card": "layered",
     "animation_image": "split",
     "animation_speed": 1000,
