@@ -21,9 +21,19 @@
 {{ 'hero-banner.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'hero-banner.js' | asset_url }}" type="module"></script>
 
+{%- liquid
+  assign badge_style = ''
+  if section.settings.badge_circle_color != blank
+    assign badge_style = badge_style | append: ' --badge-circle: ' | append: section.settings.badge_circle_color | append: ';'
+  endif
+  if section.settings.badge_icon_color != blank
+    assign badge_style = badge_style | append: ' --badge-icon: ' | append: section.settings.badge_icon_color | append: ';'
+  endif
+-%}
+
 <hero-banner
   class="hero-banner block-container color-{{ scheme.id }}{% if settings.animations_enabled %} hero-banner--animated{% endif %}{% if request.design_mode %} hero-banner--editor{% endif %}{% if section.settings.show_markers %} hero-banner--markers{% endif %}"
-  style="--hero-height: {{ section.settings.height }}px; --hero-image-height: {{ section.settings.image_height }}; --hero-logo-width: {{ section.settings.big_logo_width }}%; --hero-logo-size: {{ section.settings.big_logo_size }}vw;"
+  style="--hero-height: {{ section.settings.height }}px; --hero-image-height: {{ section.settings.image_height }}; --hero-logo-width: {{ section.settings.big_logo_width }}%; --hero-logo-size: {{ section.settings.big_logo_size }}vw;{{ badge_style }}"
   {% render 'header-overlay', setting: section.settings.transparent_header %}
 >
   <div class="hero-banner__stage full-width">
@@ -95,11 +105,21 @@
                   <path id="HeroBadgePath-{{ section.id }}" d="M 9 59 A 50 50 0 1 1 109 59 A 50 50 0 1 1 9 59"/>
                 </defs>
                 <text transform="rotate(45 59 59)">
-                  <textPath href="#HeroBadgePath-{{ section.id }}" textLength="312" lengthAdjust="spacing">
-                    {{- badge_text_1 | escape }} • {{ badge_text_2 | escape }} • {{ badge_text_1 | escape }} • {{ badge_text_2 | escape }} • </textPath>
+                  <textPath href="#HeroBadgePath-{{ section.id }}" textLength="314" lengthAdjust="spacing">
+                    {{- badge_text_1 | escape }} • {{ badge_text_2 | escape }} • {{ badge_text_1 | escape }} • {{ badge_text_2 | escape }} •&#160;</textPath>
                 </text>
               </svg>
-              <span class="hero-banner__badge-core">{{ 'icon-star.svg' | inline_asset_content }}</span>
+              <span class="hero-banner__badge-core">
+                {%- if section.settings.badge_icon -%}
+                  {{
+                    section.settings.badge_icon
+                    | image_url: width: 120
+                    | image_tag: alt: '', class: 'hero-banner__badge-icon', loading: 'lazy'
+                  }}
+                {%- else -%}
+                  {{ 'icon-star.svg' | inline_asset_content }}
+                {%- endif -%}
+              </span>
             {%- endcapture -%}
             {%- if section.settings.badge_link != blank -%}
               <a href="{{ section.settings.badge_link }}" class="hero-banner__badge" aria-label="{{ badge_text_1 | escape }}">{{ badge }}</a>
@@ -148,8 +168,8 @@
                   {%- if product.featured_image -%}
                     {{
                       product.featured_image
-                      | image_url: width: 160
-                      | image_tag: alt: '', class: 'hero-banner__thumb-image', loading: 'lazy'
+                      | image_url: width: 300
+                      | image_tag: alt: '', class: 'hero-banner__thumb-image', loading: 'lazy', widths: '150, 300', sizes: '110px'
                     }}
                   {%- else -%}
                     {{ 'product-apparel-1' | placeholder_svg_tag: 'hero-banner__thumb-image' }}
@@ -388,6 +408,24 @@
       "type": "url",
       "id": "badge_link",
       "label": "t:hero_banner.badge_link"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_icon",
+      "label": "t:hero_banner.badge_icon",
+      "info": "t:hero_banner.badge_icon_info"
+    },
+    {
+      "type": "color",
+      "id": "badge_circle_color",
+      "label": "t:hero_banner.badge_circle_color",
+      "info": "t:hero_banner.badge_color_info"
+    },
+    {
+      "type": "color",
+      "id": "badge_icon_color",
+      "label": "t:hero_banner.badge_icon_color",
+      "info": "t:hero_banner.badge_icon_color_info"
     },
     {
       "type": "header",
