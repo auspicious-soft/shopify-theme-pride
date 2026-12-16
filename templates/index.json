@@ -68,7 +68,7 @@
         "image_height": 76,
         "height": 750,
         "heading": "Good clothes, Easy days",
-        "heading_size": "medium",
+        "heading_size": "42",
         "text": "Breathable cottons and soft wools, made for everyday wear.",
         "button_label": "",
         "button_link": "",
@@ -93,8 +93,9 @@
         "category_VJUyNc": {
           "type": "category",
           "settings": {
-            "collection": "",
-            "image_source": "collection",
+            "collection": "womens",
+            "image_source": "custom",
+            "image": "shopify://shop_images/Living_Room.png",
             "image_ratio": 138,
             "title": "Womenswear",
             "text": "Women’s clothing, dresses, tops & everyday essentials",
@@ -165,6 +166,8 @@
         "offset_left": 0,
         "offset_center": 72,
         "offset_right": 30,
+        "sticky_center": true,
+        "sticky_offset": 100,
         "color_scheme": ""
       }
     }
