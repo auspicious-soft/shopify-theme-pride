@@ -136,7 +136,7 @@
             "type": "menu",
             "settings": {
               "heading": "Pages",
-              "menu": "main-menu"
+              "menu": "page-menu"
             }
           },
           "footer-2": {
