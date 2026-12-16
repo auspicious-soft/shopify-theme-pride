@@ -228,12 +228,12 @@
         "men": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "mens",
             "tab_label": "Men",
             "show_banner": true,
             "banner_title": "Men’s Collection",
             "banner_button_label": "Shop Now",
-            "banner_link": ""
+            "banner_link": "shopify://collections/mens"
           }
         }
       },
