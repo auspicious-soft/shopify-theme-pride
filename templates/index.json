@@ -73,6 +73,7 @@
         "button_label": "",
         "button_link": "",
         "button_style": "primary",
+        "button_size": "large",
         "show_badge": true,
         "badge_text": "Explore",
         "badge_text_2": "",
@@ -86,48 +87,58 @@
         "transparent_header": "default"
       }
     },
-    "browse_by_category": {
+    "browse_by_category_8Aa6RB": {
       "type": "browse-by-category",
       "blocks": {
-        "womenswear": {
+        "category_VJUyNc": {
           "type": "category",
           "settings": {
+            "collection": "",
+            "image_source": "collection",
             "image_ratio": 138,
             "title": "Womenswear",
             "text": "Women’s clothing, dresses, tops & everyday essentials",
             "column": "auto"
           }
         },
-        "menswear": {
+        "category_9FcdRD": {
           "type": "category",
           "settings": {
+            "collection": "",
+            "image_source": "collection",
             "image_ratio": 148,
             "title": "Menswear",
             "text": "Men’s clothing, shirts, trousers & everyday essentials",
             "column": "auto"
           }
         },
-        "unisex": {
+        "category_XxJD3G": {
           "type": "category",
           "settings": {
+            "collection": "",
+            "image_source": "collection",
             "image_ratio": 82,
             "title": "Unisex",
             "text": "Versatile clothing designed for everyone",
             "column": "auto"
           }
         },
-        "accessories": {
+        "category_RbeCCc": {
           "type": "category",
           "settings": {
+            "collection": "",
+            "image_source": "collection",
             "image_ratio": 79,
             "title": "Accessories",
             "text": "Shoes, bags & accessories to complete your look",
             "column": "auto"
           }
         },
-        "autumn": {
+        "category_YVxeEk": {
           "type": "category",
           "settings": {
+            "collection": "",
+            "image_source": "collection",
             "image_ratio": 106,
             "title": "Autumn Collection",
             "text": "Warm layers and timeless styles for the autumn season.",
@@ -136,12 +147,13 @@
         }
       },
       "block_order": [
-        "womenswear",
-        "menswear",
-        "unisex",
-        "accessories",
-        "autumn"
+        "category_VJUyNc",
+        "category_9FcdRD",
+        "category_XxJD3G",
+        "category_RbeCCc",
+        "category_YVxeEk"
       ],
+      "name": "t:browse_by_category.name",
       "settings": {
         "heading": "Browse by Category",
         "heading_size": 44,
@@ -153,12 +165,12 @@
         "offset_left": 0,
         "offset_center": 72,
         "offset_right": 30,
-        "color_scheme": "scheme-9"
+        "color_scheme": ""
       }
     }
   },
   "order": [
     "hero",
-    "browse_by_category"
+    "browse_by_category_8Aa6RB"
   ]
 }
