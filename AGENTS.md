@@ -11,9 +11,10 @@ file. The code is the source of truth.
   requested. Page sections declare schema `presets` so merchants can add and
   reorder them. A page moves from `templates/*.liquid` to a JSON template when
   its first section is built; until then its Liquid template stays as is.
-  `sections/announcement-bar.liquid` and `sections/header.liquid` are static:
-  `layout/theme.liquid` renders them with `{% section %}`, so they have no
-  presets.
+  `sections/announcement-bar.liquid`, `sections/header.liquid` and
+  `sections/footer.liquid` are static: `layout/theme.liquid` renders them
+  with `{% section %}`, so they have no presets (the footer seeds its menu
+  columns with schema `default` blocks).
 - **No Liquid-embedded assets:** no `{% stylesheet %}`, no `{% javascript %}`.
   All CSS and JavaScript live in `assets/`. Each section has its own
   stylesheet, `assets/<section-name>.css`, which the section loads with
@@ -23,9 +24,9 @@ file. The code is the source of truth.
   content from blocks, snippets, and inline markup.
 - **Template-owned containers:** each `templates/*.liquid` file is the
   composition root and wraps its page content in one or more `container`
-  blocks — one per vertical slice. `layout/theme.liquid` wraps only the
-  `footer` block in its own `container` block and renders
-  `content_for_layout` in a plain `<main>`; `layout/password.liquid` renders
+  blocks — one per vertical slice. `layout/theme.liquid` renders
+  `content_for_layout` in a plain `<main>`, followed by the static footer
+  section; `layout/password.liquid` renders
   `content_for_layout` in a plain `<main>`, and its template owns the
   container. The exception is `gift_card.liquid` (`{% layout none %}`): it
   manages its own document structure.
@@ -39,14 +40,13 @@ file. The code is the source of truth.
 ## Page structure
 
 ```
-layout/theme.liquid    → {% section 'announcement-bar' %} + {% section 'header' %} + <main> content_for_layout + {% block 'container' %} (footer)
+layout/theme.liquid    → {% section 'announcement-bar' %} + {% section 'header' %} + <main> content_for_layout + {% section 'footer' %}
 layout/password.liquid → <main> content_for_layout
 templates/*.liquid     → {% block 'container' %} → blocks / snippets / inline HTML
 ```
 
 Neither layout wraps `content_for_layout` in a `container` block; each renders
-it in a plain `<main>`. In `theme.liquid` the `footer` block gets its own
-`container` block. Every template is the composition root and
+it in a plain `<main>`. Every template is the composition root and
 wraps its page content in one or more `container` blocks — a template may hold
 any number of containers, one per vertical slice.
 
@@ -151,8 +151,7 @@ Skeleton keeps `.theme-check.yml` as a pristine
 `extends: theme-check:recommended` with **zero overrides**. Fix Theme Check
 errors in the Liquid instead of adding configuration exceptions.
 
-Current blocks: `container`, `hello-world`, `footer`,
-`liquid-tips`.
+Current blocks: `container`, `hello-world`, `liquid-tips`.
 
 ## Theme settings, tokens and motion
 
@@ -233,10 +232,10 @@ Current blocks: `container`, `hello-world`, `footer`,
 ## Theme map
 
 ```
-blocks/               container, hello-world, footer, liquid-tips
-sections/             announcement-bar, header, hero-banner, browse-by-category, sale-countdown, multi-collection, editorial-grid, banner-carousel (homepage), quick-view (no presets: fetched by quick-view.js via the Section Rendering API); new storefront UI goes here
+blocks/               container, hello-world, liquid-tips
+sections/             announcement-bar, header, footer (static), hero-banner, browse-by-category, sale-countdown, multi-collection, editorial-grid, banner-carousel (homepage), quick-view (no presets: fetched by quick-view.js via the Section Rendering API); new storefront UI goes here
 templates/            index.json (sections); other *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
-layout/               theme.liquid document shell: announcement-bar + header sections, footer container block + <main>
+layout/               theme.liquid document shell: announcement-bar + header sections + <main> + footer section
 snippets/             css-variables, motion-settings,
                       badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, studio-* (Theme Studio panels)
 assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js, multi-collection.js, product-card.js, quick-view.js, editorial-grid.js, banner-carousel.js), static assets

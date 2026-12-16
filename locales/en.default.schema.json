@@ -731,6 +731,8 @@
     "link": "Badge link",
     "icon": "Icon",
     "circle_color": "Circle color",
-    "icon_color": "Icon color"
+    "color_info": "Leave empty to use the section's default color.",
+    "icon_color": "Icon color",
+    "icon_color_info": "Applies to the default star icon."
   }
 }
