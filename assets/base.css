@@ -200,6 +200,59 @@ input[type="submit"] {
   font-size: calc(var(--font-size-h1) * var(--type-ratio));
 }
 
+/* Ring badge (snippets/badge.liquid): text around a ring that circles an
+   icon. --badge-circle / --badge-icon come from the merchant's color
+   settings (inline) or a section's own defaults. */
+.ring-badge {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 114px;
+  height: 114px;
+  color: var(--color-foreground);
+}
+.ring-badge__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 118px;
+  height: 118px;
+  overflow: visible;
+  translate: -50% -50%;
+}
+.ring-badge__ring text {
+  fill: currentcolor;
+  font-family: var(--font-heading--family);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+.ring-badge__core {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--badge-circle, var(--color-button));
+  color: var(--badge-icon, var(--color-button-text));
+}
+.ring-badge__core svg,
+.ring-badge__icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring-badge--spin .ring-badge__ring {
+    animation: ring-badge-spin 6s linear infinite;
+  }
+}
+@keyframes ring-badge-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
 /* Buttons: primary (fill wipes out to the right on hover), secondary
    (transparent; fill sweeps in from the left on hover) and link (underlined
    text). Sizes small / medium / large (default) come from the Buttons theme

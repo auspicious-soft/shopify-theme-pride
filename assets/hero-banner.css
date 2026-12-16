@@ -176,55 +176,6 @@ hero-banner {
   color: var(--color-secondary);
 }
 
-/* Badge */
-.hero-banner__badge {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 114px;
-  height: 114px;
-  color: var(--color-foreground);
-}
-.hero-banner__badge-ring {
-  position: absolute;
-  inset: -2px;
-  width: 118px;
-  height: 118px;
-  overflow: visible;
-}
-.hero-banner__badge-ring text {
-  fill: currentcolor;
-  font-family: var(--font-heading--family);
-  font-size: 9px;
-  text-transform: uppercase;
-}
-.hero-banner__badge-core {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background-color: var(--badge-circle, var(--color-button));
-  color: var(--badge-icon, var(--color-button-text));
-}
-.hero-banner__badge-core svg,
-.hero-banner__badge-icon {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-banner--animated .hero-banner__badge-ring {
-    animation: hero-badge-spin 6s linear infinite;
-  }
-}
-@keyframes hero-badge-spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
 /* Shop the look */
 .hero-banner__look {
   display: flex;

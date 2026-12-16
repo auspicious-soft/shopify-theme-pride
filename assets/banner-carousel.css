@@ -90,51 +90,10 @@ banner-carousel {
   margin: 0;
 }
 
-/* Badge: ring text around the star (same design as the hero badge) */
+/* Badge: shared .ring-badge (base.css); this section's default colors */
 .banner-carousel__badge {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 110px;
-  height: 110px;
-  color: var(--color-foreground);
-}
-.banner-carousel__badge-ring {
-  position: absolute;
-  inset: -4px;
-  width: 118px;
-  height: 118px;
-  overflow: visible;
-}
-.banner-carousel__badge-ring text {
-  fill: currentcolor;
-  font-family: var(--font-heading--family);
-  font-size: 9px;
-  text-transform: uppercase;
-}
-.banner-carousel__badge-core {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background-color: var(--color-background-secondary);
-  color: var(--color-accent);
-}
-.banner-carousel__badge-core svg {
-  width: 34px;
-  height: 34px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .banner-carousel--animated .banner-carousel__badge-ring {
-    animation: banner-badge-spin 6s linear infinite;
-  }
-}
-@keyframes banner-badge-spin {
-  to {
-    rotate: 360deg;
-  }
+  --badge-circle: var(--color-background-secondary);
+  --badge-icon: var(--color-accent);
 }
 
 /* Counter: current number, progress bar, total */

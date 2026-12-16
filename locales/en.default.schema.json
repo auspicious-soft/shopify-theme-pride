@@ -343,17 +343,6 @@
       "secondary": "Secondary",
       "link": "Link"
     },
-    "badge_header": "Badge",
-    "show_badge": "Show badge",
-    "badge_text": "Badge text",
-    "badge_text_2": "Second badge text",
-    "badge_icon": "Icon",
-    "badge_icon_info": "SVG or transparent PNG. Leave empty to use the star.",
-    "badge_circle_color": "Circle color",
-    "badge_color_info": "Leave empty to use the color scheme button color.",
-    "badge_icon_color": "Icon color",
-    "badge_icon_color_info": "Applies to the default star icon.",
-    "badge_link": "Badge link",
     "look_header": "Shop the look",
     "look_info": "Add a Hotspot block for each product and place its area over the person wearing it.",
     "look_heading": "Heading",
@@ -373,7 +362,6 @@
     "defaults": {
       "heading": "Good clothes, Easy days",
       "text": "Breathable cottons and soft wools, made for everyday wear.",
-      "badge": "Explore",
       "look_heading": "Shop the look",
       "look_button": "View product"
     }
@@ -697,18 +685,26 @@
       "heading": "Heading",
       "text": "Text",
       "button_label": "Button label",
-      "button_link": "Button link",
-      "badge_header": "Badge",
-      "show_badge": "Show badge",
-      "badge_text": "Badge text",
-      "badge_text_2": "Second badge text",
-      "badge_text_2_info": "Leave empty to use the store name.",
-      "badge_link": "Badge link"
+      "button_link": "Button link"
     },
     "defaults": {
       "heading": "Discover the Season’s New Mood, Made for Your Style.",
-      "text": "<p>Explore thoughtfully curated styles, fresh silhouettes, and versatile essentials designed to bring a little something new to every wardrobe.</p>",
-      "badge_text": "Explore"
+      "text": "<p>Explore thoughtfully curated styles, fresh silhouettes, and versatile essentials designed to bring a little something new to every wardrobe.</p>"
     }
+  },
+  "badge": {
+    "header": "Badge",
+    "show": "Show badge",
+    "text": "Badge text",
+    "default_text": "Explore",
+    "text_2": "Second badge text",
+    "text_2_info": "Leave empty to use the store name.",
+    "link": "Badge link",
+    "icon": "Icon",
+    "icon_info": "SVG or transparent PNG. Leave empty to use the star.",
+    "circle_color": "Circle color",
+    "color_info": "Leave empty to use the section's default color.",
+    "icon_color": "Icon color",
+    "icon_color_info": "Applies to the default star icon."
   }
 }

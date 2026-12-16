@@ -1,0 +1,69 @@
+{%- doc -%}
+  Renders the round badge: text running around a ring that circles an icon.
+  Shared by every section with a Badge settings group (hero banner, banner
+  carousel) so they look and behave the same. Styles live in
+  `assets/base.css` (`.ring-badge`); a section may add its own class to
+  change the default colors or scale it.
+
+  The ring repeats `text` and `text_2` twice and spreads them evenly over the
+  full circle, so very long text gets squeezed: short words work best.
+
+  @param {string} id - Unique id for the ring path, such as section.id or block.id.
+  @param {string} [text] - First ring text. Default: the store name.
+  @param {string} [text_2] - Second ring text. Default: the store name.
+  @param {string} [link] - Makes the badge a link when set.
+  @param {object} [icon] - Uploaded image used instead of the star.
+  @param {string} [circle_color] - Circle color. Default: the button color.
+  @param {string} [icon_color] - Color of the default star. Default: the button text color.
+  @param {boolean} [spin] - Rotate the ring. Default: false.
+  @param {string} [class] - Extra classes for the root element.
+
+  @example
+  {% render 'badge', id: section.id, text: section.settings.badge_text, spin: settings.animations_enabled %}
+{%- enddoc -%}
+
+{%- liquid
+  assign ring_text_1 = text | default: shop.name
+  assign ring_text_2 = text_2 | default: shop.name
+
+  assign badge_style = ''
+  if circle_color != blank
+    assign badge_style = badge_style | append: '--badge-circle: ' | append: circle_color | append: ';'
+  endif
+  if icon_color != blank
+    assign badge_style = badge_style | append: ' --badge-icon: ' | append: icon_color | append: ';'
+  endif
+
+  assign badge_tag = 'span'
+  if link != blank
+    assign badge_tag = 'a'
+  endif
+-%}
+
+<{{ badge_tag }}
+  class="ring-badge{% if spin %} ring-badge--spin{% endif %}{% if class != blank %} {{ class }}{% endif %}"
+  {% if link != blank %}
+    href="{{ link }}" aria-label="{{ ring_text_1 | escape }}"
+  {% endif %}
+  {% if badge_style != blank %}
+    style="{{ badge_style }}"
+  {% endif %}
+>
+  <svg class="ring-badge__ring" viewBox="0 0 118 118" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="RingBadgePath-{{ id }}" d="M 9 59 A 50 50 0 1 1 109 59 A 50 50 0 1 1 9 59"/>
+    </defs>
+    <text transform="rotate(45 59 59)">
+      {%- comment -%} 314 = the ring's circumference; the trailing &#160; keeps the gap at the seam equal to the others. {%- endcomment -%}
+      <textPath href="#RingBadgePath-{{ id }}" textLength="314" lengthAdjust="spacing">
+        {{- ring_text_1 | escape }} • {{ ring_text_2 | escape }} • {{ ring_text_1 | escape }} • {{ ring_text_2 | escape }} •&#160;</textPath>
+    </text>
+  </svg>
+  <span class="ring-badge__core">
+    {%- if icon != blank -%}
+      {{ icon | image_url: width: 120 | image_tag: alt: '', class: 'ring-badge__icon', loading: 'lazy' }}
+    {%- else -%}
+      {{ 'icon-star.svg' | inline_asset_content }}
+    {%- endif -%}
+  </span>
+</{{ badge_tag }}>

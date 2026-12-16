@@ -25,8 +25,6 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign image = block.settings.image
-          assign badge_text_1 = block.settings.badge_text | default: shop.name
-          assign badge_text_2 = block.settings.badge_text_2 | default: shop.name
           assign placeholder = 'lifestyle-1'
           if forloop.index0 == 1 or forloop.index0 == 3
             assign placeholder = 'lifestyle-2'
@@ -94,23 +92,17 @@
             {%- if block.settings.show_badge or block.settings.text != blank or block.settings.button_label != blank -%}
               <div class="banner-carousel__row">
                 {%- if block.settings.show_badge -%}
-                  {%- capture badge -%}
-                    <svg class="banner-carousel__badge-ring" viewBox="0 0 118 118" aria-hidden="true" focusable="false">
-                      <defs>
-                        <path id="BannerBadgePath-{{ block.id }}" d="M 9 59 A 50 50 0 1 1 109 59 A 50 50 0 1 1 9 59"/>
-                      </defs>
-                      <text transform="rotate(45 59 59)">
-                        <textPath href="#BannerBadgePath-{{ block.id }}" textLength="312" lengthAdjust="spacing">
-                          {{- badge_text_1 | escape }} • {{ badge_text_2 | escape }} • {{ badge_text_1 | escape }} • {{ badge_text_2 | escape }} • </textPath>
-                      </text>
-                    </svg>
-                    <span class="banner-carousel__badge-core">{{ 'icon-star.svg' | inline_asset_content }}</span>
-                  {%- endcapture -%}
-                  {%- if block.settings.badge_link != blank -%}
-                    <a href="{{ block.settings.badge_link }}" class="banner-carousel__badge" aria-label="{{ badge_text_1 | escape }}">{{ badge }}</a>
-                  {%- else -%}
-                    <span class="banner-carousel__badge">{{ badge }}</span>
-                  {%- endif -%}
+                  {%- render 'badge',
+                    id: block.id,
+                    text: block.settings.badge_text,
+                    text_2: block.settings.badge_text_2,
+                    link: block.settings.badge_link,
+                    icon: block.settings.badge_icon,
+                    circle_color: block.settings.badge_circle_color,
+                    icon_color: block.settings.badge_icon_color,
+                    spin: settings.animations_enabled,
+                    class: 'banner-carousel__badge'
+                  -%}
                 {%- endif -%}
 
                 {%- if block.settings.text != blank or block.settings.button_label != blank -%}
@@ -399,30 +391,48 @@
         },
         {
           "type": "header",
-          "content": "t:banner_carousel.slide_block.badge_header"
+          "content": "t:badge.header"
         },
         {
           "type": "checkbox",
           "id": "show_badge",
-          "label": "t:banner_carousel.slide_block.show_badge",
+          "label": "t:badge.show",
           "default": true
         },
         {
           "type": "text",
           "id": "badge_text",
-          "label": "t:banner_carousel.slide_block.badge_text",
-          "default": "t:banner_carousel.defaults.badge_text"
+          "label": "t:badge.text",
+          "default": "t:badge.default_text"
         },
         {
           "type": "text",
           "id": "badge_text_2",
-          "label": "t:banner_carousel.slide_block.badge_text_2",
-          "info": "t:banner_carousel.slide_block.badge_text_2_info"
+          "label": "t:badge.text_2",
+          "info": "t:badge.text_2_info"
         },
         {
           "type": "url",
           "id": "badge_link",
-          "label": "t:banner_carousel.slide_block.badge_link"
+          "label": "t:badge.link"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_icon",
+          "label": "t:badge.icon",
+          "info": "t:badge.icon_info"
+        },
+        {
+          "type": "color",
+          "id": "badge_circle_color",
+          "label": "t:badge.circle_color",
+          "info": "t:badge.color_info"
+        },
+        {
+          "type": "color",
+          "id": "badge_icon_color",
+          "label": "t:badge.icon_color",
+          "info": "t:badge.icon_color_info"
         }
       ]
     }
