@@ -342,6 +342,28 @@ hero-banner {
   white-space: nowrap;
 }
 
+/* Desktop: the logo scales with the viewport, so keep it in flow and give
+   the content its own row; on wide screens the stage grows instead of the
+   logo running into the heading. */
+@media screen and (min-width: 750px) {
+  .hero-banner__stage {
+    grid-template-rows: auto 1fr;
+  }
+  .hero-banner__logo {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    margin-top: 14px;
+    translate: none;
+  }
+  .hero-banner__content {
+    grid-row: 2;
+  }
+}
+
 /* Tablet */
 @media screen and (max-width: 989px) {
   .hero-banner__content {
