@@ -242,6 +242,7 @@
             "collection": "mens",
             "tab_label": "Men",
             "show_banner": true,
+            "banner_image": "shopify://shop_images/Default_2f2a3cc7-6f89-43ef-b8a9-39560591a47a.png",
             "banner_title": "Men’s Collection",
             "banner_button_label": "Shop Now",
             "banner_link": "shopify://collections/mens"
