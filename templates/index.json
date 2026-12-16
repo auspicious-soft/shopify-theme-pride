@@ -117,8 +117,9 @@
         "category_XxJD3G": {
           "type": "category",
           "settings": {
-            "collection": "",
-            "image_source": "collection",
+            "collection": "unisex",
+            "image_source": "custom",
+            "image": "shopify://shop_images/Link_-_collections.png",
             "image_ratio": 82,
             "title": "Unisex",
             "text": "Versatile clothing designed for everyone",
@@ -128,8 +129,9 @@
         "category_RbeCCc": {
           "type": "category",
           "settings": {
-            "collection": "",
-            "image_source": "collection",
+            "collection": "accessories",
+            "image_source": "custom",
+            "image": "shopify://shop_images/Link_-_aria.png",
             "image_ratio": 79,
             "title": "Accessories",
             "text": "Shoes, bags & accessories to complete your look",
