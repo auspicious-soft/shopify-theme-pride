@@ -315,8 +315,9 @@
     "button_link": "Button link",
     "button_style": "Button style",
     "button_styles": {
-      "solid": "Solid",
-      "outline": "Outline"
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
     },
     "badge_header": "Badge",
     "show_badge": "Show badge",

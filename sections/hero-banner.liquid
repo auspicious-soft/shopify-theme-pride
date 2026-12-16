@@ -116,7 +116,7 @@
               {%- if section.settings.button_label != blank -%}
                 <a
                   href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
-                  class="hero-banner__button hero-banner__button--{{ section.settings.button_style }}"
+                  class="button button--{{ section.settings.button_style }}"
                 >
                   {{- section.settings.button_label | escape -}}
                 </a>
@@ -186,7 +186,7 @@
                 </p>
               </div>
               {%- if section.settings.look_button != blank -%}
-                <a href="{{ product.url | default: '#' }}" class="hero-banner__button hero-banner__button--solid hero-banner__button--small">
+                <a href="{{ product.url | default: '#' }}" class="button button--primary button--small">
                   {{- section.settings.look_button | escape -}}
                 </a>
               {%- endif -%}
@@ -313,15 +313,19 @@
       "label": "t:hero_banner.button_style",
       "options": [
         {
-          "value": "solid",
-          "label": "t:hero_banner.button_styles.solid"
+          "value": "primary",
+          "label": "t:hero_banner.button_styles.primary"
         },
         {
-          "value": "outline",
-          "label": "t:hero_banner.button_styles.outline"
+          "value": "secondary",
+          "label": "t:hero_banner.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:hero_banner.button_styles.link"
         }
       ],
-      "default": "solid"
+      "default": "primary"
     },
     {
       "type": "header",

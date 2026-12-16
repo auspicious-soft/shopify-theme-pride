@@ -296,43 +296,6 @@ hero-banner {
   background-color: var(--color-button);
 }
 
-/* Buttons */
-.hero-banner__button {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 8px 24px;
-  border: 1px solid var(--color-button);
-  border-radius: 8px;
-  font-family: var(--font-heading--family);
-  font-size: 0.875rem;
-  line-height: 1.6;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    background-color var(--motion-duration) var(--motion-ease),
-    color var(--motion-duration) var(--motion-ease);
-}
-.hero-banner__button--solid {
-  background-color: var(--color-button);
-  color: var(--color-button-text);
-}
-.hero-banner__button--solid:hover,
-.hero-banner__button--outline {
-  background-color: transparent;
-  color: var(--color-button);
-}
-.hero-banner__button--outline:hover {
-  background-color: var(--color-button);
-  color: var(--color-button-text);
-}
-.hero-banner__button--small {
-  min-height: 36px;
-  font-size: 0.625rem;
-}
-
 .hero-banner__sr {
   position: absolute;
   width: 1px;

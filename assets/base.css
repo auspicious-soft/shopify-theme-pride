@@ -184,6 +184,101 @@ input[type="submit"] {
   cursor: pointer;
 }
 
+/* Buttons: primary (fill wipes out to the right on hover), secondary (fill
+   sweeps in from the left on hover) and link (underlined text). Sizes:
+   small, medium, large (default). */
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 24px;
+  overflow: hidden;
+  border: 1px solid var(--color-button);
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--color-button);
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: var(--font-heading--weight);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-decoration: none;
+  text-transform: capitalize;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--motion-duration) var(--motion-ease);
+}
+.button::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background-color: var(--color-button);
+  transition: scale var(--motion-duration) var(--motion-ease);
+}
+.button--primary {
+  color: var(--color-button-text);
+}
+.button--primary::before {
+  transform-origin: right center;
+}
+.button--primary:hover {
+  color: var(--color-button);
+}
+.button--primary:hover::before {
+  scale: 0 1;
+}
+.button--secondary::before {
+  transform-origin: left center;
+  scale: 0 1;
+}
+.button--secondary:hover {
+  color: var(--color-button-text);
+}
+.button--secondary:hover::before {
+  scale: 1 1;
+}
+.button--link {
+  min-height: 0;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--color-foreground);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-decoration-color: currentcolor;
+  text-underline-offset: 0.2em;
+  text-transform: none;
+}
+.button--link::before {
+  content: none;
+}
+.button--link:hover {
+  color: var(--color-button);
+}
+.button--medium:not(.button--link) {
+  min-height: 44px;
+  padding-block: 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+}
+.button--small:not(.button--link) {
+  min-height: 36px;
+  padding-block: 8px;
+  border-radius: 8px;
+  font-size: 0.625rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::before {
+    transition: none;
+  }
+}
+
 input:not([type="submit"], [type="checkbox"], [type="radio"]),
 textarea,
 select {
