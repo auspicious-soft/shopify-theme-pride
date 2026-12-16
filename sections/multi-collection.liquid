@@ -9,7 +9,9 @@
 
 {{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'multi-collection.css' | asset_url | stylesheet_tag }}
+{{ 'quick-view.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'product-card.js' | asset_url }}" type="module"></script>
+<script src="{{ 'quick-view.js' | asset_url }}" type="module"></script>
 <script src="{{ 'multi-collection.js' | asset_url }}" type="module"></script>
 
 <multi-collection
@@ -128,7 +130,10 @@
                   show_vendor: section.settings.show_vendor,
                   show_sale_badge: section.settings.show_sale_badge,
                   highlight_tag: section.settings.highlight_tag,
-                  highlight_label: highlight_label
+                  highlight_label: highlight_label,
+                  show_quick_add: section.settings.show_quick_add,
+                  button_style: section.settings.quick_add_style,
+                  button_size: section.settings.quick_add_size
                 -%}
               </li>
             {%- endfor -%}
@@ -140,7 +145,10 @@
                   show_vendor: false,
                   show_sale_badge: section.settings.show_sale_badge,
                   highlight_tag: section.settings.highlight_tag,
-                  highlight_label: highlight_label
+                  highlight_label: highlight_label,
+                  show_quick_add: section.settings.show_quick_add,
+                  button_style: section.settings.quick_add_style,
+                  button_size: section.settings.quick_add_size
                 -%}
               </li>
             {%- endfor -%}
@@ -305,13 +313,60 @@
       "type": "color",
       "id": "sale_badge_color",
       "label": "t:multi_collection.sale_badge_color",
-      "default": "#B80F0A"
+      "default": "#AE0000"
     },
     {
       "type": "color",
       "id": "sale_badge_text_color",
       "label": "t:multi_collection.sale_badge_text_color",
       "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "t:multi_collection.show_quick_add",
+      "info": "t:multi_collection.show_quick_add_info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "quick_add_style",
+      "label": "t:multi_collection.quick_add_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:multi_collection.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:multi_collection.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:multi_collection.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "quick_add_size",
+      "label": "t:multi_collection.quick_add_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:multi_collection.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:multi_collection.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:multi_collection.button_sizes.large"
+        }
+      ],
+      "default": "small"
     },
     {
       "type": "text",

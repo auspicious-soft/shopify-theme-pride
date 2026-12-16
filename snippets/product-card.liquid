@@ -1,10 +1,12 @@
 {%- doc -%}
   Renders a product card: vendor, title, price (with compare-at price),
-  badges, the featured image and a thumbnail strip that swaps the image.
+  badges, the featured image, a thumbnail strip that swaps the image and a
+  quick-add button shown on hover: "Add to cart" for a product without
+  options, "Choose options" (opens the quick view) for one with options.
 
-  The section that renders it loads `product-card.css` and the
-  `product-card.js` module, and sets `--product-card-ratio` (image height in
-  % of its width) on an ancestor.
+  The section that renders it loads `product-card.css`, `quick-view.css`
+  and the `product-card.js` and `quick-view.js` modules, and sets
+  `--product-card-ratio` (image height in % of its width) on an ancestor.
 
   @param {product} [product] - The product. Leave blank for a placeholder card.
   @param {number} [index] - Card position, used to vary the placeholder artwork.
@@ -13,6 +15,9 @@
   @param {string} [highlight_tag] - Products with this tag get the highlight badge.
   @param {string} [highlight_label] - Highlight badge text.
   @param {number} [max_thumbs] - Most thumbnails in the strip. Defaults to 8.
+  @param {boolean} [show_quick_add] - Show the quick-add button on hover.
+  @param {string} [button_style] - Quick-add button style: primary, secondary or link. Defaults to primary.
+  @param {string} [button_size] - Quick-add button size: small, medium or large. Defaults to small.
 
   @example
   {% render 'product-card', product: product, index: forloop.index, show_vendor: true %}
@@ -20,6 +25,8 @@
 
 {%- liquid
   assign max_thumbs = max_thumbs | default: 8
+  assign button_style = button_style | default: 'primary'
+  assign button_size = button_size | default: 'small'
   assign placeholder_index = index | default: 1 | minus: 1 | modulo: 4 | plus: 1
 
   if product
@@ -57,6 +64,7 @@
   assign image_count = 0
   if product
     assign image_count = product.images.size | at_most: max_thumbs
+    assign quick_view_url = routes.root_url | append: '/products/' | append: product.handle | replace: '//', '/'
   endif
 -%}
 
@@ -111,6 +119,42 @@
         | append: placeholder_index
         | placeholder_svg_tag: 'product-card__image product-card__image--placeholder'
       }}
+    {%- endif -%}
+
+    {%- if show_quick_add -%}
+      {%- capture button_class -%}button button--{{ button_style }} button--{{ button_size }} product-card__action-button{%- endcapture -%}
+      <div class="product-card__action">
+        {%- if product == blank -%}
+          <span class="{{ button_class }}" aria-hidden="true">{{ 'product_card.add_to_cart' | t }}</span>
+        {%- elsif product.available == false -%}
+          <button type="button" class="{{ button_class }}" disabled>{{ 'product_card.sold_out' | t }}</button>
+        {%- elsif product.has_only_default_variant -%}
+          <form
+            method="post"
+            action="{{ routes.cart_add_url }}"
+            data-quick-add
+            data-added-label="{{ 'product_card.added' | t }}"
+            data-error-label="{{ 'quick_view.error' | t }}"
+          >
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="{{ button_class }}">
+              {{- 'product_card.add_to_cart' | t -}}
+              <span class="product-card__sr">: {{ title | escape }}</span>
+            </button>
+          </form>
+        {%- else -%}
+          <button
+            type="button"
+            class="{{ button_class }}"
+            aria-haspopup="dialog"
+            data-quick-view="{{ quick_view_url }}"
+          >
+            {{- 'product_card.choose_options' | t -}}
+            <span class="product-card__sr">: {{ title | escape }}</span>
+          </button>
+        {%- endif -%}
+      </div>
     {%- endif -%}
   </div>
 

@@ -117,10 +117,10 @@ product-card:hover .product-card__image {
   gap: 4px;
 }
 .product-card__badge {
-  padding: 2px 8px;
-  border-radius: 3px;
+  padding: 4px 8px;
+  border-radius: 4px;
   font-size: calc(var(--font-body-size) * 0.75);
-  line-height: 1.6;
+  line-height: 1.2;
 }
 .product-card__badge--sale {
   background-color: var(--product-card-sale-bg, var(--color-accent));
@@ -129,6 +129,39 @@ product-card:hover .product-card__image {
 .product-card__badge--highlight {
   background-color: var(--color-foreground);
   color: var(--color-background-secondary);
+}
+
+/* Quick add: slides up from below the image on hover or keyboard focus;
+   always shown on touch screens. Sits above the card-wide title link. */
+.product-card__action {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  z-index: 2;
+  translate: -50% calc(100% + 30px);
+  transition: translate var(--motion-duration) var(--motion-ease);
+}
+.product-card__action form {
+  display: contents;
+}
+product-card:hover .product-card__action,
+product-card:focus-within .product-card__action {
+  translate: -50% 0;
+}
+@media (hover: none) {
+  .product-card__action {
+    translate: -50% 0;
+  }
+}
+.product-card__action-button[disabled],
+.product-card__action-button[aria-hidden="true"] {
+  cursor: default;
+}
+.product-card__action-button[disabled] {
+  opacity: 0.7;
+}
+.product-card__action-button[aria-busy="true"] {
+  cursor: progress;
 }
 
 /* Thumbnail strip */
@@ -178,7 +211,7 @@ product-card:hover .product-card__image {
   inset: 0 0 2px;
   border-radius: 3px;
   background-color: var(--color-background-secondary);
-  opacity: 0.5;
+  opacity: 0.4;
   transition: opacity var(--motion-duration) var(--motion-ease);
   pointer-events: none;
 }
@@ -231,7 +264,8 @@ product-card:hover .product-card__image {
 
 @media (prefers-reduced-motion: reduce) {
   .product-card__image,
-  .product-card__thumb::after {
+  .product-card__thumb::after,
+  .product-card__action {
     transition: none;
   }
   .product-card__thumb-list {

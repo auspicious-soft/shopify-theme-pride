@@ -255,11 +255,14 @@
         "image_ratio": 136,
         "show_vendor": true,
         "show_sale_badge": true,
-        "sale_badge_color": "#b80f0a",
+        "sale_badge_color": "#AE0000",
         "sale_badge_text_color": "#ffffff",
         "highlight_tag": "best-seller",
         "highlight_label": "Best Selling",
-        "color_scheme": "scheme-9"
+        "color_scheme": "scheme-9",
+        "show_quick_add": true,
+        "quick_add_style": "primary",
+        "quick_add_size": "small"
       }
     }
   },

@@ -1,0 +1,180 @@
+{%- comment -%}
+  Quick view content for the product-card "Choose options" button.
+  Not placed on templates (no presets): assets/quick-view.js requests it
+  through the Section Rendering API on a product URL,
+  /products/<handle>?section_id=quick-view, and shows it in a dialog.
+{%- endcomment -%}
+
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign on_sale = false
+  if current.compare_at_price > current.price
+    assign on_sale = true
+  endif
+  assign image = current.featured_image | default: product.featured_image
+-%}
+
+<quick-view-product
+  class="quick-view"
+  data-cart-add-url="{{ routes.cart_add_url }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-title-id="QuickViewTitle-{{ product.id }}"
+>
+  <button type="button" class="quick-view__close" aria-label="{{ 'quick_view.close' | t }}" data-quick-view-close>
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <div class="quick-view__media">
+    <div class="quick-view__image-wrap">
+      {%- if image -%}
+        {{
+          image
+          | image_url: width: 1200
+          | image_tag:
+            alt: image.alt,
+            class: 'quick-view__image',
+            sizes: '(min-width: 750px) 45vw, 100vw',
+            widths: '500, 800, 1000, 1200'
+        }}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'quick-view__image quick-view__image--placeholder' }}
+      {%- endif -%}
+    </div>
+
+    {%- if product.images.size > 1 -%}
+      <ul class="quick-view__thumbs" role="list">
+        {%- for thumb in product.images limit: 8 -%}
+          {%- capture srcset -%}
+            {{ thumb | image_url: width: 500 }} 500w, {{ thumb | image_url: width: 800 }} 800w, {{ thumb | image_url: width: 1200 }} 1200w
+          {%- endcapture -%}
+          <li>
+            <button
+              type="button"
+              class="quick-view__thumb"
+              aria-label="{{ 'product_card.show_image' | t: index: forloop.index, count: product.images.size }}"
+              aria-pressed="{% if thumb.id == image.id %}true{% else %}false{% endif %}"
+              data-image-id="{{ thumb.id }}"
+              data-src="{{ thumb | image_url: width: 1200 }}"
+              data-srcset="{{ srcset | strip }}"
+              data-alt="{{ thumb.alt | escape }}"
+            >
+              {{ thumb | image_url: width: 120, height: 120, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  <div class="quick-view__info">
+    {%- if product.vendor != blank -%}
+      <p class="quick-view__vendor">{{ product.vendor | escape }}</p>
+    {%- endif -%}
+    <h2 class="quick-view__title" id="QuickViewTitle-{{ product.id }}">{{ product.title | escape }}</h2>
+
+    <div class="quick-view__price" aria-live="polite">
+      <span class="quick-view__price-current" data-price>{{ current.price | money }}</span>
+      <s class="quick-view__price-compare" data-compare-price{% unless on_sale %} hidden{% endunless %}>
+        {{- current.compare_at_price | money -}}
+      </s>
+    </div>
+
+    <form method="post" action="{{ routes.cart_add_url }}" class="quick-view__form" data-quick-view-form>
+      <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign option_index = forloop.index -%}
+          <fieldset class="quick-view__option" data-option-index="{{ forloop.index0 }}">
+            <legend class="quick-view__option-label">
+              {{ option.name | escape }}:
+              <span class="quick-view__option-selected" data-option-selected>{{ option.selected_value | escape }}</span>
+            </legend>
+            <div class="quick-view__values">
+              {%- for value in option.values -%}
+                <label class="quick-view__value{% if value.swatch %} quick-view__value--swatch{% endif %}">
+                  <input
+                    type="radio"
+                    class="quick-view__radio"
+                    name="QuickViewOption-{{ product.id }}-{{ option_index }}"
+                    value="{{ value | escape }}"
+                    {% if value.selected %}
+                      checked
+                    {% endif %}
+                  >
+                  {%- if value.swatch -%}
+                    {%- liquid
+                      assign swatch_style = ''
+                      if value.swatch.color
+                        assign swatch_style = '--swatch-color: ' | append: value.swatch.color | append: ';'
+                      endif
+                      if value.swatch.image
+                        assign swatch_url = value.swatch.image | image_url: width: 60
+                        assign swatch_style = swatch_style | append: ' --swatch-image: url(' | append: swatch_url | append: ');'
+                      endif
+                    -%}
+                    <span class="quick-view__swatch" style="{{ swatch_style }}" title="{{ value | escape }}"></span>
+                    <span class="quick-view__sr">{{ value | escape }}</span>
+                  {%- else -%}
+                    <span class="quick-view__pill">{{ value | escape }}</span>
+                  {%- endif -%}
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      <div class="quick-view__buy">
+        <div class="quick-view__quantity">
+          <label class="quick-view__sr" for="QuickViewQuantity-{{ product.id }}">{{ 'quick_view.quantity' | t }}</label>
+          <button type="button" class="quick-view__step" aria-label="{{ 'quick_view.decrease' | t }}" data-step="-1">&minus;</button>
+          <input
+            type="number"
+            id="QuickViewQuantity-{{ product.id }}"
+            class="quick-view__quantity-input"
+            name="quantity"
+            value="1"
+            min="1"
+            inputmode="numeric"
+          >
+          <button type="button" class="quick-view__step" aria-label="{{ 'quick_view.increase' | t }}" data-step="1">+</button>
+        </div>
+        <button
+          type="submit"
+          class="button button--primary quick-view__submit"
+          data-add-button
+          {% unless current.available %}
+            disabled
+          {% endunless %}
+        >
+          {%- if current.available -%}
+            {{ 'product_card.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'product_card.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      </div>
+      <p class="quick-view__error" role="alert" data-error hidden></p>
+    </form>
+
+    <a href="{{ product.url }}" class="quick-view__details">{{ 'quick_view.view_details' | t }}</a>
+  </div>
+
+  <script type="application/json" data-variants>
+    {{ product.variants | json }}
+  </script>
+  <template data-strings>
+    <span data-key="add">{{ 'product_card.add_to_cart' | t }}</span>
+    <span data-key="sold_out">{{ 'product_card.sold_out' | t }}</span>
+    <span data-key="unavailable">{{ 'quick_view.unavailable' | t }}</span>
+    <span data-key="error">{{ 'quick_view.error' | t }}</span>
+    <span data-key="added">{{ 'product_card.added' | t }}</span>
+  </template>
+</quick-view-product>
+
+{% schema %}
+{
+  "name": "t:quick_view.name",
+  "settings": []
+}
+{% endschema %}

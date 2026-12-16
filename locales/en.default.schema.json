@@ -563,6 +563,13 @@
       "banner_all": "All Collections",
       "banner_women": "Women’s Collection",
       "banner_men": "Men’s Collection"
-    }
+    },
+    "show_quick_add": "Show quick add button",
+    "show_quick_add_info": "Appears on hover: “Add to cart” for products without options, “Choose options” (opens a quick view) for products with options.",
+    "quick_add_style": "Quick add button style",
+    "quick_add_size": "Quick add button size"
+  },
+  "quick_view": {
+    "name": "Quick view"
   }
 }
