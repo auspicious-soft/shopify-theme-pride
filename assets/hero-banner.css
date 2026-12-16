@@ -148,7 +148,7 @@ hero-banner {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 400px;
+  max-width: 410px;
 }
 .hero-banner__heading {
   margin: 0;
@@ -355,7 +355,9 @@ hero-banner {
     scale: 0.8;
     margin: -11px;
   }
+  /* Shop the look sits above the heading and text on mobile */
   .hero-banner__look {
+    order: -1;
     width: 100%;
   }
 }

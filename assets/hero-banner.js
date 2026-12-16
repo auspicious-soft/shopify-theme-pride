@@ -1,3 +1,11 @@
+const NO_HOVER = window.matchMedia("(hover: none)");
+
+/** True for taps (touch or pen); keyboard and mouse clicks keep following links. */
+function isTouch(event) {
+  if (event.pointerType) return event.pointerType !== "mouse";
+  return event.detail > 0 && NO_HOVER.matches;
+}
+
 class HeroBanner extends HTMLElement {
   connectedCallback() {
     this.controller = new AbortController();
@@ -7,6 +15,19 @@ class HeroBanner extends HTMLElement {
       const target = event.target.closest?.("[data-look-index]");
       if (target && this.contains(target)) this.select(target.dataset.lookIndex);
     };
+
+    // Touch screens have no hover: a tap on a thumbnail or hotspot switches
+    // the look instead of opening the product; the card's button opens it.
+    this.addEventListener(
+      "click",
+      (event) => {
+        const target = event.target.closest?.("[data-look-index]");
+        if (!target || !this.contains(target) || !isTouch(event)) return;
+        event.preventDefault();
+        this.select(target.dataset.lookIndex);
+      },
+      { signal },
+    );
 
     this.addEventListener("pointerover", activate, { signal });
     this.addEventListener("focusin", activate, { signal });
