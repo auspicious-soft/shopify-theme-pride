@@ -578,14 +578,51 @@
     "name": "t:theme_settings.categories.product_cards",
     "settings": [
       {
+        "type": "select",
+        "id": "product_card_image_shape",
+        "label": "t:theme_settings.product_cards.image_shape",
+        "options": [
+          { "value": "portrait", "label": "t:theme_settings.product_cards.image_shapes.portrait" },
+          { "value": "tall", "label": "t:theme_settings.product_cards.image_shapes.tall" },
+          { "value": "square", "label": "t:theme_settings.product_cards.image_shapes.square" },
+          { "value": "landscape", "label": "t:theme_settings.product_cards.image_shapes.landscape" },
+          { "value": "adapt", "label": "t:theme_settings.product_cards.image_shapes.adapt" },
+          { "value": "custom", "label": "t:theme_settings.product_cards.image_shapes.custom" }
+        ],
+        "default": "custom"
+      },
+      {
         "type": "range",
         "id": "product_card_image_ratio",
         "label": "t:theme_settings.product_cards.image_ratio",
-        "min": 80,
+        "min": 50,
         "max": 180,
         "step": 2,
         "unit": "%",
-        "default": 136
+        "default": 136,
+        "visible_if": "{{ settings.product_card_image_shape == 'custom' }}"
+      },
+      {
+        "type": "select",
+        "id": "product_card_image_fit",
+        "label": "t:theme_settings.product_cards.image_fit",
+        "options": [
+          { "value": "cover", "label": "t:theme_settings.product_cards.image_fits.cover" },
+          { "value": "contain", "label": "t:theme_settings.product_cards.image_fits.contain" }
+        ],
+        "default": "cover"
+      },
+      {
+        "type": "select",
+        "id": "product_card_image_position",
+        "label": "t:theme_settings.product_cards.image_position",
+        "options": [
+          { "value": "top", "label": "t:theme_settings.product_cards.image_positions.top" },
+          { "value": "center", "label": "t:theme_settings.product_cards.image_positions.center" },
+          { "value": "bottom", "label": "t:theme_settings.product_cards.image_positions.bottom" }
+        ],
+        "default": "center",
+        "visible_if": "{{ settings.product_card_image_fit == 'cover' }}"
       },
       {
         "type": "checkbox",

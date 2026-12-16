@@ -363,7 +363,27 @@
       "trending_header": "Trending badge"
     },
     "product_cards": {
-      "image_ratio": "Image height",
+      "image_shape": "Image shape",
+      "image_shapes": {
+        "portrait": "Portrait (3:4)",
+        "tall": "Tall portrait (2:3)",
+        "square": "Square (1:1)",
+        "landscape": "Landscape (4:3)",
+        "adapt": "Original image",
+        "custom": "Custom"
+      },
+      "image_ratio": "Custom image height",
+      "image_fit": "Image fit",
+      "image_fits": {
+        "cover": "Fill and crop",
+        "contain": "Show whole image"
+      },
+      "image_position": "Crop position",
+      "image_positions": {
+        "top": "Top",
+        "center": "Center",
+        "bottom": "Bottom"
+      },
       "show_vendor": "Show vendor",
       "title_size": "Title size",
       "thumbnails_header": "Thumbnails",

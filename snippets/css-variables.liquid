@@ -25,6 +25,19 @@
     assign body_weight = settings.body_font_weight
   endif
 
+  case settings.product_card_image_shape
+    when 'portrait'
+      assign product_card_ratio = 133.33
+    when 'tall'
+      assign product_card_ratio = 150
+    when 'square'
+      assign product_card_ratio = 100
+    when 'landscape'
+      assign product_card_ratio = 75
+    else
+      assign product_card_ratio = settings.product_card_image_ratio
+  endcase
+
   assign heading_mobile = settings.heading_mobile_scale | divided_by: 100.0
   assign line_height_body = settings.body_line_height | divided_by: 100.0
   assign line_height_heading = settings.body_line_height | minus: 45 | at_least: 100 | at_most: 130 | divided_by: 100.0
@@ -98,7 +111,9 @@
     --banner-radius: {{ settings.banner_corner_radius }}px;
 
     /* Product cards */
-    --product-card-ratio: {{ settings.product_card_image_ratio }};
+    --product-card-ratio: {{ product_card_ratio }};
+    --product-card-image-fit: {{ settings.product_card_image_fit }};
+    --product-card-image-position: center {{ settings.product_card_image_position }};
     --product-card-thumbs-visible: {{ settings.product_card_thumbnails_visible }};
 
     /* Product badges */

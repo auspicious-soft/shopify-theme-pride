@@ -92,11 +92,20 @@
     if settings.product_card_show_thumbnails
       assign image_count = product.images.size | at_most: max_thumbs
     endif
+    if settings.product_card_image_shape == 'adapt' and image
+      assign card_ratio = 100 | divided_by: image.aspect_ratio | round: 2
+    endif
     assign quick_view_url = routes.root_url | append: '/products/' | append: product.handle | replace: '//', '/'
   endif
 -%}
 
-<product-card class="product-card" data-motion-card>
+<product-card
+  class="product-card"
+  {% if card_ratio %}
+    style="--product-card-ratio: {{ card_ratio }};"
+  {% endif %}
+  data-motion-card
+>
   <div class="product-card__header">
     <div class="product-card__heading">
       {%- if show_vendor and product.vendor != blank -%}
