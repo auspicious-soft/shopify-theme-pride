@@ -366,7 +366,9 @@
             "show_badge": true,
             "badge_text": "Explore",
             "badge_text_2": "Pride",
-            "badge_link": ""
+            "badge_link": "",
+            "badge_circle_color": "",
+            "badge_icon_color": ""
           }
         },
         "slide_2": {
@@ -380,7 +382,9 @@
             "show_badge": true,
             "badge_text": "Explore",
             "badge_text_2": "Pride",
-            "badge_link": ""
+            "badge_link": "",
+            "badge_circle_color": "",
+            "badge_icon_color": ""
           }
         },
         "slide_3": {
@@ -394,7 +398,9 @@
             "show_badge": true,
             "badge_text": "Explore",
             "badge_text_2": "Pride",
-            "badge_link": ""
+            "badge_link": "",
+            "badge_circle_color": "",
+            "badge_icon_color": ""
           }
         }
       },
@@ -417,7 +423,7 @@
         "interval": 6,
         "color_scheme": "scheme-10",
         "padding_top": 0,
-        "padding_bottom": 64
+        "padding_bottom": 0
       }
     }
   },
