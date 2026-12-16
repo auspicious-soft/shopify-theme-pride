@@ -488,6 +488,7 @@
         "options": [
           { "value": "none", "label": "t:theme_settings.animation.effects.none" },
           { "value": "fade-up", "label": "t:theme_settings.animation.effects.fade_up" },
+          { "value": "kinetic", "label": "t:theme_settings.animation.effects.kinetic" },
           { "value": "word-reveal", "label": "t:theme_settings.animation.effects.word_reveal" },
           { "value": "line-reveal", "label": "t:theme_settings.animation.effects.line_reveal" }
         ],
