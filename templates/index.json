@@ -205,7 +205,7 @@
         "all": {
           "type": "collection",
           "settings": {
-            "collection": "all-products",
+            "collection": "all",
             "tab_label": "All",
             "show_banner": true,
             "banner_title": "Explore Products",
