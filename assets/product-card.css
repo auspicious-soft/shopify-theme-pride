@@ -229,12 +229,6 @@ product-card:focus-within .product-card__action {
 .product-card__thumb-list > li:last-child {
   margin-inline-end: auto;
 }
-.product-card__arrow--prev {
-  margin-inline-end: auto;
-}
-.product-card__arrow--next {
-  margin-inline-start: auto;
-}
 .product-card__thumb-list::-webkit-scrollbar {
   display: none;
 }
