@@ -364,5 +364,74 @@
       "look_heading": "Shop the look",
       "look_button": "View product"
     }
+  },
+  "browse_by_category": {
+    "name": "Browse by category",
+    "content_header": "Header",
+    "heading": "Heading",
+    "heading_size": "Heading size",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "button_link_info": "Leave empty to link to all collections.",
+    "button_style": "Button style",
+    "button_size": "Button size",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "cards_header": "Cards",
+    "title_size": "Title size",
+    "offset_info": "Push each column down to stagger the grid. Applies on desktop.",
+    "offset_left": "Left column offset",
+    "offset_center": "Center column offset",
+    "offset_right": "Right column offset",
+    "style_header": "Style",
+    "color_scheme": "Color scheme",
+    "color_scheme_info": "Cards use the scheme's secondary background.",
+    "category": {
+      "name": "Category",
+      "collection": "Collection",
+      "image": "Image",
+      "image_source": "Image source",
+      "image_sources": {
+        "collection": "Collection image",
+        "custom": "Custom image"
+      },
+      "image_info": "Used when Image source is Custom image, or when the collection has no image.",
+      "image_ratio": "Image height",
+      "image_ratio_info": "In % of the card width.",
+      "title": "Title",
+      "title_info": "Leave empty to use the collection title.",
+      "text": "Description",
+      "text_info": "Leave empty to use the collection description.",
+      "column": "Column",
+      "column_info": "Automatic fills the columns left to right in block order.",
+      "columns": {
+        "auto": "Automatic",
+        "left": "Left",
+        "center": "Center",
+        "right": "Right"
+      }
+    },
+    "defaults": {
+      "heading": "Browse by Category",
+      "button_label": "View Collections",
+      "womenswear": "Womenswear",
+      "womenswear_text": "Women’s clothing, dresses, tops & everyday essentials",
+      "menswear": "Menswear",
+      "menswear_text": "Men’s clothing, shirts, trousers & everyday essentials",
+      "unisex": "Unisex",
+      "unisex_text": "Versatile clothing designed for everyone",
+      "accessories": "Accessories",
+      "accessories_text": "Shoes, bags & accessories to complete your look",
+      "autumn": "Autumn Collection",
+      "autumn_text": "Warm layers and timeless styles for the autumn season."
+    }
   }
 }

@@ -202,7 +202,7 @@ Current blocks: `container`, `hello-world`, `footer`,
 
 ```
 blocks/               container, hello-world, footer, liquid-tips
-sections/             announcement-bar, header, hero-banner (homepage); new storefront UI goes here
+sections/             announcement-bar, header, hero-banner, browse-by-category (homepage); new storefront UI goes here
 templates/            index.json (sections); other *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections, footer container block + <main>
 snippets/             css-variables, font-pairings, motion-settings,

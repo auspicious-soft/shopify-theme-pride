@@ -85,9 +85,80 @@
         "color_scheme": "scheme-8",
         "transparent_header": "default"
       }
+    },
+    "browse_by_category": {
+      "type": "browse-by-category",
+      "blocks": {
+        "womenswear": {
+          "type": "category",
+          "settings": {
+            "image_ratio": 138,
+            "title": "Womenswear",
+            "text": "Women’s clothing, dresses, tops & everyday essentials",
+            "column": "auto"
+          }
+        },
+        "menswear": {
+          "type": "category",
+          "settings": {
+            "image_ratio": 148,
+            "title": "Menswear",
+            "text": "Men’s clothing, shirts, trousers & everyday essentials",
+            "column": "auto"
+          }
+        },
+        "unisex": {
+          "type": "category",
+          "settings": {
+            "image_ratio": 82,
+            "title": "Unisex",
+            "text": "Versatile clothing designed for everyone",
+            "column": "auto"
+          }
+        },
+        "accessories": {
+          "type": "category",
+          "settings": {
+            "image_ratio": 79,
+            "title": "Accessories",
+            "text": "Shoes, bags & accessories to complete your look",
+            "column": "auto"
+          }
+        },
+        "autumn": {
+          "type": "category",
+          "settings": {
+            "image_ratio": 106,
+            "title": "Autumn Collection",
+            "text": "Warm layers and timeless styles for the autumn season.",
+            "column": "3"
+          }
+        }
+      },
+      "block_order": [
+        "womenswear",
+        "menswear",
+        "unisex",
+        "accessories",
+        "autumn"
+      ],
+      "settings": {
+        "heading": "Browse by Category",
+        "heading_size": 44,
+        "button_label": "View Collections",
+        "button_link": "",
+        "button_style": "secondary",
+        "button_size": "small",
+        "title_size": 22,
+        "offset_left": 0,
+        "offset_center": 72,
+        "offset_right": 30,
+        "color_scheme": "scheme-9"
+      }
     }
   },
   "order": [
-    "hero"
+    "hero",
+    "browse_by_category"
   ]
 }
