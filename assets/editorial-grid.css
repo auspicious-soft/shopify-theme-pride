@@ -56,12 +56,85 @@
   object-fit: cover;
   transition: scale var(--motion-duration) var(--motion-ease);
 }
-a.editorial-grid__tile--image:hover .editorial-grid__image {
+.editorial-grid__tile--linked:hover .editorial-grid__image {
   scale: 1.04;
 }
-a.editorial-grid__tile--image:focus-visible {
+
+/* Full-tile link layer (keeps the video toggle outside the link) */
+.editorial-grid__tile-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.editorial-grid__tile:has(.editorial-grid__tile-link:focus-visible) {
   outline: 2px solid var(--color-foreground);
   outline-offset: 3px;
+}
+
+/* Video: Shopify-hosted <video> or a YouTube/Vimeo embed, cropped to fill */
+.editorial-grid__tile--video {
+  container-type: size;
+}
+.editorial-grid__video-wrap {
+  position: absolute;
+  inset: 0;
+}
+.editorial-grid__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.editorial-grid__embed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  border: 0;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+/* Reduced motion: the embed shows its own player, uncropped and clickable. */
+.editorial-grid__embed.is-still {
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  translate: none;
+  pointer-events: auto;
+}
+.editorial-grid__video-toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-background-secondary);
+  color: var(--color-foreground);
+  cursor: pointer;
+}
+.editorial-grid__video-toggle[hidden] {
+  display: none;
+}
+.editorial-grid__video-toggle:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+.editorial-grid__icon-play,
+.editorial-grid__video-toggle.is-paused .editorial-grid__icon-pause {
+  display: none;
+}
+.editorial-grid__video-toggle.is-paused .editorial-grid__icon-play {
+  display: block;
 }
 .editorial-grid__image--placeholder {
   fill: var(--color-foreground-secondary);

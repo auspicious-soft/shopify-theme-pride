@@ -616,11 +616,24 @@
       "three": "Full width"
     },
     "image": {
-      "name": "Image",
+      "name": "Image or video",
       "image": "Image",
       "link": "Link",
       "link_label": "Link description",
-      "link_label_info": "Describes the link for screen readers when the image has no alt text."
+      "link_label_info": "Describes the link for screen readers when the image has no alt text.",
+      "media_type": "Media",
+      "media_types": {
+        "image": "Image",
+        "video": "Video (uploaded)",
+        "external": "Video (YouTube or Vimeo)"
+      },
+      "image_info": "Shown when Media is Image, and as the fallback if no video is chosen.",
+      "video": "Video",
+      "video_info": "Plays muted on loop, with a pause button.",
+      "video_url": "YouTube or Vimeo URL",
+      "video_url_info": "Plays muted on loop.",
+      "video_alt": "Video description",
+      "video_alt_info": "Describes the video for screen readers."
     },
     "text_card": {
       "name": "Text card",

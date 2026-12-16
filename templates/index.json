@@ -274,7 +274,8 @@
           "settings": {
             "link": "",
             "link_label": "",
-            "column_span": "2"
+            "column_span": "2",
+            "media_type": "image"
           }
         },
         "text_1": {
@@ -293,7 +294,8 @@
           "settings": {
             "link": "",
             "link_label": "",
-            "column_span": "1"
+            "column_span": "1",
+            "media_type": "image"
           }
         },
         "text_2": {
@@ -312,7 +314,8 @@
           "settings": {
             "link": "",
             "link_label": "",
-            "column_span": "1"
+            "column_span": "1",
+            "media_type": "image"
           }
         }
       },

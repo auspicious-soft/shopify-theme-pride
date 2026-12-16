@@ -362,5 +362,10 @@
     "unavailable": "Unavailable",
     "error": "Couldn’t add to cart. Please try again.",
     "view_details": "View full details"
+  },
+  "editorial_grid": {
+    "pause_video": "Pause video",
+    "play_video": "Play video",
+    "video_label": "Video"
   }
 }

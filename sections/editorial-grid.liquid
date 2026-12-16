@@ -4,6 +4,7 @@
 -%}
 
 {{ 'editorial-grid.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'editorial-grid.js' | asset_url }}" type="module"></script>
 
 <div
   class="editorial-grid block-container color-{{ scheme.id }}"
@@ -27,10 +28,23 @@
         {%- case block.type -%}
           {%- when 'image' -%}
             {%- liquid
-              assign tag = 'div'
-              if block.settings.link != blank
-                assign tag = 'a'
+              assign media_type = block.settings.media_type | default: 'image'
+              assign video = block.settings.video
+              assign video_url = block.settings.video_url
+              assign video_label = block.settings.video_alt | default: video.alt
+              if video_label == blank
+                assign video_label = 'editorial_grid.video_label' | t
               endif
+
+              assign show_video = false
+              if media_type == 'video' and video != blank
+                assign show_video = true
+              endif
+              assign show_external = false
+              if media_type == 'external' and video_url != blank
+                assign show_external = true
+              endif
+
               assign focal_style = ''
               if block.settings.image
                 assign focal_style = 'object-position: ' | append: block.settings.image.presentation.focal_point
@@ -40,18 +54,47 @@
                 assign placeholder = 'lifestyle-2'
               endif
             -%}
-            <{{ tag }}
-              class="editorial-grid__tile editorial-grid__tile--image editorial-grid__tile--span-{{ span }}"
-              {% if block.settings.link != blank %}
-                href="{{ block.settings.link }}"
-              {% endif %}
-              {% if block.settings.link != blank and block.settings.link_label != blank %}
-                aria-label="{{ block.settings.link_label | escape }}"
-              {% endif %}
+            <div
+              class="editorial-grid__tile editorial-grid__tile--image editorial-grid__tile--span-{{ span }}{% if show_video or show_external %} editorial-grid__tile--video{% endif %}{% if block.settings.link != blank %} editorial-grid__tile--linked{% endif %}"
               data-motion-card
               {{ block.shopify_attributes }}
             >
-              {%- if block.settings.image -%}
+              {%- if show_video -%}
+                <div class="editorial-grid__video-wrap" role="img" aria-label="{{ video_label | escape }}">
+                {{
+                  video
+                  | video_tag:
+                    autoplay: true,
+                    loop: true,
+                    muted: true,
+                    playsinline: true,
+                    controls: false,
+                    preload: 'metadata',
+                    image_size: '1500x',
+                    class: 'editorial-grid__video'
+                }}
+                </div>
+              {%- elsif show_external -%}
+                {%- liquid
+                  if video_url.type == 'youtube'
+                    assign embed_base = 'https://www.youtube-nocookie.com/embed/' | append: video_url.id | append: '?mute=1&loop=1&controls=0&playsinline=1&rel=0&playlist=' | append: video_url.id
+                    assign embed_src = embed_base | append: '&autoplay=1'
+                    assign embed_still = embed_base | append: '&autoplay=0&controls=1'
+                  else
+                    assign embed_base = 'https://player.vimeo.com/video/' | append: video_url.id | append: '?muted=1&loop=1&dnt=1'
+                    assign embed_src = embed_base | append: '&background=1&autoplay=1'
+                    assign embed_still = embed_base | append: '&autoplay=0'
+                  endif
+                -%}
+                <iframe
+                  class="editorial-grid__embed"
+                  src="{{ embed_src }}"
+                  data-still-src="{{ embed_still }}"
+                  title="{{ video_label | escape }}"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  loading="lazy"
+                ></iframe>
+              {%- elsif block.settings.image -%}
                 {{
                   block.settings.image
                   | image_url: width: 2000
@@ -66,7 +109,35 @@
               {%- else -%}
                 {{ placeholder | placeholder_svg_tag: 'editorial-grid__image editorial-grid__image--placeholder' }}
               {%- endif -%}
-            </{{ tag }}>
+
+              {%- if block.settings.link != blank -%}
+                <a
+                  href="{{ block.settings.link }}"
+                  class="editorial-grid__tile-link"
+                  {% if block.settings.link_label != blank %}
+                    aria-label="{{ block.settings.link_label | escape }}"
+                  {% elsif block.settings.image.alt != blank and show_video == false and show_external == false %}
+                    aria-label="{{ block.settings.image.alt | escape }}"
+                  {% else %}
+                    aria-label="{{ video_label | escape }}"
+                  {% endif %}
+                ></a>
+              {%- endif -%}
+
+              {%- if show_video -%}
+                <button
+                  type="button"
+                  class="editorial-grid__video-toggle"
+                  aria-label="{{ 'editorial_grid.pause_video' | t }}"
+                  data-label-pause="{{ 'editorial_grid.pause_video' | t }}"
+                  data-label-play="{{ 'editorial_grid.play_video' | t }}"
+                  hidden
+                >
+                  <svg class="editorial-grid__icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <svg class="editorial-grid__icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+                </button>
+              {%- endif -%}
+            </div>
 
           {%- when 'text' -%}
             <div
@@ -256,9 +327,49 @@
       "name": "t:editorial_grid.image.name",
       "settings": [
         {
+          "type": "select",
+          "id": "media_type",
+          "label": "t:editorial_grid.image.media_type",
+          "options": [
+            {
+              "value": "image",
+              "label": "t:editorial_grid.image.media_types.image"
+            },
+            {
+              "value": "video",
+              "label": "t:editorial_grid.image.media_types.video"
+            },
+            {
+              "value": "external",
+              "label": "t:editorial_grid.image.media_types.external"
+            }
+          ],
+          "default": "image"
+        },
+        {
           "type": "image_picker",
           "id": "image",
-          "label": "t:editorial_grid.image.image"
+          "label": "t:editorial_grid.image.image",
+          "info": "t:editorial_grid.image.image_info"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:editorial_grid.image.video",
+          "info": "t:editorial_grid.image.video_info"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "label": "t:editorial_grid.image.video_url",
+          "accept": ["youtube", "vimeo"],
+          "info": "t:editorial_grid.image.video_url_info"
+        },
+        {
+          "type": "text",
+          "id": "video_alt",
+          "label": "t:editorial_grid.image.video_alt",
+          "info": "t:editorial_grid.image.video_alt_info"
         },
         {
           "type": "url",
