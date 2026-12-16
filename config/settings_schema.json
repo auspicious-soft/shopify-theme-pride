@@ -326,13 +326,13 @@
       },
       {
         "type": "range",
-        "id": "button_small_height",
-        "min": 24,
-        "max": 80,
+        "id": "button_small_padding_vertical",
+        "min": 0,
+        "max": 32,
         "step": 1,
         "unit": "px",
-        "label": "t:theme_settings.buttons.height",
-        "default": 36
+        "label": "t:theme_settings.buttons.padding_vertical",
+        "default": 9
       },
       {
         "type": "range",
@@ -370,13 +370,13 @@
       },
       {
         "type": "range",
-        "id": "button_medium_height",
-        "min": 24,
-        "max": 80,
+        "id": "button_medium_padding_vertical",
+        "min": 0,
+        "max": 32,
         "step": 1,
         "unit": "px",
-        "label": "t:theme_settings.buttons.height",
-        "default": 44
+        "label": "t:theme_settings.buttons.padding_vertical",
+        "default": 11
       },
       {
         "type": "range",
@@ -414,13 +414,13 @@
       },
       {
         "type": "range",
-        "id": "button_large_height",
-        "min": 24,
-        "max": 80,
+        "id": "button_large_padding_vertical",
+        "min": 0,
+        "max": 32,
         "step": 1,
         "unit": "px",
-        "label": "t:theme_settings.buttons.height",
-        "default": 50
+        "label": "t:theme_settings.buttons.padding_vertical",
+        "default": 13
       },
       {
         "type": "range",

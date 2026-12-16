@@ -189,7 +189,7 @@ input[type="submit"] {
    text). Sizes small / medium / large (default) come from the Buttons theme
    settings (--button-<size>-* tokens in css-variables). */
 .button {
-  --button-height: var(--button-large-height);
+  --button-padding-block: var(--button-large-padding-block);
   --button-font-size: var(--button-large-font-size);
   --button-padding: var(--button-large-padding);
   --button-radius: var(--button-large-radius);
@@ -199,8 +199,7 @@ input[type="submit"] {
   flex: none;
   align-items: center;
   justify-content: center;
-  min-height: var(--button-height);
-  padding: 0 var(--button-padding);
+  padding: var(--button-padding-block) var(--button-padding);
   overflow: hidden;
   border: 1px solid var(--color-button);
   border-radius: var(--button-radius);
@@ -218,13 +217,13 @@ input[type="submit"] {
   transition: color var(--motion-duration) var(--motion-ease);
 }
 .button--medium {
-  --button-height: var(--button-medium-height);
+  --button-padding-block: var(--button-medium-padding-block);
   --button-font-size: var(--button-medium-font-size);
   --button-padding: var(--button-medium-padding);
   --button-radius: var(--button-medium-radius);
 }
 .button--small {
-  --button-height: var(--button-small-height);
+  --button-padding-block: var(--button-small-padding-block);
   --button-font-size: var(--button-small-font-size);
   --button-padding: var(--button-small-padding);
   --button-radius: var(--button-small-radius);
@@ -261,7 +260,6 @@ input[type="submit"] {
   transform: scaleX(1);
 }
 .button--link {
-  min-height: 0;
   padding: 8px 16px;
   border: 0;
   border-radius: 4px;

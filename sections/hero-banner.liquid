@@ -186,7 +186,7 @@
                 </p>
               </div>
               {%- if section.settings.look_button != blank -%}
-                <a href="{{ product.url | default: '#' }}" class="button button--primary button--small">
+                <a href="{{ product.url | default: '#' }}" class="button button--{{ section.settings.look_button_style }} button--{{ section.settings.look_button_size }}">
                   {{- section.settings.look_button | escape -}}
                 </a>
               {%- endif -%}
@@ -393,6 +393,46 @@
       "id": "look_button",
       "label": "t:hero_banner.look_button",
       "default": "t:hero_banner.defaults.look_button"
+    },
+    {
+      "type": "select",
+      "id": "look_button_style",
+      "label": "t:hero_banner.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:hero_banner.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:hero_banner.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:hero_banner.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "look_button_size",
+      "label": "t:hero_banner.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:hero_banner.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:hero_banner.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:hero_banner.button_sizes.large"
+        }
+      ],
+      "default": "small"
     },
     {
       "type": "checkbox",

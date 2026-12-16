@@ -257,7 +257,7 @@
       "small": "Small button",
       "medium": "Medium button",
       "large": "Large button",
-      "height": "Height",
+      "padding_vertical": "Vertical padding",
       "font_size": "Font size",
       "padding": "Horizontal padding",
       "radius": "Corner radius"

@@ -79,6 +79,8 @@
         "badge_link": "",
         "look_heading": "Shop the look",
         "look_button": "View product",
+        "look_button_style": "primary",
+        "look_button_size": "small",
         "show_markers": true,
         "color_scheme": "scheme-8",
         "transparent_header": "default"
