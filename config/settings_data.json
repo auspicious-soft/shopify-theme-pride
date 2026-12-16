@@ -19,7 +19,7 @@
     "container_width": 1920,
     "gutter_desktop": 48,
     "animation_heading": "kinetic",
-    "animation_paragraph": "word-reveal",
+    "animation_paragraph": "kinetic",
     "animation_section": "horizontal-scroll",
     "animation_card": "layered",
     "animation_image": "parallax",
@@ -239,6 +239,20 @@
           "border": "#e2ded8",
           "button": "#6b2230",
           "button_text": "#ffffff"
+        }
+      },
+      "scheme-10": {
+        "settings": {
+          "primary": "#ffffff",
+          "secondary": "#f6f5f2",
+          "accent": "#6b2230",
+          "background": "#000000",
+          "background_secondary": "#ffffff",
+          "foreground": "#ffffff",
+          "foreground_secondary": "#f6f5f2",
+          "border": "#ffffff",
+          "button": "#ffffff",
+          "button_text": "#6b2230"
         }
       }
     }

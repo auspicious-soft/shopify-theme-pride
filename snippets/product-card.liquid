@@ -1,0 +1,191 @@
+{%- doc -%}
+  Renders a product card: vendor, title, price (with compare-at price),
+  badges, the featured image, a thumbnail strip that swaps the image and a
+  quick-add button shown on hover: "Add to cart" for a product without
+  options, "Choose options" (opens the quick view) for one with options.
+
+  The section that renders it loads `product-card.css`, `quick-view.css`
+  and the `product-card.js` and `quick-view.js` modules, and sets
+  `--product-card-ratio` (image height in % of its width) on an ancestor.
+
+  @param {product} [product] - The product. Leave blank for a placeholder card.
+  @param {number} [index] - Card position, used to vary the placeholder artwork.
+  @param {boolean} [show_vendor] - Show the vendor above the title.
+  @param {boolean} [show_sale_badge] - Show the "Save" badge on discounted products.
+  @param {string} [highlight_tag] - Products with this tag get the highlight badge.
+  @param {string} [highlight_label] - Highlight badge text.
+  @param {number} [max_thumbs] - Most thumbnails in the strip. Defaults to 8.
+  @param {boolean} [show_quick_add] - Show the quick-add button on hover.
+  @param {string} [button_style] - Quick-add button style: primary, secondary or link. Defaults to primary.
+  @param {string} [button_size] - Quick-add button size: small, medium or large. Defaults to small.
+
+  @example
+  {% render 'product-card', product: product, index: forloop.index, show_vendor: true %}
+{%- enddoc -%}
+
+{%- liquid
+  assign max_thumbs = max_thumbs | default: 8
+  assign button_style = button_style | default: 'primary'
+  assign button_size = button_size | default: 'small'
+  assign placeholder_index = index | default: 1 | minus: 1 | modulo: 4 | plus: 1
+
+  if product
+    assign url = product.url
+    assign title = product.title
+    assign price = product.price
+    assign compare_price = product.compare_at_price
+    assign image = product.featured_image
+  else
+    assign url = routes.all_products_collection_url
+    assign title = 'product_card.placeholder_title' | t
+    assign price = 9900
+    assign compare_price = 12900
+    assign image = nil
+  endif
+
+  assign on_sale = false
+  if compare_price > price
+    assign on_sale = true
+    assign saving = compare_price | minus: price | money_without_trailing_zeros
+  endif
+
+  assign highlighted = false
+  if highlight_tag != blank and highlight_label != blank
+    if product == blank or product.tags contains highlight_tag
+      assign highlighted = true
+    endif
+  endif
+
+  assign sale_badge = false
+  if on_sale and show_sale_badge
+    assign sale_badge = true
+  endif
+
+  assign image_count = 0
+  if product
+    assign image_count = product.images.size | at_most: max_thumbs
+    assign quick_view_url = routes.root_url | append: '/products/' | append: product.handle | replace: '//', '/'
+  endif
+-%}
+
+<product-card class="product-card" data-motion-card>
+  <div class="product-card__header">
+    <div class="product-card__heading">
+      {%- if show_vendor and product.vendor != blank -%}
+        <p class="product-card__vendor">{{ product.vendor | escape }}</p>
+      {%- endif -%}
+      <h3 class="product-card__title">
+        <a href="{{ url }}" class="product-card__link" title="{{ title | escape }}">{{ title | escape }}</a>
+      </h3>
+    </div>
+    <div class="product-card__price">
+      {%- if on_sale -%}
+        <span class="product-card__sr">{{ 'product_card.sale_price' | t }}</span>
+      {%- endif -%}
+      <span class="product-card__price-current">{{ price | money }}</span>
+      {%- if on_sale -%}
+        <span class="product-card__sr">{{ 'product_card.regular_price' | t }}</span>
+        <s class="product-card__price-compare">{{ compare_price | money }}</s>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="product-card__media">
+    {%- if sale_badge or highlighted -%}
+      <div class="product-card__badges">
+        {%- if sale_badge -%}
+          <span class="product-card__badge product-card__badge--sale">{{ 'product_card.save' | t: amount: saving }}</span>
+        {%- endif -%}
+        {%- if highlighted -%}
+          <span class="product-card__badge product-card__badge--highlight">{{ highlight_label | escape }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if image -%}
+      {{
+        image
+        | image_url: width: 1000
+        | image_tag:
+          alt: image.alt,
+          class: 'product-card__image',
+          sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 100vw',
+          widths: '400, 600, 800, 1000',
+          loading: 'lazy'
+      }}
+    {%- else -%}
+      {{
+        'product-apparel-'
+        | append: placeholder_index
+        | placeholder_svg_tag: 'product-card__image product-card__image--placeholder'
+      }}
+    {%- endif -%}
+
+    {%- if show_quick_add -%}
+      {%- capture button_class -%}button button--{{ button_style }} button--{{ button_size }} product-card__action-button{%- endcapture -%}
+      <div class="product-card__action">
+        {%- if product == blank -%}
+          <span class="{{ button_class }}" aria-hidden="true">{{ 'product_card.add_to_cart' | t }}</span>
+        {%- elsif product.available == false -%}
+          <button type="button" class="{{ button_class }}" disabled>{{ 'product_card.sold_out' | t }}</button>
+        {%- elsif product.has_only_default_variant -%}
+          <form
+            method="post"
+            action="{{ routes.cart_add_url }}"
+            data-quick-add
+            data-added-label="{{ 'product_card.added' | t }}"
+            data-error-label="{{ 'quick_view.error' | t }}"
+          >
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="{{ button_class }}">
+              {{- 'product_card.add_to_cart' | t -}}
+              <span class="product-card__sr">: {{ title | escape }}</span>
+            </button>
+          </form>
+        {%- else -%}
+          <button
+            type="button"
+            class="{{ button_class }}"
+            aria-haspopup="dialog"
+            data-quick-view="{{ quick_view_url }}"
+          >
+            {{- 'product_card.choose_options' | t -}}
+            <span class="product-card__sr">: {{ title | escape }}</span>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if image_count > 1 -%}
+    <div class="product-card__thumbs">
+      <button type="button" class="product-card__arrow product-card__arrow--prev" aria-label="{{ 'product_card.previous_images' | t }}" data-thumbs-prev hidden>
+        {{- 'icon-chevron.svg' | inline_asset_content -}}
+      </button>
+      <ul class="product-card__thumb-list" role="list" data-thumbs>
+        {%- for thumb in product.images limit: max_thumbs -%}
+          {%- capture srcset -%}
+            {{ thumb | image_url: width: 400 }} 400w, {{ thumb | image_url: width: 600 }} 600w, {{ thumb | image_url: width: 800 }} 800w, {{ thumb | image_url: width: 1000 }} 1000w
+          {%- endcapture -%}
+          <li>
+            <button
+              type="button"
+              class="product-card__thumb"
+              aria-label="{{ 'product_card.show_image' | t: index: forloop.index, count: image_count }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              data-src="{{ thumb | image_url: width: 1000 }}"
+              data-srcset="{{ srcset | strip }}"
+              data-alt="{{ thumb.alt | escape }}"
+            >
+              {{ thumb | image_url: width: 100, height: 100, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'product-card__thumb-image' }}
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <button type="button" class="product-card__arrow product-card__arrow--next" aria-label="{{ 'product_card.next_images' | t }}" data-thumbs-next hidden>
+        {{- 'icon-chevron.svg' | inline_asset_content -}}
+      </button>
+    </div>
+  {%- endif -%}
+</product-card>

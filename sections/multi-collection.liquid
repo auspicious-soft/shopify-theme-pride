@@ -1,0 +1,478 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign show_tabs = false
+  if section.blocks.size > 1
+    assign show_tabs = true
+  endif
+  assign highlight_label = section.settings.highlight_label
+-%}
+
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+{{ 'multi-collection.css' | asset_url | stylesheet_tag }}
+{{ 'quick-view.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-card.js' | asset_url }}" type="module"></script>
+<script src="{{ 'quick-view.js' | asset_url }}" type="module"></script>
+<script src="{{ 'multi-collection.js' | asset_url }}" type="module"></script>
+
+<multi-collection
+  class="multi-collection block-container color-{{ scheme.id }}{% if section.settings.sticky_banner %} multi-collection--sticky{% endif %}"
+  style="--multi-heading-size: {{ section.settings.heading_size }}px; --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-banner-title-size: {{ section.settings.banner_title_size }}px; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }}; --product-card-sale-bg: {{ section.settings.sale_badge_color }}; --product-card-sale-text: {{ section.settings.sale_badge_text_color }};"
+>
+  {%- if section.settings.heading != blank or show_tabs -%}
+    <div class="multi-collection__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="multi-collection__heading" id="MultiCollectionHeading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if show_tabs -%}
+        <div
+          class="multi-collection__tabs"
+          role="tablist"
+          {% if section.settings.heading != blank %}
+            aria-labelledby="MultiCollectionHeading-{{ section.id }}"
+          {% else %}
+            aria-label="{{ 'multi_collection.tabs_label' | t }}"
+          {% endif %}
+        >
+          {%- for block in section.blocks -%}
+            {%- assign tab_label = block.settings.tab_label | default: block.settings.collection.title | default: block.settings.banner_title -%}
+            <button
+              type="button"
+              class="multi-collection__tab"
+              role="tab"
+              id="MultiCollectionTab-{{ block.id }}"
+              aria-controls="MultiCollectionPanel-{{ block.id }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              data-tab
+              {{ block.shopify_attributes }}
+            >
+              {%- if tab_label != blank -%}
+                {{ tab_label | escape }}
+              {%- else -%}
+                {{ 'multi_collection.tab_placeholder' | t: index: forloop.index }}
+              {%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign collection = block.settings.collection
+      assign banner_image = block.settings.banner_image | default: collection.featured_image
+      assign banner_title = block.settings.banner_title | default: collection.title
+      assign banner_link = block.settings.banner_link | default: collection.url | default: routes.collections_url
+      assign products_to_show = section.settings.products_to_show
+    -%}
+    <div
+      class="multi-collection__panel"
+      id="MultiCollectionPanel-{{ block.id }}"
+      {% if show_tabs %}
+        role="tabpanel"
+        aria-labelledby="MultiCollectionTab-{{ block.id }}"
+        tabindex="0"
+      {% else %}
+        {{ block.shopify_attributes }}
+      {% endif %}
+      data-panel
+      {% unless forloop.first %}
+        hidden
+      {% endunless %}
+    >
+      <div class="multi-collection__layout{% if block.settings.show_banner %} multi-collection__layout--banner{% endif %}">
+        {%- if block.settings.show_banner -%}
+          <div class="multi-collection__banner" data-motion-card>
+            <div class="multi-collection__banner-media">
+              {%- if banner_image -%}
+                {{
+                  banner_image
+                  | image_url: width: 1000
+                  | image_tag:
+                    alt: banner_image.alt,
+                    class: 'multi-collection__banner-image',
+                    sizes: '(min-width: 990px) 25vw, 100vw',
+                    widths: '400, 600, 800, 1000',
+                    loading: 'lazy'
+                }}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'multi-collection__banner-image multi-collection__banner-image--placeholder' }}
+              {%- endif -%}
+
+              {%- if banner_title != blank or block.settings.banner_button_label != blank -%}
+                <div class="multi-collection__banner-box">
+                  {%- if banner_title != blank -%}
+                    <h3 class="multi-collection__banner-title">{{ banner_title | escape }}</h3>
+                  {%- endif -%}
+                  {%- if block.settings.banner_button_label != blank -%}
+                    <a
+                      href="{{ banner_link }}"
+                      class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+                    >
+                      {{- block.settings.banner_button_label | escape -}}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <ul class="multi-collection__products" role="list">
+          {%- if collection != blank and collection.products_count > 0 -%}
+            {%- for product in collection.products limit: products_to_show -%}
+              <li class="multi-collection__item">
+                {%- render 'product-card',
+                  product: product,
+                  index: forloop.index,
+                  show_vendor: section.settings.show_vendor,
+                  show_sale_badge: section.settings.show_sale_badge,
+                  highlight_tag: section.settings.highlight_tag,
+                  highlight_label: highlight_label,
+                  show_quick_add: section.settings.show_quick_add,
+                  button_style: section.settings.quick_add_style,
+                  button_size: section.settings.quick_add_size
+                -%}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..products_to_show) -%}
+              <li class="multi-collection__item">
+                {%- render 'product-card',
+                  index: i,
+                  show_vendor: false,
+                  show_sale_badge: section.settings.show_sale_badge,
+                  highlight_tag: section.settings.highlight_tag,
+                  highlight_label: highlight_label,
+                  show_quick_add: section.settings.show_quick_add,
+                  button_style: section.settings.quick_add_style,
+                  button_size: section.settings.quick_add_size
+                -%}
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+  {%- endfor -%}
+</multi-collection>
+
+{% schema %}
+{
+  "name": "t:multi_collection.name",
+  "tag": "section",
+  "class": "multi-collection-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:multi_collection.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:multi_collection.heading",
+      "default": "t:multi_collection.defaults.heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "t:multi_collection.heading_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:multi_collection.products_to_show",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "t:multi_collection.banner_header"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:multi_collection.banner_info"
+    },
+    {
+      "type": "range",
+      "id": "banner_ratio",
+      "label": "t:multi_collection.banner_ratio",
+      "info": "t:multi_collection.ratio_info",
+      "min": 80,
+      "max": 180,
+      "step": 1,
+      "unit": "%",
+      "default": 149
+    },
+    {
+      "type": "range",
+      "id": "banner_title_size",
+      "label": "t:multi_collection.banner_title_size",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:multi_collection.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:multi_collection.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:multi_collection.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:multi_collection.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:multi_collection.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:multi_collection.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:multi_collection.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:multi_collection.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_banner",
+      "label": "t:multi_collection.sticky_banner",
+      "info": "t:multi_collection.sticky_banner_info",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "sticky_offset",
+      "label": "t:multi_collection.sticky_offset",
+      "info": "t:multi_collection.sticky_offset_info",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "t:multi_collection.card_header"
+    },
+    {
+      "type": "range",
+      "id": "image_ratio",
+      "label": "t:multi_collection.image_ratio",
+      "info": "t:multi_collection.ratio_info",
+      "min": 80,
+      "max": 180,
+      "step": 1,
+      "unit": "%",
+      "default": 136
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:multi_collection.show_vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sale_badge",
+      "label": "t:multi_collection.show_sale_badge",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "sale_badge_color",
+      "label": "t:multi_collection.sale_badge_color",
+      "default": "#AE0000"
+    },
+    {
+      "type": "color",
+      "id": "sale_badge_text_color",
+      "label": "t:multi_collection.sale_badge_text_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "t:multi_collection.show_quick_add",
+      "info": "t:multi_collection.show_quick_add_info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "quick_add_style",
+      "label": "t:multi_collection.quick_add_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:multi_collection.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:multi_collection.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:multi_collection.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "quick_add_size",
+      "label": "t:multi_collection.quick_add_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:multi_collection.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:multi_collection.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:multi_collection.button_sizes.large"
+        }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "text",
+      "id": "highlight_tag",
+      "label": "t:multi_collection.highlight_tag",
+      "info": "t:multi_collection.highlight_tag_info",
+      "default": "best-seller"
+    },
+    {
+      "type": "text",
+      "id": "highlight_label",
+      "label": "t:multi_collection.highlight_label",
+      "default": "t:multi_collection.defaults.highlight_label"
+    },
+    {
+      "type": "header",
+      "content": "t:multi_collection.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:multi_collection.color_scheme",
+      "info": "t:multi_collection.color_scheme_info",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:multi_collection.collection.name",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:multi_collection.collection.collection"
+        },
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "t:multi_collection.collection.tab_label",
+          "info": "t:multi_collection.collection.tab_label_info"
+        },
+        {
+          "type": "header",
+          "content": "t:multi_collection.collection.banner_header"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_banner",
+          "label": "t:multi_collection.collection.show_banner",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_image",
+          "label": "t:multi_collection.collection.banner_image",
+          "info": "t:multi_collection.collection.banner_image_info"
+        },
+        {
+          "type": "text",
+          "id": "banner_title",
+          "label": "t:multi_collection.collection.banner_title",
+          "info": "t:multi_collection.collection.banner_title_info"
+        },
+        {
+          "type": "text",
+          "id": "banner_button_label",
+          "label": "t:multi_collection.collection.banner_button_label",
+          "default": "t:multi_collection.defaults.banner_button_label"
+        },
+        {
+          "type": "url",
+          "id": "banner_link",
+          "label": "t:multi_collection.collection.banner_link",
+          "info": "t:multi_collection.collection.banner_link_info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:multi_collection.name",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "tab_label": "t:multi_collection.defaults.tab_all",
+            "banner_title": "t:multi_collection.defaults.banner_all"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "tab_label": "t:multi_collection.defaults.tab_women",
+            "banner_title": "t:multi_collection.defaults.banner_women"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "tab_label": "t:multi_collection.defaults.tab_men",
+            "banner_title": "t:multi_collection.defaults.banner_men"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

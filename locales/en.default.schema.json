@@ -450,5 +450,132 @@
       "autumn": "Autumn Collection",
       "autumn_text": "Warm layers and timeless styles for the autumn season."
     }
+  },
+  "sale_countdown": {
+    "name": "Sale countdown",
+    "timer_header": "Countdown",
+    "end_date": "End date",
+    "end_date_info": "Format YYYY-MM-DD, for example 2027-01-31. Uses your store’s time zone.",
+    "end_time": "End time",
+    "end_time_info": "24-hour format HH:MM, for example 23:59.",
+    "ended_behavior": "When the countdown ends",
+    "ended_behaviors": {
+      "zeros": "Show zeros",
+      "hide_timer": "Hide the timer",
+      "hide_section": "Hide the section"
+    },
+    "ended_text": "Ended message",
+    "ended_text_info": "Shown when the countdown ends, unless the section is hidden.",
+    "content_header": "Content",
+    "eyebrow": "Subheading",
+    "heading": "Heading",
+    "heading_size": "Heading size",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "button_link_info": "Leave empty to link to all products.",
+    "button_style": "Button style",
+    "button_size": "Button size",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "image_header": "Image",
+    "image": "Image",
+    "image_mobile": "Mobile image",
+    "image_mobile_info": "Optional. Shown below 750px instead of the image.",
+    "overlay_opacity": "Overlay opacity",
+    "height": "Banner height",
+    "height_mobile": "Banner height on mobile",
+    "style_header": "Style",
+    "color_scheme": "Section color scheme",
+    "banner_color_scheme": "Banner color scheme",
+    "banner_color_scheme_info": "Background sets the overlay color, secondary background the timer boxes, accent the timer numbers.",
+    "padding_top": "Top padding",
+    "padding_bottom": "Bottom padding",
+    "defaults": {
+      "eyebrow": "LIMITED TIME · EXCLUSIVE OFFERS",
+      "heading": "THE PRIDE SALE",
+      "button_label": "Shop Now",
+      "ended_text": "The sale has ended."
+    }
+  },
+  "multi_collection": {
+    "name": "Multi collection",
+    "content_header": "Content",
+    "heading": "Heading",
+    "heading_size": "Heading size",
+    "products_to_show": "Products per collection",
+    "banner_header": "Collection banner",
+    "banner_info": "Each collection block sets its own banner image, title and button.",
+    "banner_ratio": "Banner image height",
+    "ratio_info": "In % of the image width.",
+    "banner_title_size": "Banner title size",
+    "button_style": "Button style",
+    "button_size": "Button size",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "sticky_banner": "Pin banner while scrolling",
+    "sticky_banner_info": "The banner stays in view while the products scroll. Applies on desktop.",
+    "sticky_offset": "Space above pinned banner",
+    "sticky_offset_info": "Leave room for a sticky header.",
+    "card_header": "Product cards",
+    "image_ratio": "Product image height",
+    "show_vendor": "Show vendor",
+    "show_sale_badge": "Show savings badge",
+    "sale_badge_color": "Savings badge color",
+    "sale_badge_text_color": "Savings badge text color",
+    "highlight_tag": "Highlight badge product tag",
+    "highlight_tag_info": "Products with this tag show the highlight badge.",
+    "highlight_label": "Highlight badge text",
+    "style_header": "Style",
+    "color_scheme": "Color scheme",
+    "color_scheme_info": "Cards, banner and tabs use the scheme’s secondary background; prices use the accent.",
+    "collection": {
+      "name": "Collection",
+      "collection": "Collection",
+      "tab_label": "Tab label",
+      "tab_label_info": "Leave empty to use the collection title.",
+      "banner_header": "Banner",
+      "show_banner": "Show banner",
+      "banner_image": "Banner image",
+      "banner_image_info": "Leave empty to use the collection image.",
+      "banner_title": "Banner title",
+      "banner_title_info": "Leave empty to use the collection title.",
+      "banner_button_label": "Banner button label",
+      "banner_link": "Banner button link",
+      "banner_link_info": "Leave empty to link to the collection."
+    },
+    "defaults": {
+      "heading": "Explore the Wardrobe",
+      "highlight_label": "Best Selling",
+      "banner_button_label": "Shop Now",
+      "tab_all": "All",
+      "tab_women": "Women",
+      "tab_men": "Men",
+      "banner_all": "All Collections",
+      "banner_women": "Women’s Collection",
+      "banner_men": "Men’s Collection"
+    },
+    "show_quick_add": "Show quick add button",
+    "show_quick_add_info": "Appears on hover: “Add to cart” for products without options, “Choose options” (opens a quick view) for products with options.",
+    "quick_add_style": "Quick add button style",
+    "quick_add_size": "Quick add button size"
+  },
+  "quick_view": {
+    "name": "Quick view"
   }
 }

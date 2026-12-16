@@ -1,0 +1,145 @@
+/* Sale countdown */
+sale-countdown {
+  display: grid;
+  padding-block: var(--sale-padding-top) var(--sale-padding-bottom);
+}
+
+/* Banner: rounded image with a scheme-colored overlay */
+.sale-countdown__banner {
+  --sale-radius: 16px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: var(--sale-height);
+  overflow: hidden;
+  border-radius: var(--sale-radius);
+  color: var(--color-foreground);
+}
+.sale-countdown__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.sale-countdown__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-background);
+  opacity: var(--sale-overlay);
+}
+.sale-countdown__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sale-countdown__image--placeholder {
+  fill: var(--color-foreground-secondary);
+  background-color: var(--color-background-secondary);
+}
+.sale-countdown__image--mobile {
+  display: none;
+}
+
+/* Content */
+.sale-countdown__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  padding: 48px 24px;
+  text-align: center;
+}
+.sale-countdown__eyebrow {
+  margin: 0 0 14px;
+  font-size: calc(var(--font-body-size) * 0.94);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+}
+.sale-countdown__heading {
+  margin: 0;
+  font-size: var(--sale-heading-size);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--color-foreground);
+}
+
+/* Timer */
+.sale-countdown__timer {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 44px;
+}
+.sale-countdown__timer[hidden] {
+  display: none;
+}
+.sale-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.sale-countdown__value {
+  display: grid;
+  place-items: center;
+  min-width: 68px;
+  height: 64px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  background-color: var(--color-background-secondary);
+  color: var(--color-accent);
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: var(--font-heading--weight);
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.sale-countdown__label {
+  font-size: calc(var(--font-body-size) * 0.875);
+  line-height: 1.3;
+  color: var(--color-foreground);
+}
+.sale-countdown__ended {
+  margin: 36px 0 0;
+  font-size: calc(var(--sale-heading-size) * 0.4);
+  color: var(--color-foreground);
+}
+.sale-countdown__button {
+  margin-top: 40px;
+}
+
+@media screen and (max-width: 749px) {
+  .sale-countdown__banner {
+    --sale-radius: 12px;
+    min-height: var(--sale-height-mobile);
+  }
+  .sale-countdown__image--desktop {
+    display: none;
+  }
+  .sale-countdown__image--mobile {
+    display: block;
+  }
+  .sale-countdown__content {
+    padding: 40px 16px;
+  }
+  .sale-countdown__heading {
+    font-size: calc(var(--sale-heading-size) * 0.6);
+  }
+  .sale-countdown__timer {
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .sale-countdown__value {
+    min-width: 56px;
+    height: 54px;
+    padding-inline: 8px;
+    font-size: 24px;
+  }
+  .sale-countdown__button {
+    margin-top: 28px;
+  }
+}

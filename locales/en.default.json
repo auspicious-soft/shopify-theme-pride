@@ -329,5 +329,38 @@
   },
   "browse_by_category": {
     "placeholder_title": "Category"
+  },
+  "sale_countdown": {
+    "timer_label": "Time left in the sale",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
+  },
+  "product_card": {
+    "placeholder_title": "Product title",
+    "sale_price": "Sale price",
+    "regular_price": "Regular price",
+    "save": "Save {{ amount }}",
+    "previous_images": "Previous images",
+    "next_images": "Next images",
+    "show_image": "Show image {{ index }} of {{ count }}",
+    "add_to_cart": "Add to cart",
+    "choose_options": "Choose options",
+    "sold_out": "Sold out",
+    "added": "Added to cart"
+  },
+  "multi_collection": {
+    "tabs_label": "Collections",
+    "tab_placeholder": "Collection {{ index }}"
+  },
+  "quick_view": {
+    "close": "Close",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "unavailable": "Unavailable",
+    "error": "Couldn’t add to cart. Please try again.",
+    "view_details": "View full details"
   }
 }
