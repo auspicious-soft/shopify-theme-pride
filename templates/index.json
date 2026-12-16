@@ -195,13 +195,73 @@
         "color_scheme": "scheme-9",
         "banner_color_scheme": "scheme-10",
         "padding_top": 0,
-        "padding_bottom": 64
+        "padding_bottom": 0
+      }
+    },
+    "multi_collection": {
+      "type": "multi-collection",
+      "blocks": {
+        "all": {
+          "type": "collection",
+          "settings": {
+            "tab_label": "All",
+            "show_banner": true,
+            "banner_title": "All Collections",
+            "banner_button_label": "Shop Now",
+            "banner_link": ""
+          }
+        },
+        "women": {
+          "type": "collection",
+          "settings": {
+            "tab_label": "Women",
+            "show_banner": true,
+            "banner_title": "Women’s Collection",
+            "banner_button_label": "Shop Now",
+            "banner_link": ""
+          }
+        },
+        "men": {
+          "type": "collection",
+          "settings": {
+            "tab_label": "Men",
+            "show_banner": true,
+            "banner_title": "Men’s Collection",
+            "banner_button_label": "Shop Now",
+            "banner_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "all",
+        "women",
+        "men"
+      ],
+      "settings": {
+        "heading": "Explore the Wardrobe",
+        "heading_size": 44,
+        "products_to_show": 6,
+        "banner_ratio": 149,
+        "banner_title_size": 22,
+        "button_style": "primary",
+        "button_size": "medium",
+        "sticky_banner": true,
+        "sticky_offset": 100,
+        "image_ratio": 136,
+        "show_vendor": true,
+        "show_sale_badge": true,
+        "sale_badge_color": "#B80F0A",
+        "sale_badge_text_color": "#FFFFFF",
+        "highlight_tag": "best-seller",
+        "highlight_label": "Best Selling",
+        "color_scheme": "scheme-9"
       }
     }
   },
   "order": [
     "hero",
     "browse_by_category_8Aa6RB",
-    "sale_countdown"
+    "sale_countdown",
+    "multi_collection"
   ]
 }

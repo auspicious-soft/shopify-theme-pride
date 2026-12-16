@@ -1,0 +1,171 @@
+/* Multi collection */
+.multi-collection {
+  --multi-gap-x: 16px;
+  --multi-gap-y: 30px;
+  --multi-radius: 14px;
+  --multi-padding: 10px;
+  padding-block: var(--section-spacing);
+}
+
+/* Header: heading, tabs and divider */
+.multi-collection__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--color-border);
+}
+.multi-collection__heading {
+  margin: 0;
+  font-size: var(--multi-heading-size);
+  line-height: 1.1;
+  color: var(--color-foreground);
+}
+.multi-collection__tabs {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 4px;
+  background-color: var(--color-background-secondary);
+  scrollbar-width: none;
+}
+.multi-collection__tab {
+  flex: none;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: calc(var(--font-body-size) * 0.875);
+  line-height: 1.6;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-duration) var(--motion-ease);
+}
+.multi-collection__tab[aria-selected="true"] {
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+}
+.multi-collection__tab:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+.multi-collection__panel:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 6px;
+}
+
+/* Layout: banner column + product grid */
+.multi-collection__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--multi-gap-y) var(--multi-gap-x);
+}
+.multi-collection__products {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--multi-gap-y) var(--multi-gap-x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.multi-collection__item {
+  display: grid;
+}
+
+/* Banner */
+.multi-collection__banner {
+  padding: var(--multi-padding);
+  border-radius: var(--multi-radius);
+  background-color: var(--color-background-secondary);
+}
+.multi-collection__banner-media {
+  position: relative;
+  aspect-ratio: 100 / var(--multi-banner-ratio, 149);
+  overflow: hidden;
+  border-radius: calc(var(--multi-radius) - var(--multi-padding) / 2);
+  background-color: var(--color-background);
+}
+.multi-collection__banner-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.multi-collection__banner-image--placeholder {
+  fill: var(--color-foreground-secondary);
+}
+.multi-collection__banner-box {
+  position: absolute;
+  right: var(--multi-padding);
+  bottom: var(--multi-padding);
+  left: var(--multi-padding);
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  border-radius: calc(var(--multi-radius) - var(--multi-padding) / 2);
+  background-color: var(--color-background-secondary);
+  text-align: center;
+}
+.multi-collection__banner-title {
+  margin: 0;
+  font-size: var(--multi-banner-title-size);
+  line-height: 1.2;
+  color: var(--color-foreground);
+}
+
+@media screen and (min-width: 750px) {
+  .multi-collection__products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .multi-collection__layout--banner .multi-collection__banner-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  /* Four equal columns: the banner takes the first, products fill the rest. */
+  .multi-collection__layout--banner {
+    grid-template-columns:
+      calc((100% - var(--multi-gap-x) * 3) / 4)
+      minmax(0, 1fr);
+  }
+  .multi-collection__layout--banner .multi-collection__banner-media {
+    aspect-ratio: 100 / var(--multi-banner-ratio, 149);
+  }
+  .multi-collection__products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .multi-collection__layout--banner .multi-collection__products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .multi-collection--sticky .multi-collection__banner {
+    position: sticky;
+    top: var(--multi-sticky-top);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .multi-collection {
+    --multi-gap-y: 20px;
+  }
+  .multi-collection__header {
+    margin-bottom: 24px;
+  }
+  .multi-collection__heading {
+    font-size: calc(var(--multi-heading-size) * 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .multi-collection__tab {
+    transition: none;
+  }
+}

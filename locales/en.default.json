@@ -336,5 +336,18 @@
     "hours": "Hours",
     "minutes": "Minutes",
     "seconds": "Seconds"
+  },
+  "product_card": {
+    "placeholder_title": "Product title",
+    "sale_price": "Sale price",
+    "regular_price": "Regular price",
+    "save": "Save {{ amount }}",
+    "previous_images": "Previous images",
+    "next_images": "Next images",
+    "show_image": "Show image {{ index }} of {{ count }}"
+  },
+  "multi_collection": {
+    "tabs_label": "Collections",
+    "tab_placeholder": "Collection {{ index }}"
   }
 }
