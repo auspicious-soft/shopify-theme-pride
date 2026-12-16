@@ -38,6 +38,7 @@ class BannerCarousel extends HTMLElement {
     }
 
     this.addSwipe(signal);
+    this.preloadSlides(signal);
 
     if (this.hasAttribute("data-autoplay")) {
       if (this.pauseButton) {
@@ -70,6 +71,21 @@ class BannerCarousel extends HTMLElement {
       this.state.editor = false;
       this.updateAutoplay();
     }, { signal });
+  }
+
+  /**
+   * Slides after the first are lazy, so they would only start downloading as
+   * they slide in. Once the page has loaded, fetch the ones shown at this
+   * screen size (not the hidden desktop/mobile alternates) so they are ready.
+   */
+  preloadSlides(signal) {
+    const load = () => {
+      for (const img of this.querySelectorAll('.banner-carousel__media img[loading="lazy"]')) {
+        if (getComputedStyle(img).display !== "none") img.loading = "eager";
+      }
+    };
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true, signal });
   }
 
   disconnectedCallback() {

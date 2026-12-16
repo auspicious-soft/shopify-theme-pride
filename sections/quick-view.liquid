@@ -41,7 +41,7 @@
     </div>
 
     {%- if product.images.size > 1 -%}
-      <ul class="quick-view__thumbs" role="list">
+      <ul class="quick-view__thumbs" role="list" data-motion="none">
         {%- for thumb in product.images limit: 8 -%}
           {%- capture srcset -%}
             {{ thumb | image_url: width: 500 }} 500w, {{ thumb | image_url: width: 800 }} 800w, {{ thumb | image_url: width: 1200 }} 1200w

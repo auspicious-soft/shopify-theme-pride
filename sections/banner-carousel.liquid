@@ -155,7 +155,7 @@
         {%- endif -%}
 
         {%- if section.settings.show_thumbnails -%}
-          <div class="banner-carousel__thumbs" role="group" aria-label="{{ 'banner_carousel.thumbnails' | t }}">
+          <div class="banner-carousel__thumbs" data-motion="none" role="group" aria-label="{{ 'banner_carousel.thumbnails' | t }}">
             {%- for block in section.blocks -%}
               {%- assign thumb = block.settings.thumbnail | default: block.settings.image -%}
               <button

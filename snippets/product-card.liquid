@@ -158,7 +158,7 @@
   </div>
 
   {%- if image_count > 1 -%}
-    <div class="product-card__thumbs">
+    <div class="product-card__thumbs" data-motion="none">
       <button type="button" class="product-card__arrow product-card__arrow--prev" aria-label="{{ 'product_card.previous_images' | t }}" data-thumbs-prev hidden>
         {{- 'icon-chevron.svg' | inline_asset_content -}}
       </button>

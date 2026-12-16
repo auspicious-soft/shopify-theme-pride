@@ -132,7 +132,7 @@
             <h3 class="hero-banner__look-heading">{{ section.settings.look_heading | escape }}</h3>
           {%- endif -%}
 
-          <ul class="hero-banner__thumbs" role="list">
+          <ul class="hero-banner__thumbs" role="list" data-motion="none">
             {%- assign first = true -%}
             {%- for block in section.blocks -%}
               {%- assign product = block.settings.product -%}
