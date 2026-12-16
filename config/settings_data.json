@@ -18,7 +18,7 @@
     "layout_type": "wide",
     "container_width": 1920,
     "gutter_desktop": 48,
-    "animation_heading": "word-reveal",
+    "animation_heading": "kinetic",
     "animation_paragraph": "line-reveal",
     "animation_section": "parallax",
     "animation_card": "fade-up",
