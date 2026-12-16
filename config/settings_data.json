@@ -129,7 +129,7 @@
             "type": "menu",
             "settings": {
               "heading": "Collections",
-              "menu": "main-menu"
+              "menu": "collection-menu"
             }
           },
           "footer-1": {
