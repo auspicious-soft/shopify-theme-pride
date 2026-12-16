@@ -72,14 +72,14 @@
         "text": "Breathable cottons and soft wools, made for everyday wear.",
         "button_label": "",
         "button_link": "",
-        "button_style": "primary",
+        "button_style": "secondary",
         "show_badge": true,
         "badge_text": "Explore",
         "badge_text_2": "",
         "badge_link": "",
         "look_heading": "Shop the look",
         "look_button": "View product",
-        "show_markers": false,
+        "show_markers": true,
         "color_scheme": "scheme-8",
         "transparent_header": "default"
       }
