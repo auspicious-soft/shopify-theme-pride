@@ -216,12 +216,13 @@
         "women": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "womens",
             "tab_label": "Women",
             "show_banner": true,
+            "banner_image": "shopify://shop_images/Default.png",
             "banner_title": "Women’s Collection",
             "banner_button_label": "Shop Now",
-            "banner_link": ""
+            "banner_link": "shopify://collections/womens"
           }
         },
         "men": {
