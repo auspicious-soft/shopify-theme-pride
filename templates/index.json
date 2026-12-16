@@ -205,9 +205,10 @@
         "all": {
           "type": "collection",
           "settings": {
+            "collection": "all-products",
             "tab_label": "All",
             "show_banner": true,
-            "banner_title": "All Collections",
+            "banner_title": "Explore Products",
             "banner_button_label": "Shop Now",
             "banner_link": ""
           }
@@ -215,6 +216,7 @@
         "women": {
           "type": "collection",
           "settings": {
+            "collection": "",
             "tab_label": "Women",
             "show_banner": true,
             "banner_title": "Women’s Collection",
@@ -225,6 +227,7 @@
         "men": {
           "type": "collection",
           "settings": {
+            "collection": "",
             "tab_label": "Men",
             "show_banner": true,
             "banner_title": "Men’s Collection",
@@ -251,8 +254,8 @@
         "image_ratio": 136,
         "show_vendor": true,
         "show_sale_badge": true,
-        "sale_badge_color": "#B80F0A",
-        "sale_badge_text_color": "#FFFFFF",
+        "sale_badge_color": "#b80f0a",
+        "sale_badge_text_color": "#ffffff",
         "highlight_tag": "best-seller",
         "highlight_label": "Best Selling",
         "color_scheme": "scheme-9"
