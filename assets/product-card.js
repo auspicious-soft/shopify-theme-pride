@@ -50,17 +50,41 @@ class ProductCard extends HTMLElement {
     for (const button of this.list.querySelectorAll(".product-card__thumb")) {
       button.setAttribute("aria-pressed", String(button === thumb));
     }
+    this.reveal(thumb);
   }
 
+  /** Scrolls the strip, not the page, so a partly hidden thumbnail is fully in view. */
+  reveal(thumb) {
+    const list = this.list.getBoundingClientRect();
+    const item = thumb.getBoundingClientRect();
+    if (item.left < list.left) this.list.scrollBy({ left: item.left - list.left });
+    else if (item.right > list.right) this.list.scrollBy({ left: item.right - list.right });
+  }
+
+  /** Moves the strip by the thumbnails that fit, so none is left half cut. */
   scroll(direction) {
-    this.list.scrollBy({ left: direction * this.list.clientWidth * 0.75 });
+    const item = this.list.querySelector("li");
+    const gap = parseFloat(getComputedStyle(this.list).columnGap) || 0;
+    const step = item ? item.offsetWidth + gap : this.list.clientWidth;
+    const perView = Math.max(1, Math.floor((this.list.clientWidth + gap) / step));
+    this.list.scrollBy({ left: direction * perView * step });
   }
 
+  /** Arrows show only when the strip overflows, and dim at either end. */
   updateArrows() {
-    const { scrollLeft, scrollWidth, clientWidth } = this.list;
+    const { scrollWidth, clientWidth } = this.list;
+    const scrollLeft = Math.abs(this.list.scrollLeft);
     const overflow = scrollWidth - clientWidth > 1;
-    if (this.prev) this.prev.hidden = !overflow || scrollLeft <= 1;
-    if (this.next) this.next.hidden = !overflow || scrollLeft + clientWidth >= scrollWidth - 1;
+    const atStart = scrollLeft <= 1;
+    const atEnd = scrollLeft + clientWidth >= scrollWidth - 1;
+    if (this.prev) {
+      this.prev.hidden = !overflow;
+      this.prev.disabled = atStart;
+    }
+    if (this.next) {
+      this.next.hidden = !overflow;
+      this.next.disabled = atEnd;
+    }
   }
 }
 

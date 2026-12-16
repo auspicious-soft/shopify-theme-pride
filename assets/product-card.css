@@ -195,13 +195,29 @@ product-card:focus-within .product-card__action {
 .product-card__thumb-list {
   display: flex;
   flex: 1;
+  /* Without min-width: 0 the list grows to fit every thumbnail and never scrolls. */
+  min-width: 0;
   gap: 4px;
   margin: 0;
   padding: 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
   list-style: none;
+}
+.product-card__thumb-list > li {
+  flex: none;
+  scroll-snap-align: start;
+}
+/* Auto margins centre a short strip but, unlike justify-content: center,
+   keep the first thumbnail reachable when the strip overflows. */
+.product-card__thumb-list > li:first-child {
+  margin-inline-start: auto;
+}
+.product-card__thumb-list > li:last-child {
+  margin-inline-end: auto;
 }
 .product-card__thumb-list::-webkit-scrollbar {
   display: none;
@@ -214,7 +230,7 @@ product-card:focus-within .product-card__action {
   padding: 0 0 2px;
   overflow: hidden;
   border: 0;
-  border-radius: 3px;
+  border-radius: 4px;
   background: none;
   cursor: pointer;
   box-shadow: inset 0 -2px 0 transparent;
@@ -228,7 +244,7 @@ product-card:focus-within .product-card__action {
   content: "";
   position: absolute;
   inset: 0 0 2px;
-  border-radius: 3px;
+  border-radius: 4px;
   background-color: var(--color-background-secondary);
   opacity: 0.4;
   transition: opacity var(--motion-duration) var(--motion-ease);
@@ -247,7 +263,7 @@ product-card:focus-within .product-card__action {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 .product-card__thumb:focus-visible,
 .product-card__arrow:focus-visible {
@@ -265,14 +281,18 @@ product-card:focus-within .product-card__action {
   background: none;
   color: var(--color-foreground);
   cursor: pointer;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+.product-card__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 .product-card__arrow[hidden] {
-  display: grid;
-  visibility: hidden;
+  display: none;
 }
 .product-card__arrow svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 .product-card__arrow--prev svg {
   rotate: 90deg;
