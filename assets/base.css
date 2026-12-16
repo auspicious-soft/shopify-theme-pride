@@ -581,25 +581,6 @@ main > .block-container {
   grid-column: 1 / -1;
 }
 
-/** Footer */
-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 2rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-foreground-secondary);
-}
-footer a {
-  text-decoration: none;
-  color: var(--color-foreground);
-}
-footer .footer__links,
-footer .footer__payment {
-  display: flex;
-  gap: 1rem;
-}
-
 /** Image snippet */
 .image {
   display: block;

@@ -44,8 +44,6 @@
       {{ content_for_layout }}
     </main>
 
-    {% block 'container', tag: 'div' %}
-      {% block 'footer' -%}{%- endblock %}
-    {% endblock %}
+    {% section 'footer' %}
   </body>
 </html>

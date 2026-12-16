@@ -382,5 +382,16 @@
     "go_to": "Show slide {{ index }} of {{ count }}",
     "pause": "Pause slides",
     "play": "Play slides"
+  },
+  "footer": {
+    "menu_label": "Footer",
+    "select_menu": "Choose a menu for this column in the theme editor.",
+    "policies": "Policies",
+    "payment_methods": "Payment methods",
+    "newsletter": {
+      "email_label": "Email address",
+      "subscribe": "Subscribe",
+      "success": "Thanks for subscribing!"
+    }
   }
 }

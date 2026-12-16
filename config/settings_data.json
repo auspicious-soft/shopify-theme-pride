@@ -277,6 +277,20 @@
           "button": "#6b2230",
           "button_text": "#ffffff"
         }
+      },
+      "scheme-12": {
+        "settings": {
+          "primary": "#ffffff",
+          "secondary": "#f6f5f2",
+          "accent": "#6b2230",
+          "background": "#000000",
+          "background_secondary": "#202020",
+          "foreground": "#ffffff",
+          "foreground_secondary": "#d4d4d4",
+          "border": "#1d1d1d",
+          "button": "#6b2230",
+          "button_text": "#ffffff"
+        }
       }
     }
   }
