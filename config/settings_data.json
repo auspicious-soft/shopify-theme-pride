@@ -22,7 +22,7 @@
     "animation_paragraph": "kinetic",
     "animation_section": "horizontal-scroll",
     "animation_card": "layered",
-    "animation_image": "parallax",
+    "animation_image": "split",
     "animation_speed": 1000,
     "animation_stagger": 100,
     "animation_style": "silk",
