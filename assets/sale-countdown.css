@@ -5,7 +5,7 @@ sale-countdown {
 
 /* Banner: rounded image with a scheme-colored overlay */
 .sale-countdown__banner {
-  --sale-radius: 16px;
+  --sale-radius: var(--banner-radius);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -112,7 +112,7 @@ sale-countdown {
 
 @media screen and (max-width: 749px) {
   .sale-countdown__banner {
-    --sale-radius: 12px;
+    --sale-radius: calc(var(--banner-radius) * 0.75);
     min-height: var(--sale-height-mobile);
   }
   .sale-countdown__image--desktop {

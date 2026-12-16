@@ -8,7 +8,7 @@
 
 <div
   class="editorial-grid block-container section-padding color-{{ scheme.id }}"
-  style=" --editorial-row-height: {{ section.settings.row_height }}px; --editorial-row-height-mobile: {{ section.settings.row_height_mobile }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  style="--card-gap: {{ section.settings.card_gap }}px; --editorial-row-height: {{ section.settings.row_height }}px; --editorial-row-height-mobile: {{ section.settings.row_height_mobile }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- if section.settings.heading != blank or section.settings.text != blank -%}
     <div class="editorial-grid__intro">
@@ -292,6 +292,16 @@
       "step": 10,
       "unit": "px",
       "default": 320
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "t:labels.card_gap",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 16
     },
     {
       "type": "select",

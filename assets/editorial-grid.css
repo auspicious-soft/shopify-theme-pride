@@ -1,7 +1,7 @@
 /* Editorial grid */
 .editorial-grid {
-  --editorial-gap: 16px;
-  --editorial-radius: 14px;
+  --editorial-gap: var(--card-gap, 16px);
+  --editorial-radius: var(--card-radius);
 }
 
 /* Intro */

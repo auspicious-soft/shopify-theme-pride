@@ -7,7 +7,7 @@
 
 <div
   class="browse-by-category block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_center %} browse-by-category--sticky{% endif %}"
-  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --category-sticky-top: {{ section.settings.sticky_offset }}px; --category-offset-1: {{ section.settings.offset_left }}px; --category-offset-2: {{ section.settings.offset_center }}px; --category-offset-3: {{ section.settings.offset_right }}px;"
+  style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --category-sticky-top: {{ section.settings.sticky_offset }}px; --category-offset-1: {{ section.settings.offset_left }}px; --category-offset-2: {{ section.settings.offset_center }}px; --category-offset-3: {{ section.settings.offset_right }}px;"
 >
   {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
     <div class="browse-by-category__header">
@@ -243,6 +243,27 @@
         }
       ],
       "default": "medium"
+    },
+    {
+      "type": "range",
+      "id": "card_gap_x",
+      "label": "t:labels.card_gap_x",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_gap_y",
+      "label": "t:labels.card_gap_y",
+      "info": "t:labels.card_gap_info",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 50
     },
     {
       "type": "paragraph",

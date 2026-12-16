@@ -183,7 +183,11 @@
       "small": "Small",
       "medium": "Medium",
       "large": "Large"
-    }
+    },
+    "card_gap": "Card spacing",
+    "card_gap_x": "Horizontal card spacing",
+    "card_gap_y": "Vertical card spacing",
+    "card_gap_info": "Mobile uses 60%."
   },
   "options": {
     "alignment": {
@@ -212,7 +216,8 @@
       "typography": "Typography",
       "container": "Container",
       "buttons": "Buttons",
-      "animation": "Animation"
+      "animation": "Animation",
+      "corners": "Cards & banners"
     },
     "logo": {
       "default_logo": "Default logo",
@@ -268,7 +273,9 @@
         "large": "Large",
         "xlarge": "Extra large"
       },
-      "spacing": "Spacing"
+      "spacing": "Spacing",
+      "text_size_large_mobile": "Large on mobile",
+      "text_size_large_mobile_info": "Large text on phones. Small and Medium stay the same so body text stays readable."
     },
     "container": {
       "layout_type": "Layout type",
@@ -334,6 +341,12 @@
         "reduced": "Simple fades only",
         "off": "No animations"
       }
+    },
+    "corners": {
+      "card": "Card corner radius",
+      "card_info": "Product cards, category cards, editorial tiles and collection banners.",
+      "banner": "Banner corner radius",
+      "banner_info": "Boxed carousel and sale countdown banners. Mobile uses 75%."
     }
   },
   "hero_banner": {

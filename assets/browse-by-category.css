@@ -1,9 +1,9 @@
 /* Browse by category */
 .browse-by-category {
-  --category-gap-x: 30px;
-  --category-gap-y: 50px;
+  --category-gap-x: var(--card-gap-x, 30px);
+  --category-gap-y: var(--card-gap-y, 50px);
   --category-card-padding: 10px;
-  --category-card-radius: 14px;
+  --category-card-radius: var(--card-radius);
 }
 
 /* Header: heading, button and divider */
@@ -110,7 +110,7 @@
 /* Mobile: one column in block order, no stagger */
 @media screen and (max-width: 749px) {
   .browse-by-category {
-    --category-gap-y: 20px;
+    --category-gap-y: calc(var(--card-gap-y, 50px) * 0.6);
   }
   .browse-by-category__header {
     margin-bottom: 24px;

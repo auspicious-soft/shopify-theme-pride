@@ -156,8 +156,9 @@ Current blocks: `container`, `hello-world`, `footer`,
 
 ## Theme settings, tokens and motion
 
-- `config/settings_schema.json` defines six categories: Logo & favicon,
-  Colors (a `color_scheme_group`), Typography, Container, Buttons, Animation.
+- `config/settings_schema.json` defines seven categories: Logo & favicon,
+  Colors (a `color_scheme_group`), Typography, Container, Cards & banners,
+  Buttons, Animation.
 - **Buttons:** `assets/base.css` owns the shared `.button` component:
   `button--primary`, `button--secondary` or `button--link`, plus
   `button--small` / `button--medium` (large is the default). Sizes come from
@@ -181,6 +182,11 @@ Current blocks: `container`, `hello-world`, `footer`,
 - **Card titles:** a `title_size` select (small / medium / large, labels
   `t:labels.title_sizes.*`) adds `title-size--<value>` (large body text, H4,
   small heading).
+- **Corners and card spacing:** card and banner corners come from the
+  Cards & banners theme settings (`--card-radius`, `--banner-radius`); never
+  hardcode a card radius. A section with a card grid exposes `card_gap_x` /
+  `card_gap_y` (or `card_gap`) ranges, sets `--card-gap-*` on its root and
+  uses 60% of them on mobile.
 - **Section spacing:** every page section has `padding_top` /
   `padding_bottom` ranges (labels `t:labels.padding_*`, info
   `t:labels.padding_info`), sets `--section-padding-top/bottom` on its root

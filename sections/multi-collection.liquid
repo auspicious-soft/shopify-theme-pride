@@ -16,7 +16,7 @@
 
 <multi-collection
   class="multi-collection block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_banner %} multi-collection--sticky{% endif %}"
-  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;  --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }}; --product-card-sale-bg: {{ section.settings.sale_badge_color }}; --product-card-sale-text: {{ section.settings.sale_badge_text_color }};"
+  style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;  --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }}; --product-card-sale-bg: {{ section.settings.sale_badge_color }}; --product-card-sale-text: {{ section.settings.sale_badge_text_color }};"
 >
   {%- if section.settings.heading != blank or show_tabs -%}
     <div class="multi-collection__header">
@@ -346,6 +346,27 @@
       "step": 1,
       "unit": "%",
       "default": 136
+    },
+    {
+      "type": "range",
+      "id": "card_gap_x",
+      "label": "t:labels.card_gap_x",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_gap_y",
+      "label": "t:labels.card_gap_y",
+      "info": "t:labels.card_gap_info",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 30
     },
     {
       "type": "checkbox",

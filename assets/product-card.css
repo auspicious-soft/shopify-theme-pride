@@ -2,7 +2,7 @@
    renders the card; the section sets --product-card-ratio and, optionally,
    --product-card-sale-bg / --product-card-sale-text. */
 product-card {
-  --product-card-radius: 14px;
+  --product-card-radius: var(--card-radius);
   --product-card-padding: 10px;
   position: relative;
   display: flex;

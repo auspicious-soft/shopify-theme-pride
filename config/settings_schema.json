@@ -308,6 +308,17 @@
         "default": 18
       },
       {
+        "type": "range",
+        "id": "text_size_large_mobile",
+        "min": 12,
+        "max": 26,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.typography.text_size_large_mobile",
+        "info": "t:theme_settings.typography.text_size_large_mobile_info",
+        "default": 16
+      },
+      {
         "type": "header",
         "content": "t:theme_settings.typography.spacing"
       },
@@ -408,6 +419,33 @@
         "unit": "px",
         "label": "t:labels.input_corner_radius",
         "default": 4
+      }
+    ]
+  },
+  {
+    "name": "t:theme_settings.categories.corners",
+    "settings": [
+      {
+        "type": "range",
+        "id": "card_corner_radius",
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.corners.card",
+        "info": "t:theme_settings.corners.card_info",
+        "default": 14
+      },
+      {
+        "type": "range",
+        "id": "banner_corner_radius",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.corners.banner",
+        "info": "t:theme_settings.corners.banner_info",
+        "default": 16
       }
     ]
   },

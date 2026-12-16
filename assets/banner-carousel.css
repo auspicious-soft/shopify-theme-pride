@@ -9,7 +9,7 @@ banner-carousel {
   color: var(--color-foreground);
 }
 .banner-carousel__viewport--boxed {
-  border-radius: 16px;
+  border-radius: var(--banner-radius);
 }
 
 /* Slides sit side by side; the track moves one viewport width per slide. */

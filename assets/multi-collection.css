@@ -1,8 +1,8 @@
 /* Multi collection */
 .multi-collection {
-  --multi-gap-x: 16px;
-  --multi-gap-y: 30px;
-  --multi-radius: 14px;
+  --multi-gap-x: var(--card-gap-x, 16px);
+  --multi-gap-y: var(--card-gap-y, 30px);
+  --multi-radius: var(--card-radius);
   --multi-padding: 10px;
 }
 
@@ -151,7 +151,8 @@
 
 @media screen and (max-width: 749px) {
   .multi-collection {
-    --multi-gap-y: 20px;
+    --multi-gap-x: calc(var(--card-gap-x, 16px) * 0.6);
+    --multi-gap-y: calc(var(--card-gap-y, 30px) * 0.6);
   }
   .multi-collection__header {
     margin-bottom: 24px;
