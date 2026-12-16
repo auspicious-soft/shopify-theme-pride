@@ -577,5 +577,69 @@
   },
   "quick_view": {
     "name": "Quick view"
+  },
+  "editorial_grid": {
+    "name": "Editorial grid",
+    "intro_header": "Intro",
+    "heading": "Heading",
+    "heading_size": "Heading size",
+    "text": "Text",
+    "grid_header": "Grid",
+    "grid_info": "Add Image and Text card blocks. The grid has three columns; each block spans one to three of them and fills rows left to right.",
+    "row_height": "Row height",
+    "row_height_mobile": "Image height on mobile",
+    "row_height_mobile_info": "On mobile, tiles stack in one column and text cards fit their content.",
+    "card_title_size": "Card title size",
+    "button_style": "Button style",
+    "button_size": "Button size",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "style_header": "Style",
+    "color_scheme": "Section color scheme",
+    "card_color_scheme": "Text card color scheme",
+    "card_color_scheme_info": "Background sets the card color, accent the icon.",
+    "padding_top": "Top padding",
+    "padding_bottom": "Bottom padding",
+    "column_span": "Width",
+    "column_span_info": "Columns this tile spans on desktop.",
+    "spans": {
+      "one": "One column",
+      "two": "Two columns",
+      "three": "Full width"
+    },
+    "image": {
+      "name": "Image",
+      "image": "Image",
+      "link": "Link",
+      "link_label": "Link description",
+      "link_label_info": "Describes the link for screen readers when the image has no alt text."
+    },
+    "text_card": {
+      "name": "Text card",
+      "show_icon": "Show star icon",
+      "title": "Title",
+      "text": "Text",
+      "button_label": "Button label",
+      "button_link": "Button link",
+      "button_link_info": "Leave empty to link to all collections."
+    },
+    "defaults": {
+      "heading": "Designed for the way you live, styled for the way you think, and made for wherever the day takes you. Everyday apparel, without the ordinary.",
+      "text": "<p>From relaxed everyday fits to standout wardrobe essentials, discover pieces that balance contemporary design with lasting comfort. Find your fit, make it yours, and wear it your way.</p>",
+      "card_title": "Born to Stand Out, Made to Move",
+      "card_text": "<p>From everyday essentials to statement streetwear, discover styles that let your personality do the talking. Wear your attitude. Own your identity.</p>",
+      "button_label": "Shop Now",
+      "card_title_2": "Make Every Street Your Runway",
+      "card_text_2": "<p>Explore bold graphics, relaxed fits, and contemporary essentials. Find your next favourite look and bring your own energy to the streets.</p>",
+      "button_label_2": "Explore Collections"
+    }
   }
 }

@@ -1,0 +1,391 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign card_scheme = section.settings.card_color_scheme
+-%}
+
+{{ 'editorial-grid.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="editorial-grid block-container color-{{ scheme.id }}"
+  style="--editorial-heading-size: {{ section.settings.heading_size }}px; --editorial-row-height: {{ section.settings.row_height }}px; --editorial-row-height-mobile: {{ section.settings.row_height_mobile }}px; --editorial-title-size: {{ section.settings.card_title_size }}px; --editorial-padding-top: {{ section.settings.padding_top }}px; --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- if section.settings.heading != blank or section.settings.text != blank -%}
+    <div class="editorial-grid__intro">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="editorial-grid__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="editorial-grid__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="editorial-grid__tiles">
+      {%- for block in section.blocks -%}
+        {%- assign span = block.settings.column_span | default: '1' -%}
+        {%- case block.type -%}
+          {%- when 'image' -%}
+            {%- liquid
+              assign tag = 'div'
+              if block.settings.link != blank
+                assign tag = 'a'
+              endif
+              assign focal_style = ''
+              if block.settings.image
+                assign focal_style = 'object-position: ' | append: block.settings.image.presentation.focal_point
+              endif
+              assign placeholder = 'lifestyle-1'
+              if forloop.index0 == 1 or forloop.index0 == 4
+                assign placeholder = 'lifestyle-2'
+              endif
+            -%}
+            <{{ tag }}
+              class="editorial-grid__tile editorial-grid__tile--image editorial-grid__tile--span-{{ span }}"
+              {% if block.settings.link != blank %}
+                href="{{ block.settings.link }}"
+              {% endif %}
+              {% if block.settings.link != blank and block.settings.link_label != blank %}
+                aria-label="{{ block.settings.link_label | escape }}"
+              {% endif %}
+              data-motion-card
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.image -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 2000
+                  | image_tag:
+                    alt: block.settings.image.alt,
+                    class: 'editorial-grid__image',
+                    sizes: '(min-width: 990px) 66vw, (min-width: 750px) 50vw, 100vw',
+                    widths: '500, 800, 1100, 1500, 2000',
+                    loading: 'lazy',
+                    style: focal_style
+                }}
+              {%- else -%}
+                {{ placeholder | placeholder_svg_tag: 'editorial-grid__image editorial-grid__image--placeholder' }}
+              {%- endif -%}
+            </{{ tag }}>
+
+          {%- when 'text' -%}
+            <div
+              class="editorial-grid__tile editorial-grid__tile--text editorial-grid__tile--span-{{ span }} color-{{ card_scheme.id }}"
+              data-motion-card
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.show_icon -%}
+                <span class="editorial-grid__icon" aria-hidden="true">{{ 'icon-star.svg' | inline_asset_content }}</span>
+              {%- endif -%}
+              <div class="editorial-grid__card-body">
+                {%- if block.settings.title != blank -%}
+                  <h3 class="editorial-grid__card-title">{{ block.settings.title }}</h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="editorial-grid__card-text">{{ block.settings.text }}</div>
+                {%- endif -%}
+                {%- if block.settings.button_label != blank -%}
+                  <a
+                    href="{{ block.settings.button_link | default: routes.collections_url }}"
+                    class="editorial-grid__button button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+                  >
+                    {{- block.settings.button_label | escape -}}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:editorial_grid.name",
+  "tag": "section",
+  "class": "editorial-grid-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:editorial_grid.intro_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:editorial_grid.heading",
+      "default": "t:editorial_grid.defaults.heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "t:editorial_grid.heading_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 46
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:editorial_grid.text",
+      "default": "t:editorial_grid.defaults.text"
+    },
+    {
+      "type": "header",
+      "content": "t:editorial_grid.grid_header"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:editorial_grid.grid_info"
+    },
+    {
+      "type": "range",
+      "id": "row_height",
+      "label": "t:editorial_grid.row_height",
+      "min": 240,
+      "max": 640,
+      "step": 10,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "row_height_mobile",
+      "label": "t:editorial_grid.row_height_mobile",
+      "info": "t:editorial_grid.row_height_mobile_info",
+      "min": 200,
+      "max": 560,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "label": "t:editorial_grid.card_title_size",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:editorial_grid.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:editorial_grid.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:editorial_grid.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:editorial_grid.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:editorial_grid.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:editorial_grid.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:editorial_grid.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:editorial_grid.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:editorial_grid.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:editorial_grid.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:editorial_grid.card_color_scheme",
+      "info": "t:editorial_grid.card_color_scheme_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:editorial_grid.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:editorial_grid.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "t:editorial_grid.image.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:editorial_grid.image.image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:editorial_grid.image.link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:editorial_grid.image.link_label",
+          "info": "t:editorial_grid.image.link_label_info"
+        },
+        {
+          "type": "select",
+          "id": "column_span",
+          "label": "t:editorial_grid.column_span",
+          "info": "t:editorial_grid.column_span_info",
+          "options": [
+            {
+              "value": "1",
+              "label": "t:editorial_grid.spans.one"
+            },
+            {
+              "value": "2",
+              "label": "t:editorial_grid.spans.two"
+            },
+            {
+              "value": "3",
+              "label": "t:editorial_grid.spans.three"
+            }
+          ],
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:editorial_grid.text_card.name",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_icon",
+          "label": "t:editorial_grid.text_card.show_icon",
+          "default": true
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "t:editorial_grid.text_card.title",
+          "default": "t:editorial_grid.defaults.card_title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:editorial_grid.text_card.text",
+          "default": "t:editorial_grid.defaults.card_text"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:editorial_grid.text_card.button_label",
+          "default": "t:editorial_grid.defaults.button_label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:editorial_grid.text_card.button_link",
+          "info": "t:editorial_grid.text_card.button_link_info"
+        },
+        {
+          "type": "select",
+          "id": "column_span",
+          "label": "t:editorial_grid.column_span",
+          "info": "t:editorial_grid.column_span_info",
+          "options": [
+            {
+              "value": "1",
+              "label": "t:editorial_grid.spans.one"
+            },
+            {
+              "value": "2",
+              "label": "t:editorial_grid.spans.two"
+            },
+            {
+              "value": "3",
+              "label": "t:editorial_grid.spans.three"
+            }
+          ],
+          "default": "1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:editorial_grid.name",
+      "blocks": [
+        {
+          "type": "image",
+          "settings": {
+            "column_span": "2"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "title": "t:editorial_grid.defaults.card_title",
+            "text": "t:editorial_grid.defaults.card_text",
+            "button_label": "t:editorial_grid.defaults.button_label"
+          }
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "text",
+          "settings": {
+            "title": "t:editorial_grid.defaults.card_title_2",
+            "text": "t:editorial_grid.defaults.card_text_2",
+            "button_label": "t:editorial_grid.defaults.button_label_2"
+          }
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -265,12 +265,85 @@
         "highlight_label": "Best Selling",
         "color_scheme": "scheme-9"
       }
+    },
+    "editorial_grid": {
+      "type": "editorial-grid",
+      "blocks": {
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "link": "",
+            "link_label": "",
+            "column_span": "2"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "show_icon": true,
+            "title": "Born to Stand Out, Made to Move",
+            "text": "<p>From everyday essentials to statement streetwear, discover styles that let your personality do the talking. Wear your attitude. Own your identity.</p>",
+            "button_label": "Shop Now",
+            "button_link": "",
+            "column_span": "1"
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "link": "",
+            "link_label": "",
+            "column_span": "1"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "show_icon": true,
+            "title": "Make Every Street Your Runway",
+            "text": "<p>Explore bold graphics, relaxed fits, and contemporary essentials. Find your next favourite look and bring your own energy to the streets.</p>",
+            "button_label": "Explore Collections",
+            "button_link": "",
+            "column_span": "1"
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "link": "",
+            "link_label": "",
+            "column_span": "1"
+          }
+        }
+      },
+      "block_order": [
+        "image_1",
+        "text_1",
+        "image_2",
+        "text_2",
+        "image_3"
+      ],
+      "settings": {
+        "heading": "Designed for the way you live, styled for the way you think, and made for wherever the day takes you. Everyday apparel, without the ordinary.",
+        "heading_size": 46,
+        "text": "<p>From relaxed everyday fits to standout wardrobe essentials, discover pieces that balance contemporary design with lasting comfort. Find your fit, make it yours, and wear it your way.</p>",
+        "row_height": 400,
+        "row_height_mobile": 320,
+        "card_title_size": 22,
+        "button_style": "primary",
+        "button_size": "medium",
+        "color_scheme": "scheme-9",
+        "card_color_scheme": "scheme-11",
+        "padding_top": 24,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
     "hero",
     "browse_by_category_8Aa6RB",
     "sale_countdown",
-    "multi_collection"
+    "multi_collection",
+    "editorial_grid"
   ]
 }
