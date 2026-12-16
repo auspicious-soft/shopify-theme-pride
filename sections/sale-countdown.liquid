@@ -127,7 +127,7 @@
                 assign value = value | prepend: '0'
               endif
             -%}
-            <div class="sale-countdown__unit">
+            <div class="sale-countdown__unit" data-motion-card>
               <span class="sale-countdown__value" data-countdown-{{ key }}>{{ value }}</span>
               <span class="sale-countdown__label">{{ label }}</span>
             </div>

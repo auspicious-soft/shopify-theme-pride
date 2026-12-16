@@ -510,7 +510,13 @@ function initStorefront(config) {
       }
 
       if (late && inViewport(el)) continue;
-      pending.set(el, new MotionRun(el, effect, timing).prepare());
+      // Images are watched through their frame: clip-based reveals (split,
+      // circular) start fully clipped, and some browsers never report a fully
+      // clipped element as visible. The frame also starts a desktop/mobile
+      // image pair together, so the one hidden at this width still plays.
+      const watched = kind === "image" ? (el.parentElement ?? el) : el;
+      const run = new MotionRun(el, effect, timing).prepare();
+      pending.set(watched, [...(pending.get(watched) ?? []), run]);
     }
   }
 
@@ -521,12 +527,15 @@ function initStorefront(config) {
       let group = 0;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        const run = pending.get(entry.target);
+        const runs = pending.get(entry.target);
         observer.unobserve(entry.target);
         pending.delete(entry.target);
-        if (!run) continue;
-        run.options.index = group++;
-        run.play();
+        if (!runs) continue;
+        const index = group++;
+        for (const run of runs) {
+          run.options.index = index;
+          run.play();
+        }
       }
     },
     { rootMargin: "0px 0px -10% 0px", threshold: 0 },

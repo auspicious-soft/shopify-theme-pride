@@ -29,7 +29,11 @@
 
   assign sel_heading = 'main :is(h1, h2, h3)' | append: opt_out | append: inside_card
   assign sel_paragraph = 'main p' | append: opt_out | append: inside_card
-  assign sel_section = 'main > .block-container' | append: opt_out
+  # Template containers sit directly in <main>; JSON-template sections are
+  # wrapped by Shopify in .shopify-section, with the section root inside.
+  # The first section (usually the hero) is never animated, so it paints at once.
+  assign sel_section = 'main > .block-container, main > .shopify-section:not(:first-child) > .block-container'
+  assign sel_section = 'main :is(' | append: sel_section | append: ')' | append: opt_out
   assign sel_card = 'main :is(' | append: card_list | append: ')' | append: opt_out
   assign sel_image = 'main img' | append: opt_out | append: inside_card
 
