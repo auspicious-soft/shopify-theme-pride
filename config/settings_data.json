@@ -147,10 +147,9 @@
             }
           },
           "footer-3": {
-            "type": "menu",
+            "type": "social",
             "settings": {
-              "heading": "Follow us on",
-              "menu": "footer"
+              "heading": "Follow us on"
             }
           }
         },

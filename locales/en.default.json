@@ -392,6 +392,16 @@
       "email_label": "Email address",
       "subscribe": "Subscribe",
       "success": "Thanks for subscribing!"
+    },
+    "social": {
+      "label": "Social media",
+      "empty": "Add your social media links in the theme editor.",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "pinterest": "Pinterest"
     }
   }
 }

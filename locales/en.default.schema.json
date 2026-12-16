@@ -774,6 +774,15 @@
       "pages": "Pages",
       "quick_links": "Quick Links",
       "follow_us": "Follow us on"
+    },
+    "social": {
+      "block": "Social links",
+      "instagram": "Instagram link",
+      "facebook": "Facebook link",
+      "twitter": "X (Twitter) link",
+      "tiktok": "TikTok link",
+      "youtube": "YouTube link",
+      "pinterest": "Pinterest link"
     }
   }
 }

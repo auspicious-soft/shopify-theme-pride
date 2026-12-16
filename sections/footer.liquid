@@ -120,6 +120,81 @@
     {%- if section.blocks.size > 0 -%}
       <div class="site-footer__menus">
         {%- for block in section.blocks -%}
+          {%- if block.type == 'social' -%}
+            {%- liquid
+              assign has_social = false
+              if block.settings.instagram != blank or block.settings.facebook != blank or block.settings.twitter != blank or block.settings.tiktok != blank or block.settings.youtube != blank or block.settings.pinterest != blank
+                assign has_social = true
+              endif
+            -%}
+            {%- if has_social or request.design_mode -%}
+              <nav
+                class="site-footer__menu"
+                {% if block.settings.heading != blank %}
+                  aria-labelledby="FooterMenuHeading-{{ block.id }}"
+                {% else %}
+                  aria-label="{{ 'footer.social.label' | t }}"
+                {% endif %}
+                {{ block.shopify_attributes }}
+              >
+                {%- if block.settings.heading != blank -%}
+                  <h2 id="FooterMenuHeading-{{ block.id }}" class="site-footer__menu-heading">
+                    {{- block.settings.heading -}}
+                  </h2>
+                {%- endif -%}
+                {%- if has_social -%}
+                  <ul class="site-footer__links" role="list">
+                    {%- if block.settings.instagram != blank -%}
+                      <li>
+                        <a href="{{ block.settings.instagram }}" class="site-footer__link text-size--medium" rel="noopener">
+                          {{- 'footer.social.instagram' | t -}}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                    {%- if block.settings.facebook != blank -%}
+                      <li>
+                        <a href="{{ block.settings.facebook }}" class="site-footer__link text-size--medium" rel="noopener">
+                          {{- 'footer.social.facebook' | t -}}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                    {%- if block.settings.twitter != blank -%}
+                      <li>
+                        <a href="{{ block.settings.twitter }}" class="site-footer__link text-size--medium" rel="noopener">
+                          {{- 'footer.social.twitter' | t -}}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                    {%- if block.settings.tiktok != blank -%}
+                      <li>
+                        <a href="{{ block.settings.tiktok }}" class="site-footer__link text-size--medium" rel="noopener">
+                          {{- 'footer.social.tiktok' | t -}}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                    {%- if block.settings.youtube != blank -%}
+                      <li>
+                        <a href="{{ block.settings.youtube }}" class="site-footer__link text-size--medium" rel="noopener">
+                          {{- 'footer.social.youtube' | t -}}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                    {%- if block.settings.pinterest != blank -%}
+                      <li>
+                        <a href="{{ block.settings.pinterest }}" class="site-footer__link text-size--medium" rel="noopener">
+                          {{- 'footer.social.pinterest' | t -}}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  </ul>
+                {%- else -%}
+                  <p class="site-footer__empty text-size--small">{{ 'footer.social.empty' | t }}</p>
+                {%- endif -%}
+              </nav>
+            {%- endif -%}
+            {%- continue -%}
+          {%- endif -%}
+
           {%- assign menu = block.settings.menu -%}
           {%- if menu.links.size > 0 or request.design_mode -%}
             <nav
@@ -446,6 +521,49 @@
           "label": "t:labels.menu"
         }
       ]
+    },
+    {
+      "type": "social",
+      "name": "t:footer.social.block",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:footer.menu_heading",
+          "default": "t:footer.defaults.follow_us"
+        },
+        {
+          "type": "url",
+          "id": "instagram",
+          "label": "t:footer.social.instagram"
+        },
+        {
+          "type": "url",
+          "id": "facebook",
+          "label": "t:footer.social.facebook"
+        },
+        {
+          "type": "url",
+          "id": "twitter",
+          "label": "t:footer.social.twitter"
+        },
+        {
+          "type": "url",
+          "id": "tiktok",
+          "label": "t:footer.social.tiktok"
+        },
+        {
+          "type": "url",
+          "id": "youtube",
+          "label": "t:footer.social.youtube"
+        },
+        {
+          "type": "url",
+          "id": "pinterest",
+          "label": "t:footer.social.pinterest"
+        }
+      ]
     }
   ],
   "default": {
@@ -472,7 +590,7 @@
         }
       },
       {
-        "type": "menu",
+        "type": "social",
         "settings": {
           "heading": "t:footer.defaults.follow_us"
         }
