@@ -79,7 +79,7 @@
         "show_badge": true,
         "badge_text": "Explore",
         "badge_text_2": "",
-        "badge_link": "",
+        "badge_link": "shopify://collections",
         "badge_circle_color": "",
         "badge_icon_color": "",
         "look_heading": "Shop the look",

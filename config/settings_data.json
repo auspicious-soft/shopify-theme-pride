@@ -22,6 +22,7 @@
     "container_width": 1920,
     "gutter_desktop": 48,
     "product_card_image_shape": "adapt",
+    "product_card_thumbnails_visible": 6,
     "show_sale_badge": true,
     "sale_badge_bg": "#ae0000",
     "sale_badge_color": "#ffffff",
