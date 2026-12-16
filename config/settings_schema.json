@@ -215,10 +215,6 @@
         "content": "t:theme_settings.typography.heading_sizes"
       },
       {
-        "type": "paragraph",
-        "content": "t:theme_settings.typography.heading_sizes_info"
-      },
-      {
         "type": "range",
         "id": "heading_size_small",
         "min": 16,
@@ -266,16 +262,11 @@
         "step": 5,
         "unit": "%",
         "label": "t:theme_settings.typography.heading_mobile_scale",
-        "info": "t:theme_settings.typography.heading_mobile_scale_info",
         "default": 70
       },
       {
         "type": "header",
         "content": "t:theme_settings.typography.text_sizes"
-      },
-      {
-        "type": "paragraph",
-        "content": "t:theme_settings.typography.text_sizes_info"
       },
       {
         "type": "range",
@@ -315,7 +306,6 @@
         "step": 1,
         "unit": "px",
         "label": "t:theme_settings.typography.text_size_large_mobile",
-        "info": "t:theme_settings.typography.text_size_large_mobile_info",
         "default": 16
       },
       {
@@ -433,7 +423,6 @@
         "step": 1,
         "unit": "px",
         "label": "t:theme_settings.corners.card",
-        "info": "t:theme_settings.corners.card_info",
         "default": 14
       },
       {
@@ -444,7 +433,6 @@
         "step": 1,
         "unit": "px",
         "label": "t:theme_settings.corners.banner",
-        "info": "t:theme_settings.corners.banner_info",
         "default": 16
       }
     ]
@@ -452,10 +440,6 @@
   {
     "name": "t:theme_settings.categories.buttons",
     "settings": [
-      {
-        "type": "paragraph",
-        "content": "t:theme_settings.buttons.info"
-      },
       {
         "type": "header",
         "content": "t:theme_settings.buttons.small"
@@ -594,10 +578,6 @@
     "name": "t:theme_settings.categories.badges",
     "settings": [
       {
-        "type": "paragraph",
-        "content": "t:theme_settings.badges.info"
-      },
-      {
         "type": "select",
         "id": "badge_position",
         "label": "t:theme_settings.badges.position",
@@ -663,7 +643,6 @@
         "type": "checkbox",
         "id": "show_sold_out_badge",
         "label": "t:theme_settings.badges.show_sold_out",
-        "info": "t:theme_settings.badges.show_sold_out_info",
         "default": true
       },
       {
@@ -686,7 +665,6 @@
         "type": "text",
         "id": "trending_badge_tag",
         "label": "t:theme_settings.badges.tag",
-        "info": "t:theme_settings.badges.tag_info",
         "default": "trending"
       },
       {
@@ -715,7 +693,6 @@
         "type": "text",
         "id": "highlight_badge_tag",
         "label": "t:theme_settings.badges.tag",
-        "info": "t:theme_settings.badges.tag_info",
         "default": "best-seller"
       },
       {

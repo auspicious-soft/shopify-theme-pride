@@ -140,7 +140,6 @@
     }
   },
   "labels": {
-    "heading_size_info": "Sizes follow the Typography settings.",
     "heading_sizes": {
       "small": "Small",
       "medium": "Medium",
@@ -162,7 +161,6 @@
     "show_payment_icons": "Show payment icons",
     "heading_size": "Heading size",
     "heading_tag": "Heading tag",
-    "heading_tag_info": "For search engines. Use H1 once per page, for its main heading, and H2 for other sections. Doesn't change the look.",
     "heading_tags": {
       "h1": "H1",
       "h2": "H2",
@@ -177,7 +175,6 @@
     },
     "padding_top": "Top padding",
     "padding_bottom": "Bottom padding",
-    "padding_info": "Mobile uses 60%.",
     "title_size": "Title size",
     "title_sizes": {
       "small": "Small",
@@ -186,8 +183,7 @@
     },
     "card_gap": "Card spacing",
     "card_gap_x": "Horizontal card spacing",
-    "card_gap_y": "Vertical card spacing",
-    "card_gap_info": "Mobile uses 60%."
+    "card_gap_y": "Vertical card spacing"
   },
   "options": {
     "alignment": {
@@ -262,11 +258,8 @@
       "letter_spacing_info": "Percent of the font size.",
       "fonts": "Fonts",
       "heading_sizes": "Heading sizes",
-      "heading_sizes_info": "Sections choose Small, Medium, Large or Extra large for their headings. Set the desktop size of each one here.",
       "heading_mobile_scale": "Mobile heading size",
-      "heading_mobile_scale_info": "Percent of the desktop size. Headings never get smaller than large body text.",
       "text_sizes": "Body text sizes",
-      "text_sizes_info": "Regular body text uses Medium. Sections can choose Small or Large for smaller or larger text.",
       "sizes": {
         "small": "Small",
         "medium": "Medium",
@@ -275,8 +268,7 @@
         "xlarge": "Extra large"
       },
       "spacing": "Spacing",
-      "text_size_large_mobile": "Large on mobile",
-      "text_size_large_mobile_info": "Large text on phones. Small and Medium stay the same so body text stays readable."
+      "text_size_large_mobile": "Large on mobile"
     },
     "container": {
       "layout_type": "Layout type",
@@ -292,7 +284,6 @@
       "section_spacing_info": "Mobile uses 60%."
     },
     "buttons": {
-      "info": "Sizes apply to every button type: primary, secondary and link. Sections choose which size to use.",
       "small": "Small button",
       "medium": "Medium button",
       "large": "Large button",
@@ -345,12 +336,9 @@
     },
     "corners": {
       "card": "Card corner radius",
-      "card_info": "Rounds the corners of product cards, category cards, editorial tiles and collection banners. 0 = square corners. Mobile uses 75%.",
-      "banner": "Banner corner radius",
-      "banner_info": "Rounds the corners of the boxed banner carousel and sale countdown banner. 0 = square corners. Mobile uses 75%."
+      "banner": "Banner corner radius"
     },
     "badges": {
-      "info": "Badges appear on the image of every product card. Tag a product in Shopify admin to give it a Trending or highlight badge.",
       "position": "Badge position",
       "positions": {
         "top_left": "Top left",
@@ -366,10 +354,8 @@
       },
       "sold_out_header": "Sold out badge",
       "show_sold_out": "Show sold out badge",
-      "show_sold_out_info": "Replaces the sale badge when a product is out of stock.",
       "highlight_header": "Highlight badge",
       "tag": "Product tag",
-      "tag_info": "Products with this tag get the badge. Leave empty to turn it off.",
       "label": "Badge text",
       "background": "Background color",
       "text_color": "Text color",
@@ -744,10 +730,7 @@
     "text_2_info": "Leave empty to use the store name.",
     "link": "Badge link",
     "icon": "Icon",
-    "icon_info": "SVG or transparent PNG. Leave empty to use the star.",
     "circle_color": "Circle color",
-    "color_info": "Leave empty to use the section's default color.",
-    "icon_color": "Icon color",
-    "icon_color_info": "Applies to the default star icon."
+    "icon_color": "Icon color"
   }
 }
