@@ -69,7 +69,9 @@
         "height": 750,
         "heading": "Good clothes, Easy days",
         "heading_size": "medium",
+        "heading_tag": "h1",
         "text": "Breathable cottons and soft wools, made for everyday wear.",
+        "text_size": "large",
         "button_label": "",
         "button_link": "",
         "button_style": "primary",
@@ -86,9 +88,7 @@
         "look_button_size": "small",
         "show_markers": true,
         "color_scheme": "scheme-8",
-        "transparent_header": "default",
-        "heading_tag": "h1",
-        "text_size": "large"
+        "transparent_header": "default"
       }
     },
     "browse_by_category_8Aa6RB": {
@@ -165,19 +165,21 @@
       "name": "t:browse_by_category.name",
       "settings": {
         "heading": "Browse by Category",
-        "heading_size": "medium",
+        "heading_size": "small",
+        "heading_tag": "h2",
         "button_label": "View Collections",
         "button_link": "",
         "button_style": "secondary",
         "button_size": "small",
         "title_size": "medium",
+        "card_gap_x": 30,
+        "card_gap_y": 50,
         "offset_left": 0,
         "offset_center": 72,
         "offset_right": 30,
         "sticky_center": true,
         "sticky_offset": 100,
         "color_scheme": "scheme-9",
-        "heading_tag": "h2",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -192,6 +194,7 @@
         "eyebrow": "LIMITED TIME · EXCLUSIVE OFFERS",
         "heading": "THE PRIDE SALE",
         "heading_size": "large",
+        "heading_tag": "h2",
         "button_label": "Shop Now",
         "button_link": "shopify://collections/all",
         "button_style": "secondary",
@@ -203,8 +206,7 @@
         "color_scheme": "scheme-9",
         "banner_color_scheme": "scheme-10",
         "padding_top": 0,
-        "padding_bottom": 0,
-        "heading_tag": "h2"
+        "padding_bottom": 0
       }
     },
     "multi_collection": {
@@ -254,6 +256,7 @@
       "settings": {
         "heading": "Explore the Wardrobe",
         "heading_size": "medium",
+        "heading_tag": "h2",
         "products_to_show": 6,
         "banner_ratio": 149,
         "banner_title_size": "medium",
@@ -262,6 +265,8 @@
         "sticky_banner": true,
         "sticky_offset": 100,
         "image_ratio": 136,
+        "card_gap_x": 16,
+        "card_gap_y": 30,
         "show_vendor": true,
         "show_sale_badge": true,
         "sale_badge_color": "#ae0000",
@@ -272,7 +277,6 @@
         "highlight_tag": "best-seller",
         "highlight_label": "Best Selling",
         "color_scheme": "scheme-9",
-        "heading_tag": "h2",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -349,18 +353,19 @@
       "settings": {
         "heading": "Designed for the way you live, styled for the way you think, and made for wherever the day takes you. Everyday apparel, without the ordinary.",
         "heading_size": "medium",
+        "heading_tag": "h2",
         "text": "<p>From relaxed everyday fits to standout wardrobe essentials, discover pieces that balance contemporary design with lasting comfort. Find your fit, make it yours, and wear it your way.</p>",
+        "text_size": "large",
         "row_height": 400,
         "row_height_mobile": 320,
+        "card_gap": 16,
         "card_title_size": "medium",
         "button_style": "primary",
         "button_size": "medium",
         "color_scheme": "scheme-9",
         "card_color_scheme": "scheme-11",
         "padding_top": 24,
-        "padding_bottom": 64,
-        "heading_tag": "h2",
-        "text_size": "large"
+        "padding_bottom": 64
       }
     },
     "banner_carousel": {
@@ -426,6 +431,8 @@
         "height_mobile": 600,
         "overlay_opacity": 40,
         "heading_size": "medium",
+        "heading_tag": "h2",
+        "text_size": "large",
         "button_style": "secondary",
         "button_size": "medium",
         "show_counter": true,
@@ -434,9 +441,7 @@
         "interval": 6,
         "color_scheme": "scheme-10",
         "padding_top": 0,
-        "padding_bottom": 0,
-        "heading_tag": "h2",
-        "text_size": "large"
+        "padding_bottom": 0
       }
     }
   },
