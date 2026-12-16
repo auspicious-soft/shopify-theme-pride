@@ -149,7 +149,13 @@
           "footer-3": {
             "type": "social",
             "settings": {
-              "heading": "Follow us on"
+              "heading": "Follow us on",
+              "instagram": "https://instagram.com",
+              "facebook": "https://facebook.com",
+              "twitter": "https://twitter.com",
+              "tiktok": "",
+              "youtube": "",
+              "pinterest": ""
             }
           }
         },
