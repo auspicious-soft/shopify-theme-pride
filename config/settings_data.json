@@ -150,7 +150,7 @@
             "type": "menu",
             "settings": {
               "heading": "Follow us on",
-              "menu": ""
+              "menu": "footer"
             }
           }
         },
