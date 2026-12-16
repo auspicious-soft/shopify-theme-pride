@@ -19,7 +19,7 @@
     "container_width": 1920,
     "gutter_desktop": 48,
     "animation_heading": "kinetic",
-    "animation_paragraph": "word-reveal",
+    "animation_paragraph": "kinetic",
     "animation_section": "horizontal-scroll",
     "animation_card": "layered",
     "animation_image": "parallax",
