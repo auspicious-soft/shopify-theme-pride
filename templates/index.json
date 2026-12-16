@@ -351,6 +351,71 @@
         "padding_top": 24,
         "padding_bottom": 64
       }
+    },
+    "banner_carousel": {
+      "type": "banner-carousel",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "heading": "Discover the Season’s New Mood, Made for Your Style.",
+            "text": "<p>Explore thoughtfully curated styles, fresh silhouettes, and versatile essentials designed to bring a little something new to every wardrobe.</p>",
+            "button_label": "",
+            "button_link": "",
+            "show_badge": true,
+            "badge_text": "Explore",
+            "badge_text_2": "Pride",
+            "badge_link": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "heading": "Discover the Season’s New Mood, Made for Your Style.",
+            "text": "<p>Explore thoughtfully curated styles, fresh silhouettes, and versatile essentials designed to bring a little something new to every wardrobe.</p>",
+            "button_label": "",
+            "button_link": "",
+            "show_badge": true,
+            "badge_text": "Explore",
+            "badge_text_2": "Pride",
+            "badge_link": ""
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "heading": "Discover the Season’s New Mood, Made for Your Style.",
+            "text": "<p>Explore thoughtfully curated styles, fresh silhouettes, and versatile essentials designed to bring a little something new to every wardrobe.</p>",
+            "button_label": "",
+            "button_link": "",
+            "show_badge": true,
+            "badge_text": "Explore",
+            "badge_text_2": "Pride",
+            "badge_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "full_width": true,
+        "height": 700,
+        "height_mobile": 600,
+        "overlay_opacity": 40,
+        "heading_size": 44,
+        "button_style": "secondary",
+        "button_size": "medium",
+        "show_counter": true,
+        "show_thumbnails": true,
+        "autoplay": false,
+        "interval": 6,
+        "color_scheme": "scheme-10",
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
@@ -358,6 +423,7 @@
     "browse_by_category_8Aa6RB",
     "sale_countdown",
     "multi_collection",
-    "editorial_grid"
+    "editorial_grid",
+    "banner_carousel"
   ]
 }

@@ -1,0 +1,447 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign slide_count = section.blocks.size
+  assign total_label = slide_count | prepend: '0' | slice: -2, 2
+-%}
+
+{{ 'banner-carousel.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'banner-carousel.js' | asset_url }}" type="module"></script>
+
+<banner-carousel
+  class="banner-carousel block-container color-{{ scheme.id }}{% if settings.animations_enabled %} banner-carousel--animated{% endif %}"
+  style="--carousel-height: {{ section.settings.height }}px; --carousel-height-mobile: {{ section.settings.height_mobile }}px; --carousel-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --carousel-heading-size: {{ section.settings.heading_size }}px; --carousel-padding-top: {{ section.settings.padding_top }}px; --carousel-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  {% if section.settings.autoplay %}
+    data-autoplay
+    data-interval="{{ section.settings.interval | times: 1000 }}"
+  {% endif %}
+>
+  <div
+    class="banner-carousel__viewport{% if section.settings.full_width %} full-width{% else %} banner-carousel__viewport--boxed{% endif %}"
+    role="region"
+    aria-roledescription="{{ 'banner_carousel.carousel' | t }}"
+    aria-label="{{ 'banner_carousel.label' | t }}"
+  >
+    <div class="banner-carousel__track" data-track>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign image = block.settings.image
+          assign badge_text_1 = block.settings.badge_text | default: shop.name
+          assign badge_text_2 = block.settings.badge_text_2 | default: shop.name
+          assign placeholder = 'lifestyle-1'
+          if forloop.index0 == 1 or forloop.index0 == 3
+            assign placeholder = 'lifestyle-2'
+          endif
+        -%}
+        <div
+          class="banner-carousel__slide"
+          id="BannerSlide-{{ block.id }}"
+          role="group"
+          aria-roledescription="{{ 'banner_carousel.slide' | t }}"
+          aria-label="{{ 'banner_carousel.slide_label' | t: index: forloop.index, count: slide_count }}"
+          data-slide
+          {% unless forloop.first %}
+            aria-hidden="true"
+            inert
+          {% endunless %}
+          {{ block.shopify_attributes }}
+        >
+          <div class="banner-carousel__media">
+            {%- if image -%}
+              {%- liquid
+                assign loading = 'lazy'
+                if forloop.first
+                  assign loading = 'eager'
+                endif
+                assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+                assign desktop_class = 'banner-carousel__image'
+                if block.settings.image_mobile
+                  assign desktop_class = 'banner-carousel__image banner-carousel__image--desktop'
+                endif
+              -%}
+              {{
+                image
+                | image_url: width: 2880
+                | image_tag:
+                  alt: image.alt,
+                  class: desktop_class,
+                  sizes: '100vw',
+                  widths: '750, 1100, 1500, 2000, 2880',
+                  loading: loading,
+                  style: focal_style
+              }}
+            {%- else -%}
+              {{ placeholder | placeholder_svg_tag: 'banner-carousel__image banner-carousel__image--placeholder' }}
+            {%- endif -%}
+            {%- if block.settings.image_mobile -%}
+              {{
+                block.settings.image_mobile
+                | image_url: width: 1500
+                | image_tag:
+                  alt: block.settings.image_mobile.alt,
+                  class: 'banner-carousel__image banner-carousel__image--mobile',
+                  sizes: '100vw',
+                  widths: '500, 750, 1100, 1500',
+                  loading: 'lazy'
+              }}
+            {%- endif -%}
+          </div>
+
+          <div class="banner-carousel__content">
+            {%- if block.settings.heading != blank -%}
+              <h2 class="banner-carousel__heading">{{ block.settings.heading }}</h2>
+            {%- endif -%}
+
+            {%- if block.settings.show_badge or block.settings.text != blank or block.settings.button_label != blank -%}
+              <div class="banner-carousel__row">
+                {%- if block.settings.show_badge -%}
+                  {%- capture badge -%}
+                    <svg class="banner-carousel__badge-ring" viewBox="0 0 118 118" aria-hidden="true" focusable="false">
+                      <defs>
+                        <path id="BannerBadgePath-{{ block.id }}" d="M 9 59 A 50 50 0 1 1 109 59 A 50 50 0 1 1 9 59"/>
+                      </defs>
+                      <text transform="rotate(45 59 59)">
+                        <textPath href="#BannerBadgePath-{{ block.id }}" textLength="312" lengthAdjust="spacing">
+                          {{- badge_text_1 | escape }} • {{ badge_text_2 | escape }} • {{ badge_text_1 | escape }} • {{ badge_text_2 | escape }} • </textPath>
+                      </text>
+                    </svg>
+                    <span class="banner-carousel__badge-core">{{ 'icon-star.svg' | inline_asset_content }}</span>
+                  {%- endcapture -%}
+                  {%- if block.settings.badge_link != blank -%}
+                    <a href="{{ block.settings.badge_link }}" class="banner-carousel__badge" aria-label="{{ badge_text_1 | escape }}">{{ badge }}</a>
+                  {%- else -%}
+                    <span class="banner-carousel__badge">{{ badge }}</span>
+                  {%- endif -%}
+                {%- endif -%}
+
+                {%- if block.settings.text != blank or block.settings.button_label != blank -%}
+                  <div class="banner-carousel__body">
+                    {%- if block.settings.text != blank -%}
+                      <div class="banner-carousel__text">{{ block.settings.text }}</div>
+                    {%- endif -%}
+                    {%- if block.settings.button_label != blank -%}
+                      <a
+                        href="{{ block.settings.button_link | default: routes.all_products_collection_url }}"
+                        class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+                      >
+                        {{- block.settings.button_label | escape -}}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if slide_count > 1 -%}
+      {%- if section.settings.show_counter -%}
+        <div class="banner-carousel__counter" aria-hidden="true">
+          <span class="banner-carousel__count" data-current>01</span>
+          <span class="banner-carousel__bar">
+            <span class="banner-carousel__bar-fill" data-progress style="--progress: {{ 1 | times: 100.0 | divided_by: slide_count }}%;"></span>
+          </span>
+          <span class="banner-carousel__count">{{ total_label }}</span>
+        </div>
+      {%- endif -%}
+
+      <div class="banner-carousel__controls">
+        {%- if section.settings.autoplay -%}
+          <button
+            type="button"
+            class="banner-carousel__pause"
+            aria-label="{{ 'banner_carousel.pause' | t }}"
+            data-label-pause="{{ 'banner_carousel.pause' | t }}"
+            data-label-play="{{ 'banner_carousel.play' | t }}"
+            data-pause
+            hidden
+          >
+            <svg class="banner-carousel__icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="banner-carousel__icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+          </button>
+        {%- endif -%}
+
+        {%- if section.settings.show_thumbnails -%}
+          <div class="banner-carousel__thumbs" role="group" aria-label="{{ 'banner_carousel.thumbnails' | t }}">
+            {%- for block in section.blocks -%}
+              {%- assign thumb = block.settings.thumbnail | default: block.settings.image -%}
+              <button
+                type="button"
+                class="banner-carousel__thumb"
+                aria-label="{{ 'banner_carousel.go_to' | t: index: forloop.index, count: slide_count }}"
+                aria-controls="BannerSlide-{{ block.id }}"
+                {% if forloop.first %}
+                  aria-current="true"
+                {% endif %}
+                data-thumb="{{ forloop.index0 }}"
+              >
+                {%- if thumb -%}
+                  {{ thumb | image_url: width: 160, height: 160, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'banner-carousel__thumb-image' }}
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'banner-carousel__thumb-image banner-carousel__image--placeholder' }}
+                {%- endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</banner-carousel>
+
+{% schema %}
+{
+  "name": "t:banner_carousel.name",
+  "tag": "section",
+  "class": "banner-carousel-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:banner_carousel.layout_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:banner_carousel.full_width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:banner_carousel.height",
+      "min": 400,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "t:banner_carousel.height_mobile",
+      "min": 400,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:banner_carousel.overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "t:banner_carousel.heading_size",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:banner_carousel.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:banner_carousel.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:banner_carousel.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:banner_carousel.button_styles.link"
+        }
+      ],
+      "default": "secondary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:banner_carousel.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:banner_carousel.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:banner_carousel.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:banner_carousel.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:banner_carousel.navigation_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_counter",
+      "label": "t:banner_carousel.show_counter",
+      "info": "t:banner_carousel.show_counter_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "t:banner_carousel.show_thumbnails",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:banner_carousel.autoplay",
+      "info": "t:banner_carousel.autoplay_info",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "t:banner_carousel.interval",
+      "min": 3,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "t:banner_carousel.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:banner_carousel.color_scheme",
+      "info": "t:banner_carousel.color_scheme_info",
+      "default": "scheme-2"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:banner_carousel.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:banner_carousel.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "t:banner_carousel.slide_block.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:banner_carousel.slide_block.image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "t:banner_carousel.slide_block.image_mobile",
+          "info": "t:banner_carousel.slide_block.image_mobile_info"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "t:banner_carousel.slide_block.thumbnail",
+          "info": "t:banner_carousel.slide_block.thumbnail_info"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:banner_carousel.slide_block.heading",
+          "default": "t:banner_carousel.defaults.heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:banner_carousel.slide_block.text",
+          "default": "t:banner_carousel.defaults.text"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:banner_carousel.slide_block.button_label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:banner_carousel.slide_block.button_link"
+        },
+        {
+          "type": "header",
+          "content": "t:banner_carousel.slide_block.badge_header"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_badge",
+          "label": "t:banner_carousel.slide_block.show_badge",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "t:banner_carousel.slide_block.badge_text",
+          "default": "t:banner_carousel.defaults.badge_text"
+        },
+        {
+          "type": "text",
+          "id": "badge_text_2",
+          "label": "t:banner_carousel.slide_block.badge_text_2",
+          "info": "t:banner_carousel.slide_block.badge_text_2_info"
+        },
+        {
+          "type": "url",
+          "id": "badge_link",
+          "label": "t:banner_carousel.slide_block.badge_link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:banner_carousel.name",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

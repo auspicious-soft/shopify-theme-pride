@@ -654,5 +654,61 @@
       "card_text_2": "<p>Explore bold graphics, relaxed fits, and contemporary essentials. Find your next favourite look and bring your own energy to the streets.</p>",
       "button_label_2": "Explore Collections"
     }
+  },
+  "banner_carousel": {
+    "name": "Banner carousel",
+    "layout_header": "Layout",
+    "full_width": "Full width",
+    "height": "Height",
+    "height_mobile": "Height on mobile",
+    "overlay_opacity": "Overlay opacity",
+    "heading_size": "Heading size",
+    "button_style": "Button style",
+    "button_size": "Button size",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "navigation_header": "Navigation",
+    "show_counter": "Show slide counter",
+    "show_counter_info": "Current slide number, progress bar and total, on the left. Hidden on mobile.",
+    "show_thumbnails": "Show thumbnails",
+    "autoplay": "Auto-rotate slides",
+    "autoplay_info": "Adds a pause button. Never auto-rotates for visitors who prefer reduced motion.",
+    "interval": "Change slides every",
+    "style_header": "Style",
+    "color_scheme": "Color scheme",
+    "color_scheme_info": "Text sets the copy and counter color, background the overlay, secondary background the badge circle, accent the star.",
+    "padding_top": "Top padding",
+    "padding_bottom": "Bottom padding",
+    "slide_block": {
+      "name": "Slide",
+      "image": "Image",
+      "image_mobile": "Mobile image",
+      "image_mobile_info": "Optional. Shown below 750px instead of the image.",
+      "thumbnail": "Thumbnail",
+      "thumbnail_info": "Leave empty to use the slide image.",
+      "heading": "Heading",
+      "text": "Text",
+      "button_label": "Button label",
+      "button_link": "Button link",
+      "badge_header": "Badge",
+      "show_badge": "Show badge",
+      "badge_text": "Badge text",
+      "badge_text_2": "Second badge text",
+      "badge_text_2_info": "Leave empty to use the store name.",
+      "badge_link": "Badge link"
+    },
+    "defaults": {
+      "heading": "Discover the Season’s New Mood, Made for Your Style.",
+      "text": "<p>Explore thoughtfully curated styles, fresh silhouettes, and versatile essentials designed to bring a little something new to every wardrobe.</p>",
+      "badge_text": "Explore"
+    }
   }
 }

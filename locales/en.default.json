@@ -367,5 +367,15 @@
     "pause_video": "Pause video",
     "play_video": "Play video",
     "video_label": "Video"
+  },
+  "banner_carousel": {
+    "label": "Featured banners",
+    "carousel": "carousel",
+    "slide": "slide",
+    "slide_label": "{{ index }} of {{ count }}",
+    "thumbnails": "Choose a slide",
+    "go_to": "Show slide {{ index }} of {{ count }}",
+    "pause": "Pause slides",
+    "play": "Play slides"
   }
 }
