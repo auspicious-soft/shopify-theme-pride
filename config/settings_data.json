@@ -129,14 +129,14 @@
             "type": "menu",
             "settings": {
               "heading": "Collections",
-              "menu": "main-menu"
+              "menu": "collection-menu"
             }
           },
           "footer-1": {
             "type": "menu",
             "settings": {
               "heading": "Pages",
-              "menu": "main-menu"
+              "menu": "page-menu"
             }
           },
           "footer-2": {
