@@ -167,6 +167,26 @@ product-card:hover .product-card__image {
   cursor: pointer;
   box-shadow: inset 0 -2px 0 transparent;
 }
+.product-card__thumb {
+  position: relative;
+}
+/* Inactive thumbnails sit under a wash of the card color; the active one
+   (and the one under the pointer or keyboard focus) shows clear. */
+.product-card__thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 2px;
+  border-radius: 3px;
+  background-color: var(--color-background-secondary);
+  opacity: 0.5;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+  pointer-events: none;
+}
+.product-card__thumb[aria-pressed="true"]::after,
+.product-card__thumb:hover::after,
+.product-card__thumb:focus-visible::after {
+  opacity: 0;
+}
 .product-card__thumb[aria-pressed="true"] {
   box-shadow: inset 0 -2px 0 var(--color-accent);
 }
@@ -210,7 +230,8 @@ product-card:hover .product-card__image {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-card__image {
+  .product-card__image,
+  .product-card__thumb::after {
     transition: none;
   }
   .product-card__thumb-list {
