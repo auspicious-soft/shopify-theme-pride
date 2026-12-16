@@ -155,9 +155,13 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 
 ## Theme settings, tokens and motion
 
-- `config/settings_schema.json` defines seven categories: Logo & favicon,
+- `config/settings_schema.json` defines eight categories: Logo & favicon,
   Colors (a `color_scheme_group`), Typography, Container, Corner radius,
-  Buttons, Animation.
+  Buttons, Product badges, Animation.
+- **Product badges:** `snippets/product-card.liquid` reads the Product badges
+  theme settings directly (sale, sold out, trending and highlight badges, by
+  product tag) and the `--badge-*` color tokens. Sections never pass badge
+  settings to the card.
 - **Buttons:** `assets/base.css` owns the shared `.button` component:
   `button--primary`, `button--secondary` or `button--link`, plus
   `button--small` / `button--medium` (large is the default). Sizes come from

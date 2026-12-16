@@ -350,7 +350,7 @@
       "banner_info": "Rounds the corners of the boxed banner carousel and sale countdown banner. 0 = square corners. Mobile uses 75%."
     },
     "badges": {
-      "info": "Badges appear on the image of every product card. Tag a product in Shopify admin to give it a New or highlight badge.",
+      "info": "Badges appear on the image of every product card. Tag a product in Shopify admin to give it a Trending or highlight badge.",
       "position": "Badge position",
       "positions": {
         "top_left": "Top left",
@@ -367,13 +367,13 @@
       "sold_out_header": "Sold out badge",
       "show_sold_out": "Show sold out badge",
       "show_sold_out_info": "Replaces the sale badge when a product is out of stock.",
-      "new_header": "New badge",
       "highlight_header": "Highlight badge",
       "tag": "Product tag",
       "tag_info": "Products with this tag get the badge. Leave empty to turn it off.",
       "label": "Badge text",
       "background": "Background color",
-      "text_color": "Text color"
+      "text_color": "Text color",
+      "trending_header": "Trending badge"
     }
   },
   "hero_banner": {
