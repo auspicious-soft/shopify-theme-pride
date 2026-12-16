@@ -2,7 +2,6 @@
 .editorial-grid {
   --editorial-gap: 16px;
   --editorial-radius: 14px;
-  padding-block: var(--editorial-padding-top) var(--editorial-padding-bottom);
 }
 
 /* Intro */
@@ -164,7 +163,6 @@
 }
 .editorial-grid__card-title {
   margin: 0;
-  font-size: var(--editorial-title-size);
   line-height: 1.1;
   color: var(--color-foreground);
 }

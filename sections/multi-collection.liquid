@@ -15,8 +15,8 @@
 <script src="{{ 'multi-collection.js' | asset_url }}" type="module"></script>
 
 <multi-collection
-  class="multi-collection block-container color-{{ scheme.id }}{% if section.settings.sticky_banner %} multi-collection--sticky{% endif %}"
-  style=" --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-banner-title-size: {{ section.settings.banner_title_size }}px; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }}; --product-card-sale-bg: {{ section.settings.sale_badge_color }}; --product-card-sale-text: {{ section.settings.sale_badge_text_color }};"
+  class="multi-collection block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_banner %} multi-collection--sticky{% endif %}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;  --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }}; --product-card-sale-bg: {{ section.settings.sale_badge_color }}; --product-card-sale-text: {{ section.settings.sale_badge_text_color }};"
 >
   {%- if section.settings.heading != blank or show_tabs -%}
     <div class="multi-collection__header">
@@ -104,7 +104,7 @@
               {%- if banner_title != blank or block.settings.banner_button_label != blank -%}
                 <div class="multi-collection__banner-box">
                   {%- if banner_title != blank -%}
-                    <h3 class="multi-collection__banner-title">{{ banner_title | escape }}</h3>
+                    <h3 class="multi-collection__banner-title title-size--{{ section.settings.banner_title_size }}">{{ banner_title | escape }}</h3>
                   {%- endif -%}
                   {%- if block.settings.banner_button_label != blank -%}
                     <a
@@ -255,14 +255,24 @@
       "default": 149
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "banner_title_size",
-      "label": "t:multi_collection.banner_title_size",
-      "min": 14,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "default": 22
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.title_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.title_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.title_sizes.large"
+        }
+      ],
+      "default": "medium"
     },
     {
       "type": "select",
@@ -431,6 +441,27 @@
       "label": "t:multi_collection.color_scheme",
       "info": "t:multi_collection.color_scheme_info",
       "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "info": "t:labels.padding_info",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
     }
   ],
   "blocks": [

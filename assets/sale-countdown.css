@@ -1,7 +1,6 @@
 /* Sale countdown */
 sale-countdown {
   display: grid;
-  padding-block: var(--sale-padding-top) var(--sale-padding-bottom);
 }
 
 /* Banner: rounded image with a scheme-colored overlay */

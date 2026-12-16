@@ -208,6 +208,16 @@ input[type="submit"] {
 .text-size--large {
   font-size: var(--text-size-large);
 }
+/* Card titles: title_size select (small, medium, large) */
+.title-size--small {
+  font-size: var(--text-size-large);
+}
+.title-size--medium {
+  font-size: var(--font-size-h4);
+}
+.title-size--large {
+  font-size: var(--heading-size-small);
+}
 
 /* Ring badge (snippets/badge.liquid): text around a ring that circles an
    icon. --badge-circle / --badge-icon come from the merchant's color
@@ -388,6 +398,18 @@ html.layout-boxed body {
 /** Section vertical spacing between the template-owned containers. */
 main > .block-container {
   padding-block: calc(var(--section-spacing) / 2);
+}
+
+/** Section spacing: sections with padding_top / padding_bottom settings add
+    .section-padding and set --section-padding-top / --section-padding-bottom;
+    mobile uses 60% of each value. */
+.section-padding {
+  padding-block: var(--section-padding-top, 0px) var(--section-padding-bottom, 0px);
+}
+@media screen and (max-width: 749px) {
+  .section-padding {
+    padding-block: calc(var(--section-padding-top, 0px) * 0.6) calc(var(--section-padding-bottom, 0px) * 0.6);
+  }
 }
 
 /** Block container layout utilities */

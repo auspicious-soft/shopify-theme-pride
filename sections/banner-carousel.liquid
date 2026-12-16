@@ -8,8 +8,8 @@
 <script src="{{ 'banner-carousel.js' | asset_url }}" type="module"></script>
 
 <banner-carousel
-  class="banner-carousel block-container color-{{ scheme.id }}{% if settings.animations_enabled %} banner-carousel--animated{% endif %}"
-  style="--carousel-height: {{ section.settings.height }}px; --carousel-height-mobile: {{ section.settings.height_mobile }}px; --carousel-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --carousel-padding-top: {{ section.settings.padding_top }}px; --carousel-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  class="banner-carousel block-container section-padding color-{{ scheme.id }}{% if settings.animations_enabled %} banner-carousel--animated{% endif %}"
+  style="--carousel-height: {{ section.settings.height }}px; --carousel-height-mobile: {{ section.settings.height_mobile }}px; --carousel-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   {% if section.settings.autoplay %}
     data-autoplay
     data-interval="{{ section.settings.interval | times: 1000 }}"
@@ -47,7 +47,7 @@
             {%- if image -%}
               {%- liquid
                 assign loading = 'lazy'
-                if forloop.first
+                if forloop.first and section.index <= 2
                   assign loading = 'eager'
                 endif
                 assign focal_style = 'object-position: ' | append: image.presentation.focal_point
@@ -387,7 +387,8 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "t:banner_carousel.padding_top",
+      "label": "t:labels.padding_top",
+      "info": "t:labels.padding_info",
       "min": 0,
       "max": 160,
       "step": 4,
@@ -397,7 +398,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "t:banner_carousel.padding_bottom",
+      "label": "t:labels.padding_bottom",
       "min": 0,
       "max": 160,
       "step": 4,

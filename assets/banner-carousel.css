@@ -1,7 +1,6 @@
 /* Banner carousel */
 banner-carousel {
   display: grid;
-  padding-block: var(--carousel-padding-top) var(--carousel-padding-bottom);
 }
 .banner-carousel__viewport {
   position: relative;

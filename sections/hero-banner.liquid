@@ -10,6 +10,14 @@
     endif
   endfor
 
+  # Load eagerly only when the section is near the top of the page
+  assign image_loading = 'lazy'
+  assign image_priority = 'auto'
+  if section.index <= 2
+    assign image_loading = 'eager'
+    assign image_priority = 'high'
+  endif
+
   assign image_ratio = 1
   if image
     assign image_ratio = image.aspect_ratio
@@ -34,7 +42,7 @@
             alt: '',
             class: 'hero-banner__logo-image',
             sizes: '(min-width: 750px) 92vw, 100vw',
-            loading: 'eager'
+            loading: image_loading
         }}
       {%- else -%}
         <span class="hero-banner__logo-text">{{ big_logo_text | escape }}</span>
@@ -52,8 +60,8 @@
               class: 'hero-banner__image',
               sizes: '(min-width: 750px) 50vw, 100vw',
               widths: '600, 900, 1200, 1600, 2000',
-              loading: 'eager',
-              fetchpriority: 'high'
+              loading: image_loading,
+              fetchpriority: image_priority
           }}
         {%- else -%}
           {{ 'hero-apparel-1' | placeholder_svg_tag: 'hero-banner__image hero-banner__image--placeholder' }}

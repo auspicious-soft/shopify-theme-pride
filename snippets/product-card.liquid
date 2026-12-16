@@ -14,7 +14,6 @@
   @param {boolean} [show_sale_badge] - Show the "Save" badge on discounted products.
   @param {string} [highlight_tag] - Products with this tag get the highlight badge.
   @param {string} [highlight_label] - Highlight badge text.
-  @param {number} [max_thumbs] - Most thumbnails in the strip. Defaults to 8.
   @param {boolean} [show_quick_add] - Show the quick-add button on hover.
   @param {string} [button_style] - Quick-add button style: primary, secondary or link. Defaults to primary.
   @param {string} [button_size] - Quick-add button size: small, medium or large. Defaults to small.
@@ -24,7 +23,7 @@
 {%- enddoc -%}
 
 {%- liquid
-  assign max_thumbs = max_thumbs | default: 8
+  assign max_thumbs = 8
   assign button_style = button_style | default: 'primary'
   assign button_size = button_size | default: 'small'
   assign placeholder_index = index | default: 1 | minus: 1 | modulo: 4 | plus: 1

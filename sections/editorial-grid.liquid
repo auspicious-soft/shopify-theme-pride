@@ -7,8 +7,8 @@
 <script src="{{ 'editorial-grid.js' | asset_url }}" type="module"></script>
 
 <div
-  class="editorial-grid block-container color-{{ scheme.id }}"
-  style=" --editorial-row-height: {{ section.settings.row_height }}px; --editorial-row-height-mobile: {{ section.settings.row_height_mobile }}px; --editorial-title-size: {{ section.settings.card_title_size }}px; --editorial-padding-top: {{ section.settings.padding_top }}px; --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  class="editorial-grid block-container section-padding color-{{ scheme.id }}"
+  style=" --editorial-row-height: {{ section.settings.row_height }}px; --editorial-row-height-mobile: {{ section.settings.row_height_mobile }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- if section.settings.heading != blank or section.settings.text != blank -%}
     <div class="editorial-grid__intro">
@@ -150,7 +150,7 @@
               {%- endif -%}
               <div class="editorial-grid__card-body">
                 {%- if block.settings.title != blank -%}
-                  <h3 class="editorial-grid__card-title">{{ block.settings.title }}</h3>
+                  <h3 class="editorial-grid__card-title title-size--{{ section.settings.card_title_size }}">{{ block.settings.title }}</h3>
                 {%- endif -%}
                 {%- if block.settings.text != blank -%}
                   <div class="editorial-grid__card-text">{{ block.settings.text }}</div>
@@ -294,14 +294,24 @@
       "default": 320
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "card_title_size",
-      "label": "t:editorial_grid.card_title_size",
-      "min": 14,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "default": 22
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.title_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.title_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.title_sizes.large"
+        }
+      ],
+      "default": "medium"
     },
     {
       "type": "select",
@@ -363,7 +373,8 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "t:editorial_grid.padding_top",
+      "label": "t:labels.padding_top",
+      "info": "t:labels.padding_info",
       "min": 0,
       "max": 160,
       "step": 4,
@@ -373,7 +384,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "t:editorial_grid.padding_bottom",
+      "label": "t:labels.padding_bottom",
       "min": 0,
       "max": 160,
       "step": 4,

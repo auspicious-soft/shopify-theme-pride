@@ -174,6 +174,15 @@
       "small": "Small",
       "medium": "Medium",
       "large": "Large"
+    },
+    "padding_top": "Top padding",
+    "padding_bottom": "Bottom padding",
+    "padding_info": "Mobile uses 60%.",
+    "title_size": "Title size",
+    "title_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
     }
   },
   "options": {
@@ -401,7 +410,6 @@
       "large": "Large"
     },
     "cards_header": "Cards",
-    "title_size": "Title size",
     "offset_info": "Push each column down to stagger the grid. Applies on desktop.",
     "offset_left": "Left column offset",
     "offset_center": "Center column offset",
@@ -497,8 +505,6 @@
     "color_scheme": "Section color scheme",
     "banner_color_scheme": "Banner color scheme",
     "banner_color_scheme_info": "Background sets the overlay color, secondary background the timer boxes, accent the timer numbers.",
-    "padding_top": "Top padding",
-    "padding_bottom": "Bottom padding",
     "defaults": {
       "eyebrow": "LIMITED TIME · EXCLUSIVE OFFERS",
       "heading": "THE PRIDE SALE",
@@ -515,7 +521,6 @@
     "banner_info": "Each collection block sets its own banner image, title and button.",
     "banner_ratio": "Banner image height",
     "ratio_info": "In % of the image width.",
-    "banner_title_size": "Banner title size",
     "button_style": "Button style",
     "button_size": "Button size",
     "button_styles": {
@@ -588,7 +593,6 @@
     "row_height": "Row height",
     "row_height_mobile": "Image height on mobile",
     "row_height_mobile_info": "On mobile, tiles stack in one column and text cards fit their content.",
-    "card_title_size": "Card title size",
     "button_style": "Button style",
     "button_size": "Button size",
     "button_styles": {
@@ -605,8 +609,6 @@
     "color_scheme": "Section color scheme",
     "card_color_scheme": "Text card color scheme",
     "card_color_scheme_info": "Background sets the card color, accent the icon.",
-    "padding_top": "Top padding",
-    "padding_bottom": "Bottom padding",
     "column_span": "Width",
     "column_span_info": "Columns this tile spans on desktop.",
     "spans": {
@@ -683,8 +685,6 @@
     "style_header": "Style",
     "color_scheme": "Color scheme",
     "color_scheme_info": "Text sets the copy and counter color, background the overlay, secondary background the badge circle, accent the star.",
-    "padding_top": "Top padding",
-    "padding_bottom": "Bottom padding",
     "slide_block": {
       "name": "Slide",
       "image": "Image",

@@ -6,8 +6,8 @@
 {{ 'browse-by-category.css' | asset_url | stylesheet_tag }}
 
 <div
-  class="browse-by-category block-container color-{{ scheme.id }}{% if section.settings.sticky_center %} browse-by-category--sticky{% endif %}"
-  style="--category-sticky-top: {{ section.settings.sticky_offset }}px; --category-title-size: {{ section.settings.title_size }}px; --category-offset-1: {{ section.settings.offset_left }}px; --category-offset-2: {{ section.settings.offset_center }}px; --category-offset-3: {{ section.settings.offset_right }}px;"
+  class="browse-by-category block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_center %} browse-by-category--sticky{% endif %}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --category-sticky-top: {{ section.settings.sticky_offset }}px; --category-offset-1: {{ section.settings.offset_left }}px; --category-offset-2: {{ section.settings.offset_center }}px; --category-offset-3: {{ section.settings.offset_right }}px;"
 >
   {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
     <div class="browse-by-category__header">
@@ -82,7 +82,7 @@
                 {%- endif -%}
               </div>
               <div class="browse-by-category__info">
-                <h3 class="browse-by-category__title">
+                <h3 class="browse-by-category__title title-size--{{ section.settings.title_size }}">
                   {%- if title != blank -%}
                     {{ title | escape }}
                   {%- else -%}
@@ -225,14 +225,24 @@
       "content": "t:browse_by_category.cards_header"
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "title_size",
-      "label": "t:browse_by_category.title_size",
-      "min": 14,
-      "max": 36,
-      "step": 1,
-      "unit": "px",
-      "default": 22
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.title_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.title_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.title_sizes.large"
+        }
+      ],
+      "default": "medium"
     },
     {
       "type": "paragraph",
@@ -296,6 +306,27 @@
       "label": "t:browse_by_category.color_scheme",
       "info": "t:browse_by_category.color_scheme_info",
       "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "info": "t:labels.padding_info",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
     }
   ],
   "blocks": [

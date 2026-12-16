@@ -4,7 +4,6 @@
   --multi-gap-y: 30px;
   --multi-radius: 14px;
   --multi-padding: 10px;
-  padding-block: var(--section-spacing);
 }
 
 /* Header: heading, tabs and divider */
@@ -115,7 +114,6 @@
 }
 .multi-collection__banner-title {
   margin: 0;
-  font-size: var(--multi-banner-title-size);
   line-height: 1.2;
   color: var(--color-foreground);
 }

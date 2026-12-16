@@ -178,6 +178,15 @@ Current blocks: `container`, `hello-world`, `footer`,
   h1, every other section to h2; card titles stay h3. The tag never changes
   the look: size comes from `heading_size`. Main body text gets a
   `text_size` select and `text-size--<value>`.
+- **Card titles:** a `title_size` select (small / medium / large, labels
+  `t:labels.title_sizes.*`) adds `title-size--<value>` (large body text, H4,
+  small heading).
+- **Section spacing:** every page section has `padding_top` /
+  `padding_bottom` ranges (labels `t:labels.padding_*`, info
+  `t:labels.padding_info`), sets `--section-padding-top/bottom` on its root
+  and adds `.section-padding` (base.css; mobile uses 60%).
+- **Image loading:** the first section images load eagerly only when
+  `section.index <= 2`; everything else is `loading: lazy`.
 - `snippets/css-variables.liquid` turns every setting into a `:root` custom
   property. Style the storefront with those tokens (`--color-*`,
   `--font-*`, `--page-width`, `--page-margin`, `--section-spacing`,

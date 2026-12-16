@@ -42,13 +42,13 @@
   <script src="{{ 'sale-countdown.js' | asset_url }}" type="module"></script>
 
   <sale-countdown
-    class="sale-countdown block-container color-{{ scheme.id }}"
+    class="sale-countdown block-container section-padding color-{{ scheme.id }}"
     data-end="{{ end_epoch }}"
     data-ended-behavior="{{ behavior }}"
     {% if request.design_mode %}
       data-design-mode
     {% endif %}
-    style="--sale-height: {{ section.settings.height }}px; --sale-height-mobile: {{ section.settings.height_mobile }}px; --sale-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --sale-padding-top: {{ section.settings.padding_top }}px; --sale-padding-bottom: {{ section.settings.padding_bottom }}px;"
+    style="--sale-height: {{ section.settings.height }}px; --sale-height-mobile: {{ section.settings.height_mobile }}px; --sale-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   >
     <div class="sale-countdown__banner color-{{ banner_scheme.id }}">
       <div class="sale-countdown__media">
@@ -394,7 +394,8 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "t:sale_countdown.padding_top",
+      "label": "t:labels.padding_top",
+      "info": "t:labels.padding_info",
       "min": 0,
       "max": 160,
       "step": 4,
@@ -404,7 +405,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "t:sale_countdown.padding_bottom",
+      "label": "t:labels.padding_bottom",
       "min": 0,
       "max": 160,
       "step": 4,

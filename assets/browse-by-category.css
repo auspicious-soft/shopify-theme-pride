@@ -4,7 +4,6 @@
   --category-gap-y: 50px;
   --category-card-padding: 10px;
   --category-card-radius: 14px;
-  padding-block: var(--section-spacing);
 }
 
 /* Header: heading, button and divider */
@@ -92,7 +91,6 @@
 }
 .browse-by-category__title {
   margin: 0;
-  font-size: var(--category-title-size);
   line-height: 1.2;
   color: var(--color-foreground);
 }
