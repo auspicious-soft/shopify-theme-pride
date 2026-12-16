@@ -180,6 +180,7 @@
       "colors": "Colors",
       "typography": "Typography",
       "container": "Container",
+      "buttons": "Buttons",
       "animation": "Animation"
     },
     "logo": {
@@ -251,6 +252,16 @@
       "section_spacing": "Section vertical spacing",
       "section_spacing_info": "Mobile uses 60%."
     },
+    "buttons": {
+      "info": "Sizes apply to every button type: primary, secondary and link. Sections choose which size to use.",
+      "small": "Small button",
+      "medium": "Medium button",
+      "large": "Large button",
+      "height": "Height",
+      "font_size": "Font size",
+      "padding": "Horizontal padding",
+      "radius": "Corner radius"
+    },
     "animation": {
       "enabled": "Enable animations",
       "enabled_info": "Turns all animations on or off.",
@@ -314,6 +325,12 @@
     "button_label": "Button label",
     "button_link": "Button link",
     "button_style": "Button style",
+    "button_size": "Button size",
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
     "button_styles": {
       "primary": "Primary",
       "secondary": "Secondary",

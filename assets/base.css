@@ -184,27 +184,32 @@ input[type="submit"] {
   cursor: pointer;
 }
 
-/* Buttons: primary (fill wipes out to the right on hover), secondary (fill
-   sweeps in from the left on hover) and link (underlined text). Sizes:
-   small, medium, large (default). */
+/* Buttons: primary (fill wipes out to the right on hover), secondary
+   (transparent; fill sweeps in from the left on hover) and link (underlined
+   text). Sizes small / medium / large (default) come from the Buttons theme
+   settings (--button-<size>-* tokens in css-variables). */
 .button {
+  --button-height: var(--button-large-height);
+  --button-font-size: var(--button-large-font-size);
+  --button-padding: var(--button-large-padding);
+  --button-radius: var(--button-large-radius);
   position: relative;
   isolation: isolate;
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
-  padding: 12px 24px;
+  min-height: var(--button-height);
+  padding: 0 var(--button-padding);
   overflow: hidden;
   border: 1px solid var(--color-button);
-  border-radius: 12px;
+  border-radius: var(--button-radius);
   background-color: transparent;
   color: var(--color-button);
   font-family: var(--font-heading--family);
   font-style: var(--font-heading--style);
   font-weight: var(--font-heading--weight);
-  font-size: 0.875rem;
+  font-size: var(--button-font-size);
   line-height: 1.6;
   text-decoration: none;
   text-transform: capitalize;
@@ -212,35 +217,48 @@ input[type="submit"] {
   cursor: pointer;
   transition: color var(--motion-duration) var(--motion-ease);
 }
+.button--medium {
+  --button-height: var(--button-medium-height);
+  --button-font-size: var(--button-medium-font-size);
+  --button-padding: var(--button-medium-padding);
+  --button-radius: var(--button-medium-radius);
+}
+.button--small {
+  --button-height: var(--button-small-height);
+  --button-font-size: var(--button-small-font-size);
+  --button-padding: var(--button-small-padding);
+  --button-radius: var(--button-small-radius);
+}
 .button::before {
   content: "";
   position: absolute;
   inset: -1px;
   z-index: -1;
   background-color: var(--color-button);
-  transition: scale var(--motion-duration) var(--motion-ease);
+  transform: scaleX(0);
+  transition: transform var(--motion-duration) var(--motion-ease);
 }
 .button--primary {
   color: var(--color-button-text);
 }
 .button--primary::before {
+  transform: scaleX(1);
   transform-origin: right center;
 }
 .button--primary:hover {
   color: var(--color-button);
 }
 .button--primary:hover::before {
-  scale: 0 1;
+  transform: scaleX(0);
 }
 .button--secondary::before {
   transform-origin: left center;
-  scale: 0 1;
 }
 .button--secondary:hover {
   color: var(--color-button-text);
 }
 .button--secondary:hover::before {
-  scale: 1 1;
+  transform: scaleX(1);
 }
 .button--link {
   min-height: 0;
@@ -248,7 +266,6 @@ input[type="submit"] {
   border: 0;
   border-radius: 4px;
   color: var(--color-foreground);
-  font-size: 0.75rem;
   text-decoration: underline;
   text-decoration-color: currentcolor;
   text-underline-offset: 0.2em;
@@ -259,18 +276,6 @@ input[type="submit"] {
 }
 .button--link:hover {
   color: var(--color-button);
-}
-.button--medium:not(.button--link) {
-  min-height: 44px;
-  padding-block: 8px;
-  border-radius: 10px;
-  font-size: 0.75rem;
-}
-.button--small:not(.button--link) {
-  min-height: 36px;
-  padding-block: 8px;
-  border-radius: 8px;
-  font-size: 0.625rem;
 }
 @media (prefers-reduced-motion: reduce) {
   .button,

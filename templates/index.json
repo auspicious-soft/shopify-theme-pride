@@ -73,6 +73,7 @@
         "button_label": "",
         "button_link": "",
         "button_style": "primary",
+        "button_size": "large",
         "show_badge": true,
         "badge_text": "Explore",
         "badge_text_2": "",

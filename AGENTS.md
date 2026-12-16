@@ -156,12 +156,18 @@ Current blocks: `container`, `hello-world`, `footer`,
 
 ## Theme settings, tokens and motion
 
-- `config/settings_schema.json` defines five categories: Logo & favicon,
-  Colors (a `color_scheme_group`), Typography, Container, Animation.
+- `config/settings_schema.json` defines six categories: Logo & favicon,
+  Colors (a `color_scheme_group`), Typography, Container, Buttons, Animation.
+- **Buttons:** `assets/base.css` owns the shared `.button` component:
+  `button--primary`, `button--secondary` or `button--link`, plus
+  `button--small` / `button--medium` (large is the default). Sizes come from
+  the Buttons theme settings as `--button-<size>-*` tokens. A section that
+  renders a button exposes `button_style` and `button_size` selects instead
+  of styling its own button.
 - `snippets/css-variables.liquid` turns every setting into a `:root` custom
   property. Style the storefront with those tokens (`--color-*`,
   `--font-*`, `--page-width`, `--page-margin`, `--section-spacing`,
-  `--motion-*`), never with hardcoded values.
+  `--button-*`, `--motion-*`), never with hardcoded values.
 - **Color schemes:** every section with a background gets a `color_scheme`
   setting and adds `color-{{ section.settings.color_scheme.id }}` to its root
   element. `css-variables` outputs each scheme as `.color-<scheme id>`, which

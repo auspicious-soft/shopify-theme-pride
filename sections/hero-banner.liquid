@@ -116,7 +116,7 @@
               {%- if section.settings.button_label != blank -%}
                 <a
                   href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
-                  class="button button--{{ section.settings.button_style }}"
+                  class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
                 >
                   {{- section.settings.button_label | escape -}}
                 </a>
@@ -326,6 +326,26 @@
         }
       ],
       "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:hero_banner.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:hero_banner.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:hero_banner.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:hero_banner.button_sizes.large"
+        }
+      ],
+      "default": "large"
     },
     {
       "type": "header",
