@@ -144,6 +144,11 @@ product-card:hover .product-card__image {
 .product-card__action form {
   display: contents;
 }
+/* Solid base under the button's fill, so its hover state (the fill wiping
+   away) shows the card color instead of the photo behind it. */
+.product-card__action-button:not(.button--link) {
+  background-color: var(--color-background-secondary);
+}
 product-card:hover .product-card__action,
 product-card:focus-within .product-card__action {
   translate: -50% 0;
