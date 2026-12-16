@@ -22,7 +22,7 @@
     "animation_paragraph": "line-reveal",
     "animation_section": "parallax",
     "animation_card": "fade-up",
-    "animation_image": "circular",
+    "animation_image": "parallax",
     "animation_speed": 1000,
     "animation_stagger": 300,
     "animation_style": "silk",
