@@ -20,7 +20,6 @@
 }
 .multi-collection__heading {
   margin: 0;
-  font-size: var(--multi-heading-size);
   line-height: 1.1;
   color: var(--color-foreground);
 }
@@ -158,9 +157,6 @@
   }
   .multi-collection__header {
     margin-bottom: 24px;
-  }
-  .multi-collection__heading {
-    font-size: calc(var(--multi-heading-size) * 0.7);
   }
 }
 

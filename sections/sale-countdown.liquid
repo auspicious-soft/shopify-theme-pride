@@ -48,7 +48,7 @@
     {% if request.design_mode %}
       data-design-mode
     {% endif %}
-    style="--sale-height: {{ section.settings.height }}px; --sale-height-mobile: {{ section.settings.height_mobile }}px; --sale-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --sale-heading-size: {{ section.settings.heading_size }}px; --sale-padding-top: {{ section.settings.padding_top }}px; --sale-padding-bottom: {{ section.settings.padding_bottom }}px;"
+    style="--sale-height: {{ section.settings.height }}px; --sale-height-mobile: {{ section.settings.height_mobile }}px; --sale-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --sale-padding-top: {{ section.settings.padding_top }}px; --sale-padding-bottom: {{ section.settings.padding_bottom }}px;"
   >
     <div class="sale-countdown__banner color-{{ banner_scheme.id }}">
       <div class="sale-countdown__media">
@@ -91,7 +91,7 @@
           <p class="sale-countdown__eyebrow">{{ section.settings.eyebrow }}</p>
         {%- endif -%}
         {%- if section.settings.heading != blank -%}
-          <h2 class="sale-countdown__heading">{{ section.settings.heading }}</h2>
+          <{{ section.settings.heading_tag }} class="sale-countdown__heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
         {%- endif -%}
 
         <div
@@ -228,14 +228,54 @@
       "default": "t:sale_countdown.defaults.heading"
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "heading_size",
-      "label": "t:sale_countdown.heading_size",
-      "min": 24,
-      "max": 96,
-      "step": 2,
-      "unit": "px",
-      "default": 56
+      "label": "t:labels.heading_size",
+      "info": "t:labels.heading_size_info",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "info": "t:labels.heading_tag_info",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
     },
     {
       "type": "text",

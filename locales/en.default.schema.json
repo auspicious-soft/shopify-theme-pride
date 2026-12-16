@@ -159,7 +159,22 @@
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
-    "show_payment_icons": "Show payment icons"
+    "show_payment_icons": "Show payment icons",
+    "heading_size": "Heading size",
+    "heading_tag": "Heading tag",
+    "heading_tag_info": "For search engines. Use H1 once per page, for its main heading, and H2 for other sections. Doesn't change the look.",
+    "heading_tags": {
+      "h1": "H1",
+      "h2": "H2",
+      "h3": "H3",
+      "h4": "H4"
+    },
+    "text_size": "Text size",
+    "text_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    }
   },
   "options": {
     "alignment": {
@@ -370,7 +385,6 @@
     "name": "Browse by category",
     "content_header": "Header",
     "heading": "Heading",
-    "heading_size": "Heading size",
     "button_label": "Button label",
     "button_link": "Button link",
     "button_link_info": "Leave empty to link to all collections.",
@@ -457,7 +471,6 @@
     "content_header": "Content",
     "eyebrow": "Subheading",
     "heading": "Heading",
-    "heading_size": "Heading size",
     "button_label": "Button label",
     "button_link": "Button link",
     "button_link_info": "Leave empty to link to all products.",
@@ -497,7 +510,6 @@
     "name": "Multi collection",
     "content_header": "Content",
     "heading": "Heading",
-    "heading_size": "Heading size",
     "products_to_show": "Products per collection",
     "banner_header": "Collection banner",
     "banner_info": "Each collection block sets its own banner image, title and button.",
@@ -570,7 +582,6 @@
     "name": "Editorial grid",
     "intro_header": "Intro",
     "heading": "Heading",
-    "heading_size": "Heading size",
     "text": "Text",
     "grid_header": "Grid",
     "grid_info": "Add Image and Text card blocks. The grid has three columns; each block spans one to three of them and fills rows left to right.",
@@ -650,7 +661,6 @@
     "height": "Height",
     "height_mobile": "Height on mobile",
     "overlay_opacity": "Overlay opacity",
-    "heading_size": "Heading size",
     "button_style": "Button style",
     "button_size": "Button size",
     "button_styles": {

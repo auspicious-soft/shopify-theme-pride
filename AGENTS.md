@@ -172,6 +172,12 @@ Current blocks: `container`, `hello-world`, `footer`,
   `heading-size--<value>`; text uses `text-size--<value>` or the
   `--text-size-*` tokens. No px font-size sliders in sections, and no
   multiples of `--font-body-size`.
+- **Section headings (SEO):** the main heading renders as
+  `<{{ section.settings.heading_tag }}>` from a `heading_tag` select (h1–h4,
+  labels `t:labels.heading_tags.*`). Banner-style first sections default to
+  h1, every other section to h2; card titles stay h3. The tag never changes
+  the look: size comes from `heading_size`. Main body text gets a
+  `text_size` select and `text-size--<value>`.
 - `snippets/css-variables.liquid` turns every setting into a `:root` custom
   property. Style the storefront with those tokens (`--color-*`,
   `--font-*`, `--page-width`, `--page-margin`, `--section-spacing`,

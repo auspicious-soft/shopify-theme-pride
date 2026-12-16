@@ -82,7 +82,7 @@
     <div class="hero-banner__content">
       <div class="hero-banner__intro">
         {%- if section.settings.heading != blank -%}
-          <h2 class="hero-banner__heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+          <{{ section.settings.heading_tag }} class="hero-banner__heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
         {%- endif -%}
 
         <div class="hero-banner__row">
@@ -103,7 +103,7 @@
           {%- if section.settings.text != blank or section.settings.button_label != blank -%}
             <div class="hero-banner__body">
               {%- if section.settings.text != blank -%}
-                <p class="hero-banner__text">{{ section.settings.text }}</p>
+                <p class="hero-banner__text text-size--{{ section.settings.text_size }}">{{ section.settings.text }}</p>
               {%- endif -%}
               {%- if section.settings.button_label != blank -%}
                 <a
@@ -299,10 +299,55 @@
       "default": "medium"
     },
     {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "info": "t:labels.heading_tag_info",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h1"
+    },
+    {
       "type": "inline_richtext",
       "id": "text",
       "label": "t:hero_banner.text",
       "default": "t:hero_banner.defaults.text"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "large"
     },
     {
       "type": "text",

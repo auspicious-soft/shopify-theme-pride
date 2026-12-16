@@ -7,12 +7,12 @@
 
 <div
   class="browse-by-category block-container color-{{ scheme.id }}{% if section.settings.sticky_center %} browse-by-category--sticky{% endif %}"
-  style="--category-sticky-top: {{ section.settings.sticky_offset }}px;--category-heading-size: {{ section.settings.heading_size }}px; --category-title-size: {{ section.settings.title_size }}px; --category-offset-1: {{ section.settings.offset_left }}px; --category-offset-2: {{ section.settings.offset_center }}px; --category-offset-3: {{ section.settings.offset_right }}px;"
+  style="--category-sticky-top: {{ section.settings.sticky_offset }}px; --category-title-size: {{ section.settings.title_size }}px; --category-offset-1: {{ section.settings.offset_left }}px; --category-offset-2: {{ section.settings.offset_center }}px; --category-offset-3: {{ section.settings.offset_right }}px;"
 >
   {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
     <div class="browse-by-category__header">
       {%- if section.settings.heading != blank -%}
-        <h2 class="browse-by-category__heading">{{ section.settings.heading }}</h2>
+        <{{ section.settings.heading_tag }} class="browse-by-category__heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}
       {%- if section.settings.button_label != blank -%}
         <a
@@ -119,14 +119,54 @@
       "default": "t:browse_by_category.defaults.heading"
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "heading_size",
-      "label": "t:browse_by_category.heading_size",
-      "min": 24,
-      "max": 72,
-      "step": 2,
-      "unit": "px",
-      "default": 44
+      "label": "t:labels.heading_size",
+      "info": "t:labels.heading_size_info",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "info": "t:labels.heading_tag_info",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
     },
     {
       "type": "text",

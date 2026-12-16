@@ -86,7 +86,9 @@
         "look_button_size": "small",
         "show_markers": true,
         "color_scheme": "scheme-8",
-        "transparent_header": "default"
+        "transparent_header": "default",
+        "heading_tag": "h1",
+        "text_size": "large"
       }
     },
     "browse_by_category_8Aa6RB": {
@@ -163,7 +165,7 @@
       "name": "t:browse_by_category.name",
       "settings": {
         "heading": "Browse by Category",
-        "heading_size": 44,
+        "heading_size": "medium",
         "button_label": "View Collections",
         "button_link": "",
         "button_style": "secondary",
@@ -174,7 +176,8 @@
         "offset_right": 30,
         "sticky_center": true,
         "sticky_offset": 100,
-        "color_scheme": "scheme-9"
+        "color_scheme": "scheme-9",
+        "heading_tag": "h2"
       }
     },
     "sale_countdown": {
@@ -186,7 +189,7 @@
         "ended_text": "The sale has ended.",
         "eyebrow": "LIMITED TIME · EXCLUSIVE OFFERS",
         "heading": "THE PRIDE SALE",
-        "heading_size": 56,
+        "heading_size": "large",
         "button_label": "Shop Now",
         "button_link": "shopify://collections/all",
         "button_style": "secondary",
@@ -198,7 +201,8 @@
         "color_scheme": "scheme-9",
         "banner_color_scheme": "scheme-10",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "heading_tag": "h2"
       }
     },
     "multi_collection": {
@@ -247,7 +251,7 @@
       ],
       "settings": {
         "heading": "Explore the Wardrobe",
-        "heading_size": 44,
+        "heading_size": "medium",
         "products_to_show": 6,
         "banner_ratio": 149,
         "banner_title_size": 22,
@@ -265,7 +269,8 @@
         "quick_add_size": "small",
         "highlight_tag": "best-seller",
         "highlight_label": "Best Selling",
-        "color_scheme": "scheme-9"
+        "color_scheme": "scheme-9",
+        "heading_tag": "h2"
       }
     },
     "editorial_grid": {
@@ -339,7 +344,7 @@
       ],
       "settings": {
         "heading": "Designed for the way you live, styled for the way you think, and made for wherever the day takes you. Everyday apparel, without the ordinary.",
-        "heading_size": 46,
+        "heading_size": "medium",
         "text": "<p>From relaxed everyday fits to standout wardrobe essentials, discover pieces that balance contemporary design with lasting comfort. Find your fit, make it yours, and wear it your way.</p>",
         "row_height": 400,
         "row_height_mobile": 320,
@@ -349,7 +354,9 @@
         "color_scheme": "scheme-9",
         "card_color_scheme": "scheme-11",
         "padding_top": 24,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "heading_tag": "h2",
+        "text_size": "large"
       }
     },
     "banner_carousel": {
@@ -414,7 +421,7 @@
         "height": 700,
         "height_mobile": 600,
         "overlay_opacity": 40,
-        "heading_size": 44,
+        "heading_size": "medium",
         "button_style": "secondary",
         "button_size": "medium",
         "show_counter": true,
@@ -423,7 +430,9 @@
         "interval": 6,
         "color_scheme": "scheme-10",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 0,
+        "heading_tag": "h2",
+        "text_size": "large"
       }
     }
   },

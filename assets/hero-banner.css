@@ -171,7 +171,6 @@ hero-banner {
 }
 .hero-banner__text {
   margin: 0;
-  font-size: var(--text-size-large);
   line-height: 1.6;
   color: var(--color-secondary);
 }

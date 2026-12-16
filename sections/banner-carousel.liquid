@@ -9,7 +9,7 @@
 
 <banner-carousel
   class="banner-carousel block-container color-{{ scheme.id }}{% if settings.animations_enabled %} banner-carousel--animated{% endif %}"
-  style="--carousel-height: {{ section.settings.height }}px; --carousel-height-mobile: {{ section.settings.height_mobile }}px; --carousel-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --carousel-heading-size: {{ section.settings.heading_size }}px; --carousel-padding-top: {{ section.settings.padding_top }}px; --carousel-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  style="--carousel-height: {{ section.settings.height }}px; --carousel-height-mobile: {{ section.settings.height_mobile }}px; --carousel-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --carousel-padding-top: {{ section.settings.padding_top }}px; --carousel-padding-bottom: {{ section.settings.padding_bottom }}px;"
   {% if section.settings.autoplay %}
     data-autoplay
     data-interval="{{ section.settings.interval | times: 1000 }}"
@@ -86,7 +86,7 @@
 
           <div class="banner-carousel__content">
             {%- if block.settings.heading != blank -%}
-              <h2 class="banner-carousel__heading">{{ block.settings.heading }}</h2>
+              <{{ section.settings.heading_tag }} class="banner-carousel__heading heading-size--{{ section.settings.heading_size }}">{{ block.settings.heading }}</{{ section.settings.heading_tag }}>
             {%- endif -%}
 
             {%- if block.settings.show_badge or block.settings.text != blank or block.settings.button_label != blank -%}
@@ -108,7 +108,7 @@
                 {%- if block.settings.text != blank or block.settings.button_label != blank -%}
                   <div class="banner-carousel__body">
                     {%- if block.settings.text != blank -%}
-                      <div class="banner-carousel__text">{{ block.settings.text }}</div>
+                      <div class="banner-carousel__text text-size--{{ section.settings.text_size }}">{{ block.settings.text }}</div>
                     {%- endif -%}
                     {%- if block.settings.button_label != blank -%}
                       <a
@@ -230,14 +230,74 @@
       "default": 40
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "heading_size",
-      "label": "t:banner_carousel.heading_size",
-      "min": 24,
-      "max": 80,
-      "step": 2,
-      "unit": "px",
-      "default": 44
+      "label": "t:labels.heading_size",
+      "info": "t:labels.heading_size_info",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "info": "t:labels.heading_tag_info",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "large"
     },
     {
       "type": "select",

@@ -20,7 +20,6 @@
 }
 .browse-by-category__heading {
   margin: 0;
-  font-size: var(--category-heading-size);
   line-height: 1.1;
   color: var(--color-foreground);
 }
@@ -117,9 +116,6 @@
   }
   .browse-by-category__header {
     margin-bottom: 24px;
-  }
-  .browse-by-category__heading {
-    font-size: calc(var(--category-heading-size) * 0.7);
   }
   .browse-by-category__grid {
     grid-template-columns: minmax(0, 1fr);

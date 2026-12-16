@@ -60,7 +60,6 @@ sale-countdown {
 }
 .sale-countdown__heading {
   margin: 0;
-  font-size: var(--sale-heading-size);
   line-height: 1.05;
   letter-spacing: 0.01em;
   color: var(--color-foreground);
@@ -105,7 +104,7 @@ sale-countdown {
 }
 .sale-countdown__ended {
   margin: 36px 0 0;
-  font-size: calc(var(--sale-heading-size) * 0.4);
+  font-size: var(--font-size-h4);
   color: var(--color-foreground);
 }
 .sale-countdown__button {
@@ -125,9 +124,6 @@ sale-countdown {
   }
   .sale-countdown__content {
     padding: 40px 16px;
-  }
-  .sale-countdown__heading {
-    font-size: calc(var(--sale-heading-size) * 0.6);
   }
   .sale-countdown__timer {
     gap: 10px;

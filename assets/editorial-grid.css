@@ -14,12 +14,10 @@
 }
 .editorial-grid__heading {
   margin: 0;
-  font-size: var(--editorial-heading-size);
   line-height: 1.09;
   color: var(--color-foreground);
 }
 .editorial-grid__text {
-  font-size: var(--text-size-large);
   line-height: 1.7;
   color: var(--color-foreground);
 }
@@ -203,9 +201,6 @@
   .editorial-grid__intro {
     gap: 16px;
     margin-bottom: 28px;
-  }
-  .editorial-grid__heading {
-    font-size: calc(var(--editorial-heading-size) * 0.62);
   }
   .editorial-grid__tiles {
     grid-template-columns: minmax(0, 1fr);

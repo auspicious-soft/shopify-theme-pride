@@ -16,12 +16,12 @@
 
 <multi-collection
   class="multi-collection block-container color-{{ scheme.id }}{% if section.settings.sticky_banner %} multi-collection--sticky{% endif %}"
-  style="--multi-heading-size: {{ section.settings.heading_size }}px; --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-banner-title-size: {{ section.settings.banner_title_size }}px; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }}; --product-card-sale-bg: {{ section.settings.sale_badge_color }}; --product-card-sale-text: {{ section.settings.sale_badge_text_color }};"
+  style=" --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-banner-title-size: {{ section.settings.banner_title_size }}px; --multi-sticky-top: {{ section.settings.sticky_offset }}px; --product-card-ratio: {{ section.settings.image_ratio }}; --product-card-sale-bg: {{ section.settings.sale_badge_color }}; --product-card-sale-text: {{ section.settings.sale_badge_text_color }};"
 >
   {%- if section.settings.heading != blank or show_tabs -%}
     <div class="multi-collection__header">
       {%- if section.settings.heading != blank -%}
-        <h2 class="multi-collection__heading" id="MultiCollectionHeading-{{ section.id }}">{{ section.settings.heading }}</h2>
+        <{{ section.settings.heading_tag }} class="multi-collection__heading heading-size--{{ section.settings.heading_size }}" id="MultiCollectionHeading-{{ section.id }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}
 
       {%- if show_tabs -%}
@@ -177,14 +177,54 @@
       "default": "t:multi_collection.defaults.heading"
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "heading_size",
-      "label": "t:multi_collection.heading_size",
-      "min": 24,
-      "max": 72,
-      "step": 2,
-      "unit": "px",
-      "default": 44
+      "label": "t:labels.heading_size",
+      "info": "t:labels.heading_size_info",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "info": "t:labels.heading_tag_info",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
     },
     {
       "type": "range",

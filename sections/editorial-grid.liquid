@@ -8,15 +8,15 @@
 
 <div
   class="editorial-grid block-container color-{{ scheme.id }}"
-  style="--editorial-heading-size: {{ section.settings.heading_size }}px; --editorial-row-height: {{ section.settings.row_height }}px; --editorial-row-height-mobile: {{ section.settings.row_height_mobile }}px; --editorial-title-size: {{ section.settings.card_title_size }}px; --editorial-padding-top: {{ section.settings.padding_top }}px; --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  style=" --editorial-row-height: {{ section.settings.row_height }}px; --editorial-row-height-mobile: {{ section.settings.row_height_mobile }}px; --editorial-title-size: {{ section.settings.card_title_size }}px; --editorial-padding-top: {{ section.settings.padding_top }}px; --editorial-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- if section.settings.heading != blank or section.settings.text != blank -%}
     <div class="editorial-grid__intro">
       {%- if section.settings.heading != blank -%}
-        <h2 class="editorial-grid__heading">{{ section.settings.heading }}</h2>
+        <{{ section.settings.heading_tag }} class="editorial-grid__heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}
       {%- if section.settings.text != blank -%}
-        <div class="editorial-grid__text">{{ section.settings.text }}</div>
+        <div class="editorial-grid__text text-size--{{ section.settings.text_size }}">{{ section.settings.text }}</div>
       {%- endif -%}
     </div>
   {%- endif -%}
@@ -189,20 +189,80 @@
       "default": "t:editorial_grid.defaults.heading"
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "heading_size",
-      "label": "t:editorial_grid.heading_size",
-      "min": 24,
-      "max": 72,
-      "step": 2,
-      "unit": "px",
-      "default": 46
+      "label": "t:labels.heading_size",
+      "info": "t:labels.heading_size_info",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "info": "t:labels.heading_tag_info",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
     },
     {
       "type": "richtext",
       "id": "text",
       "label": "t:editorial_grid.text",
       "default": "t:editorial_grid.defaults.text"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "large"
     },
     {
       "type": "header",

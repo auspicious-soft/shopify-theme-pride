@@ -66,7 +66,6 @@ banner-carousel {
 }
 .banner-carousel__heading {
   margin: 0;
-  font-size: var(--carousel-heading-size);
   line-height: 1.12;
   color: var(--color-foreground);
 }
@@ -82,7 +81,6 @@ banner-carousel {
   max-width: 540px;
 }
 .banner-carousel__text {
-  font-size: var(--text-size-large);
   line-height: 1.7;
   color: var(--color-foreground);
 }
@@ -246,9 +244,6 @@ banner-carousel {
   .banner-carousel__content {
     gap: 20px;
     padding-inline: var(--page-margin);
-  }
-  .banner-carousel__heading {
-    font-size: calc(var(--carousel-heading-size) * 0.65);
   }
   .banner-carousel__row {
     align-items: flex-start;
