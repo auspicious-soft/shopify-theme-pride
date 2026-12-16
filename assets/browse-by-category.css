@@ -42,6 +42,15 @@
   display: none;
 }
 
+/* Sticky center column: pinned while the side columns scroll, released at
+   the end of the grid. Needs the grid's align-items: start. */
+@media screen and (min-width: 750px) {
+  .browse-by-category--sticky .browse-by-category__column:nth-child(2) {
+    position: sticky;
+    top: var(--category-sticky-top);
+  }
+}
+
 /* Card */
 .browse-by-category__card {
   display: flex;
