@@ -26,6 +26,7 @@
     "sale_badge_color": "#ffffff",
     "highlight_badge_tag": "best-seller",
     "highlight_badge_label": "Best Selling",
+    "highlight_badge_bg": "#000000",
     "animation_heading": "kinetic",
     "animation_paragraph": "kinetic",
     "animation_section": "fade-up",
