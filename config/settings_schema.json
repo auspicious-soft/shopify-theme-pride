@@ -680,30 +680,30 @@
       },
       {
         "type": "header",
-        "content": "t:theme_settings.badges.new_header"
+        "content": "t:theme_settings.badges.trending_header"
       },
       {
         "type": "text",
-        "id": "new_badge_tag",
+        "id": "trending_badge_tag",
         "label": "t:theme_settings.badges.tag",
         "info": "t:theme_settings.badges.tag_info",
-        "default": "new"
+        "default": "trending"
       },
       {
         "type": "text",
-        "id": "new_badge_label",
+        "id": "trending_badge_label",
         "label": "t:theme_settings.badges.label",
-        "default": "New"
+        "default": "Trending"
       },
       {
         "type": "color",
-        "id": "new_badge_bg",
+        "id": "trending_badge_bg",
         "label": "t:theme_settings.badges.background",
-        "default": "#2F5D50"
+        "default": "#B4471F"
       },
       {
         "type": "color",
-        "id": "new_badge_color",
+        "id": "trending_badge_color",
         "label": "t:theme_settings.badges.text_color",
         "default": "#FFFFFF"
       },

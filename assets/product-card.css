@@ -136,9 +136,9 @@ product-card:hover .product-card__image {
   background-color: var(--badge-sold-out-bg);
   color: var(--badge-sold-out-text);
 }
-.product-card__badge--new {
-  background-color: var(--badge-new-bg);
-  color: var(--badge-new-text);
+.product-card__badge--trending {
+  background-color: var(--badge-trending-bg);
+  color: var(--badge-trending-text);
 }
 .product-card__badge--highlight {
   background-color: var(--badge-highlight-bg);

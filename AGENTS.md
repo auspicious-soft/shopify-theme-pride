@@ -160,7 +160,7 @@ Current blocks: `container`, `hello-world`, `footer`,
   Colors (a `color_scheme_group`), Typography, Container, Corner radius,
   Buttons, Product badges, Animation.
 - **Product badges:** `snippets/product-card.liquid` reads the Product badges
-  theme settings directly (sale, sold out, new and highlight badges, by
+  theme settings directly (sale, sold out, trending and highlight badges, by
   product tag) and the `--badge-*` color tokens. Sections never pass badge
   settings to the card.
 - **Buttons:** `assets/base.css` owns the shared `.button` component:

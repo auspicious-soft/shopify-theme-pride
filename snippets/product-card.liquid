@@ -71,10 +71,10 @@
     endcase
   endif
 
-  assign new_badge = false
-  if product and settings.new_badge_tag != blank and settings.new_badge_label != blank
-    if product.tags contains settings.new_badge_tag
-      assign new_badge = true
+  assign trending_badge = false
+  if product and settings.trending_badge_tag != blank and settings.trending_badge_label != blank
+    if product.tags contains settings.trending_badge_tag
+      assign trending_badge = true
     endif
   endif
 
@@ -115,7 +115,7 @@
   </div>
 
   <div class="product-card__media">
-    {%- if sold_out_badge or sale_badge or new_badge or highlighted -%}
+    {%- if sold_out_badge or sale_badge or trending_badge or highlighted -%}
       <div class="product-card__badges{% if settings.badge_position == 'top_right' %} product-card__badges--right{% endif %}">
         {%- if sold_out_badge -%}
           <span class="product-card__badge product-card__badge--sold-out">{{ 'product_card.sold_out' | t }}</span>
@@ -123,8 +123,8 @@
         {%- if sale_badge -%}
           <span class="product-card__badge product-card__badge--sale">{{ sale_label }}</span>
         {%- endif -%}
-        {%- if new_badge -%}
-          <span class="product-card__badge product-card__badge--new">{{ settings.new_badge_label | escape }}</span>
+        {%- if trending_badge -%}
+          <span class="product-card__badge product-card__badge--trending">{{ settings.trending_badge_label | escape }}</span>
         {%- endif -%}
         {%- if highlighted -%}
           <span class="product-card__badge product-card__badge--highlight">{{ settings.highlight_badge_label | escape }}</span>
