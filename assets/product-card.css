@@ -7,6 +7,7 @@ product-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   border-radius: var(--product-card-radius);
   background-color: var(--color-background-secondary);
   color: var(--color-foreground);
@@ -203,6 +204,9 @@ product-card:focus-within .product-card__action {
   /* Without min-width: 0 the list grows to fit every thumbnail and never scrolls. */
   min-width: 0;
   max-width: calc(var(--thumbs-visible) * var(--thumb-size) + (var(--thumbs-visible) - 1) * var(--thumb-gap));
+  /* The strip takes the room the card gives it and never widens the card. */
+  contain: inline-size;
+  width: 100%;
   gap: var(--thumb-gap);
   margin: 0;
   padding: 0;
@@ -216,6 +220,14 @@ product-card:focus-within .product-card__action {
 .product-card__thumb-list > li {
   flex: none;
   scroll-snap-align: start;
+}
+/* Centre a short strip; auto margins keep the first thumbnail reachable
+   when the strip scrolls, which justify-content: center would not. */
+.product-card__thumb-list > li:first-child {
+  margin-inline-start: auto;
+}
+.product-card__thumb-list > li:last-child {
+  margin-inline-end: auto;
 }
 .product-card__arrow--prev {
   margin-inline-end: auto;

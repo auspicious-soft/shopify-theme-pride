@@ -75,6 +75,10 @@
 }
 .multi-collection__item {
   display: grid;
+  /* minmax(0, 1fr), not the implicit auto column: the card must never grow
+     past its grid column (the thumbnail strip is wider than a narrow card). */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
 }
 
 /* Banner */
