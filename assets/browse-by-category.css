@@ -107,6 +107,11 @@
   }
 }
 
+/* View all button: in the header on desktop, below the cards on mobile */
+.browse-by-category__view-all--footer {
+  display: none;
+}
+
 /* Mobile: one column in block order, no stagger */
 @media screen and (max-width: 749px) {
   .browse-by-category {
@@ -124,5 +129,17 @@
   }
   .browse-by-category__card {
     order: var(--card-order);
+  }
+  .browse-by-category__view-all--header {
+    display: none;
+  }
+  /* Header with only the button: nothing left to show on mobile */
+  .browse-by-category__header:not(:has(.browse-by-category__heading)) {
+    display: none;
+  }
+  .browse-by-category__view-all--footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
   }
 }

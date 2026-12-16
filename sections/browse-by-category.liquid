@@ -9,18 +9,24 @@
   class="browse-by-category block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_center %} browse-by-category--sticky{% endif %}"
   style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --category-sticky-top: {{ section.settings.sticky_offset }}px; --category-offset-1: {{ section.settings.offset_left }}px; --category-offset-2: {{ section.settings.offset_center }}px; --category-offset-3: {{ section.settings.offset_right }}px;"
 >
+  {%- capture view_all -%}
+    {%- if section.settings.button_label != blank -%}
+      <a
+        href="{{ button_link }}"
+        class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+      >
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  {%- endcapture -%}
+
   {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
     <div class="browse-by-category__header">
       {%- if section.settings.heading != blank -%}
         <{{ section.settings.heading_tag }} class="browse-by-category__heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}
-      {%- if section.settings.button_label != blank -%}
-        <a
-          href="{{ button_link }}"
-          class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
-        >
-          {{- section.settings.button_label | escape -}}
-        </a>
+      {%- if view_all != blank -%}
+        <div class="browse-by-category__view-all browse-by-category__view-all--header">{{ view_all }}</div>
       {%- endif -%}
     </div>
   {%- endif -%}
@@ -98,6 +104,11 @@
         </div>
       {%- endfor -%}
     </div>
+  {%- endif -%}
+
+  {%- comment -%} Mobile: the button moves below the cards (the header copy is hidden). {%- endcomment -%}
+  {%- if view_all != blank -%}
+    <div class="browse-by-category__view-all browse-by-category__view-all--footer">{{ view_all }}</div>
   {%- endif -%}
 </div>
 
