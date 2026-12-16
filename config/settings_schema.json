@@ -652,7 +652,7 @@
           { "value": "layered", "label": "t:theme_settings.animation.effects.layered" },
           { "value": "circular", "label": "t:theme_settings.animation.effects.circular" }
         ],
-        "default": "layered"
+        "default": "fade-up"
       },
       {
         "type": "select",
@@ -701,7 +701,7 @@
         "unit": "ms",
         "label": "t:theme_settings.animation.stagger",
         "info": "t:theme_settings.animation.stagger_info",
-        "default": 60
+        "default": 80
       },
       {
         "type": "select",
