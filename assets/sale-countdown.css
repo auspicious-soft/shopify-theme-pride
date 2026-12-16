@@ -112,7 +112,6 @@ sale-countdown {
 
 @media screen and (max-width: 749px) {
   .sale-countdown__banner {
-    --sale-radius: calc(var(--banner-radius) * 0.75);
     min-height: var(--sale-height-mobile);
   }
   .sale-countdown__image--desktop {

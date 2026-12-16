@@ -143,9 +143,11 @@
     color: var(--color-foreground);
   }
 
-  /* Mobile: large text uses its mobile size; headings use the Mobile heading size percent, never below large text */
+  /* Mobile: corner radii use 75%; large text uses its mobile size; headings use the Mobile heading size percent, never below large text */
   @media screen and (max-width: 749px) {
     :root {
+      --card-radius: {{ settings.card_corner_radius | times: 0.75 | round: 1 }}px;
+      --banner-radius: {{ settings.banner_corner_radius | times: 0.75 | round: 1 }}px;
       --text-size-large: min({{ settings.text_size_large }}px, {{ settings.text_size_large_mobile }}px);
       --heading-size-small: max({{ settings.heading_size_small | times: heading_mobile | round: 1 }}px, var(--text-size-large));
       --heading-size-medium: max({{ settings.heading_size_medium | times: heading_mobile | round: 1 }}px, var(--text-size-large));

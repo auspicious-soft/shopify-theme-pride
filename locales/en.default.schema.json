@@ -217,7 +217,7 @@
       "container": "Container",
       "buttons": "Buttons",
       "animation": "Animation",
-      "corners": "Cards & banners"
+      "corners": "Corner radius"
     },
     "logo": {
       "default_logo": "Default logo",
@@ -344,9 +344,9 @@
     },
     "corners": {
       "card": "Card corner radius",
-      "card_info": "Product cards, category cards, editorial tiles and collection banners.",
+      "card_info": "Rounds the corners of product cards, category cards, editorial tiles and collection banners. 0 = square corners. Mobile uses 75%.",
       "banner": "Banner corner radius",
-      "banner_info": "Boxed carousel and sale countdown banners. Mobile uses 75%."
+      "banner_info": "Rounds the corners of the boxed banner carousel and sale countdown banner. 0 = square corners. Mobile uses 75%."
     }
   },
   "hero_banner": {
