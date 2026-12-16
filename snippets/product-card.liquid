@@ -20,7 +20,7 @@
 
 {%- liquid
   assign max_thumbs = max_thumbs | default: 8
-  assign placeholder_index = index | default: 1 | minus: 1 | modulo: 6 | plus: 1
+  assign placeholder_index = index | default: 1 | minus: 1 | modulo: 4 | plus: 1
 
   if product
     assign url = product.url
