@@ -221,7 +221,9 @@ product-card:focus-within .product-card__action {
   gap: var(--thumb-gap);
   margin: 0;
   padding: 0;
-  overflow-x: auto;
+  /* Horizontal only: an implicit overflow-y: auto would catch the mouse
+     wheel and stop the page from scrolling over the card. */
+  overflow: auto hidden;
   overscroll-behavior-x: contain;
   scroll-behavior: smooth;
   scroll-snap-type: x proximity;
