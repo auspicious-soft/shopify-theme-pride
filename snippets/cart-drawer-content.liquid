@@ -193,8 +193,8 @@
                   type="button"
                   id="CartQtyUp-{{ line }}"
                   class="cart-item__step cart-item__step--up"
-                  data-step="1"
-                  aria-label="{{ 'cart_drawer.increase' | t: title: item_title | escape }}"
+                  data-step="-1"
+                  aria-label="{{ 'cart_drawer.decrease' | t: title: item_title | escape }}"
                 >
                   {{- 'icon-chevron-up.svg' | inline_asset_content -}}
                 </button>
@@ -217,8 +217,8 @@
                   type="button"
                   id="CartQtyDown-{{ line }}"
                   class="cart-item__step cart-item__step--down"
-                  data-step="-1"
-                  aria-label="{{ 'cart_drawer.decrease' | t: title: item_title | escape }}"
+                  data-step="1"
+                  aria-label="{{ 'cart_drawer.increase' | t: title: item_title | escape }}"
                 >
                   {{- 'icon-chevron.svg' | inline_asset_content -}}
                 </button>

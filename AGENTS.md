@@ -216,7 +216,7 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   progress, `.ring-badge`
   (`snippets/badge`), `.button`, `.pill-tabs` / `.pill-tabs__tab` (tab group,
   selected tab in the button color), `.visually-hidden`, and
-  `snippets/product-card-mini` (small horizontal product card). A new repeated pattern becomes a shared
+  `snippets/product-card-mini` (small horizontal product card). Scrollbars are styled once in base.css from the color tokens; sliders hide theirs with `scrollbar-width: none`. A new repeated pattern becomes a shared
   class here rather than a second copy.
 - **Type sizes:** Theme settings › Typography holds the px size of every
   preset: headings small / medium / large / xlarge (plus a mobile percent)
