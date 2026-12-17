@@ -73,7 +73,7 @@
 .quick-view__image-wrap {
   aspect-ratio: 100 / var(--product-card-ratio, 125);
   overflow: hidden;
-  border-radius: calc(var(--card-radius) * 0.7);
+  border-radius: var(--radius-small);
   background-color: var(--color-background);
 }
 .quick-view__image {

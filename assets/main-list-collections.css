@@ -42,7 +42,7 @@
   position: relative;
   aspect-ratio: 100 / var(--list-short-ratio, 82);
   overflow: hidden;
-  border-radius: calc(var(--list-card-radius) - var(--list-card-padding) / 2);
+  border-radius: var(--radius-small);
   background-color: var(--color-background);
 }
 .collection-list__card--tall .collection-list__media {

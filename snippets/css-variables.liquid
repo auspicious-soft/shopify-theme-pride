@@ -107,10 +107,13 @@
     --page-margin: {{ settings.gutter_mobile }}px;
     --section-spacing: {{ section_spacing_mobile }}px;
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
-    --card-radius: {{ settings.card_corner_radius }}px;
-    /* Small surfaces (thumbnails, value boxes, small panels) follow the card radius */
-    --card-radius-small: calc(var(--card-radius) * 0.4);
-    --banner-radius: {{ settings.banner_corner_radius }}px;
+    /* Corner radius (Theme settings › Corner radius): small for thumbnails,
+       images inside cards and small boxes; medium for cards; large for banners */
+    --radius-small: {{ settings.corner_radius_small }}px;
+    --radius-medium: {{ settings.corner_radius_medium }}px;
+    --radius-large: {{ settings.corner_radius_large }}px;
+    --card-radius: var(--radius-medium);
+    --banner-radius: var(--radius-large);
 
     /* Product cards */
     --product-card-ratio: {{ product_card_ratio }};
@@ -177,9 +180,9 @@
   /* Mobile: corner radii use 75%; large text uses its mobile size; headings use the Mobile heading size percent, never below large text */
   @media screen and (max-width: 749px) {
     :root {
-      --card-radius: {{ settings.card_corner_radius | times: 0.75 | round: 1 }}px;
-      --card-radius-small: calc(var(--card-radius) * 0.4);
-      --banner-radius: {{ settings.banner_corner_radius | times: 0.75 | round: 1 }}px;
+      --radius-small: {{ settings.corner_radius_small | times: 0.75 | round: 1 }}px;
+      --radius-medium: {{ settings.corner_radius_medium | times: 0.75 | round: 1 }}px;
+      --radius-large: {{ settings.corner_radius_large | times: 0.75 | round: 1 }}px;
       --text-size-large: min({{ settings.text_size_large }}px, {{ settings.text_size_large_mobile }}px);
       --heading-size-small: max({{ settings.heading_size_small | times: heading_mobile | round: 1 }}px, var(--text-size-large));
       --heading-size-medium: max({{ settings.heading_size_medium | times: heading_mobile | round: 1 }}px, var(--text-size-large));

@@ -313,7 +313,7 @@ input[type="submit"] {
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: var(--card-radius-small);
+  border-radius: var(--radius-small);
   background: none;
   color: inherit;
   cursor: pointer;

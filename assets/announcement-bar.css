@@ -18,7 +18,7 @@ announcement-bar {
 }
 .announcement-bar--inset {
   margin-block-start: 10px;
-  border-radius: var(--card-radius-small);
+  border-radius: var(--radius-small);
 }
 /* Full width */
 .announcement-section--full .announcement-bar {

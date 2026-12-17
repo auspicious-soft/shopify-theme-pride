@@ -199,10 +199,11 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 - **Card titles:** a `title_size` select (small / medium / large, labels
   `t:labels.title_sizes.*`) adds `title-size--<value>` (large body text, H4,
   small heading).
-- **Corners and card spacing:** card and banner corners come from the
-  Corner radius theme settings (`--card-radius`, `--banner-radius`, 75% on
-  mobile); never
-  hardcode a card radius. A section with a card grid exposes `card_gap_x` /
+- **Corners and card spacing:** corners come from the three Corner radius
+  theme settings (75% on mobile): `--radius-small` (thumbnails, images
+  inside cards, small boxes), `--radius-medium` = `--card-radius` (cards),
+  `--radius-large` = `--banner-radius` (banners); form controls use
+  `--style-border-radius-inputs`. Never hardcode a radius. A section with a card grid exposes `card_gap_x` /
   `card_gap_y` (or `card_gap`) ranges, sets `--card-gap-*` on its root and
   uses 60% of them on mobile.
 - **Section spacing:** every page section has `padding_top` /

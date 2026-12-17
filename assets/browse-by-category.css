@@ -58,7 +58,7 @@
   position: relative;
   aspect-ratio: 100 / var(--card-ratio, 120);
   overflow: hidden;
-  border-radius: calc(var(--category-card-radius) - var(--category-card-padding) / 2);
+  border-radius: var(--radius-small);
   background-color: var(--color-background);
 }
 .browse-by-category__image {

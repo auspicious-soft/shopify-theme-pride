@@ -80,7 +80,7 @@ sale-countdown {
   min-width: 68px;
   height: 64px;
   padding-inline: 12px;
-  border-radius: var(--card-radius-small);
+  border-radius: var(--radius-small);
   background-color: var(--color-background-secondary);
   color: var(--color-accent);
   font-family: var(--font-heading--family);

@@ -335,8 +335,13 @@
       }
     },
     "corners": {
-      "card": "Card corner radius",
-      "banner": "Banner corner radius"
+      "info": "Corners use 75% of these sizes on mobile.",
+      "small": "Small",
+      "small_info": "Thumbnails, images inside cards and small boxes.",
+      "medium": "Medium",
+      "medium_info": "Cards: product, category and collection cards, editorial tiles, quick view.",
+      "large": "Large",
+      "large_info": "Banners: carousel, page banner, countdown, scroll showcase, footer."
     },
     "badges": {
       "position": "Badge position",

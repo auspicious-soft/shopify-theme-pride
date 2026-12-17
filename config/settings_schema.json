@@ -416,23 +416,40 @@
     "name": "t:theme_settings.categories.corners",
     "settings": [
       {
+        "type": "paragraph",
+        "content": "t:theme_settings.corners.info"
+      },
+      {
         "type": "range",
-        "id": "card_corner_radius",
+        "id": "corner_radius_small",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.corners.small",
+        "info": "t:theme_settings.corners.small_info",
+        "default": 8
+      },
+      {
+        "type": "range",
+        "id": "corner_radius_medium",
         "min": 0,
         "max": 32,
         "step": 1,
         "unit": "px",
-        "label": "t:theme_settings.corners.card",
-        "default": 14
+        "label": "t:theme_settings.corners.medium",
+        "info": "t:theme_settings.corners.medium_info",
+        "default": 12
       },
       {
         "type": "range",
-        "id": "banner_corner_radius",
+        "id": "corner_radius_large",
         "min": 0,
         "max": 40,
         "step": 1,
         "unit": "px",
-        "label": "t:theme_settings.corners.banner",
+        "label": "t:theme_settings.corners.large",
+        "info": "t:theme_settings.corners.large_info",
         "default": 16
       }
     ]
