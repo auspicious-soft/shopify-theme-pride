@@ -80,8 +80,9 @@
         "badge_text": "Explore",
         "badge_text_2": "",
         "badge_link": "shopify://collections",
+        "badge_icon": "shopify://shop_images/logo-icon.svg",
         "badge_circle_color": "",
-        "badge_icon_color": "",
+        "badge_icon_color": "#FFFFFF",
         "look_heading": "Shop the look",
         "look_button": "View product",
         "look_button_style": "primary",
@@ -291,6 +292,7 @@
           "type": "text",
           "settings": {
             "icon_image": "shopify://shop_images/logo-icon.svg",
+            "icon_color": "",
             "icon_size": 46,
             "title": "Born to Stand Out, Made to Move",
             "text": "<p>From everyday essentials to statement streetwear, discover styles that let your personality do the talking. Wear your attitude. Own your identity.</p>",
@@ -314,6 +316,7 @@
         "text_2": {
           "type": "text",
           "settings": {
+            "icon_color": "",
             "icon_size": 46,
             "title": "Make Every Street Your Runway",
             "text": "<p>Explore bold graphics, relaxed fits, and contemporary essentials. Find your next favourite look and bring your own energy to the streets.</p>",
@@ -374,9 +377,10 @@
             "show_badge": true,
             "badge_text": "Explore",
             "badge_text_2": "Pride",
-            "badge_link": "",
+            "badge_link": "shopify://collections",
+            "badge_icon": "shopify://shop_images/logo-icon.svg",
             "badge_circle_color": "",
-            "badge_icon_color": ""
+            "badge_icon_color": "#6B2230"
           }
         },
         "slide_2": {
@@ -390,9 +394,10 @@
             "show_badge": true,
             "badge_text": "Explore",
             "badge_text_2": "Pride",
-            "badge_link": "",
+            "badge_link": "shopify://collections",
+            "badge_icon": "shopify://shop_images/logo-icon.svg",
             "badge_circle_color": "",
-            "badge_icon_color": ""
+            "badge_icon_color": "#6B2230"
           }
         },
         "slide_3": {
@@ -406,9 +411,10 @@
             "show_badge": true,
             "badge_text": "Explore",
             "badge_text_2": "Pride",
-            "badge_link": "",
+            "badge_link": "shopify://collections",
+            "badge_icon": "shopify://shop_images/logo-icon.svg",
             "badge_circle_color": "",
-            "badge_icon_color": ""
+            "badge_icon_color": "#6B2230"
           }
         }
       },
