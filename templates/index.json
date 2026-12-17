@@ -523,6 +523,14 @@
     "instagram_8tpmJB": {
       "type": "instagram",
       "blocks": {
+        "photo_yG7UpA": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/insta-6.png",
+            "link": "",
+            "caption": ""
+          }
+        },
         "photo_aTDyLK": {
           "type": "photo",
           "settings": {
@@ -565,6 +573,7 @@
         }
       },
       "block_order": [
+        "photo_yG7UpA",
         "photo_aTDyLK",
         "photo_aGYPBy",
         "photo_PmUUw7",
