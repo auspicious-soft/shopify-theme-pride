@@ -1,0 +1,407 @@
+{%- liquid
+  assign slide_count = section.blocks.size
+  assign loading = 'lazy'
+  if section.index <= 2
+    assign loading = 'eager'
+  endif
+-%}
+
+{{ 'scroll-showcase.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'scroll-showcase.js' | asset_url }}" type="module"></script>
+
+<scroll-showcase
+  class="scroll-showcase block-container section-padding color-{{ section.settings.color_scheme.id }} scroll-showcase--image-{{ section.settings.image_position }}"
+  style="--ss-count: {{ slide_count | at_least: 1 }}; --ss-index: 0; --ss-height-desktop: {{ section.settings.height }}px; --ss-height-mobile: {{ section.settings.height_mobile }}px; --ss-step: {{ section.settings.scroll_length }}vh; --ss-offset: {{ section.settings.sticky_offset }}px; --ss-duration: {{ section.settings.transition_duration }}ms; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- if slide_count > 0 -%}
+    <div class="scroll-showcase__runway" data-runway>
+      <div class="scroll-showcase__stage" data-motion="none" data-stage>
+        <div class="scroll-showcase__column scroll-showcase__column--text">
+          <div class="scroll-showcase__track" data-text-track>
+            {%- for block in section.blocks -%}
+              <div
+                class="scroll-showcase__panel color-{{ block.settings.color_scheme.id }}{% if block.settings.panel_background == 'secondary' %} scroll-showcase__panel--secondary{% endif %}"
+                id="ScrollShowcaseSlide-{{ block.id }}"
+                role="group"
+                aria-roledescription="{{ 'scroll_showcase.slide' | t }}"
+                aria-label="{{ 'scroll_showcase.slide_label' | t: index: forloop.index, count: slide_count }}"
+                data-panel
+                {{ block.shopify_attributes }}
+              >
+                {%- if block.settings.heading != blank -%}
+                  <{{ section.settings.heading_tag }} class="scroll-showcase__heading heading-size--{{ section.settings.heading_size }}">
+                    {{- block.settings.heading -}}
+                  </{{ section.settings.heading_tag }}>
+                {%- endif -%}
+
+                {%- if block.settings.text != blank or block.settings.button_label != blank -%}
+                  <div class="scroll-showcase__body">
+                    {%- if block.settings.text != blank -%}
+                      <div class="scroll-showcase__text text-size--{{ section.settings.text_size }}">{{ block.settings.text }}</div>
+                    {%- endif -%}
+                    {%- if block.settings.button_label != blank -%}
+                      <a
+                        href="{{ block.settings.button_link | default: routes.all_products_collection_url }}"
+                        class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+                      >
+                        {{- block.settings.button_label | escape -}}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <div class="scroll-showcase__column scroll-showcase__column--media">
+          <div class="scroll-showcase__track scroll-showcase__track--media" data-media-track>
+            {%- for block in section.blocks -%}
+              <div class="scroll-showcase__media" data-media>
+                {%- if block.settings.image -%}
+                  {%- liquid
+                    assign focal_style = ''
+                    if block.settings.image.presentation.focal_point
+                      assign focal_style = 'object-position: ' | append: block.settings.image.presentation.focal_point
+                    endif
+                    assign image_loading = 'lazy'
+                    if forloop.first
+                      assign image_loading = loading
+                    endif
+                  -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1600
+                    | image_tag:
+                      alt: block.settings.image.alt,
+                      class: 'scroll-showcase__image',
+                      sizes: '(min-width: 750px) 50vw, 100vw',
+                      widths: '500, 750, 1000, 1300, 1600',
+                      loading: image_loading,
+                      style: focal_style
+                  }}
+                {%- else -%}
+                  {%- assign placeholder_number = forloop.index0 | modulo: 2 | plus: 1 -%}
+                  {%- assign placeholder = 'lifestyle-' | append: placeholder_number -%}
+                  {{ placeholder | placeholder_svg_tag: 'scroll-showcase__image scroll-showcase__image--placeholder' }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</scroll-showcase>
+
+{% schema %}
+{
+  "name": "t:scroll_showcase.name",
+  "tag": "section",
+  "class": "scroll-showcase-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:scroll_showcase.layout_header"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:scroll_showcase.image_position",
+      "options": [
+        {
+          "value": "right",
+          "label": "t:scroll_showcase.image_positions.right"
+        },
+        {
+          "value": "left",
+          "label": "t:scroll_showcase.image_positions.left"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:scroll_showcase.height",
+      "info": "t:scroll_showcase.height_info",
+      "min": 400,
+      "max": 900,
+      "step": 4,
+      "unit": "px",
+      "default": 692
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "t:scroll_showcase.height_mobile",
+      "min": 400,
+      "max": 800,
+      "step": 4,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "header",
+      "content": "t:scroll_showcase.scroll_header"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:scroll_showcase.scroll_info"
+    },
+    {
+      "type": "range",
+      "id": "scroll_length",
+      "label": "t:scroll_showcase.scroll_length",
+      "info": "t:scroll_showcase.scroll_length_info",
+      "min": 30,
+      "max": 150,
+      "step": 5,
+      "unit": "%",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "transition_duration",
+      "label": "t:scroll_showcase.transition_duration",
+      "min": 300,
+      "max": 2000,
+      "step": 50,
+      "unit": "ms",
+      "default": 1250
+    },
+    {
+      "type": "range",
+      "id": "sticky_offset",
+      "label": "t:scroll_showcase.sticky_offset",
+      "info": "t:scroll_showcase.sticky_offset_info",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "t:scroll_showcase.text_header"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:scroll_showcase.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:scroll_showcase.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:scroll_showcase.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:scroll_showcase.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:scroll_showcase.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:scroll_showcase.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:scroll_showcase.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:scroll_showcase.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:scroll_showcase.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:scroll_showcase.color_scheme",
+      "info": "t:scroll_showcase.color_scheme_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "t:scroll_showcase.slide.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:scroll_showcase.slide.image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:scroll_showcase.slide.heading",
+          "default": "t:scroll_showcase.defaults.heading_1"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:scroll_showcase.slide.text",
+          "default": "t:scroll_showcase.defaults.text_1"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:scroll_showcase.slide.button_label",
+          "info": "t:scroll_showcase.slide.button_label_info"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:scroll_showcase.slide.button_link"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:scroll_showcase.slide.color_scheme",
+          "default": "scheme-1"
+        },
+        {
+          "type": "select",
+          "id": "panel_background",
+          "label": "t:scroll_showcase.slide.panel_background",
+          "info": "t:scroll_showcase.slide.panel_background_info",
+          "options": [
+            {
+              "value": "primary",
+              "label": "t:scroll_showcase.slide.panel_backgrounds.primary"
+            },
+            {
+              "value": "secondary",
+              "label": "t:scroll_showcase.slide.panel_backgrounds.secondary"
+            }
+          ],
+          "default": "primary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:scroll_showcase.name",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "t:scroll_showcase.defaults.heading_2",
+            "text": "t:scroll_showcase.defaults.text_2",
+            "panel_background": "secondary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
