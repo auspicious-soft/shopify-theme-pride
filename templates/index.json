@@ -432,7 +432,7 @@
         "full_width": true,
         "height": 700,
         "height_mobile": 600,
-        "overlay_opacity": 40,
+        "overlay_opacity": 70,
         "heading_size": "medium",
         "heading_tag": "h2",
         "text_size": "large",
