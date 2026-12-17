@@ -1,4 +1,5 @@
 const NO_HOVER = window.matchMedia("(hover: none)");
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /** True for taps (touch or pen); keyboard and mouse clicks keep following links. */
 function isTouch(event) {
@@ -35,6 +36,30 @@ class HeroBanner extends HTMLElement {
 
     const first = this.querySelector(".hero-banner__thumb.is-active");
     if (first) this.select(first.dataset.lookIndex);
+
+    if (/hero-banner--logo-/.test(this.className) && !REDUCED_MOTION.matches) this.trackLogo(signal);
+  }
+
+  /** Logo scroll effect: --logo-progress goes 0 → 1 as the banner scrolls away; CSS picks the effect. */
+  trackLogo(signal) {
+    const stage = this.querySelector(".hero-banner__stage");
+    if (!stage) return;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const rect = stage.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const progress = Math.min(1, Math.max(0, -rect.top / (rect.height * 0.8)));
+      this.style.setProperty("--logo-progress", progress.toFixed(3));
+    };
+    const schedule = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", schedule, { passive: true, signal });
+    window.addEventListener("resize", schedule, { passive: true, signal });
+    update();
   }
 
   disconnectedCallback() {

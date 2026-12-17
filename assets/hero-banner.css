@@ -259,6 +259,28 @@ hero-banner {
   white-space: nowrap;
 }
 
+/* Logo scroll effects: --logo-progress (0 → 1) comes from hero-banner.js */
+.hero-banner[class*="hero-banner--logo-"] .hero-banner__logo {
+  --p: var(--logo-progress, 0);
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+.hero-banner--logo-fade .hero-banner__logo {
+  opacity: calc(1 - var(--p) * 1.4);
+  filter: blur(calc(var(--p) * 14px));
+  transform: translate3d(0, calc(var(--p) * -30%), 0);
+}
+.hero-banner--logo-parallax .hero-banner__logo {
+  transform: translate3d(0, calc(var(--p) * 120%), 0);
+}
+.hero-banner--logo-zoom .hero-banner__logo {
+  opacity: calc(1 - var(--p) * 1.2);
+  transform: scale(calc(1 + var(--p) * 0.45));
+}
+.hero-banner--logo-shrink .hero-banner__logo {
+  transform: translate3d(0, calc(var(--p) * 60%), 0) scale(calc(1 - var(--p) * 0.45));
+}
+
 /* Desktop: logo stays in flow; content gets its own row. */
 @media screen and (min-width: 750px) {
   .hero-banner__stage {

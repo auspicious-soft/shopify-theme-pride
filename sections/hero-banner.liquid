@@ -28,7 +28,7 @@
 <script src="{{ 'hero-banner.js' | asset_url }}" type="module"></script>
 
 <hero-banner
-  class="hero-banner block-container color-{{ scheme.id }}{% if settings.animations_enabled %} hero-banner--animated{% endif %}{% if request.design_mode %} hero-banner--editor{% endif %}{% if section.settings.show_markers %} hero-banner--markers{% endif %}"
+  class="hero-banner block-container color-{{ scheme.id }}{% if settings.animations_enabled %} hero-banner--animated{% endif %}{% if request.design_mode %} hero-banner--editor{% endif %}{% if section.settings.show_markers %} hero-banner--markers{% endif %}{% if section.settings.logo_scroll != 'none' %} hero-banner--logo-{{ section.settings.logo_scroll }}{% endif %}"
   style="--hero-height: {{ section.settings.height }}px; --hero-image-height: {{ section.settings.image_height }}; --hero-logo-width: {{ section.settings.big_logo_width }}%; --hero-logo-size: {{ section.settings.big_logo_size }}vw;"
   {% render 'header-overlay', setting: section.settings.transparent_header %}
 >
@@ -240,6 +240,34 @@
       "step": 1,
       "unit": "%",
       "default": 92
+    },
+    {
+      "type": "select",
+      "id": "logo_scroll",
+      "label": "t:hero_banner.logo_scroll",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:hero_banner.logo_scroll_options.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:hero_banner.logo_scroll_options.fade"
+        },
+        {
+          "value": "parallax",
+          "label": "t:hero_banner.logo_scroll_options.parallax"
+        },
+        {
+          "value": "zoom",
+          "label": "t:hero_banner.logo_scroll_options.zoom"
+        },
+        {
+          "value": "shrink",
+          "label": "t:hero_banner.logo_scroll_options.shrink"
+        }
+      ],
+      "default": "fade"
     },
     {
       "type": "header",
