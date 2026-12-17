@@ -3,6 +3,10 @@
   (sections/main-list-collections.liquid): image, title and an optional
   short description. Styles live in `main-list-collections.css`.
 
+  The image is the collection metafield `custom.card_image` (a file / image
+  reference); when it is empty, the first product's image; otherwise a
+  placeholder.
+
   @param {collection} [item] - The collection. Leave blank for a placeholder card.
   @param {string} shape - 'tall' or 'short': sets the image ratio.
   @param {number} index - Position in the list, from 1: sets the mobile order and placeholder art.
@@ -20,6 +24,10 @@
   assign loading = loading | default: 'lazy'
   assign title_size = title_size | default: 'medium'
   assign text = blank
+  assign image = nil
+  if item
+    assign image = item.metafields.custom.card_image.value | default: item.products.first.featured_image
+  endif
   if item and description_words and item.description != blank
     assign text = item.description | strip_html | truncatewords: description_words
   endif
@@ -29,12 +37,12 @@
   {%- if item -%}
     <a href="{{ item.url }}" class="collection-list__card collection-list__card--{{ shape }}" data-motion-card>
       <div class="collection-list__media">
-        {%- if item.featured_image -%}
+        {%- if image -%}
           {{
-            item.featured_image
+            image
             | image_url: width: 1200
             | image_tag:
-              alt: item.featured_image.alt,
+              alt: image.alt,
               class: 'collection-list__image',
               sizes: '(min-width: 750px) 33vw, 100vw',
               widths: '400, 600, 800, 1000, 1200',
