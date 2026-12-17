@@ -595,7 +595,7 @@
         "card_gap": 16,
         "show_overlay": true,
         "show_corner_icon": true,
-        "clip_color": "",
+        "clip_color": "#7A7A7A",
         "clip_wire_color": "",
         "line_color": "",
         "color_scheme": "",
