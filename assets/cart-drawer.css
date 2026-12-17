@@ -200,9 +200,6 @@
   width: 14px;
   height: 14px;
 }
-.cart-item__step--up svg {
-  rotate: 180deg;
-}
 .cart-item__quantity .cart-item__input {
   width: 100%;
   height: 22px;
@@ -392,33 +389,40 @@
   width: 100%;
 }
 
-/* Empty state */
+/* Empty state: icon, title, text, button; top aligned like the design */
 .cart-drawer__empty {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  padding-top: clamp(40px, 15dvh, 140px);
   text-align: center;
 }
 .cart-drawer__empty-icon {
-  display: grid;
-  place-items: center;
-  width: 88px;
-  height: 88px;
-  margin-bottom: 8px;
-  border-radius: 50%;
-  background-color: var(--color-background-secondary);
+  display: block;
+  margin-bottom: 24px;
 }
 .cart-drawer__empty-icon svg {
-  width: 36px;
-  height: 36px;
+  width: 50px;
+  height: 50px;
 }
 .cart-drawer__empty-title {
+  max-width: 14ch;
   margin: 0;
+  font-family: var(--font-heading--family);
+  font-size: var(--heading-size-small);
+  font-weight: var(--font-heading--weight);
+  line-height: 1.2;
+  text-wrap: balance;
 }
 .cart-drawer__empty-text {
-  max-width: 36ch;
-  margin: 0 0 12px;
-  color: var(--color-foreground-secondary);
+  max-width: 46ch;
+  margin: 8px 0 0;
+  font-size: var(--text-size-medium);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.cart-drawer__empty-button {
+  margin-top: 24px;
 }
 
 /* Sheets: note, shipping, discount slide up inside the drawer */
@@ -552,6 +556,10 @@
 .cart-sheet__code-remove svg {
   width: 14px;
   height: 14px;
+}
+.cart-sheet.is-instant,
+.cart-sheet.is-instant .cart-sheet__panel {
+  animation: none;
 }
 @keyframes cart-sheet-in {
   from {

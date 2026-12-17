@@ -661,6 +661,8 @@ select {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  /* clip: not scrollable, so focusing a sliding panel can't shift the drawer */
+  overflow: clip;
   border: 0;
   background-color: var(--color-background);
   color: var(--color-foreground);

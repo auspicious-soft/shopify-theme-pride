@@ -92,12 +92,12 @@
       assign empty_link = settings.cart_empty_button_link | default: routes.all_products_collection_url
     -%}
     <div class="drawer__body cart-drawer__empty">
-      <span class="cart-drawer__empty-icon" aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-      <h3 class="cart-drawer__empty-title heading-size--small">{{ empty_heading | escape }}</h3>
+      <span class="cart-drawer__empty-icon" aria-hidden="true">{{ 'icon-bag.svg' | inline_asset_content }}</span>
+      <h3 class="cart-drawer__empty-title">{{ empty_heading | escape }}</h3>
       {%- if settings.cart_empty_text != blank -%}
         <p class="cart-drawer__empty-text">{{ settings.cart_empty_text | escape | newline_to_br }}</p>
       {%- endif -%}
-      <a href="{{ empty_link }}" class="button button--primary button--{{ button_size }}">{{ empty_button | escape }}</a>
+      <a href="{{ empty_link }}" class="button button--primary button--medium cart-drawer__empty-button">{{ empty_button | escape }}</a>
     </div>
   {%- else -%}
     <form id="CartDrawerForm" action="{{ routes.cart_url }}" method="post" class="cart-drawer__form" novalidate>
@@ -196,7 +196,7 @@
                   data-step="1"
                   aria-label="{{ 'cart_drawer.increase' | t: title: item_title | escape }}"
                 >
-                  {{- 'icon-chevron.svg' | inline_asset_content -}}
+                  {{- 'icon-chevron-up.svg' | inline_asset_content -}}
                 </button>
                 <label for="CartQty-{{ line }}" class="visually-hidden">{{ 'cart_drawer.quantity' | t }}</label>
                 <input

@@ -300,8 +300,8 @@ class CartDrawer extends HTMLElement {
     const focusedId = hadFocus ? document.activeElement.id : "";
     current.replaceWith(fresh);
 
-    if (sheet) this.showSheet(sheet, false);
-    if (hadFocus) ((focusedId && document.getElementById(focusedId)) || this.querySelector(".drawer__close"))?.focus();
+    if (sheet) this.showSheet(sheet, false, false);
+    if (hadFocus) ((focusedId && document.getElementById(focusedId)) || this.querySelector(".drawer__close"))?.focus({ preventScroll: true });
 
     if (this.dialog?.open) this.loadRecommendations();
   }
@@ -324,10 +324,12 @@ class CartDrawer extends HTMLElement {
     }
   }
 
-  showSheet(name, focus = true) {
+  /** animate: false restores a sheet after a refresh without replaying its slide. */
+  showSheet(name, focus = true, animate = true) {
     const sheet = this.querySelector(`[data-sheet="${name}"]`);
     if (!sheet) return;
     if (this.openSheet && this.openSheet !== sheet) this.closeSheet(false);
+    sheet.classList.toggle("is-instant", !animate);
     sheet.hidden = false;
     this.querySelector(`[data-sheet-open="${name}"]`)?.setAttribute("aria-expanded", "true");
     const country = sheet.querySelector("[data-shipping-country]");
@@ -337,7 +339,8 @@ class CartDrawer extends HTMLElement {
       if (match) country.value = match.value;
       this.fillProvinces(country);
     }
-    if (focus) sheet.querySelector("textarea, input, select")?.focus();
+    // preventScroll: focusing mid-slide would scroll the whole drawer and make it jump.
+    if (focus) sheet.querySelector("textarea, input, select")?.focus({ preventScroll: true });
   }
 
   closeSheet(returnFocus = true) {
@@ -346,7 +349,7 @@ class CartDrawer extends HTMLElement {
     sheet.hidden = true;
     const opener = this.querySelector(`[data-sheet-open="${sheet.dataset.sheet}"]`);
     opener?.setAttribute("aria-expanded", "false");
-    if (returnFocus) opener?.focus();
+    if (returnFocus) opener?.focus({ preventScroll: true });
   }
 
   announce(message) {
