@@ -439,7 +439,8 @@
       "floating_info": "Leaves a small gap around the drawer.",
       "overlay_header": "Page overlay",
       "overlay_opacity": "Overlay opacity",
-      "overlay_blur": "Blur the page behind"
+      "overlay_blur": "Blur the page behind",
+      "color_scheme_info": "Used by every drawer: search, cart and filters."
     }
   },
   "hero_banner": {
@@ -931,7 +932,6 @@
     },
     "menu_1_info": "Empty lists your collections.",
     "menu_2_info": "Empty uses the main menu.",
-    "products_collection_info": "Empty shows all products.",
-    "color_scheme_info": "Empty uses Theme settings › Drawers."
+    "products_collection_info": "Empty shows all products."
   }
 }

@@ -46,7 +46,7 @@
 
 <dialog
   id="SearchDrawer"
-  class="{% render 'drawer-class', class: 'search-drawer', scheme: section.settings.color_scheme %}"
+  class="{% render 'drawer-class', class: 'search-drawer' %}"
   aria-labelledby="SearchDrawerTitle"
 >
   <search-drawer
@@ -381,16 +381,6 @@
         }
       ],
       "default": "large"
-    },
-    {
-      "type": "header",
-      "content": "t:labels.style_header"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:labels.color_scheme",
-      "info": "t:search_drawer.color_scheme_info"
     }
   ]
 }
