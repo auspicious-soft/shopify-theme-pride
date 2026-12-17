@@ -594,7 +594,7 @@
     "logo_scroll": "Logo scroll effect",
     "logo_scroll_options": {
       "none": "None",
-      "fade": "Fade and blur",
+      "fade": "Fade",
       "parallax": "Parallax",
       "zoom": "Zoom out",
       "shrink": "Shrink"
