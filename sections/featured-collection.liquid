@@ -101,12 +101,12 @@
   "settings": [
     {
       "type": "header",
-      "content": "t:featured_collection.content_header"
+      "content": "t:labels.content_header"
     },
     {
       "type": "inline_richtext",
       "id": "heading",
-      "label": "t:featured_collection.heading",
+      "label": "t:labels.heading",
       "default": "t:featured_collection.defaults.heading"
     },
     {
@@ -173,61 +173,63 @@
     },
     {
       "type": "header",
-      "content": "t:featured_collection.button_header"
+      "content": "t:labels.button_header"
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "t:featured_collection.button_label",
+      "label": "t:labels.button_label",
       "info": "t:featured_collection.button_label_info",
       "default": "t:featured_collection.defaults.button_label"
     },
     {
       "type": "select",
       "id": "button_style",
-      "label": "t:featured_collection.button_style",
+      "label": "t:labels.button_style",
       "options": [
         {
           "value": "primary",
-          "label": "t:featured_collection.button_styles.primary"
+          "label": "t:labels.button_styles.primary"
         },
         {
           "value": "secondary",
-          "label": "t:featured_collection.button_styles.secondary"
+          "label": "t:labels.button_styles.secondary"
         },
         {
           "value": "link",
-          "label": "t:featured_collection.button_styles.link"
+          "label": "t:labels.button_styles.link"
         }
       ],
-      "default": "secondary"
+      "default": "secondary",
+      "visible_if": "{{ section.settings.button_label != blank }}"
     },
     {
       "type": "select",
       "id": "button_size",
-      "label": "t:featured_collection.button_size",
+      "label": "t:labels.button_size",
       "options": [
         {
           "value": "small",
-          "label": "t:featured_collection.button_sizes.small"
+          "label": "t:labels.button_sizes.small"
         },
         {
           "value": "medium",
-          "label": "t:featured_collection.button_sizes.medium"
+          "label": "t:labels.button_sizes.medium"
         },
         {
           "value": "large",
-          "label": "t:featured_collection.button_sizes.large"
+          "label": "t:labels.button_sizes.large"
         }
       ],
-      "default": "medium"
+      "default": "medium",
+      "visible_if": "{{ section.settings.button_label != blank }}"
     },
     {
       "type": "checkbox",
       "id": "button_below_mobile",
       "label": "t:labels.button_below_mobile",
-      "info": "t:labels.button_below_mobile_info",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.button_label != blank }}"
     },
     {
       "type": "header",
@@ -237,7 +239,6 @@
       "type": "range",
       "id": "card_width",
       "label": "t:featured_collection.card_width",
-      "info": "t:featured_collection.card_width_info",
       "min": 240,
       "max": 440,
       "step": 4,
@@ -258,18 +259,16 @@
       "type": "checkbox",
       "id": "show_navigation",
       "label": "t:featured_collection.show_navigation",
-      "info": "t:featured_collection.show_navigation_info",
       "default": true
     },
     {
       "type": "header",
-      "content": "t:featured_collection.style_header"
+      "content": "t:labels.style_header"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:featured_collection.color_scheme",
-      "info": "t:featured_collection.color_scheme_info",
+      "label": "t:labels.color_scheme",
       "default": "scheme-1"
     },
     {

@@ -1,10 +1,4 @@
-/**
- * Product card thumbnails (snippets/product-card.liquid).
- *
- * Progressive enhancement: without JavaScript the card shows the featured
- * image and links to the product. This element makes each thumbnail swap
- * the main image, and the arrows scroll the strip when it overflows.
- */
+/** Product card: thumbnails swap the main image. */
 
 class ProductCard extends HTMLElement {
   connectedCallback() {

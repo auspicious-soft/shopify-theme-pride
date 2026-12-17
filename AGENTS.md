@@ -204,6 +204,15 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   h1, every other section to h2; card titles stay h3. The tag never changes
   the look: size comes from `heading_size`. Main body text gets a
   `text_size` select and `text-size--<value>`.
+- **Section settings layout:** groups use the shared headers
+  `t:labels.content_header` (heading, heading_size, heading_tag, text,
+  text_size), `t:labels.button_header` (button_label, button_link,
+  button_style, button_size, button_below_mobile), the section's own groups,
+  then `t:labels.style_header` (color schemes, padding). Common settings use
+  the shared `t:labels.*` labels (heading, text, button_*, color_scheme,
+  button_styles/button_sizes options). Info text is one short line or
+  nothing; dependent settings use `visible_if` instead of explaining. Code
+  comments stay one line.
 - **Card titles:** a `title_size` select (small / medium / large, labels
   `t:labels.title_sizes.*`) adds `title-size--<value>` (large body text, H4,
   small heading).

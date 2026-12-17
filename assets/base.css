@@ -184,9 +184,7 @@ input[type="submit"] {
   cursor: pointer;
 }
 
-/* Size presets: sections offer a heading_size select (small, medium,
-   large, xlarge) and a text_size select (small, medium, large). The px
-   values come from Theme settings › Typography; headings shrink on mobile. */
+/* Size presets from Theme settings › Typography. */
 .heading-size--small {
   font-size: var(--heading-size-small);
 }
@@ -219,9 +217,7 @@ input[type="submit"] {
   font-size: var(--heading-size-small);
 }
 
-/* Ring badge (snippets/badge.liquid): text around a ring that circles an
-   icon. --badge-circle / --badge-icon come from the merchant's color
-   settings (inline) or a section's own defaults. */
+/* Ring badge (snippets/badge.liquid). */
 .ring-badge {
   position: relative;
   display: grid;
@@ -284,10 +280,7 @@ input[type="submit"] {
   }
 }
 
-/* ---------- Shared components ----------
-   A feature that appears in more than one section uses one of these, so it
-   looks and behaves the same everywhere and follows Theme settings. A
-   section adds only its own layout (size, position) on top. */
+/* ---------- Shared components ---------- */
 
 /* Section heading: size from heading-size--<size>, everything else from
    Theme settings › Typography and the section's color scheme. */
@@ -323,10 +316,7 @@ input[type="submit"] {
   }
 }
 
-/* View all button that can move below the content on mobile: the section
-   renders it as .view-all--top (header) and .view-all--bottom (after the
-   content) and adds .view-all-below-mobile to its root when the setting
-   "Show button below on mobile" is on. */
+/* View all button, optionally moved below the content on mobile. */
 .view-all--bottom {
   display: none;
 }
@@ -427,11 +417,7 @@ input[type="submit"] {
   }
 }
 
-/* Media thumbnail: an image button in a strip (banner carousel, hero Shop
-   the look, product card, quick view). Inactive thumbnails sit under a
-   light wash of the card color. The active one ([aria-current="true"],
-   [aria-pressed="true"] or .is-active) shows clear, and a 2px line in the
-   button color grows along its bottom edge. Sections set the size. */
+/* Media thumbnail: active one shows a 2px button-color bottom line. */
 .media-thumb {
   position: relative;
   display: block;
@@ -475,9 +461,7 @@ input[type="submit"] {
   outline-offset: 2px;
 }
 
-/* Media toggle: the round play/pause button on autoplaying media (banner
-   carousel, editorial grid video). Scripts toggle .is-paused, which swaps
-   the .media-toggle__pause and .media-toggle__play icons. */
+/* Media toggle: round play/pause button. */
 .media-toggle {
   display: grid;
   place-items: center;
@@ -510,10 +494,7 @@ input[type="submit"] {
   }
 }
 
-/* Buttons: primary (fill wipes out to the right on hover), secondary
-   (transparent; fill sweeps in from the left on hover) and link (underlined
-   text). Sizes small / medium / large (default) come from the Buttons theme
-   settings (--button-<size>-* tokens in css-variables). */
+/* Buttons: primary, secondary, link; sizes from Theme settings. */
 .button {
   --button-padding-block: var(--button-large-padding-block);
   --button-font-size: var(--button-large-font-size);
@@ -638,9 +619,7 @@ main > .block-container {
   padding-block: calc(var(--section-spacing) / 2);
 }
 
-/** Section spacing: sections with padding_top / padding_bottom settings add
-    .section-padding and set --section-padding-top / --section-padding-bottom;
-    mobile uses 60% of each value. */
+/* Section spacing (60% on mobile). */
 .section-padding {
   padding-block: var(--section-padding-top, 0px) var(--section-padding-bottom, 0px);
 }

@@ -1,21 +1,4 @@
-/**
- * Banner carousel (sections/banner-carousel.liquid).
- *
- * Progressive enhancement: the server renders every slide, with the first
- * visible. The section's Transition setting (data-transition) picks the
- * effect, all drawn in CSS: "slide" moves the track, while the others
- * stack the slides and swap the is-active / is-leaving classes.
- * data-direction tells the CSS which way to move.
- * This element changes slides when a thumbnail is clicked,
- * updates the side counter and progress bar, and supports swiping and the
- * arrow keys on the thumbnails. Inactive slides are hidden from assistive
- * technology and made inert.
- *
- * Optional autoplay pauses on hover, on keyboard focus, while the tab is
- * hidden and from the pause button, and never starts for visitors who
- * prefer reduced motion. In the theme editor, selecting a slide block shows
- * that slide.
- */
+/** Banner carousel: thumbnails, counter, swipe, keys and optional autoplay. */
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -77,11 +60,7 @@ class BannerCarousel extends HTMLElement {
     }, { signal });
   }
 
-  /**
-   * Slides after the first are lazy, so they would only start downloading as
-   * they slide in. Once the page has loaded, fetch the ones shown at this
-   * screen size (not the hidden desktop/mobile alternates) so they are ready.
-   */
+  /** Preload the lazy slides once the page has loaded. */
   preloadSlides(signal) {
     const load = () => {
       for (const img of this.querySelectorAll('.banner-carousel__media img[loading="lazy"]')) {
@@ -103,9 +82,7 @@ class BannerCarousel extends HTMLElement {
     this.index = (index + count) % count;
     if (this.index === previous && !instant) return;
 
-    // Set the direction, and reset the incoming slide to its starting state,
-    // then apply both before animating. Without the reset, going back to the
-    // slide that just left (still fully shown underneath) would not animate.
+    // Reset the incoming slide before animating, so returning to it animates.
     this.dataset.direction = index < previous ? "prev" : "next";
     if (instant) this.classList.add("is-instant");
     this.slides[this.index].classList.remove("is-leaving");

@@ -1,11 +1,4 @@
-/**
- * Multi collection tabs (sections/multi-collection.liquid).
- *
- * The server renders every collection's panel, with all but the first
- * hidden. This element switches panels from the tabs, following the ARIA
- * tabs pattern: arrow keys, Home and End move between tabs and activate
- * them. In the theme editor, selecting a collection block opens its tab.
- */
+/** Multi collection tabs (ARIA tabs pattern). */
 
 class MultiCollection extends HTMLElement {
   connectedCallback() {

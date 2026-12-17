@@ -1,15 +1,4 @@
-/**
- * Shared scroll slider: <scroll-slider> wraps any section whose items sit in
- * a native scroll-snap track (featured collection, Instagram).
- *
- * The track is a plain horizontal scroller, so touch, trackpad and keyboard
- * scrolling work without JavaScript. This element adds:
- * - previous / next buttons ([data-prev], [data-next]) that move one item;
- * - the progress bar ([data-progress]): --slider-thumb is the visible share,
- *   --slider-offset the position (styles: .slider-* in base.css);
- * - with data-focus, the item nearest the centre gets .is-focused.
- * The navigation ([data-nav]) stays hidden while every item fits.
- */
+/** <scroll-slider>: arrows and progress bar for a scroll-snap track. */
 
 class ScrollSlider extends HTMLElement {
   connectedCallback() {

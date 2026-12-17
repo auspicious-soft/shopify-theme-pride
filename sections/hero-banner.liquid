@@ -273,12 +273,12 @@
     },
     {
       "type": "header",
-      "content": "t:hero_banner.content_header"
+      "content": "t:labels.content_header"
     },
     {
       "type": "inline_richtext",
       "id": "heading",
-      "label": "t:hero_banner.heading",
+      "label": "t:labels.heading",
       "default": "t:hero_banner.defaults.heading"
     },
     {
@@ -332,7 +332,7 @@
     {
       "type": "inline_richtext",
       "id": "text",
-      "label": "t:hero_banner.text",
+      "label": "t:labels.text",
       "default": "t:hero_banner.defaults.text"
     },
     {
@@ -356,54 +356,61 @@
       "default": "large"
     },
     {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
       "type": "text",
       "id": "button_label",
-      "label": "t:hero_banner.button_label"
+      "label": "t:labels.button_label"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "t:hero_banner.button_link"
+      "label": "t:labels.button_link",
+      "visible_if": "{{ section.settings.button_label != blank }}"
     },
     {
       "type": "select",
       "id": "button_style",
-      "label": "t:hero_banner.button_style",
+      "label": "t:labels.button_style",
       "options": [
         {
           "value": "primary",
-          "label": "t:hero_banner.button_styles.primary"
+          "label": "t:labels.button_styles.primary"
         },
         {
           "value": "secondary",
-          "label": "t:hero_banner.button_styles.secondary"
+          "label": "t:labels.button_styles.secondary"
         },
         {
           "value": "link",
-          "label": "t:hero_banner.button_styles.link"
+          "label": "t:labels.button_styles.link"
         }
       ],
-      "default": "primary"
+      "default": "primary",
+      "visible_if": "{{ section.settings.button_label != blank }}"
     },
     {
       "type": "select",
       "id": "button_size",
-      "label": "t:hero_banner.button_size",
+      "label": "t:labels.button_size",
       "options": [
         {
           "value": "small",
-          "label": "t:hero_banner.button_sizes.small"
+          "label": "t:labels.button_sizes.small"
         },
         {
           "value": "medium",
-          "label": "t:hero_banner.button_sizes.medium"
+          "label": "t:labels.button_sizes.medium"
         },
         {
           "value": "large",
-          "label": "t:hero_banner.button_sizes.large"
+          "label": "t:labels.button_sizes.large"
         }
       ],
-      "default": "large"
+      "default": "large",
+      "visible_if": "{{ section.settings.button_label != blank }}"
     },
     {
       "type": "header",
@@ -419,35 +426,41 @@
       "type": "text",
       "id": "badge_text",
       "label": "t:badge.text",
-      "default": "t:badge.default_text"
+      "default": "t:badge.default_text",
+      "visible_if": "{{ section.settings.show_badge }}"
     },
     {
       "type": "text",
       "id": "badge_text_2",
       "label": "t:badge.text_2",
-      "info": "t:badge.text_2_info"
+      "info": "t:badge.text_2_info",
+      "visible_if": "{{ section.settings.show_badge }}"
     },
     {
       "type": "url",
       "id": "badge_link",
-      "label": "t:badge.link"
+      "label": "t:badge.link",
+      "visible_if": "{{ section.settings.show_badge }}"
     },
     {
       "type": "image_picker",
       "id": "badge_icon",
       "label": "t:badge.icon",
-      "info": "t:badge.icon_info"
+      "info": "t:badge.icon_info",
+      "visible_if": "{{ section.settings.show_badge }}"
     },
     {
       "type": "color",
       "id": "badge_circle_color",
-      "label": "t:badge.circle_color"
+      "label": "t:badge.circle_color",
+      "visible_if": "{{ section.settings.show_badge }}"
     },
     {
       "type": "color",
       "id": "badge_icon_color",
       "label": "t:badge.icon_color",
-      "info": "t:badge.icon_color_info"
+      "info": "t:badge.icon_color_info",
+      "visible_if": "{{ section.settings.show_badge }}"
     },
     {
       "type": "header",
@@ -476,15 +489,15 @@
       "options": [
         {
           "value": "primary",
-          "label": "t:hero_banner.button_styles.primary"
+          "label": "t:labels.button_styles.primary"
         },
         {
           "value": "secondary",
-          "label": "t:hero_banner.button_styles.secondary"
+          "label": "t:labels.button_styles.secondary"
         },
         {
           "value": "link",
-          "label": "t:hero_banner.button_styles.link"
+          "label": "t:labels.button_styles.link"
         }
       ],
       "default": "primary"
@@ -496,15 +509,15 @@
       "options": [
         {
           "value": "small",
-          "label": "t:hero_banner.button_sizes.small"
+          "label": "t:labels.button_sizes.small"
         },
         {
           "value": "medium",
-          "label": "t:hero_banner.button_sizes.medium"
+          "label": "t:labels.button_sizes.medium"
         },
         {
           "value": "large",
-          "label": "t:hero_banner.button_sizes.large"
+          "label": "t:labels.button_sizes.large"
         }
       ],
       "default": "small"
@@ -517,12 +530,12 @@
     },
     {
       "type": "header",
-      "content": "t:hero_banner.style_header"
+      "content": "t:labels.style_header"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:hero_banner.color_scheme",
+      "label": "t:labels.color_scheme",
       "default": "scheme-1"
     },
     {

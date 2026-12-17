@@ -1,10 +1,4 @@
-/* Instagram (sections/instagram.liquid): heading and text on the left, the
-   profile (avatar ring, handle, follow button) on the right, then the
-   photos in one of two styles (Photos › Style):
-   - Normal: a still grid (Columns setting; two on mobile).
-   - Wave: auto-scrolling strip; photos lean up and down, straighten on hover.
-     It pauses on hover and stays still for reduced motion.
-   Shared parts: .section-heading, .button, .view-all--*, .slider-* (base.css). */
+/* Instagram: header with profile, then a Normal grid or a Wave strip. */
 .instagram {
   --ig-gap: var(--card-gap, 16px);
   --ig-width: min(var(--ig-card-width, 300px), 72vw);

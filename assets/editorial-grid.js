@@ -1,12 +1,4 @@
-/**
- * Editorial grid video tiles (sections/editorial-grid.liquid).
- *
- * Shopify-hosted videos autoplay muted on loop. This script reveals a
- * pause/play button for each (motion over five seconds needs a way to stop
- * it), and pauses them for visitors who prefer reduced motion. YouTube and
- * Vimeo embeds switch to their non-autoplaying player, with its own
- * controls, for those visitors.
- */
+/** Editorial grid videos: pause button, still for reduced motion. */
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 

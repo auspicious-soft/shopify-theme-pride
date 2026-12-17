@@ -103,7 +103,7 @@
   "settings": [
     {
       "type": "header",
-      "content": "t:scroll_showcase.layout_header"
+      "content": "t:labels.layout_header"
     },
     {
       "type": "select",
@@ -175,7 +175,6 @@
       "type": "range",
       "id": "sticky_offset",
       "label": "t:scroll_showcase.sticky_offset",
-      "info": "t:scroll_showcase.sticky_offset_info",
       "min": 0,
       "max": 200,
       "step": 4,
@@ -184,7 +183,7 @@
     },
     {
       "type": "header",
-      "content": "t:scroll_showcase.text_header"
+      "content": "t:labels.content_header"
     },
     {
       "type": "select",
@@ -255,21 +254,25 @@
       "default": "large"
     },
     {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
       "type": "select",
       "id": "button_style",
-      "label": "t:scroll_showcase.button_style",
+      "label": "t:labels.button_style",
       "options": [
         {
           "value": "primary",
-          "label": "t:scroll_showcase.button_styles.primary"
+          "label": "t:labels.button_styles.primary"
         },
         {
           "value": "secondary",
-          "label": "t:scroll_showcase.button_styles.secondary"
+          "label": "t:labels.button_styles.secondary"
         },
         {
           "value": "link",
-          "label": "t:scroll_showcase.button_styles.link"
+          "label": "t:labels.button_styles.link"
         }
       ],
       "default": "primary"
@@ -277,32 +280,31 @@
     {
       "type": "select",
       "id": "button_size",
-      "label": "t:scroll_showcase.button_size",
+      "label": "t:labels.button_size",
       "options": [
         {
           "value": "small",
-          "label": "t:scroll_showcase.button_sizes.small"
+          "label": "t:labels.button_sizes.small"
         },
         {
           "value": "medium",
-          "label": "t:scroll_showcase.button_sizes.medium"
+          "label": "t:labels.button_sizes.medium"
         },
         {
           "value": "large",
-          "label": "t:scroll_showcase.button_sizes.large"
+          "label": "t:labels.button_sizes.large"
         }
       ],
       "default": "medium"
     },
     {
       "type": "header",
-      "content": "t:scroll_showcase.style_header"
+      "content": "t:labels.style_header"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:scroll_showcase.color_scheme",
-      "info": "t:scroll_showcase.color_scheme_info",
+      "label": "t:labels.color_scheme",
       "default": "scheme-1"
     },
     {
@@ -339,25 +341,24 @@
         {
           "type": "inline_richtext",
           "id": "heading",
-          "label": "t:scroll_showcase.slide.heading",
+          "label": "t:labels.heading",
           "default": "t:scroll_showcase.defaults.heading_1"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "t:scroll_showcase.slide.text",
+          "label": "t:labels.text",
           "default": "t:scroll_showcase.defaults.text_1"
         },
         {
           "type": "text",
           "id": "button_label",
-          "label": "t:scroll_showcase.slide.button_label",
-          "info": "t:scroll_showcase.slide.button_label_info"
+          "label": "t:labels.button_label"
         },
         {
           "type": "url",
           "id": "button_link",
-          "label": "t:scroll_showcase.slide.button_link"
+          "label": "t:labels.button_link"
         },
         {
           "type": "color_scheme",
@@ -369,7 +370,6 @@
           "type": "select",
           "id": "panel_background",
           "label": "t:scroll_showcase.slide.panel_background",
-          "info": "t:scroll_showcase.slide.panel_background_info",
           "options": [
             {
               "value": "primary",

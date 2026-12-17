@@ -1,9 +1,4 @@
-/* Scroll showcase (sections/scroll-showcase.liquid): a split card, text on
-   one side and an image on the other. While the visitor scrolls, the card
-   stays pinned and moves to the next slide: the text column slides up while
-   the image column slides down.
-
-   Without JavaScript (no [data-ready]) the slides simply stack as rows. */
+/* Scroll showcase: pinned split card; text slides up, image slides down. */
 .scroll-showcase {
   --ss-height: var(--ss-height-desktop, 692px);
   --ss-radius: var(--banner-radius);

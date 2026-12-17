@@ -1,6 +1,4 @@
-/* Featured collection (sections/featured-collection.liquid): heading row,
-   a product-card slider that starts at the page margin and runs to the right
-   edge of the screen, then a progress bar with previous / next buttons. */
+/* Featured collection: heading row, product slider, progress bar. */
 .featured-collection {
   --fc-gap: var(--card-gap, 16px);
   /* Offset of the content column from the screen edge (matches .block-container). */
@@ -16,9 +14,7 @@
   gap: var(--fc-gap);
   margin: 0;
   padding: 0 var(--fc-inset);
-  /* overflow-x: auto alone turns overflow-y into auto too: any card part
-     that sticks out vertically then makes the track a vertical scroller
-     that swallows the mouse wheel. Lock the y axis so the page scrolls. */
+  /* Lock the y axis so the mouse wheel scrolls the page. */
   overflow: auto hidden;
   overscroll-behavior-x: contain;
   scroll-behavior: smooth;

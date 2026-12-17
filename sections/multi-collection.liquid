@@ -149,12 +149,12 @@
   "settings": [
     {
       "type": "header",
-      "content": "t:multi_collection.content_header"
+      "content": "t:labels.content_header"
     },
     {
       "type": "inline_richtext",
       "id": "heading",
-      "label": "t:multi_collection.heading",
+      "label": "t:labels.heading",
       "default": "t:multi_collection.defaults.heading"
     },
     {
@@ -254,21 +254,43 @@
       "default": "medium"
     },
     {
+      "type": "checkbox",
+      "id": "sticky_banner",
+      "label": "t:multi_collection.sticky_banner",
+      "info": "t:labels.desktop_only",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "sticky_offset",
+      "label": "t:multi_collection.sticky_offset",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 100,
+      "visible_if": "{{ section.settings.sticky_banner }}"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
       "type": "select",
       "id": "button_style",
-      "label": "t:multi_collection.button_style",
+      "label": "t:labels.button_style",
       "options": [
         {
           "value": "primary",
-          "label": "t:multi_collection.button_styles.primary"
+          "label": "t:labels.button_styles.primary"
         },
         {
           "value": "secondary",
-          "label": "t:multi_collection.button_styles.secondary"
+          "label": "t:labels.button_styles.secondary"
         },
         {
           "value": "link",
-          "label": "t:multi_collection.button_styles.link"
+          "label": "t:labels.button_styles.link"
         }
       ],
       "default": "primary"
@@ -276,40 +298,22 @@
     {
       "type": "select",
       "id": "button_size",
-      "label": "t:multi_collection.button_size",
+      "label": "t:labels.button_size",
       "options": [
         {
           "value": "small",
-          "label": "t:multi_collection.button_sizes.small"
+          "label": "t:labels.button_sizes.small"
         },
         {
           "value": "medium",
-          "label": "t:multi_collection.button_sizes.medium"
+          "label": "t:labels.button_sizes.medium"
         },
         {
           "value": "large",
-          "label": "t:multi_collection.button_sizes.large"
+          "label": "t:labels.button_sizes.large"
         }
       ],
       "default": "medium"
-    },
-    {
-      "type": "checkbox",
-      "id": "sticky_banner",
-      "label": "t:multi_collection.sticky_banner",
-      "info": "t:multi_collection.sticky_banner_info",
-      "default": true
-    },
-    {
-      "type": "range",
-      "id": "sticky_offset",
-      "label": "t:multi_collection.sticky_offset",
-      "info": "t:multi_collection.sticky_offset_info",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "unit": "px",
-      "default": 100
     },
     {
       "type": "header",
@@ -337,13 +341,12 @@
     },
     {
       "type": "header",
-      "content": "t:multi_collection.style_header"
+      "content": "t:labels.style_header"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:multi_collection.color_scheme",
-      "info": "t:multi_collection.color_scheme_info",
+      "label": "t:labels.color_scheme",
       "default": "scheme-1"
     },
     {
@@ -397,25 +400,29 @@
           "type": "image_picker",
           "id": "banner_image",
           "label": "t:multi_collection.collection.banner_image",
-          "info": "t:multi_collection.collection.banner_image_info"
+          "info": "t:multi_collection.collection.banner_image_info",
+          "visible_if": "{{ block.settings.show_banner }}"
         },
         {
           "type": "text",
           "id": "banner_title",
           "label": "t:multi_collection.collection.banner_title",
-          "info": "t:multi_collection.collection.banner_title_info"
+          "info": "t:multi_collection.collection.banner_title_info",
+          "visible_if": "{{ block.settings.show_banner }}"
         },
         {
           "type": "text",
           "id": "banner_button_label",
           "label": "t:multi_collection.collection.banner_button_label",
-          "default": "t:multi_collection.defaults.banner_button_label"
+          "default": "t:multi_collection.defaults.banner_button_label",
+          "visible_if": "{{ block.settings.show_banner }}"
         },
         {
           "type": "url",
           "id": "banner_link",
           "label": "t:multi_collection.collection.banner_link",
-          "info": "t:multi_collection.collection.banner_link_info"
+          "info": "t:multi_collection.collection.banner_link_info",
+          "visible_if": "{{ block.settings.show_banner }}"
         }
       ]
     }

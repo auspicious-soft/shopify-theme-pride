@@ -1,6 +1,4 @@
-/* Product card (snippets/product-card.liquid). Loaded by every section that
-   renders the card. --product-card-ratio and --product-card-thumbs-visible
-   come from Theme settings › Product cards, badge colors from Product badges. */
+/* Product card (snippets/product-card.liquid), loaded once by the layout. */
 product-card {
   --product-card-radius: var(--card-radius);
   --product-card-padding: 10px;

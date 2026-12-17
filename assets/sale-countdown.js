@@ -1,14 +1,4 @@
-/**
- * Sale countdown timer (sections/sale-countdown.liquid).
- *
- * Progressive enhancement: the server renders the time left when the page
- * was built, so the timer reads correctly without JavaScript. This element
- * counts down every second from `data-end` (Unix seconds, computed in the
- * store's time zone by Liquid). When time runs out it applies
- * `data-ended-behavior`: keep the zeros, hide the timer, or hide the whole
- * section (never in the theme editor). The ended message, when set, appears
- * in place of the running timer.
- */
+/** Sale countdown: ticks down from data-end, then applies data-ended-behavior. */
 
 const UNITS = ["days", "hours", "minutes", "seconds"];
 

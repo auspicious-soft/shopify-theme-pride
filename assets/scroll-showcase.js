@@ -1,13 +1,4 @@
-/**
- * Scroll showcase (sections/scroll-showcase.liquid).
- *
- * Pins the split card while its runway scrolls past and maps the scroll
- * position to a slide: each slide owns an equal share of the runway. CSS
- * moves the text and image columns from the --ss-index custom property.
- * Inactive panels are inert, so their links and text stay out of the tab
- * order and the accessibility tree. In the theme editor, selecting a slide
- * block scrolls to that slide.
- */
+/** Scroll showcase: maps scroll position to the active slide. */
 
 class ScrollShowcase extends HTMLElement {
   connectedCallback() {

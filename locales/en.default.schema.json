@@ -131,7 +131,7 @@
   },
   "transparent_header": {
     "label": "Transparent header and announcement bar",
-    "info": "Shows the header and announcement bar over this section when it is first on the template. Turn the feature on in Header settings.",
+    "info": "Turn on in Header settings.",
     "options": {
       "default": "Use header setting",
       "on": "On",
@@ -140,7 +140,6 @@
   },
   "labels": {
     "button_below_mobile": "Show button below on mobile",
-    "button_below_mobile_info": "Moves the button under the content on phones.",
     "heading_sizes": {
       "small": "Small",
       "medium": "Medium",
@@ -148,17 +147,8 @@
       "xlarge": "Extra large"
     },
     "alignment": "Alignment",
-    "background": "Background",
-    "foreground": "Foreground",
-    "grid_gap": "Grid spacing",
-    "grid_item_width": "Grid item width",
     "input_corner_radius": "Input corner radius",
-    "layout_direction": "Layout direction",
     "menu": "Menu",
-    "customer_account_menu": "Customer account menu",
-    "padding": "Padding",
-    "page_margin": "Page margin",
-    "page_width": "Page width",
     "show_payment_icons": "Show payment icons",
     "heading_size": "Heading size",
     "heading_tag": "Heading tag",
@@ -184,7 +174,30 @@
     },
     "card_gap": "Card spacing",
     "card_gap_x": "Horizontal card spacing",
-    "card_gap_y": "Vertical card spacing"
+    "card_gap_y": "Vertical card spacing",
+    "content_header": "Content",
+    "button_header": "Button",
+    "layout_header": "Layout",
+    "style_header": "Style",
+    "heading": "Heading",
+    "text": "Text",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "button_style": "Button style",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_size": "Button size",
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "color_scheme": "Color scheme",
+    "desktop_only": "Desktop only.",
+    "optional": "Optional."
   },
   "options": {
     "alignment": {
@@ -417,43 +430,26 @@
     "big_logo_header": "Big logo",
     "big_logo": "Logo image",
     "big_logo_text": "Logo text",
-    "big_logo_text_info": "Leave empty to use the store name.",
+    "big_logo_text_info": "Empty uses the store name.",
     "big_logo_size": "Text size",
     "big_logo_width": "Image width",
     "image_header": "Image",
     "image": "Image",
-    "image_info": "A cut-out PNG with a transparent background works best.",
+    "image_info": "A transparent PNG works best.",
     "image_height": "Image height",
     "height": "Section height",
-    "content_header": "Content",
-    "heading": "Heading",
     "heading_size": "Heading size",
-    "text": "Text",
-    "button_label": "Button label",
-    "button_link": "Button link",
     "button_style": "Button style",
     "button_size": "Button size",
-    "button_sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
-    "button_styles": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "link": "Link"
-    },
     "look_header": "Shop the look",
-    "look_info": "Add a Hotspot block for each product and place its area over the person wearing it.",
+    "look_info": "Add a Hotspot block for each product.",
     "look_heading": "Heading",
     "look_button": "Button label",
     "show_markers": "Show hotspot dots",
-    "style_header": "Style",
-    "color_scheme": "Color scheme",
     "hotspot": {
       "name": "Hotspot",
       "product": "Product",
-      "area_info": "Hotspot area, in % of the image.",
+      "area_info": "Area in % of the image.",
       "position_x": "Left",
       "position_y": "Top",
       "width": "Width",
@@ -468,35 +464,14 @@
   },
   "browse_by_category": {
     "name": "Browse by category",
-    "content_header": "Header",
-    "heading": "Heading",
-    "button_label": "Button label",
-    "button_link": "Button link",
-    "button_link_info": "Leave empty to link to all collections.",
-    "button_style": "Button style",
-    "button_size": "Button size",
-    "button_styles": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "link": "Link"
-    },
-    "button_sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
+    "button_link_info": "Empty links to all collections.",
     "cards_header": "Cards",
-    "offset_info": "Push each column down to stagger the grid. Applies on desktop.",
+    "offset_info": "Stagger the columns. Desktop only.",
     "offset_left": "Left column offset",
     "offset_center": "Center column offset",
     "offset_right": "Right column offset",
     "sticky_center": "Pin center column while scrolling",
-    "sticky_center_info": "The center column stays in view while the left and right columns scroll, until the end of the section. Applies on desktop.",
     "sticky_offset": "Space above pinned column",
-    "sticky_offset_info": "Leave room for a sticky header.",
-    "style_header": "Style",
-    "color_scheme": "Color scheme",
-    "color_scheme_info": "Cards use the scheme's secondary background.",
     "category": {
       "name": "Category",
       "collection": "Collection",
@@ -506,15 +481,13 @@
         "collection": "Collection image",
         "custom": "Custom image"
       },
-      "image_info": "Used when Image source is Custom image, or when the collection has no image.",
+      "image_info": "Used for a custom image.",
       "image_ratio": "Image height",
       "image_ratio_info": "In % of the card width.",
       "title": "Title",
-      "title_info": "Leave empty to use the collection title.",
-      "text": "Description",
-      "text_info": "Leave empty to use the collection description.",
+      "title_info": "Empty uses the collection title.",
+      "text_info": "Empty uses the collection description.",
       "column": "Column",
-      "column_info": "Automatic fills the columns left to right in block order.",
       "columns": {
         "auto": "Automatic",
         "left": "Left",
@@ -541,9 +514,9 @@
     "name": "Sale countdown",
     "timer_header": "Countdown",
     "end_date": "End date",
-    "end_date_info": "Format YYYY-MM-DD, for example 2027-01-31. Uses your store’s time zone.",
+    "end_date_info": "YYYY-MM-DD, store time zone.",
     "end_time": "End time",
-    "end_time_info": "24-hour format HH:MM, for example 23:59.",
+    "end_time_info": "24-hour, for example 23:59.",
     "ended_behavior": "When the countdown ends",
     "ended_behaviors": {
       "zeros": "Show zeros",
@@ -551,36 +524,15 @@
       "hide_section": "Hide the section"
     },
     "ended_text": "Ended message",
-    "ended_text_info": "Shown when the countdown ends, unless the section is hidden.",
-    "content_header": "Content",
     "eyebrow": "Subheading",
-    "heading": "Heading",
-    "button_label": "Button label",
-    "button_link": "Button link",
-    "button_link_info": "Leave empty to link to all products.",
-    "button_style": "Button style",
-    "button_size": "Button size",
-    "button_styles": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "link": "Link"
-    },
-    "button_sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
+    "button_link_info": "Empty links to all products.",
     "image_header": "Image",
     "image": "Image",
     "image_mobile": "Mobile image",
-    "image_mobile_info": "Optional. Shown below 750px instead of the image.",
     "overlay_opacity": "Overlay opacity",
     "height": "Banner height",
     "height_mobile": "Banner height on mobile",
-    "style_header": "Style",
-    "color_scheme": "Section color scheme",
     "banner_color_scheme": "Banner color scheme",
-    "banner_color_scheme_info": "Background sets the overlay color, secondary background the timer boxes, accent the timer numbers.",
     "defaults": {
       "eyebrow": "LIMITED TIME · EXCLUSIVE OFFERS",
       "heading": "THE PRIDE SALE",
@@ -590,47 +542,28 @@
   },
   "multi_collection": {
     "name": "Multi collection",
-    "content_header": "Content",
-    "heading": "Heading",
     "products_to_show": "Products per collection",
     "banner_header": "Collection banner",
-    "banner_info": "Each collection block sets its own banner image, title and button.",
+    "banner_info": "Each collection block sets its banner.",
     "banner_ratio": "Banner image height",
     "ratio_info": "In % of the image width.",
-    "button_style": "Button style",
-    "button_size": "Button size",
-    "button_styles": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "link": "Link"
-    },
-    "button_sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
     "sticky_banner": "Pin banner while scrolling",
-    "sticky_banner_info": "The banner stays in view while the products scroll. Applies on desktop.",
     "sticky_offset": "Space above pinned banner",
-    "sticky_offset_info": "Leave room for a sticky header.",
     "card_header": "Product grid",
-    "style_header": "Style",
-    "color_scheme": "Color scheme",
-    "color_scheme_info": "Cards, banner and tabs use the scheme’s secondary background; prices use the accent.",
     "collection": {
       "name": "Collection",
       "collection": "Collection",
       "tab_label": "Tab label",
-      "tab_label_info": "Leave empty to use the collection title.",
+      "tab_label_info": "Empty uses the collection title.",
       "banner_header": "Banner",
       "show_banner": "Show banner",
       "banner_image": "Banner image",
-      "banner_image_info": "Leave empty to use the collection image.",
+      "banner_image_info": "Empty uses the collection image.",
       "banner_title": "Banner title",
-      "banner_title_info": "Leave empty to use the collection title.",
+      "banner_title_info": "Empty uses the collection title.",
       "banner_button_label": "Banner button label",
       "banner_link": "Banner button link",
-      "banner_link_info": "Leave empty to link to the collection."
+      "banner_link_info": "Empty links to the collection."
     },
     "defaults": {
       "heading": "Explore the Wardrobe",
@@ -648,32 +581,12 @@
   },
   "editorial_grid": {
     "name": "Editorial grid",
-    "intro_header": "Intro",
-    "heading": "Heading",
-    "text": "Text",
     "grid_header": "Grid",
-    "grid_info": "Add Image and Text card blocks. The grid has three columns; each block spans one to three of them and fills rows left to right.",
+    "grid_info": "Add Image and Text card blocks. Each spans one to three columns.",
     "row_height": "Row height",
     "row_height_mobile": "Image height on mobile",
-    "row_height_mobile_info": "On mobile, tiles stack in one column and text cards fit their content.",
-    "button_style": "Button style",
-    "button_size": "Button size",
-    "button_styles": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "link": "Link"
-    },
-    "button_sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
-    "style_header": "Style",
-    "color_scheme": "Section color scheme",
     "card_color_scheme": "Text card color scheme",
-    "card_color_scheme_info": "Background sets the card color, accent the icon.",
     "column_span": "Width",
-    "column_span_info": "Columns this tile spans on desktop.",
     "spans": {
       "one": "One column",
       "two": "Two columns",
@@ -684,39 +597,32 @@
       "image": "Image",
       "link": "Link",
       "link_label": "Link description",
-      "link_label_info": "Describes the link for screen readers when the image has no alt text.",
+      "link_label_info": "For screen readers.",
       "media_type": "Media",
       "media_types": {
         "image": "Image",
         "video": "Video (uploaded)",
         "external": "Video (YouTube or Vimeo)"
       },
-      "image_info": "Shown when Media is Image, and as the fallback if no video is chosen.",
+      "image_info": "Fallback when there’s no video.",
       "video": "Video",
-      "video_info": "Plays muted on loop, with a pause button.",
       "video_url": "YouTube or Vimeo URL",
-      "video_url_info": "Plays muted on loop.",
       "video_alt": "Video description",
-      "video_alt_info": "Describes the video for screen readers."
+      "video_alt_info": "For screen readers."
     },
     "text_card": {
       "name": "Text card",
       "icon_header": "Icon",
       "icon_image": "Custom icon",
-      "icon_image_info": "Shown at the top of the card. Use a square SVG or PNG with a transparent background.",
+      "icon_image_info": "Square SVG or PNG.",
       "icon_color": "Icon color",
-      "icon_color_info": "Fills the icon shape with one color. Clear it to keep the icon's own colors.",
+      "icon_color_info": "Empty keeps the icon’s colors.",
       "icon_size": "Icon size",
       "icon_spin": "Rotate icon",
-      "icon_spin_info": "Turns the icon in an endless circle. Not shown to visitors who turn on reduced motion.",
       "icon_spin_speed": "Rotation speed",
-      "icon_spin_speed_info": "Seconds for one full turn: lower is faster.",
-      "content_header": "Content",
+      "icon_spin_speed_info": "Seconds per turn.",
       "title": "Title",
-      "text": "Text",
-      "button_label": "Button label",
-      "button_link": "Button link",
-      "button_link_info": "Leave empty to link to all collections."
+      "button_link_info": "Empty links to all collections."
     },
     "defaults": {
       "heading": "Designed for the way you live, styled for the way you think, and made for wherever the day takes you. Everyday apparel, without the ordinary.",
@@ -731,33 +637,18 @@
   },
   "banner_carousel": {
     "name": "Banner carousel",
-    "layout_header": "Layout",
     "full_width": "Full width",
     "height": "Height",
     "height_mobile": "Height on mobile",
     "overlay_opacity": "Overlay opacity",
-    "button_style": "Button style",
-    "button_size": "Button size",
-    "button_styles": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "link": "Link"
-    },
-    "button_sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
     "navigation_header": "Navigation",
     "show_counter": "Show slide counter",
-    "show_counter_info": "Current slide number, progress bar and total, on the left. Hidden on mobile.",
+    "show_counter_info": "Hidden on mobile.",
     "show_thumbnails": "Show thumbnails",
     "autoplay": "Auto-rotate slides",
-    "autoplay_info": "Adds a pause button. Never auto-rotates for visitors who prefer reduced motion.",
     "interval": "Change slides every",
     "transition_header": "Slide transition",
     "transition": "Transition",
-    "transition_info": "How one banner changes to the next. Visitors who prefer reduced motion see an instant change.",
     "transitions": {
       "fade_zoom": "Fade and zoom",
       "blinds": "Blinds",
@@ -766,23 +657,13 @@
       "slide": "Slide"
     },
     "transition_speed": "Transition speed",
-    "transition_speed_info": "Length of one change: lower is faster.",
     "text_reveal": "Animate text",
-    "text_reveal_info": "The heading, then the text and button, rise out of a blur on each new slide.",
-    "style_header": "Style",
-    "color_scheme": "Color scheme",
-    "color_scheme_info": "Text sets the copy and counter color, background the overlay, secondary background the badge circle, accent the badge icon color.",
     "slide_block": {
       "name": "Slide",
       "image": "Image",
       "image_mobile": "Mobile image",
-      "image_mobile_info": "Optional. Shown below 750px instead of the image.",
       "thumbnail": "Thumbnail",
-      "thumbnail_info": "Leave empty to use the slide image.",
-      "heading": "Heading",
-      "text": "Text",
-      "button_label": "Button label",
-      "button_link": "Button link"
+      "thumbnail_info": "Empty uses the slide image."
     },
     "defaults": {
       "heading": "Discover the Season’s New Mood, Made for Your Style.",
@@ -795,14 +676,13 @@
     "text": "Badge text",
     "default_text": "Explore",
     "text_2": "Second badge text",
-    "text_2_info": "Leave empty to use the store name.",
+    "text_2_info": "Empty uses the store name.",
     "link": "Badge link",
     "icon": "Icon",
-    "icon_info": "Use a square SVG or PNG with a transparent background. Without an icon the circle stays empty.",
+    "icon_info": "Square SVG or PNG.",
     "circle_color": "Circle color",
-    "color_info": "Leave empty to use the section's default color.",
     "icon_color": "Icon color",
-    "icon_color_info": "Fills the shape of the uploaded icon. Clear it to keep the icon's own colors."
+    "icon_color_info": "Empty keeps the icon’s colors."
   },
   "footer": {
     "color_scheme": "Color scheme",
@@ -856,33 +736,12 @@
   },
   "featured_collection": {
     "name": "Featured collection",
-    "content_header": "Content",
-    "heading": "Heading",
     "collection": "Collection",
     "products_to_show": "Products to show",
-    "button_header": "View all button",
-    "button_label": "Button label",
-    "button_label_info": "Links to the collection. Leave empty to hide the button.",
-    "button_style": "Button style",
-    "button_size": "Button size",
-    "button_styles": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "link": "Link"
-    },
-    "button_sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
+    "button_label_info": "Links to the collection.",
     "slider_header": "Slider",
     "card_width": "Card width",
-    "card_width_info": "Cards run past the right edge of the screen. On mobile a card takes at most 80% of the screen.",
     "show_navigation": "Show progress bar and arrows",
-    "show_navigation_info": "Hidden automatically when every card fits.",
-    "style_header": "Style",
-    "color_scheme": "Color scheme",
-    "color_scheme_info": "Cards use the scheme’s secondary background; the button, arrows and progress bar use the button color.",
     "defaults": {
       "heading": "New Arrivals",
       "button_label": "View All"
@@ -890,14 +749,13 @@
   },
   "instagram": {
     "name": "Instagram",
-    "content_header": "Content",
     "handle": "Handle",
     "profile_url": "Instagram profile link",
-    "profile_url_info": "Used by the handle, the follow button and photos without their own link.",
+    "profile_url_info": "Used by the handle, button and photos.",
     "profile_header": "Profile",
     "show_avatar": "Show profile picture",
     "avatar": "Profile picture",
-    "avatar_info": "Shows the Instagram icon when empty.",
+    "avatar_info": "Empty shows the Instagram icon.",
     "avatar_ring": "Picture ring",
     "avatar_rings": {
       "gradient": "Instagram gradient",
@@ -905,32 +763,14 @@
       "none": "None"
     },
     "show_corner_icon": "Show Instagram icon on photos",
-    "heading": "Heading",
-    "text": "Text",
-    "button_header": "Follow button",
-    "button_label": "Button label",
-    "button_label_info": "Shows once the Instagram profile link is set.",
-    "button_style": "Button style",
-    "button_styles": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "link": "Link"
-    },
-    "button_size": "Button size",
-    "button_sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
+    "button_label_info": "Needs the profile link.",
     "slider_header": "Photos",
     "slider_style": "Style",
-    "slider_style_info": "Normal is a still grid. Wave moves on its own.",
     "slider_styles": {
       "normal": "Normal",
       "wave": "Wave"
     },
     "speed": "Speed",
-    "speed_info": "Wave only.",
     "speeds": {
       "slow": "Slow",
       "medium": "Medium",
@@ -940,14 +780,11 @@
     "card_width_mobile": "Photo width on mobile",
     "image_ratio": "Photo shape",
     "show_overlay": "Show hover overlay",
-    "show_overlay_info": "Dark wash with the Instagram icon and caption on hover.",
-    "style_header": "Style",
-    "color_scheme": "Color scheme",
     "photo": {
       "name": "Photo",
       "image": "Image",
       "link": "Post link",
-      "link_info": "Optional. Defaults to the profile link.",
+      "link_info": "Empty uses the profile link.",
       "caption": "Caption",
       "caption_info": "Shown on hover."
     },
@@ -956,55 +793,29 @@
       "heading": "See What’s Trending",
       "button_label": "Follow"
     },
-    "columns": "Columns",
-    "columns_info": "Normal style only. Two on mobile.",
-    "card_width_info": "Wave only."
+    "columns": "Columns"
   },
   "scroll_showcase": {
     "name": "Scroll showcase",
-    "layout_header": "Layout",
     "image_position": "Image position",
     "image_positions": {
       "right": "Right",
       "left": "Left"
     },
     "height": "Height",
-    "height_info": "Never taller than the screen. On mobile the image takes the top part and the text the bottom.",
+    "height_info": "Never taller than the screen.",
     "height_mobile": "Height on mobile",
     "scroll_header": "Scroll animation",
-    "scroll_info": "The section stays in place while visitors scroll and moves to the next slide: the text slides up while the image slides down.",
+    "scroll_info": "Pins in place while visitors scroll through the slides.",
     "scroll_length": "Scroll distance per slide",
     "scroll_length_info": "In % of the screen height.",
     "transition_duration": "Transition duration",
     "sticky_offset": "Space above pinned section",
-    "sticky_offset_info": "Leave room for a sticky header.",
-    "text_header": "Text",
-    "button_style": "Button style",
-    "button_size": "Button size",
-    "button_styles": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "link": "Link"
-    },
-    "button_sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
-    "style_header": "Style",
-    "color_scheme": "Color scheme",
-    "color_scheme_info": "Background around the card. Each slide sets its own text panel colors.",
     "slide": {
       "name": "Slide",
       "image": "Image",
-      "heading": "Heading",
-      "text": "Text",
-      "button_label": "Button label",
-      "button_label_info": "Optional. Leave empty to hide the button.",
-      "button_link": "Button link",
       "color_scheme": "Text panel color scheme",
       "panel_background": "Text panel background",
-      "panel_background_info": "Use the scheme’s background or its secondary background.",
       "panel_backgrounds": {
         "primary": "Background",
         "secondary": "Secondary background"

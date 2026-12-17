@@ -33,9 +33,7 @@
   if style == 'wave'
     assign moving = true
   endif
-  # Browsers skip lazy images that a CSS animation slides into view, so the
-  # moving strip's photos load at once, at low priority. The repeats share
-  # the same files, so nothing is downloaded twice.
+  # Moving strip: load eagerly at low priority (lazy images don't load while animated).
   assign photo_loading = loading
   assign photo_priority = 'auto'
   if moving and loading == 'lazy'
@@ -64,11 +62,7 @@
   class="instagram instagram--{{ style }} block-container section-padding color-{{ scheme.id }}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
   style="--ig-card-width: {{ section.settings.card_width }}px; --ig-card-width-mobile: {{ section.settings.card_width_mobile }}px; --ig-columns: {{ section.settings.columns }}; {% if ratio != blank %}--ig-ratio: {{ ratio }}; {% endif %} --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
-  {%- comment -%}
-    Profile (right of the heading, as in the design): avatar with a ring,
-    then the handle over the follow button. It moves under the photos on
-    mobile with the shared view-all pattern.
-  {%- endcomment -%}
+  {%- comment -%} Profile: avatar, handle and follow button. {%- endcomment -%}
   {%- capture profile -%}
     {%- assign has_button = false -%}
     {%- if section.settings.button_label != blank and profile_url != blank -%}
@@ -200,12 +194,12 @@
   "settings": [
     {
       "type": "header",
-      "content": "t:instagram.content_header"
+      "content": "t:labels.content_header"
     },
     {
       "type": "inline_richtext",
       "id": "heading",
-      "label": "t:instagram.heading",
+      "label": "t:labels.heading",
       "default": "t:instagram.defaults.heading"
     },
     {
@@ -259,7 +253,7 @@
     {
       "type": "richtext",
       "id": "text",
-      "label": "t:instagram.text"
+      "label": "t:labels.text"
     },
     {
       "type": "select",
@@ -332,57 +326,62 @@
       "visible_if": "{{ section.settings.show_avatar }}"
     },
     {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
       "type": "text",
       "id": "button_label",
-      "label": "t:instagram.button_label",
+      "label": "t:labels.button_label",
       "info": "t:instagram.button_label_info",
       "default": "t:instagram.defaults.button_label"
     },
     {
       "type": "select",
       "id": "button_style",
-      "label": "t:instagram.button_style",
+      "label": "t:labels.button_style",
       "options": [
         {
           "value": "primary",
-          "label": "t:instagram.button_styles.primary"
+          "label": "t:labels.button_styles.primary"
         },
         {
           "value": "secondary",
-          "label": "t:instagram.button_styles.secondary"
+          "label": "t:labels.button_styles.secondary"
         },
         {
           "value": "link",
-          "label": "t:instagram.button_styles.link"
+          "label": "t:labels.button_styles.link"
         }
       ],
-      "default": "primary"
+      "default": "primary",
+      "visible_if": "{{ section.settings.button_label != blank }}"
     },
     {
       "type": "select",
       "id": "button_size",
-      "label": "t:instagram.button_size",
+      "label": "t:labels.button_size",
       "options": [
         {
           "value": "small",
-          "label": "t:instagram.button_sizes.small"
+          "label": "t:labels.button_sizes.small"
         },
         {
           "value": "medium",
-          "label": "t:instagram.button_sizes.medium"
+          "label": "t:labels.button_sizes.medium"
         },
         {
           "value": "large",
-          "label": "t:instagram.button_sizes.large"
+          "label": "t:labels.button_sizes.large"
         }
       ],
-      "default": "small"
+      "default": "small",
+      "visible_if": "{{ section.settings.button_label != blank }}"
     },
     {
       "type": "checkbox",
       "id": "button_below_mobile",
       "label": "t:labels.button_below_mobile",
-      "info": "t:labels.button_below_mobile_info",
       "default": true
     },
     {
@@ -393,7 +392,6 @@
       "type": "select",
       "id": "slider_style",
       "label": "t:instagram.slider_style",
-      "info": "t:instagram.slider_style_info",
       "options": [
         {
           "value": "normal",
@@ -410,17 +408,16 @@
       "type": "range",
       "id": "columns",
       "label": "t:instagram.columns",
-      "info": "t:instagram.columns_info",
       "min": 2,
       "max": 6,
       "step": 1,
-      "default": 5
+      "default": 5,
+      "visible_if": "{{ section.settings.slider_style == 'normal' }}"
     },
     {
       "type": "select",
       "id": "speed",
       "label": "t:instagram.speed",
-      "info": "t:instagram.speed_info",
       "options": [
         {
           "value": "slow",
@@ -435,29 +432,30 @@
           "label": "t:instagram.speeds.fast"
         }
       ],
-      "default": "medium"
+      "default": "medium",
+      "visible_if": "{{ section.settings.slider_style == 'wave' }}"
     },
     {
       "type": "range",
       "id": "card_width",
       "label": "t:instagram.card_width",
-      "info": "t:instagram.card_width_info",
       "min": 200,
       "max": 480,
       "step": 10,
       "unit": "px",
-      "default": 300
+      "default": 300,
+      "visible_if": "{{ section.settings.slider_style == 'wave' }}"
     },
     {
       "type": "range",
       "id": "card_width_mobile",
       "label": "t:instagram.card_width_mobile",
-      "info": "t:instagram.card_width_info",
       "min": 120,
       "max": 320,
       "step": 10,
       "unit": "px",
-      "default": 180
+      "default": 180,
+      "visible_if": "{{ section.settings.slider_style == 'wave' }}"
     },
     {
       "type": "select",
@@ -516,7 +514,6 @@
       "type": "checkbox",
       "id": "show_overlay",
       "label": "t:instagram.show_overlay",
-      "info": "t:instagram.show_overlay_info",
       "default": true
     },
     {
@@ -527,12 +524,12 @@
     },
     {
       "type": "header",
-      "content": "t:instagram.style_header"
+      "content": "t:labels.style_header"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:instagram.color_scheme",
+      "label": "t:labels.color_scheme",
       "default": "scheme-1"
     },
     {

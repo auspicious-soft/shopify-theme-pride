@@ -194,7 +194,7 @@
   "settings": [
     {
       "type": "header",
-      "content": "t:banner_carousel.layout_header"
+      "content": "t:labels.layout_header"
     },
     {
       "type": "checkbox",
@@ -231,6 +231,10 @@
       "step": 5,
       "unit": "%",
       "default": 40
+    },
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
     },
     {
       "type": "select",
@@ -301,21 +305,25 @@
       "default": "large"
     },
     {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
       "type": "select",
       "id": "button_style",
-      "label": "t:banner_carousel.button_style",
+      "label": "t:labels.button_style",
       "options": [
         {
           "value": "primary",
-          "label": "t:banner_carousel.button_styles.primary"
+          "label": "t:labels.button_styles.primary"
         },
         {
           "value": "secondary",
-          "label": "t:banner_carousel.button_styles.secondary"
+          "label": "t:labels.button_styles.secondary"
         },
         {
           "value": "link",
-          "label": "t:banner_carousel.button_styles.link"
+          "label": "t:labels.button_styles.link"
         }
       ],
       "default": "secondary"
@@ -323,19 +331,19 @@
     {
       "type": "select",
       "id": "button_size",
-      "label": "t:banner_carousel.button_size",
+      "label": "t:labels.button_size",
       "options": [
         {
           "value": "small",
-          "label": "t:banner_carousel.button_sizes.small"
+          "label": "t:labels.button_sizes.small"
         },
         {
           "value": "medium",
-          "label": "t:banner_carousel.button_sizes.medium"
+          "label": "t:labels.button_sizes.medium"
         },
         {
           "value": "large",
-          "label": "t:banner_carousel.button_sizes.large"
+          "label": "t:labels.button_sizes.large"
         }
       ],
       "default": "medium"
@@ -361,7 +369,6 @@
       "type": "checkbox",
       "id": "autoplay",
       "label": "t:banner_carousel.autoplay",
-      "info": "t:banner_carousel.autoplay_info",
       "default": false
     },
     {
@@ -372,7 +379,8 @@
       "max": 15,
       "step": 1,
       "unit": "s",
-      "default": 6
+      "default": 6,
+      "visible_if": "{{ section.settings.autoplay }}"
     },
     {
       "type": "header",
@@ -382,7 +390,6 @@
       "type": "select",
       "id": "transition",
       "label": "t:banner_carousel.transition",
-      "info": "t:banner_carousel.transition_info",
       "options": [
         {
           "value": "fade_zoom",
@@ -411,7 +418,6 @@
       "type": "range",
       "id": "transition_speed",
       "label": "t:banner_carousel.transition_speed",
-      "info": "t:banner_carousel.transition_speed_info",
       "min": 400,
       "max": 2000,
       "step": 100,
@@ -422,18 +428,16 @@
       "type": "checkbox",
       "id": "text_reveal",
       "label": "t:banner_carousel.text_reveal",
-      "info": "t:banner_carousel.text_reveal_info",
       "default": true
     },
     {
       "type": "header",
-      "content": "t:banner_carousel.style_header"
+      "content": "t:labels.style_header"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:banner_carousel.color_scheme",
-      "info": "t:banner_carousel.color_scheme_info",
+      "label": "t:labels.color_scheme",
       "default": "scheme-2"
     },
     {
@@ -471,7 +475,7 @@
           "type": "image_picker",
           "id": "image_mobile",
           "label": "t:banner_carousel.slide_block.image_mobile",
-          "info": "t:banner_carousel.slide_block.image_mobile_info"
+          "info": "t:labels.optional"
         },
         {
           "type": "image_picker",
@@ -482,24 +486,24 @@
         {
           "type": "inline_richtext",
           "id": "heading",
-          "label": "t:banner_carousel.slide_block.heading",
+          "label": "t:labels.heading",
           "default": "t:banner_carousel.defaults.heading"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "t:banner_carousel.slide_block.text",
+          "label": "t:labels.text",
           "default": "t:banner_carousel.defaults.text"
         },
         {
           "type": "text",
           "id": "button_label",
-          "label": "t:banner_carousel.slide_block.button_label"
+          "label": "t:labels.button_label"
         },
         {
           "type": "url",
           "id": "button_link",
-          "label": "t:banner_carousel.slide_block.button_link"
+          "label": "t:labels.button_link"
         },
         {
           "type": "header",
@@ -515,35 +519,41 @@
           "type": "text",
           "id": "badge_text",
           "label": "t:badge.text",
-          "default": "t:badge.default_text"
+          "default": "t:badge.default_text",
+          "visible_if": "{{ block.settings.show_badge }}"
         },
         {
           "type": "text",
           "id": "badge_text_2",
           "label": "t:badge.text_2",
-          "info": "t:badge.text_2_info"
+          "info": "t:badge.text_2_info",
+          "visible_if": "{{ block.settings.show_badge }}"
         },
         {
           "type": "url",
           "id": "badge_link",
-          "label": "t:badge.link"
+          "label": "t:badge.link",
+          "visible_if": "{{ block.settings.show_badge }}"
         },
         {
           "type": "image_picker",
           "id": "badge_icon",
           "label": "t:badge.icon",
-          "info": "t:badge.icon_info"
+          "info": "t:badge.icon_info",
+          "visible_if": "{{ block.settings.show_badge }}"
         },
         {
           "type": "color",
           "id": "badge_circle_color",
-          "label": "t:badge.circle_color"
+          "label": "t:badge.circle_color",
+          "visible_if": "{{ block.settings.show_badge }}"
         },
         {
           "type": "color",
           "id": "badge_icon_color",
           "label": "t:badge.icon_color",
-          "info": "t:badge.icon_color_info"
+          "info": "t:badge.icon_color_info",
+          "visible_if": "{{ block.settings.show_badge }}"
         }
       ]
     }

@@ -200,12 +200,12 @@
   "settings": [
     {
       "type": "header",
-      "content": "t:editorial_grid.intro_header"
+      "content": "t:labels.content_header"
     },
     {
       "type": "inline_richtext",
       "id": "heading",
-      "label": "t:editorial_grid.heading",
+      "label": "t:labels.heading",
       "default": "t:editorial_grid.defaults.heading"
     },
     {
@@ -259,7 +259,7 @@
     {
       "type": "richtext",
       "id": "text",
-      "label": "t:editorial_grid.text",
+      "label": "t:labels.text",
       "default": "t:editorial_grid.defaults.text"
     },
     {
@@ -304,7 +304,6 @@
       "type": "range",
       "id": "row_height_mobile",
       "label": "t:editorial_grid.row_height_mobile",
-      "info": "t:editorial_grid.row_height_mobile_info",
       "min": 200,
       "max": 560,
       "step": 10,
@@ -342,21 +341,25 @@
       "default": "medium"
     },
     {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
       "type": "select",
       "id": "button_style",
-      "label": "t:editorial_grid.button_style",
+      "label": "t:labels.button_style",
       "options": [
         {
           "value": "primary",
-          "label": "t:editorial_grid.button_styles.primary"
+          "label": "t:labels.button_styles.primary"
         },
         {
           "value": "secondary",
-          "label": "t:editorial_grid.button_styles.secondary"
+          "label": "t:labels.button_styles.secondary"
         },
         {
           "value": "link",
-          "label": "t:editorial_grid.button_styles.link"
+          "label": "t:labels.button_styles.link"
         }
       ],
       "default": "primary"
@@ -364,38 +367,37 @@
     {
       "type": "select",
       "id": "button_size",
-      "label": "t:editorial_grid.button_size",
+      "label": "t:labels.button_size",
       "options": [
         {
           "value": "small",
-          "label": "t:editorial_grid.button_sizes.small"
+          "label": "t:labels.button_sizes.small"
         },
         {
           "value": "medium",
-          "label": "t:editorial_grid.button_sizes.medium"
+          "label": "t:labels.button_sizes.medium"
         },
         {
           "value": "large",
-          "label": "t:editorial_grid.button_sizes.large"
+          "label": "t:labels.button_sizes.large"
         }
       ],
       "default": "medium"
     },
     {
       "type": "header",
-      "content": "t:editorial_grid.style_header"
+      "content": "t:labels.style_header"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:editorial_grid.color_scheme",
+      "label": "t:labels.color_scheme",
       "default": "scheme-1"
     },
     {
       "type": "color_scheme",
       "id": "card_color_scheme",
       "label": "t:editorial_grid.card_color_scheme",
-      "info": "t:editorial_grid.card_color_scheme_info",
       "default": "scheme-1"
     },
     {
@@ -454,20 +456,24 @@
           "type": "video",
           "id": "video",
           "label": "t:editorial_grid.image.video",
-          "info": "t:editorial_grid.image.video_info"
+          "visible_if": "{{ block.settings.media_type == 'video' }}"
         },
         {
           "type": "video_url",
           "id": "video_url",
           "label": "t:editorial_grid.image.video_url",
-          "accept": ["youtube", "vimeo"],
-          "info": "t:editorial_grid.image.video_url_info"
+          "accept": [
+            "youtube",
+            "vimeo"
+          ],
+          "visible_if": "{{ block.settings.media_type == 'external' }}"
         },
         {
           "type": "text",
           "id": "video_alt",
           "label": "t:editorial_grid.image.video_alt",
-          "info": "t:editorial_grid.image.video_alt_info"
+          "info": "t:editorial_grid.image.video_alt_info",
+          "visible_if": "{{ block.settings.media_type != 'image' }}"
         },
         {
           "type": "url",
@@ -484,7 +490,7 @@
           "type": "select",
           "id": "column_span",
           "label": "t:editorial_grid.column_span",
-          "info": "t:editorial_grid.column_span_info",
+          "info": "t:labels.desktop_only",
           "options": [
             {
               "value": "1",
@@ -521,7 +527,8 @@
           "type": "color",
           "id": "icon_color",
           "label": "t:editorial_grid.text_card.icon_color",
-          "info": "t:editorial_grid.text_card.icon_color_info"
+          "info": "t:editorial_grid.text_card.icon_color_info",
+          "visible_if": "{{ block.settings.icon_image != blank }}"
         },
         {
           "type": "range",
@@ -531,14 +538,15 @@
           "max": 120,
           "step": 2,
           "unit": "px",
-          "default": 46
+          "default": 46,
+          "visible_if": "{{ block.settings.icon_image != blank }}"
         },
         {
           "type": "checkbox",
           "id": "icon_spin",
           "label": "t:editorial_grid.text_card.icon_spin",
-          "info": "t:editorial_grid.text_card.icon_spin_info",
-          "default": false
+          "default": false,
+          "visible_if": "{{ block.settings.icon_image != blank }}"
         },
         {
           "type": "range",
@@ -549,11 +557,12 @@
           "max": 30,
           "step": 1,
           "unit": "s",
-          "default": 8
+          "default": 8,
+          "visible_if": "{{ block.settings.icon_spin }}"
         },
         {
           "type": "header",
-          "content": "t:editorial_grid.text_card.content_header"
+          "content": "t:labels.content_header"
         },
         {
           "type": "inline_richtext",
@@ -564,26 +573,26 @@
         {
           "type": "richtext",
           "id": "text",
-          "label": "t:editorial_grid.text_card.text",
+          "label": "t:labels.text",
           "default": "t:editorial_grid.defaults.card_text"
         },
         {
           "type": "text",
           "id": "button_label",
-          "label": "t:editorial_grid.text_card.button_label",
+          "label": "t:labels.button_label",
           "default": "t:editorial_grid.defaults.button_label"
         },
         {
           "type": "url",
           "id": "button_link",
-          "label": "t:editorial_grid.text_card.button_link",
+          "label": "t:labels.button_link",
           "info": "t:editorial_grid.text_card.button_link_info"
         },
         {
           "type": "select",
           "id": "column_span",
           "label": "t:editorial_grid.column_span",
-          "info": "t:editorial_grid.column_span_info",
+          "info": "t:labels.desktop_only",
           "options": [
             {
               "value": "1",
