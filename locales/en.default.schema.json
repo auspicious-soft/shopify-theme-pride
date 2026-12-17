@@ -912,24 +912,19 @@
     },
     "slider_header": "Photos",
     "slider_style": "Style",
-    "slider_style_info": "Card stack flips one photo at a time. The others move on their own.",
+    "slider_style_info": "Normal is a still grid. Wave and Clothesline move on their own.",
     "slider_styles": {
+      "normal": "Normal",
       "wave": "Wave",
-      "clothesline": "Clothesline",
-      "two_rows": "Two rows",
-      "collage": "Collage",
-      "curve": "Curve",
-      "stack": "Card stack"
+      "clothesline": "Clothesline"
     },
     "speed": "Speed",
-    "speed_info": "How fast photos move or flip.",
+    "speed_info": "Wave and Clothesline only.",
     "speeds": {
       "slow": "Slow",
       "medium": "Medium",
       "fast": "Fast"
     },
-    "show_navigation": "Show arrows",
-    "show_navigation_info": "Card stack only.",
     "card_width": "Photo width",
     "image_ratio": "Photo shape",
     "image_ratios": {
@@ -953,7 +948,10 @@
       "handle": "@yourstore",
       "heading": "Follow us on Instagram",
       "button_label": "Follow us"
-    }
+    },
+    "columns": "Columns",
+    "columns_info": "Normal style only. Two on mobile.",
+    "card_width_info": "Wave and Clothesline only."
   },
   "scroll_showcase": {
     "name": "Scroll showcase",

@@ -1,6 +1,6 @@
 {%- liquid
   assign scheme = section.settings.color_scheme
-  assign style = section.settings.slider_style | default: 'wave'
+  assign style = section.settings.slider_style | default: 'normal'
   assign profile_url = section.settings.profile_url
   assign photo_count = section.blocks.size
 
@@ -18,15 +18,15 @@
       assign ratio = '1 / 1'
   endcase
 
-  # Moving strips repeat the photo set until they are wider than any screen,
-  # then loop by one set width. Card stack shows the set once.
-  assign repeats = 1
-  if style != 'stack' and photo_count > 0
-    assign repeats = 12 | divided_by: photo_count | plus: 1 | at_least: 2
+  # Wave and Clothesline repeat the photo set until the strip is wider than
+  # any screen, then loop by one set width. Normal shows the set once.
+  assign moving = false
+  if style == 'wave' or style == 'clothesline'
+    assign moving = true
   endif
-  assign rows = 1
-  if style == 'two_rows'
-    assign rows = 2
+  assign repeats = 1
+  if moving and photo_count > 0
+    assign repeats = 12 | divided_by: photo_count | plus: 1 | at_least: 2
   endif
 
   case section.settings.speed
@@ -46,13 +46,9 @@
 -%}
 
 {{ 'instagram.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'instagram.js' | asset_url }}" type="module"></script>
-
-<instagram-gallery
+<div
   class="instagram instagram--{{ style }} block-container section-padding color-{{ scheme.id }}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
-  style="--ig-card-width: {{ section.settings.card_width }}px; --ig-ratio: {{ ratio }}; --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
-  data-style="{{ style }}"
-  data-seconds-per-photo="{{ seconds_per_photo }}"
+  style="--ig-card-width: {{ section.settings.card_width }}px; --ig-columns: {{ section.settings.columns }}; --ig-ratio: {{ ratio }}; --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- capture view_all -%}
     {%- if section.settings.button_label != blank and profile_url != blank -%}
@@ -99,60 +95,42 @@
     </div>
   {%- endif -%}
 
-  <div class="instagram__stage full-width" data-motion="none">
-    {%- for row in (1..rows) -%}
-      <ul
-        class="instagram__track instagram__track--row-{{ row }}"
-        role="list"
-        data-track
-        {% if row > 1 %}
-          aria-hidden="true"
-        {% elsif section.settings.heading != blank %}
-          aria-labelledby="InstagramHeading-{{ section.id }}"
-        {% else %}
-          aria-label="{{ 'instagram.slider_label' | t }}"
-        {% endif %}
-      >
-        {%- for copy in (1..repeats) -%}
-          {%- liquid
-            assign is_copy = false
-            if copy > 1 or row > 1
-              assign is_copy = true
-            endif
+  <div class="instagram__stage{% if moving %} full-width{% endif %}"{% if moving %} data-motion="none"{% endif %}>
+    <ul
+      class="instagram__track"
+      role="list"
+      {% if section.settings.heading != blank %}
+        aria-labelledby="InstagramHeading-{{ section.id }}"
+      {% else %}
+        aria-label="{{ 'instagram.slider_label' | t }}"
+      {% endif %}
+    >
+      {%- for copy in (1..repeats) -%}
+        {%- liquid
+          assign is_copy = false
+          if copy > 1
+            assign is_copy = true
+          endif
+        -%}
+        {%- for block in section.blocks -%}
+          {%- render 'instagram-photo',
+            block: block,
+            profile_url: profile_url,
+            is_copy: is_copy,
+            loading: loading,
+            show_overlay: section.settings.show_overlay,
+            show_frame_caption: frame_caption,
+            index: forloop.index0
           -%}
-          {%- for block in section.blocks -%}
-            {%- render 'instagram-photo',
-              block: block,
-              profile_url: profile_url,
-              is_copy: is_copy,
-              loading: loading,
-              show_overlay: section.settings.show_overlay,
-              show_frame_caption: frame_caption,
-              index: forloop.index0
-            -%}
-          {%- endfor -%}
         {%- endfor -%}
-      </ul>
-    {%- endfor -%}
+      {%- endfor -%}
+    </ul>
   </div>
-
-  {%- if style == 'stack' and section.settings.show_navigation and photo_count > 1 -%}
-    <div class="slider-nav instagram__stack-nav" data-motion="none">
-      <div class="slider-arrows">
-        <button type="button" class="slider-arrow slider-arrow--prev" aria-label="{{ 'instagram.previous' | t }}" data-prev>
-          {{- 'icon-chevron.svg' | inline_asset_content -}}
-        </button>
-        <button type="button" class="slider-arrow slider-arrow--next" aria-label="{{ 'instagram.next' | t }}" data-next>
-          {{- 'icon-chevron.svg' | inline_asset_content -}}
-        </button>
-      </div>
-    </div>
-  {%- endif -%}
 
   {%- if view_all != blank and section.settings.button_below_mobile -%}
     <div class="view-all--bottom">{{ view_all }}</div>
   {%- endif -%}
-</instagram-gallery>
+</div>
 
 {% schema %}
 {
@@ -324,31 +302,29 @@
       "info": "t:instagram.slider_style_info",
       "options": [
         {
+          "value": "normal",
+          "label": "t:instagram.slider_styles.normal"
+        },
+        {
           "value": "wave",
           "label": "t:instagram.slider_styles.wave"
         },
         {
           "value": "clothesline",
           "label": "t:instagram.slider_styles.clothesline"
-        },
-        {
-          "value": "two_rows",
-          "label": "t:instagram.slider_styles.two_rows"
-        },
-        {
-          "value": "collage",
-          "label": "t:instagram.slider_styles.collage"
-        },
-        {
-          "value": "curve",
-          "label": "t:instagram.slider_styles.curve"
-        },
-        {
-          "value": "stack",
-          "label": "t:instagram.slider_styles.stack"
         }
       ],
-      "default": "wave"
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:instagram.columns",
+      "info": "t:instagram.columns_info",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 5
     },
     {
       "type": "select",
@@ -372,16 +348,10 @@
       "default": "medium"
     },
     {
-      "type": "checkbox",
-      "id": "show_navigation",
-      "label": "t:instagram.show_navigation",
-      "info": "t:instagram.show_navigation_info",
-      "default": true
-    },
-    {
       "type": "range",
       "id": "card_width",
       "label": "t:instagram.card_width",
+      "info": "t:instagram.card_width_info",
       "min": 200,
       "max": 480,
       "step": 10,

@@ -465,7 +465,6 @@
         "button_below_mobile": true,
         "card_width": 328,
         "card_gap": 16,
-        "show_navigation": true,
         "color_scheme": "scheme-9",
         "padding_top": 60,
         "padding_bottom": 60
@@ -589,7 +588,6 @@
         "button_below_mobile": true,
         "slider_style": "wave",
         "speed": "medium",
-        "show_navigation": true,
         "card_width": 300,
         "image_ratio": "portrait",
         "card_gap": 16,

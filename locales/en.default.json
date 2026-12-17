@@ -411,9 +411,7 @@
   },
   "instagram": {
     "slider_label": "Instagram photos",
-    "view_post": "View on Instagram",
-    "previous": "Previous photos",
-    "next": "Next photos"
+    "view_post": "View on Instagram"
   },
   "scroll_showcase": {
     "slide": "slide",
