@@ -423,6 +423,8 @@
     "pagination": "Pagination",
     "previous": "Previous page",
     "next": "Next page",
-    "page": "Page {{ number }}"
+    "page": "Page {{ number }}",
+    "load_more": "Load more",
+    "showing": "Showing {{ shown }} of {{ total }} collections"
   }
 }

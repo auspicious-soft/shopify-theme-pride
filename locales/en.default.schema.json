@@ -969,6 +969,27 @@
     "description_words": "Description length (words)",
     "style_header": "Style",
     "color_scheme": "Color scheme",
-    "color_scheme_info": "Cards use the scheme’s secondary background; pagination uses the button color."
+    "color_scheme_info": "Cards use the scheme’s secondary background; pagination uses the button color.",
+    "collections": "Collections",
+    "collections_info": "Pick the collections to show, in your order. Leave empty to show every collection. Picked collections show on one page, without pagination.",
+    "pagination_header": "Pagination",
+    "pagination_style": "Pagination style",
+    "pagination_style_info": "Applies when showing every collection.",
+    "pagination_styles": {
+      "numbers": "Page numbers",
+      "load_more": "Load more button"
+    },
+    "button_style": "Load more button style",
+    "button_size": "Load more button size",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    }
   }
 }
