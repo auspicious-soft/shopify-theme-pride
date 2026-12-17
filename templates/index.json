@@ -202,6 +202,7 @@
         "button_style": "secondary",
         "button_size": "medium",
         "image": "shopify://shop_images/Container.png",
+        "parallax": "strong",
         "overlay_opacity": 50,
         "height": 540,
         "height_mobile": 480,
