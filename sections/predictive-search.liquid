@@ -1,9 +1,23 @@
 {%- comment -%} Live search results, fetched by assets/search-drawer.js. Styles: search-drawer.css. {%- endcomment -%}
 {%- liquid
-  # Every requested type gets a tab, even with no matches; the first with matches opens.
+  # Tabs in a fixed order (Product, Collection, Article, Page), only the
+  # requested types; the first with matches opens.
+  assign requested = predictive_search.types | join: ','
   assign types = ''
-  for type in predictive_search.types
-    assign types = types | append: type | append: 's,'
+  for i in (1..4)
+    case i
+      when 1
+        assign type = 'product'
+      when 2
+        assign type = 'collection'
+      when 3
+        assign type = 'article'
+      else
+        assign type = 'page'
+    endcase
+    if requested contains type
+      assign types = types | append: type | append: 's,'
+    endif
   endfor
   assign types = types | split: ','
   assign total = 0
