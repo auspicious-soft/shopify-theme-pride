@@ -34,15 +34,15 @@
       "type": "main-list-collections",
       "settings": {
         "collections": [
+          "womens",
+          "unisex",
+          "mens",
           "accessories",
           "autumn",
-          "mens",
-          "unisex",
-          "womens",
-          "oversized-fit-wear",
+          "slim-fit-wear",
           "regular-fit-wear",
           "relaxed-fit-wear",
-          "slim-fit-wear"
+          "oversized-fit-wear"
         ],
         "pagination_style": "numbers",
         "per_page": 12,
