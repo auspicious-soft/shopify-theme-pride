@@ -46,6 +46,7 @@
         ],
         "pagination_style": "numbers",
         "per_page": 12,
+        "image_height": "adapt",
         "tall_ratio": 138,
         "short_ratio": 82,
         "title_size": "medium",
