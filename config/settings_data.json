@@ -113,7 +113,7 @@
         "type": "header",
         "settings": {
           "logo_position": "left",
-          "menu_type": "inline",
+          "menu_type": "drawer",
           "menu": "main-menu",
           "show_localization": true,
           "show_language": true,
