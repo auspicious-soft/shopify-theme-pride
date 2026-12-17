@@ -434,7 +434,7 @@
         "height_mobile": 600,
         "overlay_opacity": 40,
         "heading_size": "medium",
-        "heading_tag": "h2",
+        "heading_tag": "h4",
         "text_size": "large",
         "button_style": "secondary",
         "button_size": "medium",
