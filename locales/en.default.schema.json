@@ -445,10 +445,11 @@
       "overlay_blur": "Blur the page behind",
       "color_scheme_info": "Used by every drawer: menu, search, cart, quick view and filters.",
       "heading_size": "Heading size",
-      "menu_header": "Menu and quick view",
-      "menu_position": "Menu slides in from",
-      "menu_width": "Menu width",
-      "quick_view_width": "Quick view width"
+      "menu_header": "Menu",
+      "menu_position": "Slide in from",
+      "menu_width": "Width",
+      "quick_view_width": "Width",
+      "quick_view_header": "Quick view"
     },
     "search": {
       "content_header": "Search drawer",
