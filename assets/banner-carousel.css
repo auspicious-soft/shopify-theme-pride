@@ -12,11 +12,11 @@ banner-carousel {
   border-radius: var(--banner-radius);
 }
 
-/* Slides sit side by side; the track moves one viewport width per slide. */
+/* Slides sit side by side; the track moves one viewport width per slide
+   (Slide and Parallax transitions). Fade and Wipe stack them instead. */
 .banner-carousel__track {
   display: flex;
   height: 100%;
-  transition: translate calc(var(--motion-duration) * 1.6) var(--motion-ease);
 }
 .banner-carousel__slide {
   position: relative;
@@ -208,8 +208,143 @@ banner-carousel {
   display: block;
 }
 
+/* ---------- Slide transitions (Transition setting) ---------- */
+
+/* Fade and Wipe: every slide in one grid cell; the active one on top,
+   the one it replaces just below it, the rest hidden. */
+.banner-carousel--fade_zoom .banner-carousel__track,
+.banner-carousel--wipe .banner-carousel__track {
+  display: grid;
+  grid-template: 100% / 100%;
+}
+.banner-carousel--fade_zoom .banner-carousel__slide,
+.banner-carousel--wipe .banner-carousel__slide {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  z-index: 0;
+}
+.banner-carousel--fade_zoom .banner-carousel__slide.is-leaving,
+.banner-carousel--wipe .banner-carousel__slide.is-leaving {
+  visibility: visible;
+  z-index: 1;
+}
+.banner-carousel--fade_zoom .banner-carousel__slide.is-active,
+.banner-carousel--wipe .banner-carousel__slide.is-active {
+  visibility: visible;
+  z-index: 2;
+}
+
+/* Fade and zoom: the new slide fades in over the old one while its image
+   settles from a slight zoom. */
+.banner-carousel--fade_zoom .banner-carousel__slide {
+  opacity: 0;
+}
+.banner-carousel--fade_zoom .banner-carousel__slide.is-active,
+.banner-carousel--fade_zoom .banner-carousel__slide.is-leaving {
+  opacity: 1;
+}
+.banner-carousel--fade_zoom .banner-carousel__image {
+  scale: 1.12;
+}
+.banner-carousel--fade_zoom .is-active .banner-carousel__image,
+.banner-carousel--fade_zoom .is-leaving .banner-carousel__image {
+  scale: 1;
+}
+
+/* Curtain wipe: the new slide is uncovered from the edge it travels from,
+   its image easing out of a zoom, while the old image is pushed away. */
+.banner-carousel--wipe .banner-carousel__slide {
+  clip-path: inset(0 0 0 100%);
+}
+.banner-carousel--wipe[data-direction="prev"] .banner-carousel__slide {
+  clip-path: inset(0 100% 0 0);
+}
+.banner-carousel--wipe .banner-carousel__slide.is-active,
+.banner-carousel--wipe .banner-carousel__slide.is-leaving {
+  clip-path: inset(0);
+}
+.banner-carousel--wipe .banner-carousel__image {
+  scale: 1.2;
+}
+.banner-carousel--wipe .is-active .banner-carousel__image {
+  scale: 1;
+}
+.banner-carousel--wipe .is-leaving .banner-carousel__image {
+  scale: 1;
+  translate: -18% 0;
+}
+.banner-carousel--wipe[data-direction="prev"] .is-leaving .banner-carousel__image {
+  translate: 18% 0;
+}
+
+/* Parallax slide: the track moves a full width, each image only half of
+   that, so the picture drifts behind its frame. */
+.banner-carousel--parallax .banner-carousel__slide {
+  overflow: hidden;
+}
+.banner-carousel--parallax .banner-carousel__media {
+  translate: calc(var(--slide-offset, 0) * -50%) 0;
+}
+
+/* Animate text: the heading, then the row below it, rise into place;
+   the outgoing slide's text lifts away quickly. */
+.banner-carousel--text-reveal .banner-carousel__content > * {
+  opacity: 0;
+  translate: 0 40px;
+}
+.banner-carousel--text-reveal .is-active .banner-carousel__content > * {
+  opacity: 1;
+  translate: 0 0;
+}
+.banner-carousel--text-reveal .is-leaving .banner-carousel__content > * {
+  opacity: 0;
+  translate: 0 -24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner-carousel--slide .banner-carousel__track,
+  .banner-carousel--parallax .banner-carousel__track,
+  .banner-carousel--parallax .banner-carousel__media {
+    transition: translate var(--carousel-duration) var(--motion-ease);
+  }
+  .banner-carousel--fade_zoom .banner-carousel__slide.is-active {
+    transition: opacity var(--carousel-duration) var(--motion-ease);
+  }
+  .banner-carousel--fade_zoom .is-active .banner-carousel__image {
+    transition: scale calc(var(--carousel-duration) * 3) var(--motion-ease);
+  }
+  .banner-carousel--wipe .banner-carousel__slide.is-active {
+    transition: clip-path var(--carousel-duration) var(--motion-ease);
+  }
+  .banner-carousel--wipe .is-active .banner-carousel__image {
+    transition: scale calc(var(--carousel-duration) * 1.6) var(--motion-ease);
+  }
+  .banner-carousel--wipe .is-leaving .banner-carousel__image {
+    transition: translate var(--carousel-duration) var(--motion-ease);
+  }
+  .banner-carousel--text-reveal .is-active .banner-carousel__content > * {
+    transition:
+      opacity calc(var(--carousel-duration) * 0.7) var(--motion-ease),
+      translate calc(var(--carousel-duration) * 0.7) var(--motion-ease);
+    transition-delay: calc(var(--carousel-duration) * 0.35);
+  }
+  .banner-carousel--text-reveal .is-active .banner-carousel__content > :nth-child(2) {
+    transition-delay: calc(var(--carousel-duration) * 0.5);
+  }
+  .banner-carousel--text-reveal .is-leaving .banner-carousel__content > * {
+    transition:
+      opacity calc(var(--carousel-duration) * 0.3) var(--motion-ease),
+      translate calc(var(--carousel-duration) * 0.3) var(--motion-ease);
+  }
+}
+
+/* Theme editor jumps to a selected slide without animating. */
+.banner-carousel.is-instant .banner-carousel__track,
+.banner-carousel.is-instant .banner-carousel__track * {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .banner-carousel__track,
   .banner-carousel__bar-fill,
   .banner-carousel__thumb,
   .banner-carousel__thumb::after {

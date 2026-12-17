@@ -2,14 +2,17 @@
   assign scheme = section.settings.color_scheme
   assign slide_count = section.blocks.size
   assign total_label = slide_count | prepend: '0' | slice: -2, 2
+  assign transition = section.settings.transition | default: 'fade_zoom'
 -%}
 
 {{ 'banner-carousel.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'banner-carousel.js' | asset_url }}" type="module"></script>
 
 <banner-carousel
-  class="banner-carousel block-container section-padding color-{{ scheme.id }}{% if settings.animations_enabled %} banner-carousel--animated{% endif %}"
-  style="--carousel-height: {{ section.settings.height }}px; --carousel-height-mobile: {{ section.settings.height_mobile }}px; --carousel-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  class="banner-carousel block-container section-padding color-{{ scheme.id }}{% if settings.animations_enabled %} banner-carousel--animated{% endif %} banner-carousel--{{ transition }}{% if section.settings.text_reveal %} banner-carousel--text-reveal{% endif %}"
+  data-transition="{{ transition }}"
+  data-direction="next"
+  style="--carousel-duration: {{ section.settings.transition_speed }}ms; --carousel-height: {{ section.settings.height }}px; --carousel-height-mobile: {{ section.settings.height_mobile }}px; --carousel-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   {% if section.settings.autoplay %}
     data-autoplay
     data-interval="{{ section.settings.interval | times: 1000 }}"
@@ -31,8 +34,9 @@
           endif
         -%}
         <div
-          class="banner-carousel__slide"
+          class="banner-carousel__slide{% if forloop.first %} is-active{% endif %}"
           id="BannerSlide-{{ block.id }}"
+          style="--slide-offset: {{ forloop.index0 }};"
           role="group"
           aria-roledescription="{{ 'banner_carousel.slide' | t }}"
           aria-label="{{ 'banner_carousel.slide_label' | t: index: forloop.index, count: slide_count }}"
@@ -370,6 +374,53 @@
       "step": 1,
       "unit": "s",
       "default": 6
+    },
+    {
+      "type": "header",
+      "content": "t:banner_carousel.transition_header"
+    },
+    {
+      "type": "select",
+      "id": "transition",
+      "label": "t:banner_carousel.transition",
+      "info": "t:banner_carousel.transition_info",
+      "options": [
+        {
+          "value": "fade_zoom",
+          "label": "t:banner_carousel.transitions.fade_zoom"
+        },
+        {
+          "value": "wipe",
+          "label": "t:banner_carousel.transitions.wipe"
+        },
+        {
+          "value": "parallax",
+          "label": "t:banner_carousel.transitions.parallax"
+        },
+        {
+          "value": "slide",
+          "label": "t:banner_carousel.transitions.slide"
+        }
+      ],
+      "default": "fade_zoom"
+    },
+    {
+      "type": "range",
+      "id": "transition_speed",
+      "label": "t:banner_carousel.transition_speed",
+      "info": "t:banner_carousel.transition_speed_info",
+      "min": 400,
+      "max": 2000,
+      "step": 100,
+      "unit": "ms",
+      "default": 1000
+    },
+    {
+      "type": "checkbox",
+      "id": "text_reveal",
+      "label": "t:banner_carousel.text_reveal",
+      "info": "t:banner_carousel.text_reveal_info",
+      "default": true
     },
     {
       "type": "header",

@@ -2,7 +2,11 @@
  * Banner carousel (sections/banner-carousel.liquid).
  *
  * Progressive enhancement: the server renders every slide, with the first
- * visible. This element slides the track when a thumbnail is clicked,
+ * visible. The section's Transition setting (data-transition) picks the
+ * effect, all drawn in CSS: "slide" and "parallax" move the track, while
+ * "fade_zoom" and "wipe" stack the slides and swap the is-active /
+ * is-leaving classes. data-direction tells the CSS which way to move.
+ * This element changes slides when a thumbnail is clicked,
  * updates the side counter and progress bar, and supports swiping and the
  * arrow keys on the thumbnails. Inactive slides are hidden from assistive
  * technology and made inert.
@@ -95,17 +99,26 @@ class BannerCarousel extends HTMLElement {
 
   go(index, fromUser = false, instant = false) {
     const count = this.slides.length;
+    const previous = this.index;
     this.index = (index + count) % count;
+    if (this.index === previous && !instant) return;
 
-    if (instant) this.track.style.transition = "none";
-    this.track.style.translate = `${this.index * -100}% 0`;
-    if (instant) {
-      this.track.offsetHeight; // apply the jump before restoring the transition
-      this.track.style.transition = "";
+    // Direction first, and applied, so a wipe starts from the correct edge.
+    this.dataset.direction = index < previous ? "prev" : "next";
+    if (instant) this.classList.add("is-instant");
+    this.offsetWidth;
+
+    // Slide and parallax move the track; fade and wipe stack the slides.
+    const transition = this.dataset.transition;
+    if (transition === "slide" || transition === "parallax") {
+      this.track.style.translate = `${this.index * -100}% 0`;
     }
 
     this.slides.forEach((slide, i) => {
       const active = i === this.index;
+      slide.classList.toggle("is-active", active);
+      slide.classList.toggle("is-leaving", i === previous && !active);
+      slide.style.setProperty("--slide-offset", String(i - this.index));
       slide.toggleAttribute("inert", !active);
       if (active) slide.removeAttribute("aria-hidden");
       else slide.setAttribute("aria-hidden", "true");
@@ -116,6 +129,11 @@ class BannerCarousel extends HTMLElement {
     });
     if (this.current) this.current.textContent = String(this.index + 1).padStart(2, "0");
     this.progress?.style.setProperty("--progress", `${((this.index + 1) / count) * 100}%`);
+
+    if (instant) {
+      this.offsetWidth; // apply the jump before restoring transitions
+      this.classList.remove("is-instant");
+    }
 
     if (fromUser) this.restartTimer();
   }
