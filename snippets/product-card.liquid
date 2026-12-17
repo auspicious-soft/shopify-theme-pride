@@ -8,8 +8,9 @@
   from Theme settings › Product cards, so the card looks the same on every
   page; sections pass only the product.
 
-  The section that renders it loads `product-card.css`, `quick-view.css`
-  and the `product-card.js` and `quick-view.js` modules.
+  `layout/theme.liquid` loads `product-card.css`, `quick-view.css`
+  and the `product-card.js` and `quick-view.js` modules once per page;
+  sections that render cards must not load them again.
 
   @param {product} [product] - The product. Leave blank for a placeholder card.
   @param {number} [index] - Card position, used to vary the placeholder artwork.

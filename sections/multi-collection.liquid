@@ -6,11 +6,7 @@
   endif
 -%}
 
-{{ 'product-card.css' | asset_url | stylesheet_tag }}
 {{ 'multi-collection.css' | asset_url | stylesheet_tag }}
-{{ 'quick-view.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'product-card.js' | asset_url }}" type="module"></script>
-<script src="{{ 'quick-view.js' | asset_url }}" type="module"></script>
 <script src="{{ 'multi-collection.js' | asset_url }}" type="module"></script>
 
 <multi-collection

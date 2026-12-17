@@ -19,7 +19,9 @@ file. The code is the source of truth.
   All CSS and JavaScript live in `assets/`. Each section has its own
   stylesheet, `assets/<section-name>.css`, which the section loads with
   `stylesheet_tag`; `assets/base.css` (loaded by the layouts) holds the reset,
-  layout utilities and shared styles. There is no `critical.css`.
+  layout utilities and shared styles. `product-card.css`, `quick-view.css` and their scripts
+  are shared by every product grid, so `layout/theme.liquid` loads them once;
+  sections never load them again (a second `<link>` applies every rule twice). There is no `critical.css`.
 - **Existing Liquid templates:** templates not yet moved to JSON render page
   content from blocks, snippets, and inline markup.
 - **Template-owned containers:** each `templates/*.liquid` file is the

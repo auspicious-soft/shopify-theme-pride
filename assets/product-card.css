@@ -251,7 +251,6 @@ product-card:focus-within .product-card__action {
 .product-card__thumb {
   width: var(--thumb-size);
   height: var(--thumb-size);
-  padding: 0 0 2px;
 }
 .product-card__thumb-image {
   display: block;
