@@ -1,25 +1,9 @@
-/* Quick view dialog (assets/quick-view.js, sections/quick-view.liquid) */
-.quick-view-dialog {
-  width: min(960px, calc(100% - 32px));
-  max-height: calc(100dvh - 48px);
-  padding: 0;
-  overflow: auto;
-  border: 0;
-  border-radius: var(--card-radius);
-  background-color: var(--color-background-secondary);
-  color: var(--color-foreground);
+/* Quick view (sections/quick-view.liquid) inside the shared .drawer (snippets/quick-view-drawer.liquid). */
+.quick-view-drawer__body {
+  container-type: inline-size;
 }
-.quick-view-dialog::backdrop {
-  background-color: color-mix(in srgb, var(--color-foreground, #000) 50%, transparent);
-}
-.quick-view-dialog[open] {
-  animation: quick-view-in var(--motion-duration) var(--motion-ease);
-}
-@keyframes quick-view-in {
-  from {
-    opacity: 0;
-    translate: 0 16px;
-  }
+.quick-view-drawer__body[aria-busy="true"] {
+  opacity: 0.6;
 }
 
 .quick-view-status,
@@ -37,32 +21,14 @@
   position: relative;
   display: grid;
   gap: 24px;
-  padding: 16px;
 }
-@media screen and (min-width: 750px) {
+/* Two columns when the drawer is wide enough */
+@container (min-width: 560px) {
   .quick-view {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 32px;
-    padding: 20px;
   }
 }
-.quick-view__close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background-color: var(--color-background-secondary);
-  color: var(--color-foreground);
-  cursor: pointer;
-}
-.quick-view__close:focus-visible,
 .quick-view__step:focus-visible,
 .quick-view__details:focus-visible {
   outline: 2px solid var(--color-foreground);
@@ -275,8 +241,4 @@
   text-underline-offset: 0.2em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .quick-view-dialog[open] {
-    animation: none;
-  }
-}
+

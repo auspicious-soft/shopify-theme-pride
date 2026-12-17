@@ -174,13 +174,15 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   codes, estimates shipping (sheets inside the drawer) and loads
   `sections/cart-recommendations.liquid`. Every add to cart requests the
   `header` and `cart-drawer` sections and fires `cart:updated`.
-- **Drawers:** every popup panel (search, cart, filters) is a
+- **Drawers:** every popup panel (menu, search, cart, quick view, filters) is a
   `<dialog class="{% render 'drawer-class' %}">` with `.drawer__header`,
   `.drawer__title`, `.drawer__close` (`data-drawer-close`), `.drawer__body`
   and `.drawer__footer` from base.css. `assets/drawer.js` (loaded by the
   layout) opens it from any `[data-drawer-open="<id>"]` (keep an `href` as
   the no-JS fallback), animates the close, handles backdrop/Escape and opens
-  it when its section is selected in the editor. Theme settings › Drawers
+  it when its section is selected in the editor if the dialog has
+  `data-editor-open`. Quick view loads `sections/quick-view.liquid` into
+  `snippets/quick-view-drawer.liquid`. Theme settings › Drawers
   sets the side (default bottom), width, title size
   (`heading-size--{{ settings.drawer_heading_size }}`), floating gap, color
   scheme and overlay for every drawer; phones always get a bottom sheet. A
@@ -297,6 +299,6 @@ sections/             announcement-bar, header, footer (static), hero-banner, br
 templates/            index.json, list-collections.json (sections); other *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections + <main> + footer section
 snippets/             css-variables, motion-settings,
-                      badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, collection-list-card (main-list-collections), instagram-photo (instagram), drawer-class (drawer dialog classes), search-drawer and cart-drawer (layout), cart-drawer-content, product-card-mini (search, cart), studio-* (Theme Studio panels)
+                      badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, collection-list-card (main-list-collections), instagram-photo (instagram), drawer-class (drawer dialog classes), search-drawer, cart-drawer and quick-view-drawer (layout), cart-drawer-content, product-card-mini (search, cart), studio-* (Theme Studio panels)
 assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js, multi-collection.js, product-card.js, quick-view.js, editorial-grid.js, banner-carousel.js, scroll-slider.js (shared <scroll-slider>), drawer.js (shared drawers), search-drawer.js, cart-drawer.js, instagram.css, scroll-showcase.js), static assets
 ```

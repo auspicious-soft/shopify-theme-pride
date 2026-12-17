@@ -383,6 +383,7 @@
     "tab_placeholder": "Collection {{ index }}"
   },
   "quick_view": {
+    "title": "Quick View",
     "close": "Close",
     "quantity": "Quantity",
     "decrease": "Decrease quantity",

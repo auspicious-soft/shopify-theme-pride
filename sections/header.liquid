@@ -116,7 +116,7 @@
           aria-controls="{{ drawer_id }}"
           aria-haspopup="dialog"
           aria-expanded="false"
-          data-drawer-open
+          data-drawer-open="{{ drawer_id }}"
         >
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           <span class="site-header__sr">{{ 'header.open_menu' | t }}</span>
@@ -250,20 +250,22 @@
   {%- if has_menu -%}
     <dialog
       id="{{ drawer_id }}"
-      class="menu-drawer color-{{ scheme.id }}{% if settings.animations_enabled %} menu-drawer--animated{% endif %}"
-      aria-label="{{ 'header.menu' | t }}"
-      scroll-lock
+      class="{% render 'drawer-class', class: 'menu-drawer' %}"
+      aria-labelledby="{{ drawer_id }}-title"
     >
-      <div class="menu-drawer__head">
+      <div class="drawer__header">
+        <h2 id="{{ drawer_id }}-title" class="drawer__title section-heading heading-size--{{ settings.drawer_heading_size }}">
+          {{- 'header.menu' | t -}}
+        </h2>
         <form method="dialog">
-          <button type="submit" class="menu-drawer__close" data-drawer-close>
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            <span class="site-header__sr">{{ 'header.close_menu' | t }}</span>
+          <button type="submit" class="drawer__close" data-drawer-close>
+            {{- 'icon-close.svg' | inline_asset_content -}}
+            <span class="visually-hidden">{{ 'header.close_menu' | t }}</span>
           </button>
         </form>
       </div>
 
-      <nav class="menu-drawer__nav" aria-label="{{ 'header.main_menu' | t }}">
+      <nav class="drawer__body menu-drawer__nav" aria-label="{{ 'header.main_menu' | t }}">
         <ul class="menu-drawer__menu" role="list">
           {%- for link in menu.links -%}
             <li class="menu-drawer__item">
@@ -346,7 +348,7 @@
         </ul>
       </nav>
 
-      <div class="menu-drawer__footer">
+      <div class="drawer__footer menu-drawer__footer">
         {%- if shop.customer_accounts_enabled -%}
           <a href="{{ routes.account_url }}" class="menu-drawer__footer-link">
             {{- 'header.account' | t -}}

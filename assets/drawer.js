@@ -89,12 +89,12 @@ document.addEventListener(
   true,
 );
 
-// Theme editor: selecting a drawer's section opens it.
+// Theme editor: selecting a section opens its drawer when it opts in with data-editor-open.
 document.addEventListener("shopify:section:select", (event) => {
-  openDrawer(event.target.querySelector?.("dialog.drawer"));
+  openDrawer(event.target.querySelector?.("dialog.drawer[data-editor-open]"));
 });
 document.addEventListener("shopify:section:deselect", (event) => {
-  closeDrawer(event.target.querySelector?.("dialog.drawer"));
+  closeDrawer(event.target.querySelector?.("dialog.drawer[data-editor-open]"));
 });
 
 // Theme editor: a drawer left open stays open after the preview reloads.

@@ -2,12 +2,9 @@
  * Header behaviour (sections/header.liquid).
  *
  * Progressive enhancement throughout:
- * - <site-header>: the menu drawer is a modal <dialog>. Its menu button opens
- *   it with the Invoker Commands API and its close button submits a
- *   method="dialog" form, so it works without JavaScript. This adds the slide
- *   out animation, closing on a backdrop click, aria-expanded on the menu
- *   button, and a click handler for browsers without Invoker Commands.
- *   With a sticky setting it marks the header as stuck once the page
+ * - <site-header>: the menu drawer is a shared .drawer dialog opened and
+ *   closed by assets/drawer.js (Invoker Commands and a method="dialog" form
+ *   keep it working without JavaScript). With a sticky setting it marks the header as stuck once the page
  *   scrolls (swapping the sticky color scheme and logo), and with "On scroll
  *   up" it hides the header while scrolling down and shows it on scroll up.
  * - <localization-form>: submits the country selector as soon as a country
@@ -16,9 +13,6 @@
  * As custom elements they set themselves up again whenever the theme editor
  * re-renders the section.
  */
-
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const supportsInvokers = "commandForElement" in HTMLButtonElement.prototype;
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
@@ -31,42 +25,7 @@ class SiteHeader extends HTMLElement {
     if (this.dataset.transparent) this.trackHeight();
 
     this.drawer = this.querySelector("dialog.menu-drawer");
-    this.toggle = this.querySelector("[data-drawer-open]");
-    if (!this.drawer || !this.toggle) return;
-
-    if (!supportsInvokers) {
-      this.toggle.addEventListener("click", () => this.open(), { signal });
-    }
-
-    // Animate the close button and the Escape key instead of closing at once.
-    this.querySelector("[data-drawer-close]")?.addEventListener(
-      "click",
-      (event) => {
-        event.preventDefault();
-        this.close();
-      },
-      { signal },
-    );
-    this.drawer.addEventListener(
-      "cancel",
-      (event) => {
-        event.preventDefault();
-        this.close();
-      },
-      { signal },
-    );
-
-    // A click on the backdrop lands on the dialog element itself.
-    this.drawer.addEventListener(
-      "click",
-      (event) => {
-        if (event.target === this.drawer) this.close();
-      },
-      { signal },
-    );
-
-    this.drawer.addEventListener("toggle", () => this.sync(), { signal });
-    this.drawer.addEventListener("close", () => this.sync(), { signal });
+    if (!this.drawer) return;
 
     // Close when the viewport grows past the breakpoint with an inline menu.
     const wide = window.matchMedia("(min-width: 990px)");
@@ -74,7 +33,7 @@ class SiteHeader extends HTMLElement {
       "change",
       () => {
         if (wide.matches && this.querySelector(".site-header__nav")) {
-          this.drawer.close();
+          window.themeDrawer?.close(this.drawer);
         }
       },
       { signal },
@@ -98,7 +57,6 @@ class SiteHeader extends HTMLElement {
   disconnectedCallback() {
     this.controller?.abort();
     this.resizeObserver?.disconnect();
-    clearTimeout(this.closeTimer);
     this.wrapper?.classList.remove("is-hidden");
   }
 
@@ -165,41 +123,6 @@ class SiteHeader extends HTMLElement {
     );
 
     update();
-  }
-
-  open() {
-    if (this.drawer.open) return;
-    this.drawer.classList.remove("is-closing");
-    this.drawer.showModal();
-    this.sync();
-  }
-
-  close() {
-    if (!this.drawer.open || this.drawer.classList.contains("is-closing")) return;
-
-    const animated =
-      this.drawer.classList.contains("menu-drawer--animated") &&
-      !reducedMotion.matches;
-    if (!animated) {
-      this.drawer.close();
-      return;
-    }
-
-    const finish = (event) => {
-      if (event && event.target !== this.drawer) return;
-      clearTimeout(this.closeTimer);
-      this.drawer.removeEventListener("animationend", finish);
-      this.drawer.classList.remove("is-closing");
-      this.drawer.close();
-    };
-    this.drawer.classList.add("is-closing");
-    this.drawer.addEventListener("animationend", finish);
-    // Fallback if the animation never runs.
-    this.closeTimer = setTimeout(finish, 600);
-  }
-
-  sync() {
-    this.toggle.setAttribute("aria-expanded", String(this.drawer.open));
   }
 }
 

@@ -2,7 +2,8 @@
   Quick view content for the product-card "Choose options" button.
   Not placed on templates (no presets): assets/quick-view.js requests it
   through the Section Rendering API on a product URL,
-  /products/<handle>?section_id=quick-view, and shows it in a dialog.
+  /products/<handle>?section_id=quick-view, and shows it in the quick view
+  drawer (snippets/quick-view-drawer.liquid).
 {%- endcomment -%}
 
 {%- liquid
@@ -20,9 +21,6 @@
   data-money-format="{{ shop.money_format | escape }}"
   data-title-id="QuickViewTitle-{{ product.id }}"
 >
-  <button type="button" class="quick-view__close" aria-label="{{ 'quick_view.close' | t }}" data-quick-view-close>
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-  </button>
   <div class="quick-view__media">
     <div class="quick-view__image-wrap">
       {%- if image -%}
@@ -69,7 +67,7 @@
     {%- if product.vendor != blank -%}
       <p class="quick-view__vendor">{{ product.vendor | escape }}</p>
     {%- endif -%}
-    <h2 class="quick-view__title" id="QuickViewTitle-{{ product.id }}">{{ product.title | escape }}</h2>
+    <h3 class="quick-view__title" id="QuickViewTitle-{{ product.id }}">{{ product.title | escape }}</h3>
 
     <div class="quick-view__price" aria-live="polite">
       <span class="quick-view__price-current" data-price>{{ current.price | money }}</span>

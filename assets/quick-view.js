@@ -79,31 +79,13 @@ document.addEventListener("submit", async (event) => {
   }
 });
 
-/* ---------- Quick view dialog ---------- */
+/* ---------- Quick view drawer (snippets/quick-view-drawer.liquid; opened by drawer.js) ---------- */
 
-let dialog;
 let request;
-
-function getDialog() {
-  if (dialog) return dialog;
-  dialog = document.createElement("dialog");
-  dialog.className = "quick-view-dialog";
-  dialog.setAttribute("scroll-lock", "");
-  dialog.addEventListener("click", (event) => {
-    // A click on the backdrop lands on the dialog element itself.
-    if (event.target === dialog || event.target.closest("[data-quick-view-close]")) dialog.close();
-  });
-  dialog.addEventListener("close", () => {
-    request?.abort();
-  });
-  document.body.append(dialog);
-  return dialog;
-}
-
-function schemeClass(element) {
-  const scheme = element.closest('[class*="color-scheme-"], [class*=" color-"]');
-  return [...(scheme?.classList ?? [])].find((name) => name.startsWith("color-")) ?? "";
-}
+const getDrawer = () => document.getElementById("QuickViewDrawer");
+document.addEventListener("drawer:close", (event) => {
+  if (event.target === getDrawer()) request?.abort();
+});
 
 async function openQuickView(trigger) {
   const url = new URL(trigger.dataset.quickView, window.location.origin);
@@ -120,11 +102,12 @@ async function openQuickView(trigger) {
     const content = doc.querySelector("quick-view-product");
     if (!content) throw new Error("Missing quick view");
 
-    const modal = getDialog();
-    modal.className = `quick-view-dialog ${schemeClass(trigger)}`.trim();
-    modal.replaceChildren(...doc.querySelectorAll('link[rel="stylesheet"]'), content);
-    modal.setAttribute("aria-labelledby", content.dataset.titleId);
-    if (!modal.open) modal.showModal();
+    const drawer = getDrawer();
+    const body = drawer?.querySelector("[data-quick-view-content]");
+    if (!body || !window.themeDrawer) throw new Error("Missing quick view drawer");
+    body.replaceChildren(...doc.querySelectorAll('link[rel="stylesheet"]'), content);
+    body.scrollTop = 0;
+    window.themeDrawer.open(drawer, trigger);
   } catch (error) {
     if (error.name !== "AbortError") window.location.href = trigger.dataset.quickView;
   } finally {
@@ -267,7 +250,8 @@ class QuickViewProduct extends HTMLElement {
 
     try {
       await addToCart(this.form.action, new FormData(this.form));
-      this.closest("dialog")?.close();
+      const drawer = this.closest("dialog");
+      if (drawer) window.themeDrawer?.close(drawer);
       announce(this.strings.added);
     } catch (error) {
       this.error.textContent = error.message || this.strings.error;

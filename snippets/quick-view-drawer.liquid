@@ -1,0 +1,24 @@
+{%- doc -%}
+  Quick view drawer, rendered once by layout/theme.liquid. assets/quick-view.js
+  loads sections/quick-view.liquid into its body. Shell: Theme settings › Drawers.
+
+  @example
+  {% render 'quick-view-drawer' %}
+{%- enddoc -%}
+
+<dialog
+  id="QuickViewDrawer"
+  class="{% render 'drawer-class', class: 'quick-view-drawer' %}"
+  aria-labelledby="QuickViewDrawerTitle"
+>
+  <div class="drawer__header">
+    <h2 id="QuickViewDrawerTitle" class="drawer__title section-heading heading-size--{{ settings.drawer_heading_size }}">
+      {{- 'quick_view.title' | t -}}
+    </h2>
+    <button type="button" class="drawer__close" data-drawer-close>
+      {{- 'icon-close.svg' | inline_asset_content -}}
+      <span class="visually-hidden">{{ 'quick_view.close' | t }}</span>
+    </button>
+  </div>
+  <div class="drawer__body quick-view-drawer__body" data-quick-view-content></div>
+</dialog>

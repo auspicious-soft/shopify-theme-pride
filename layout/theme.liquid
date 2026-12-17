@@ -53,6 +53,7 @@
 
     {% section 'footer' %}
     {% render 'search-drawer' %}
+    {% render 'quick-view-drawer' %}
     {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
       {% render 'cart-drawer' %}
     {%- endif -%}
