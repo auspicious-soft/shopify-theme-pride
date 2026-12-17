@@ -894,6 +894,17 @@
     "handle": "Handle",
     "profile_url": "Instagram profile link",
     "profile_url_info": "Used by the handle, the follow button and photos without their own link.",
+    "profile_header": "Profile",
+    "show_avatar": "Show profile picture",
+    "avatar": "Profile picture",
+    "avatar_info": "Shows the Instagram icon when empty.",
+    "avatar_ring": "Picture ring",
+    "avatar_rings": {
+      "gradient": "Instagram gradient",
+      "accent": "Accent color",
+      "none": "None"
+    },
+    "show_corner_icon": "Show Instagram icon on photos",
     "heading": "Heading",
     "text": "Text",
     "button_header": "Follow button",
@@ -928,7 +939,7 @@
     "card_width": "Photo width",
     "image_ratio": "Photo shape",
     "show_overlay": "Show hover overlay",
-    "show_overlay_info": "Instagram icon and caption on hover.",
+    "show_overlay_info": "Dark wash with the Instagram icon and caption on hover.",
     "style_header": "Style",
     "color_scheme": "Color scheme",
     "photo": {
@@ -941,8 +952,8 @@
     },
     "defaults": {
       "handle": "@yourstore",
-      "heading": "Follow us on Instagram",
-      "button_label": "Follow us"
+      "heading": "See What’s Trending",
+      "button_label": "Follow"
     },
     "columns": "Columns",
     "columns_info": "Normal style only. Two on mobile.",

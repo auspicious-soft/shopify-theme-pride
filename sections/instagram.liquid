@@ -59,47 +59,91 @@
   class="instagram instagram--{{ style }} block-container section-padding color-{{ scheme.id }}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
   style="--ig-card-width: {{ section.settings.card_width }}px; --ig-columns: {{ section.settings.columns }}; {% if ratio != blank %}--ig-ratio: {{ ratio }}; {% endif %} --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
-  {%- capture view_all -%}
+  {%- comment -%}
+    Profile (right of the heading, as in the design): avatar with a ring,
+    then the handle over the follow button. It moves under the photos on
+    mobile with the shared view-all pattern.
+  {%- endcomment -%}
+  {%- capture profile -%}
+    {%- assign has_button = false -%}
     {%- if section.settings.button_label != blank and profile_url != blank -%}
-      <a
-        href="{{ profile_url }}"
-        class="instagram__follow button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
-        target="_blank"
-        rel="noopener"
-      >
-        {{- 'icon-instagram.svg' | inline_asset_content -}}
-        {{- section.settings.button_label | escape -}}
-      </a>
+      {%- assign has_button = true -%}
+    {%- endif -%}
+    {%- if section.settings.show_avatar or section.settings.handle != blank or has_button -%}
+      <div class="instagram__profile">
+        {%- if section.settings.show_avatar -%}
+          {%- liquid
+            assign avatar_label = section.settings.handle
+            if avatar_label == blank
+              assign avatar_label = 'instagram.view_profile' | t
+            endif
+            assign avatar_tag = 'span'
+            if profile_url != blank
+              assign avatar_tag = 'a'
+            endif
+          -%}
+          <{{ avatar_tag }}
+            class="instagram__avatar instagram__avatar--{{ section.settings.avatar_ring }}"
+            {% if profile_url != blank %}
+              href="{{ profile_url }}" target="_blank" rel="noopener" aria-label="{{ avatar_label | escape }}"
+            {% endif %}
+          >
+            <span class="instagram__avatar-inner">
+              {%- if section.settings.avatar != blank -%}
+                {{
+                  section.settings.avatar
+                  | image_url: width: 160
+                  | image_tag: alt: '', class: 'instagram__avatar-image', loading: loading, width: 80, height: 80
+                }}
+              {%- else -%}
+                <span class="instagram__avatar-icon">{{- 'icon-instagram.svg' | inline_asset_content -}}</span>
+              {%- endif -%}
+            </span>
+          </{{ avatar_tag }}>
+        {%- endif -%}
+        {%- if section.settings.handle != blank or has_button -%}
+          <div class="instagram__profile-text">
+            {%- if section.settings.handle != blank -%}
+              {%- if profile_url != blank -%}
+                <a class="instagram__handle text-size--medium" href="{{ profile_url }}" target="_blank" rel="noopener">
+                  {{- section.settings.handle | escape -}}
+                </a>
+              {%- else -%}
+                <p class="instagram__handle text-size--medium">{{ section.settings.handle | escape }}</p>
+              {%- endif -%}
+            {%- endif -%}
+            {%- if has_button -%}
+              <a
+                href="{{ profile_url }}"
+                class="instagram__follow button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+                target="_blank"
+                rel="noopener"
+              >
+                {{- section.settings.button_label | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
     {%- endif -%}
   {%- endcapture -%}
 
-  {%- if section.settings.handle != blank or section.settings.heading != blank or section.settings.text != blank or view_all != blank -%}
+  {%- if section.settings.heading != blank or section.settings.text != blank or profile != blank -%}
     <div class="instagram__header section-header">
-      <div class="instagram__intro">
-        {%- if section.settings.handle != blank -%}
-          {%- if profile_url != blank -%}
-            <a class="instagram__handle text-size--medium" href="{{ profile_url }}" target="_blank" rel="noopener">
-              {{- 'icon-instagram.svg' | inline_asset_content -}}
-              {{- section.settings.handle | escape -}}
-            </a>
-          {%- else -%}
-            <p class="instagram__handle text-size--medium">
-              {{- 'icon-instagram.svg' | inline_asset_content -}}
-              {{- section.settings.handle | escape -}}
-            </p>
+      {%- if section.settings.heading != blank or section.settings.text != blank -%}
+        <div class="instagram__intro">
+          {%- if section.settings.heading != blank -%}
+            <{{ section.settings.heading_tag }} class="instagram__heading section-heading heading-size--{{ section.settings.heading_size }}" id="InstagramHeading-{{ section.id }}">
+              {{- section.settings.heading -}}
+            </{{ section.settings.heading_tag }}>
           {%- endif -%}
-        {%- endif -%}
-        {%- if section.settings.heading != blank -%}
-          <{{ section.settings.heading_tag }} class="instagram__heading section-heading heading-size--{{ section.settings.heading_size }}" id="InstagramHeading-{{ section.id }}">
-            {{- section.settings.heading -}}
-          </{{ section.settings.heading_tag }}>
-        {%- endif -%}
-        {%- if section.settings.text != blank -%}
-          <div class="instagram__text text-size--{{ section.settings.text_size }}">{{ section.settings.text }}</div>
-        {%- endif -%}
-      </div>
-      {%- if view_all != blank -%}
-        <div class="view-all--top">{{ view_all }}</div>
+          {%- if section.settings.text != blank -%}
+            <div class="instagram__text text-size--{{ section.settings.text_size }}">{{ section.settings.text }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if profile != blank -%}
+        <div class="view-all--top">{{ profile }}</div>
       {%- endif -%}
     </div>
   {%- endif -%}
@@ -128,6 +172,7 @@
             is_copy: is_copy,
             loading: loading,
             show_overlay: section.settings.show_overlay,
+            show_corner_icon: section.settings.show_corner_icon,
             show_frame_caption: frame_caption,
             index: forloop.index0
           -%}
@@ -136,8 +181,8 @@
     </ul>
   </div>
 
-  {%- if view_all != blank and section.settings.button_below_mobile -%}
-    <div class="view-all--bottom">{{ view_all }}</div>
+  {%- if profile != blank and section.settings.button_below_mobile -%}
+    <div class="view-all--bottom">{{ profile }}</div>
   {%- endif -%}
 </div>
 
@@ -151,18 +196,6 @@
     {
       "type": "header",
       "content": "t:instagram.content_header"
-    },
-    {
-      "type": "text",
-      "id": "handle",
-      "label": "t:instagram.handle",
-      "default": "t:instagram.defaults.handle"
-    },
-    {
-      "type": "url",
-      "id": "profile_url",
-      "label": "t:instagram.profile_url",
-      "info": "t:instagram.profile_url_info"
     },
     {
       "type": "inline_richtext",
@@ -245,7 +278,53 @@
     },
     {
       "type": "header",
-      "content": "t:instagram.button_header"
+      "content": "t:instagram.profile_header"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "t:instagram.handle",
+      "default": "t:instagram.defaults.handle"
+    },
+    {
+      "type": "url",
+      "id": "profile_url",
+      "label": "t:instagram.profile_url",
+      "info": "t:instagram.profile_url_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_avatar",
+      "label": "t:instagram.show_avatar",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar",
+      "label": "t:instagram.avatar",
+      "info": "t:instagram.avatar_info",
+      "visible_if": "{{ section.settings.show_avatar }}"
+    },
+    {
+      "type": "select",
+      "id": "avatar_ring",
+      "label": "t:instagram.avatar_ring",
+      "options": [
+        {
+          "value": "gradient",
+          "label": "t:instagram.avatar_rings.gradient"
+        },
+        {
+          "value": "accent",
+          "label": "t:instagram.avatar_rings.accent"
+        },
+        {
+          "value": "none",
+          "label": "t:instagram.avatar_rings.none"
+        }
+      ],
+      "default": "gradient",
+      "visible_if": "{{ section.settings.show_avatar }}"
     },
     {
       "type": "text",
@@ -271,7 +350,7 @@
           "label": "t:instagram.button_styles.link"
         }
       ],
-      "default": "secondary"
+      "default": "primary"
     },
     {
       "type": "select",
@@ -291,7 +370,7 @@
           "label": "t:instagram.button_sizes.large"
         }
       ],
-      "default": "medium"
+      "default": "small"
     },
     {
       "type": "checkbox",
@@ -425,6 +504,12 @@
       "id": "show_overlay",
       "label": "t:instagram.show_overlay",
       "info": "t:instagram.show_overlay_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_corner_icon",
+      "label": "t:instagram.show_corner_icon",
       "default": true
     },
     {

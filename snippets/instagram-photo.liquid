@@ -7,6 +7,7 @@
   @param {boolean} [is_copy] - A repeat for the looping strip: hidden from assistive technology and skipped by the keyboard.
   @param {string} [loading] - Image loading: 'lazy' (default) or 'eager'.
   @param {boolean} [show_overlay] - Show the hover overlay with the Instagram icon and caption.
+  @param {boolean} [show_corner_icon] - Show a small Instagram icon in the photo's top-right corner.
   @param {boolean} [show_frame_caption] - Write the caption in the photo's frame (Clothesline style).
   @param {number} [index] - Position in the set, used to vary the placeholder.
 
@@ -68,6 +69,9 @@
         }}
       {%- else -%}
         {{ placeholder | placeholder_svg_tag: 'instagram__image instagram__image--placeholder' }}
+      {%- endif -%}
+      {%- if show_corner_icon -%}
+        <span class="instagram__corner-icon" aria-hidden="true">{{ 'icon-instagram.svg' | inline_asset_content }}</span>
       {%- endif -%}
       {%- if show_overlay -%}
         <span class="instagram__overlay" aria-hidden="true">

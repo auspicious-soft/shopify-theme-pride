@@ -1,8 +1,8 @@
-/* Instagram (sections/instagram.liquid): handle, heading, text and follow
-   button, then the photos in one of three styles (Photos › Style):
+/* Instagram (sections/instagram.liquid): heading and text on the left, the
+   profile (avatar ring, handle, follow button) on the right, then the photos in one of three styles (Photos › Style):
    - Normal: a still grid (Columns setting; two on mobile).
    - Wave: auto-scrolling strip; photos lean up and down, straighten on hover.
-   - Clothesline: framed photos hang from a line by pegs and sway.
+   - Clothesline: framed photos hang from a line by binder clips and sway.
    The moving styles pause on hover and stay still for reduced motion.
    Shared parts: .section-heading, .button, .view-all--*, .slider-* (base.css). */
 .instagram {
@@ -16,20 +16,75 @@
   gap: 12px;
   max-width: 640px;
 }
-.instagram__handle {
-  display: inline-flex;
+
+/* Profile: avatar with a ring, then the handle over the follow button */
+.instagram__profile {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  width: fit-content;
-  margin: 0;
-  color: var(--color-accent);
-  text-decoration: none;
+  gap: 16px;
 }
-.instagram__handle svg,
-.instagram__follow svg {
-  width: 1.2em;
-  height: 1.2em;
+.instagram__avatar {
+  /* Instagram's story ring; the accent option follows the color scheme */
+  --ig-ring: linear-gradient(45deg, #feda75, #fa7e1e 30%, #d62976 60%, #962fbf 85%, #4f5bd5);
   flex: none;
+  display: block;
+  width: 64px;
+  height: 64px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--ig-ring);
+  transition: scale var(--motion-duration) var(--motion-ease);
+}
+.instagram__avatar--accent {
+  --ig-ring: var(--color-accent);
+}
+.instagram__avatar--none {
+  --ig-ring: transparent;
+  padding: 0;
+}
+a.instagram__avatar:hover {
+  scale: 1.05;
+}
+.instagram__avatar-inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 3px solid var(--color-background);
+  border-radius: 50%;
+  background-color: var(--color-background-secondary);
+  color: var(--color-accent);
+}
+.instagram__avatar--none .instagram__avatar-inner {
+  border: 0;
+}
+.instagram__avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.instagram__avatar-icon {
+  display: block;
+  width: 45%;
+  height: 45%;
+}
+.instagram__avatar-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.instagram__profile-text {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.instagram__handle {
+  margin: 0;
+  color: var(--color-foreground);
+  line-height: var(--line-height-body);
+  text-decoration: none;
 }
 a.instagram__handle:hover {
   text-decoration: underline;
@@ -41,9 +96,6 @@ a.instagram__handle:hover {
 }
 .instagram__text > * {
   margin: 0;
-}
-.instagram__follow {
-  gap: 8px;
 }
 
 /* ---------- Photo card (every style) ---------- */
@@ -96,7 +148,8 @@ a.instagram__handle:hover {
   outline-offset: 3px;
 }
 
-/* Hover overlay: a wash of the button color with the Instagram mark */
+/* Hover overlay: a dark wash with a white Instagram mark and caption. It
+   sits on the photo, so it stays dark and white in every color scheme. */
 .instagram__overlay {
   position: absolute;
   inset: 0;
@@ -105,7 +158,8 @@ a.instagram__handle:hover {
   justify-items: center;
   gap: 10px;
   padding: 16px;
-  background-color: color-mix(in srgb, var(--color-button) 55%, transparent);
+  background-color: rgb(0 0 0 / 0.45);
+  color: #fff;
   text-align: center;
   opacity: 0;
   transition: opacity var(--motion-duration) var(--motion-ease);
@@ -120,6 +174,27 @@ a.instagram__handle:hover {
 .instagram__overlay-icon svg {
   width: 100%;
   height: 100%;
+}
+/* Corner mark: a small white Instagram icon in the top-right of every photo */
+.instagram__corner-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+.instagram__corner-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.instagram__card:is(:hover, :focus-visible) .instagram__corner-icon:has(~ .instagram__overlay) {
+  opacity: 0;
 }
 .instagram__caption {
   line-height: var(--line-height-body);
@@ -210,22 +285,29 @@ a.instagram__handle:hover {
   height: 2px;
   background-color: var(--color-border);
 }
-.instagram--clothesline .instagram__item {
-  position: relative;
-}
-/* The binder clip: its wire handles hang on the line, the body grips the card */
-.instagram--clothesline .instagram__item::before {
+/* The binder clip, drawn on the card so it sways with it: a steel wire
+   (::before) hooks over the line, an accent body (::after) grips the frame. */
+.instagram--clothesline .instagram__card::before,
+.instagram--clothesline .instagram__card::after {
   content: "";
   position: absolute;
-  top: -22px;
+  top: -17px;
   left: 50%;
   z-index: 2;
-  width: 22px;
-  height: 31px;
+  width: 28px;
+  height: 40px;
   translate: -50% 0;
+  pointer-events: none;
+  -webkit-mask: var(--ig-clip) center / contain no-repeat;
+  mask: var(--ig-clip) center / contain no-repeat;
+}
+.instagram--clothesline .instagram__card::before {
+  --ig-clip: url("icon-binder-clip-wire.svg");
+  background-color: var(--color-foreground-secondary);
+}
+.instagram--clothesline .instagram__card::after {
+  --ig-clip: url("icon-binder-clip.svg");
   background-color: var(--color-accent);
-  -webkit-mask: url("icon-binder-clip.svg") center / contain no-repeat;
-  mask: url("icon-binder-clip.svg") center / contain no-repeat;
 }
 .instagram--clothesline .instagram__card {
   padding: 10px 10px 0;
@@ -293,12 +375,24 @@ a.instagram__handle:hover {
   .instagram--normal .instagram__track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .instagram__avatar {
+    width: 52px;
+    height: 52px;
+  }
+  .instagram__corner-icon {
+    top: 8px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .instagram__image,
   .instagram__overlay,
   .instagram__overlay-icon,
+  .instagram__corner-icon,
+  .instagram__avatar,
   .instagram--wave .instagram__card {
     transition: none;
   }

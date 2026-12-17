@@ -581,8 +581,8 @@
         "text": "",
         "text_size": "medium",
         "button_label": "Follow us",
-        "button_style": "secondary",
-        "button_size": "medium",
+        "button_style": "primary",
+        "button_size": "small",
         "button_below_mobile": true,
         "slider_style": "clothesline",
         "columns": 5,
@@ -592,6 +592,7 @@
         "image_ratio_custom": 124,
         "card_gap": 16,
         "show_overlay": true,
+        "show_corner_icon": true,
         "color_scheme": "",
         "padding_top": 60,
         "padding_bottom": 60
