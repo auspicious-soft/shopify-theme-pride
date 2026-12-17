@@ -85,11 +85,11 @@
 }
 .page-banner__heading {
   margin: 0;
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
   color: var(--color-foreground);
 }
 .page-banner__text {
-  line-height: 1.6;
+  line-height: var(--line-height-body);
   color: var(--color-foreground);
 }
 .page-banner__text > * {

@@ -59,7 +59,8 @@
     if section.settings.icon_color != blank
       echo '--announcement-icon: ' | append: section.settings.icon_color | append: ';'
     endif
-    echo '--announcement-font-size: ' | append: section.settings.font_size | append: 'px;'
+    assign text_size = section.settings.text_size | default: 'small'
+    echo '--announcement-font-size: var(--text-size-' | append: text_size | append: ');'
     if section.settings.font_weight != 'inherit'
       echo '--announcement-font-weight: ' | append: section.settings.font_weight | append: ';'
     endif
@@ -429,14 +430,24 @@
       "default": "scheme-2"
     },
     {
-      "type": "range",
-      "id": "font_size",
-      "min": 10,
-      "max": 18,
-      "step": 1,
-      "unit": "px",
-      "label": "t:announcement_bar.font_size",
-      "default": 12
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "small"
     },
     {
       "type": "select",

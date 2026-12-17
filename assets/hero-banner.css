@@ -35,7 +35,7 @@ hero-banner {
   font-weight: var(--font-heading--weight);
   font-size: var(--hero-logo-size);
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--letter-spacing-heading);
   white-space: nowrap;
   color: var(--color-primary);
 }
@@ -111,10 +111,10 @@ hero-banner {
 @media (prefers-reduced-motion: no-preference) {
   .hero-banner--animated .hero-banner__marker::before,
   .hero-banner--animated .hero-banner__marker::after {
-    animation: hero-marker-ripple 2.4s var(--motion-ease) infinite;
+    animation: hero-marker-ripple calc(var(--motion-duration) * 2.7) var(--motion-ease) infinite;
   }
   .hero-banner--animated .hero-banner__marker::after {
-    animation-delay: 1.2s;
+    animation-delay: calc(var(--motion-duration) * 1.35);
   }
 }
 @keyframes hero-marker-ripple {
@@ -155,7 +155,7 @@ hero-banner {
   font-family: var(--font-heading--family);
   font-style: var(--font-heading--style);
   font-weight: var(--font-heading--weight);
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
 }
 .hero-banner__row {
   display: flex;
@@ -171,7 +171,7 @@ hero-banner {
 }
 .hero-banner__text {
   margin: 0;
-  line-height: 1.6;
+  line-height: var(--line-height-body);
   color: var(--color-secondary);
 }
 
@@ -188,8 +188,8 @@ hero-banner {
   border-bottom: 1px solid var(--color-border);
   font-family: var(--font-heading--family);
   font-weight: var(--font-heading--weight);
-  font-size: 0.875rem;
-  line-height: 1.6;
+  font-size: var(--text-size-medium);
+  line-height: var(--line-height-body);
 }
 .hero-banner__thumbs {
   display: flex;
@@ -209,7 +209,7 @@ hero-banner {
   justify-content: center;
   height: 65px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--card-radius-small);
   background-color: var(--color-background-secondary);
   opacity: 0.6;
   transition: opacity var(--motion-duration) var(--motion-ease);
@@ -254,16 +254,16 @@ hero-banner {
 .hero-banner__card-price {
   margin: 0;
   font-family: var(--font-heading--family);
-  line-height: 1.6;
+  line-height: var(--line-height-body);
 }
 .hero-banner__card-title {
-  font-size: 0.875rem;
+  font-size: var(--text-size-medium);
 }
 .hero-banner__card-price {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.75rem;
+  font-size: var(--text-size-small);
   color: var(--color-secondary);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -272,7 +272,7 @@ hero-banner {
   flex: none;
   width: 8px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 50%;
   background-color: var(--color-button);
 }
 

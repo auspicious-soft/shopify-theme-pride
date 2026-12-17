@@ -12,13 +12,13 @@ announcement-bar {
   overflow: hidden;
   background-color: var(--announcement-bg, var(--color-foreground));
   color: var(--announcement-fg, var(--color-background));
-  font-size: var(--announcement-font-size, 0.75rem);
+  font-size: var(--announcement-font-size, var(--text-size-small));
   font-weight: var(--announcement-font-weight, inherit);
-  line-height: 1.6;
+  line-height: var(--line-height-body);
 }
 .announcement-bar--inset {
   margin-block-start: 10px;
-  border-radius: 4px;
+  border-radius: var(--card-radius-small);
 }
 /* Full width */
 .announcement-section--full .announcement-bar {
@@ -137,7 +137,7 @@ announcement-bar {
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--style-border-radius-inputs);
   background: none;
   color: inherit;
   cursor: pointer;

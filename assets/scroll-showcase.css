@@ -43,7 +43,7 @@
 }
 .scroll-showcase__heading {
   margin: 0;
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
   color: var(--color-foreground);
 }
 .scroll-showcase__body {
@@ -52,7 +52,7 @@
   gap: 24px;
 }
 .scroll-showcase__text {
-  line-height: 1.6;
+  line-height: var(--line-height-body);
   color: var(--color-foreground-secondary);
 }
 .scroll-showcase__text > * {

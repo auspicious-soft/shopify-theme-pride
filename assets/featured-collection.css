@@ -20,7 +20,7 @@
 }
 .featured-collection__heading {
   margin: 0;
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
   color: var(--color-foreground);
 }
 

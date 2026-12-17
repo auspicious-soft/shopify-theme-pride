@@ -59,8 +59,8 @@ sale-countdown {
 }
 .sale-countdown__heading {
   margin: 0;
-  line-height: 1.05;
-  letter-spacing: 0.01em;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
   color: var(--color-foreground);
 }
 
@@ -86,19 +86,19 @@ sale-countdown {
   min-width: 68px;
   height: 64px;
   padding-inline: 12px;
-  border-radius: 6px;
+  border-radius: var(--card-radius-small);
   background-color: var(--color-background-secondary);
   color: var(--color-accent);
   font-family: var(--font-heading--family);
   font-style: var(--font-heading--style);
   font-weight: var(--font-heading--weight);
-  font-size: 30px;
+  font-size: var(--heading-size-small);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .sale-countdown__label {
   font-size: var(--text-size-medium);
-  line-height: 1.3;
+  line-height: var(--line-height-body);
   color: var(--color-foreground);
 }
 .sale-countdown__ended {
@@ -131,7 +131,6 @@ sale-countdown {
     min-width: 56px;
     height: 54px;
     padding-inline: 8px;
-    font-size: 24px;
   }
   .sale-countdown__button {
     margin-top: 28px;

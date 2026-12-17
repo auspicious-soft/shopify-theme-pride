@@ -65,7 +65,6 @@
     "show_dots": "Show pagination dots",
     "style": "Style",
     "icon_color_info": "Leave empty to match the text.",
-    "font_size": "Font size",
     "font_weight": "Font weight",
     "font_weights": {
       "body": "Same as body text",

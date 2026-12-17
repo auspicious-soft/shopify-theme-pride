@@ -13,11 +13,11 @@
 }
 .editorial-grid__heading {
   margin: 0;
-  line-height: 1.09;
+  line-height: var(--line-height-heading);
   color: var(--color-foreground);
 }
 .editorial-grid__text {
-  line-height: 1.7;
+  line-height: var(--line-height-body);
   color: var(--color-foreground);
 }
 .editorial-grid__text > * {
@@ -186,12 +186,12 @@
 }
 .editorial-grid__card-title {
   margin: 0;
-  line-height: 1.1;
+  line-height: var(--line-height-heading);
   color: var(--color-foreground);
 }
 .editorial-grid__card-text {
   font-size: var(--text-size-medium);
-  line-height: 1.6;
+  line-height: var(--line-height-body);
   color: var(--color-foreground-secondary);
 }
 .editorial-grid__card-text > * {
