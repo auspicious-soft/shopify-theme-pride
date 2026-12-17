@@ -267,7 +267,15 @@
                 aria-controls="CartSheet-{{ extra }}"
                 data-sheet-open="{{ extra }}"
               >
-                {{- extra_label | escape -}}
+                {%- case extra -%}
+                  {%- when 'note' -%}
+                    {{- 'icon-note.svg' | inline_asset_content -}}
+                  {%- when 'shipping' -%}
+                    {{- 'icon-shipping.svg' | inline_asset_content -}}
+                  {%- else -%}
+                    {{- 'icon-discount.svg' | inline_asset_content -}}
+                {%- endcase -%}
+                <span>{{ extra_label | escape }}</span>
                 {%- if extra == 'note' and cart.note != blank %}<span class="cart-drawer__dot" aria-hidden="true"></span>{% endif -%}
                 {%- if extra == 'discount' and cart.discount_codes.size > 0 %}<span class="cart-drawer__dot" aria-hidden="true"></span>{% endif -%}
               </button>
@@ -286,13 +294,15 @@
           </ul>
         {%- endif -%}
 
-        <div class="cart-drawer__total-row cart-drawer__subtotal">
-          <span>{{ 'cart_drawer.subtotal' | t }}</span>
-          <span class="cart-drawer__subtotal-price">{{ cart.total_price | money_with_currency }}</span>
+        <div class="cart-drawer__subtotal">
+          <div class="cart-drawer__subtotal-label">
+            <span class="cart-drawer__subtotal-title">{{ 'cart_drawer.subtotal' | t }}</span>
+            {%- if tax_note != blank -%}
+              <p class="cart-drawer__tax">{{ tax_note | escape }}</p>
+            {%- endif -%}
+          </div>
+          <span class="cart-drawer__subtotal-price">{{ cart.total_price | money }}</span>
         </div>
-        {%- if tax_note != blank -%}
-          <p class="cart-drawer__tax">{{ tax_note | escape }}</p>
-        {%- endif -%}
 
         <div class="cart-drawer__buttons">
           {%- if settings.cart_show_view_cart -%}
@@ -344,12 +354,12 @@
                   rows="4"
                   placeholder="{{ 'cart_drawer.note_placeholder' | t }}"
                 >{{ cart.note }}</textarea>
-                <button type="submit" class="button button--primary button--{{ button_size }}">{{ 'cart_drawer.note_save' | t }}</button>
+                <button type="submit" class="button button--primary button--medium">{{ 'cart_drawer.note_save' | t }}</button>
               </form>
 
             {%- when 'shipping' -%}
               <form action="{{ routes.cart_url }}" method="get" class="cart-sheet__form" data-cart-shipping>
-                <div class="cart-sheet__row">
+                <div class="cart-sheet__row cart-sheet__row--split">
                   <label for="CartShippingCountry" class="visually-hidden">{{ 'cart_drawer.country' | t }}</label>
                   <select
                     id="CartShippingCountry"
@@ -374,7 +384,7 @@
                     placeholder="{{ 'cart_drawer.zip' | t }}"
                   >
                 </div>
-                <button type="submit" class="button button--primary button--{{ button_size }}">{{ 'cart_drawer.shipping_submit' | t }}</button>
+                <button type="submit" class="button button--primary button--medium">{{ 'cart_drawer.shipping_submit' | t }}</button>
                 <div
                   class="cart-sheet__results"
                   role="status"
@@ -386,7 +396,7 @@
 
             {%- else -%}
               <form action="{{ routes.cart_update_url }}" method="post" class="cart-sheet__form" data-cart-discount>
-                <div class="cart-sheet__row cart-sheet__row--inline">
+                <div class="cart-sheet__row">
                   <label for="CartDiscount" class="visually-hidden">{{ 'cart_drawer.discount_label' | t }}</label>
                   <input
                     id="CartDiscount"
@@ -397,7 +407,7 @@
                     placeholder="{{ 'cart_drawer.discount_placeholder' | t }}"
                     required
                   >
-                  <button type="submit" class="button button--primary button--{{ button_size }}">{{ 'cart_drawer.discount_apply' | t }}</button>
+                  <button type="submit" class="button button--primary button--medium">{{ 'cart_drawer.discount_apply' | t }}</button>
                 </div>
                 <p class="cart-sheet__error" role="alert" data-discount-error data-message="{{ 'cart_drawer.discount_invalid' | t }}" hidden></p>
                 {%- if cart.discount_codes.size > 0 -%}

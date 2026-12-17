@@ -349,7 +349,7 @@ product-card:focus-within .product-card__action {
   margin: 0;
   overflow: hidden;
   font-family: var(--font-heading--family);
-  font-size: var(--text-size-medium);
+  font-size: var(--text-size-small);
   font-weight: var(--font-heading--weight);
   line-height: var(--line-height-body);
   text-overflow: ellipsis;
