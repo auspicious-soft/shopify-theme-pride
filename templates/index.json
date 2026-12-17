@@ -81,8 +81,8 @@
         "badge_text_2": "",
         "badge_link": "shopify://collections",
         "badge_icon": "shopify://shop_images/logo-icon.svg",
-        "badge_circle_color": "#6B2230",
-        "badge_icon_color": "#FFFFFF",
+        "badge_circle_color": "#6b2230",
+        "badge_icon_color": "#ffffff",
         "look_heading": "Shop the look",
         "look_button": "View product",
         "look_button_style": "primary",
@@ -292,7 +292,7 @@
           "type": "text",
           "settings": {
             "icon_image": "shopify://shop_images/logo-icon.svg",
-            "icon_color": "#6B2230",
+            "icon_color": "#6b2230",
             "icon_size": 46,
             "icon_spin": true,
             "icon_spin_speed": 10,
@@ -319,7 +319,7 @@
           "type": "text",
           "settings": {
             "icon_image": "shopify://shop_images/logo-icon.svg",
-            "icon_color": "#6B2230",
+            "icon_color": "#6b2230",
             "icon_size": 46,
             "icon_spin": true,
             "icon_spin_speed": 10,
@@ -385,7 +385,7 @@
             "badge_link": "shopify://collections",
             "badge_icon": "shopify://shop_images/logo-icon.svg",
             "badge_circle_color": "",
-            "badge_icon_color": "#6B2230"
+            "badge_icon_color": "#6b2230"
           }
         },
         "slide_2": {
@@ -402,7 +402,7 @@
             "badge_link": "shopify://collections",
             "badge_icon": "shopify://shop_images/logo-icon.svg",
             "badge_circle_color": "",
-            "badge_icon_color": "#6B2230"
+            "badge_icon_color": "#6b2230"
           }
         },
         "slide_3": {
@@ -419,7 +419,7 @@
             "badge_link": "shopify://collections",
             "badge_icon": "shopify://shop_images/logo-icon.svg",
             "badge_circle_color": "",
-            "badge_icon_color": "#6B2230"
+            "badge_icon_color": "#6b2230"
           }
         }
       },
@@ -442,6 +442,9 @@
         "show_thumbnails": true,
         "autoplay": false,
         "interval": 6,
+        "transition": "blinds",
+        "transition_speed": 1200,
+        "text_reveal": true,
         "color_scheme": "scheme-10",
         "padding_top": 0,
         "padding_bottom": 0
