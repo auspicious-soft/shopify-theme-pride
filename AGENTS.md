@@ -177,7 +177,8 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 - **Shared components:** a feature that already exists in another section
   reuses its shared class from `assets/base.css` instead of new styles, and
   the section CSS adds only size and position. `.section-heading` (every
-  section's main heading), `.media-thumb` (image thumbnails in a strip:
+  section's main heading), `.section-header` (the heading row: title left,
+  view-all/button right, bottom border), `.media-thumb` (image thumbnails in a strip:
   wash when inactive, animated 2px button-color bottom line when
   `aria-current`, `aria-pressed` or `.is-active`), `.media-toggle` (round
   play/pause button; scripts toggle `.is-paused`, icons

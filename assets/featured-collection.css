@@ -8,16 +8,6 @@
 }
 
 /* Header: heading, "View all" button and divider */
-.featured-collection__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 24px;
-  padding-bottom: 20px;
-  margin-bottom: 40px;
-  border-bottom: 1px solid var(--color-border);
-}
 
 /* Slider track: native horizontal scroll with snap points. The track spans
    the full width (.full-width) and pads its start to the content column. */
@@ -55,13 +45,6 @@
 @media screen and (max-width: 749px) {
   .featured-collection {
     --fc-gap: calc(var(--card-gap, 16px) * 0.6);
-  }
-  .featured-collection__header {
-    margin-bottom: 24px;
-  }
-  /* Header with only the button, moved below: nothing left to show */
-  .view-all-below-mobile .featured-collection__header:not(:has(.section-heading)) {
-    display: none;
   }
 }
 

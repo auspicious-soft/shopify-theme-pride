@@ -10,15 +10,7 @@
   --ig-width: min(var(--ig-card-width, 300px), 72vw);
 }
 
-/* ---------- Header ---------- */
-.instagram__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 24px;
-  margin-bottom: 40px;
-}
+/* ---------- Header: shared .section-header (base.css) ---------- */
 .instagram__intro {
   display: grid;
   gap: 12px;
@@ -221,18 +213,19 @@ a.instagram__handle:hover {
 .instagram--clothesline .instagram__item {
   position: relative;
 }
-/* The peg */
+/* The binder clip: its wire handles hang on the line, the body grips the card */
 .instagram--clothesline .instagram__item::before {
   content: "";
   position: absolute;
-  top: -18px;
+  top: -22px;
   left: 50%;
   z-index: 2;
-  width: 12px;
-  height: 30px;
+  width: 22px;
+  height: 31px;
   translate: -50% 0;
-  border-radius: var(--radius-small);
   background-color: var(--color-accent);
+  -webkit-mask: url("icon-binder-clip.svg") center / contain no-repeat;
+  mask: url("icon-binder-clip.svg") center / contain no-repeat;
 }
 .instagram--clothesline .instagram__card {
   padding: 10px 10px 0;
@@ -288,12 +281,6 @@ a.instagram__handle:hover {
 @media screen and (max-width: 749px) {
   .instagram {
     --ig-gap: calc(var(--card-gap, 16px) * 0.6);
-  }
-  .instagram__header {
-    margin-bottom: 24px;
-  }
-  .view-all-below-mobile .instagram__header:not(:has(.section-heading, .instagram__handle, .instagram__text)) {
-    display: none;
   }
   .instagram--wave .instagram__card {
     rotate: -1.5deg;

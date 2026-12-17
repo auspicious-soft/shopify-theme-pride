@@ -301,6 +301,28 @@ input[type="submit"] {
   color: var(--color-foreground);
 }
 
+/* Section header (Figma): heading (and intro) on the left, the "View all"
+   or follow button on the right, centered on one row, with a divider below. */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--color-border);
+}
+@media screen and (max-width: 749px) {
+  .section-header {
+    margin-bottom: 24px;
+  }
+  /* Only the button was in it, and it moved below the content */
+  .view-all-below-mobile .section-header:not(:has(> :not(.view-all--top))) {
+    display: none;
+  }
+}
+
 /* View all button that can move below the content on mobile: the section
    renders it as .view-all--top (header) and .view-all--bottom (after the
    content) and adds .view-all-below-mobile to its root when the setting

@@ -21,7 +21,7 @@
   {%- endcapture -%}
 
   {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
-    <div class="browse-by-category__header">
+    <div class="browse-by-category__header section-header">
       {%- if section.settings.heading != blank -%}
         <{{ section.settings.heading_tag }} class="browse-by-category__heading section-heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}

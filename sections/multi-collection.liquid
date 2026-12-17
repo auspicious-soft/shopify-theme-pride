@@ -14,7 +14,7 @@
   style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-sticky-top: {{ section.settings.sticky_offset }}px;"
 >
   {%- if section.settings.heading != blank or show_tabs -%}
-    <div class="multi-collection__header">
+    <div class="multi-collection__header section-header">
       {%- if section.settings.heading != blank -%}
         <{{ section.settings.heading_tag }} class="multi-collection__heading section-heading heading-size--{{ section.settings.heading_size }}" id="MultiCollectionHeading-{{ section.id }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}

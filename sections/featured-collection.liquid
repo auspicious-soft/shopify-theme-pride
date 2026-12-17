@@ -23,7 +23,7 @@
   {%- endcapture -%}
 
   {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
-    <div class="featured-collection__header">
+    <div class="featured-collection__header section-header">
       {%- if section.settings.heading != blank -%}
         <{{ section.settings.heading_tag }} class="featured-collection__heading section-heading heading-size--{{ section.settings.heading_size }}" id="FeaturedCollectionHeading-{{ section.id }}">
           {{- section.settings.heading -}}

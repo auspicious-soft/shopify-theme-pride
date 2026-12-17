@@ -7,16 +7,6 @@
 }
 
 /* Header: heading, tabs and divider */
-.multi-collection__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
-  padding-bottom: 20px;
-  margin-bottom: 40px;
-  border-bottom: 1px solid var(--color-border);
-}
 .multi-collection__tabs {
   display: flex;
   max-width: 100%;
@@ -152,9 +142,6 @@
   .multi-collection {
     --multi-gap-x: calc(var(--card-gap-x, 16px) * 0.6);
     --multi-gap-y: calc(var(--card-gap-y, 30px) * 0.6);
-  }
-  .multi-collection__header {
-    margin-bottom: 24px;
   }
 }
 
