@@ -3,10 +3,10 @@
  *
  * Progressive enhancement: the server renders every slide, with the first
  * visible. The section's Transition setting (data-transition) picks the
- * effect, all drawn in CSS: "slide" moves the track, while "portal",
- * "blinds" and "cube" stack the slides and swap the is-active / is-leaving
- * classes. data-direction tells the CSS which way to move, and
- * --reveal-x / --reveal-y where the portal circle opens.
+ * effect, all drawn in CSS: "slide" moves the track, while the others
+ * stack the slides and swap the is-active / is-leaving classes.
+ * data-direction tells the CSS which way to move; has-moved (added on the
+ * first change) keeps the Glitch effect from playing on page load.
  * This element changes slides when a thumbnail is clicked,
  * updates the side counter and progress bar, and supports swiping and the
  * arrow keys on the thumbnails. Inactive slides are hidden from assistive
@@ -38,7 +38,7 @@ class BannerCarousel extends HTMLElement {
     const { signal } = this.controller;
 
     for (const thumb of this.thumbs) {
-      thumb.addEventListener("click", () => this.go(Number(thumb.dataset.thumb), true, false, thumb), { signal });
+      thumb.addEventListener("click", () => this.go(Number(thumb.dataset.thumb), true), { signal });
       thumb.addEventListener("keydown", (event) => this.onThumbKeydown(event), { signal });
     }
 
@@ -98,17 +98,17 @@ class BannerCarousel extends HTMLElement {
     clearInterval(this.timer);
   }
 
-  go(index, fromUser = false, instant = false, origin = null) {
+  go(index, fromUser = false, instant = false) {
     const count = this.slides.length;
     const previous = this.index;
     this.index = (index + count) % count;
     if (this.index === previous && !instant) return;
 
-    // Direction and reveal point first, and applied, so the effect starts
-    // from the correct edge (Blinds, Cube) or point (Portal).
+    // Direction first, and applied, so the effect starts from the correct
+    // edge (Blinds, Diagonal sweep).
     this.dataset.direction = index < previous ? "prev" : "next";
-    this.setRevealOrigin(origin === false ? null : origin ?? this.thumbs[this.index]);
     if (instant) this.classList.add("is-instant");
+    else this.classList.add("has-moved");
     this.offsetWidth;
 
     // Slide moves the track; the other transitions stack the slides.
@@ -139,23 +139,6 @@ class BannerCarousel extends HTMLElement {
     if (fromUser) this.restartTimer();
   }
 
-  /**
-   * Portal reveal grows its circle from this point: the centre of the given
-   * thumbnail when it is on screen, otherwise the side the slide comes from.
-   */
-  setRevealOrigin(element) {
-    const box = this.track.getBoundingClientRect();
-    const rect = element?.getBoundingClientRect();
-    let x = this.dataset.direction === "prev" ? 15 : 85;
-    let y = 50;
-    if (rect && rect.width && box.width && box.height) {
-      x = ((rect.left + rect.width / 2 - box.left) / box.width) * 100;
-      y = ((rect.top + rect.height / 2 - box.top) / box.height) * 100;
-    }
-    this.style.setProperty("--reveal-x", `${x}%`);
-    this.style.setProperty("--reveal-y", `${y}%`);
-  }
-
   onThumbKeydown(event) {
     const moves = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
     if (!(event.key in moves)) return;
@@ -179,7 +162,7 @@ class BannerCarousel extends HTMLElement {
       const dx = event.clientX - startX;
       const dy = event.clientY - startY;
       startX = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) this.go(this.index + (dx < 0 ? 1 : -1), true, false, false);
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) this.go(this.index + (dx < 0 ? 1 : -1), true);
     }, { signal });
     this.track.addEventListener("pointercancel", () => {
       startX = null;

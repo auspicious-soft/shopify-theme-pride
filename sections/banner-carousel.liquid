@@ -2,7 +2,7 @@
   assign scheme = section.settings.color_scheme
   assign slide_count = section.blocks.size
   assign total_label = slide_count | prepend: '0' | slice: -2, 2
-  assign transition = section.settings.transition | default: 'portal'
+  assign transition = section.settings.transition | default: 'fade_zoom'
 -%}
 
 {{ 'banner-carousel.css' | asset_url | stylesheet_tag }}
@@ -385,23 +385,35 @@
       "info": "t:banner_carousel.transition_info",
       "options": [
         {
-          "value": "portal",
-          "label": "t:banner_carousel.transitions.portal"
+          "value": "fade_zoom",
+          "label": "t:banner_carousel.transitions.fade_zoom"
+        },
+        {
+          "value": "zoom_blur",
+          "label": "t:banner_carousel.transitions.zoom_blur"
         },
         {
           "value": "blinds",
           "label": "t:banner_carousel.transitions.blinds"
         },
         {
-          "value": "cube",
-          "label": "t:banner_carousel.transitions.cube"
+          "value": "diagonal",
+          "label": "t:banner_carousel.transitions.diagonal"
+        },
+        {
+          "value": "split",
+          "label": "t:banner_carousel.transitions.split"
+        },
+        {
+          "value": "glitch",
+          "label": "t:banner_carousel.transitions.glitch"
         },
         {
           "value": "slide",
           "label": "t:banner_carousel.transitions.slide"
         }
       ],
-      "default": "portal"
+      "default": "fade_zoom"
     },
     {
       "type": "range",
