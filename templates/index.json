@@ -36,10 +36,10 @@
           "type": "hotspot",
           "settings": {
             "product": "the-everyday-barrel-pants",
-            "position_x": 18,
-            "position_y": 45,
-            "width": 58,
-            "height": 55
+            "position_x": 34,
+            "position_y": 55,
+            "width": 37,
+            "height": 43
           }
         },
         "hotspot_4": {
@@ -290,7 +290,7 @@
         "text_1": {
           "type": "text",
           "settings": {
-            "icon": "star",
+            "icon_image": "shopify://shop_images/logo-icon.svg",
             "icon_size": 46,
             "title": "Born to Stand Out, Made to Move",
             "text": "<p>From everyday essentials to statement streetwear, discover styles that let your personality do the talking. Wear your attitude. Own your identity.</p>",
@@ -314,7 +314,6 @@
         "text_2": {
           "type": "text",
           "settings": {
-            "icon": "star",
             "icon_size": 46,
             "title": "Make Every Street Your Runway",
             "text": "<p>Explore bold graphics, relaxed fits, and contemporary essentials. Find your next favourite look and bring your own energy to the streets.</p>",
@@ -443,6 +442,7 @@
         "heading": "New Arrivals",
         "heading_size": "medium",
         "heading_tag": "h2",
+        "collection": "new-arrivals",
         "products_to_show": 8,
         "button_label": "View All",
         "button_style": "secondary",

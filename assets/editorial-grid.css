@@ -161,6 +161,12 @@
 .editorial-grid__icon-image {
   object-fit: contain;
 }
+/* Custom icon with a chosen color: the icon's shape masks a solid fill */
+.editorial-grid__icon--tinted {
+  background-color: var(--editorial-icon-color, var(--color-accent));
+  -webkit-mask: var(--editorial-icon-mask) center / contain no-repeat;
+  mask: var(--editorial-icon-mask) center / contain no-repeat;
+}
 .editorial-grid__card-body {
   display: grid;
   justify-items: start;

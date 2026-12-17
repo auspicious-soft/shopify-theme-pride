@@ -261,6 +261,13 @@ input[type="submit"] {
   height: 34px;
   object-fit: contain;
 }
+/* Uploaded icon with an icon color: the icon's shape masks a solid fill */
+.ring-badge__icon--tinted {
+  display: block;
+  background-color: currentcolor;
+  -webkit-mask: var(--badge-icon-mask) center / contain no-repeat;
+  mask: var(--badge-icon-mask) center / contain no-repeat;
+}
 @media (prefers-reduced-motion: no-preference) {
   .ring-badge--spin .ring-badge__ring {
     animation: ring-badge-spin 6s linear infinite;

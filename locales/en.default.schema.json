@@ -696,21 +696,10 @@
     "text_card": {
       "name": "Text card",
       "icon_header": "Icon",
-      "icon": "Icon",
-      "icons": {
-        "none": "None",
-        "star": "Star",
-        "heart": "Heart",
-        "bolt": "Lightning bolt",
-        "leaf": "Leaf",
-        "check": "Check mark",
-        "shield": "Shield",
-        "truck": "Delivery truck",
-        "gift": "Gift",
-        "globe": "Globe"
-      },
       "icon_image": "Custom icon",
-      "icon_image_info": "Replaces the icon above. Use a square SVG or PNG with a transparent background.",
+      "icon_image_info": "Shown at the top of the card. Use a square SVG or PNG with a transparent background.",
+      "icon_color": "Icon color",
+      "icon_color_info": "Fills the icon shape with one color. Clear it to keep the icon's own colors.",
       "icon_size": "Icon size",
       "content_header": "Content",
       "title": "Title",
@@ -788,7 +777,7 @@
     "circle_color": "Circle color",
     "color_info": "Leave empty to use the section's default color.",
     "icon_color": "Icon color",
-    "icon_color_info": "Applies to the default star icon."
+    "icon_color_info": "Fills the star, or the shape of an uploaded icon. Clear it to keep an uploaded icon's own colors."
   },
   "footer": {
     "color_scheme": "Color scheme",
