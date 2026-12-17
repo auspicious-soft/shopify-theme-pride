@@ -594,7 +594,7 @@
         "button_label": "Follow",
         "button_style": "primary",
         "button_size": "small",
-        "button_below_mobile": true,
+        "button_below_mobile": false,
         "slider_style": "wave",
         "columns": 5,
         "speed": "medium",
