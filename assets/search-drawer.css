@@ -153,6 +153,9 @@
   padding: 0;
   list-style: none;
 }
+.search-drawer__products .product-mini__title {
+  font-size: var(--text-size-small);
+}
 
 /* While typing: tabs and results */
 .predictive-search__tabs {
@@ -200,7 +203,7 @@
   padding: 12px 6px 8px;
   color: var(--color-foreground);
   font-family: var(--font-heading--family);
-  font-size: var(--text-size-medium);
+  font-size: var(--text-size-small);
   font-weight: var(--font-heading--weight);
   line-height: var(--line-height-heading);
   text-decoration: none;
