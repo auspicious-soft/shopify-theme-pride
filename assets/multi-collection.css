@@ -17,11 +17,6 @@
   margin-bottom: 40px;
   border-bottom: 1px solid var(--color-border);
 }
-.multi-collection__heading {
-  margin: 0;
-  line-height: var(--line-height-heading);
-  color: var(--color-foreground);
-}
 .multi-collection__tabs {
   display: flex;
   max-width: 100%;

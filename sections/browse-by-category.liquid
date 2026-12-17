@@ -23,7 +23,7 @@
   {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
     <div class="browse-by-category__header">
       {%- if section.settings.heading != blank -%}
-        <{{ section.settings.heading_tag }} class="browse-by-category__heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
+        <{{ section.settings.heading_tag }} class="browse-by-category__heading section-heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}
       {%- if view_all != blank -%}
         <div class="browse-by-category__view-all browse-by-category__view-all--header">{{ view_all }}</div>

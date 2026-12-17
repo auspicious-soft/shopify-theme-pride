@@ -41,11 +41,6 @@
 .scroll-showcase__panel--secondary {
   background-color: var(--color-background-secondary);
 }
-.scroll-showcase__heading {
-  margin: 0;
-  line-height: var(--line-height-heading);
-  color: var(--color-foreground);
-}
 .scroll-showcase__body {
   display: grid;
   justify-items: start;

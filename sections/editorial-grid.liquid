@@ -13,7 +13,7 @@
   {%- if section.settings.heading != blank or section.settings.text != blank -%}
     <div class="editorial-grid__intro">
       {%- if section.settings.heading != blank -%}
-        <{{ section.settings.heading_tag }} class="editorial-grid__heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
+        <{{ section.settings.heading_tag }} class="editorial-grid__heading section-heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}
       {%- if section.settings.text != blank -%}
         <div class="editorial-grid__text text-size--{{ section.settings.text_size }}">{{ section.settings.text }}</div>
@@ -127,14 +127,14 @@
               {%- if show_video -%}
                 <button
                   type="button"
-                  class="editorial-grid__video-toggle"
+                  class="editorial-grid__video-toggle media-toggle"
                   aria-label="{{ 'editorial_grid.pause_video' | t }}"
                   data-label-pause="{{ 'editorial_grid.pause_video' | t }}"
                   data-label-play="{{ 'editorial_grid.play_video' | t }}"
                   hidden
                 >
-                  <svg class="editorial-grid__icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                  <svg class="editorial-grid__icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+                  <svg class="media-toggle__pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <svg class="media-toggle__play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
                 </button>
               {%- endif -%}
             </div>

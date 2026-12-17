@@ -246,51 +246,12 @@ product-card:focus-within .product-card__action {
 .product-card__thumb-list::-webkit-scrollbar {
   display: none;
 }
+/* Thumbnail: shared .media-thumb (base.css); the 2px bottom padding keeps
+   the image clear of the active line. */
 .product-card__thumb {
-  display: block;
-  flex: none;
   width: var(--thumb-size);
   height: var(--thumb-size);
   padding: 0 0 2px;
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--card-radius-small);
-  background: none;
-  cursor: pointer;
-  position: relative;
-}
-/* Active thumbnail: a thin line along the bottom edge that grows in from
-   the sides, in the button color (same as the banner carousel thumbnails) */
-.product-card__thumb::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  height: 2px;
-  background-color: var(--color-button);
-  scale: 0 1;
-  transition: scale var(--motion-duration) var(--motion-ease);
-  pointer-events: none;
-}
-.product-card__thumb[aria-pressed="true"]::before {
-  scale: 1 1;
-}
-/* Inactive thumbnails sit under a wash of the card color; the active one
-   (and the one under the pointer or keyboard focus) shows clear. */
-.product-card__thumb::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 2px;
-  border-radius: var(--card-radius-small);
-  background-color: var(--color-background-secondary);
-  opacity: 0.4;
-  transition: opacity var(--motion-duration) var(--motion-ease);
-  pointer-events: none;
-}
-.product-card__thumb[aria-pressed="true"]::after,
-.product-card__thumb:hover::after,
-.product-card__thumb:focus-visible::after {
-  opacity: 0;
 }
 .product-card__thumb-image {
   display: block;
@@ -299,7 +260,6 @@ product-card:focus-within .product-card__action {
   object-fit: cover;
   border-radius: var(--card-radius-small);
 }
-.product-card__thumb:focus-visible,
 .product-card__arrow:focus-visible {
   outline: 2px solid var(--color-foreground);
   outline-offset: 1px;
@@ -337,8 +297,6 @@ product-card:focus-within .product-card__action {
 
 @media (prefers-reduced-motion: reduce) {
   .product-card__image,
-  .product-card__thumb::before,
-  .product-card__thumb::after,
   .product-card__action {
     transition: none;
   }

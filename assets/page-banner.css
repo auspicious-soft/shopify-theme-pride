@@ -107,11 +107,6 @@
 .page-banner--right .page-banner__copy {
   justify-items: end;
 }
-.page-banner__heading {
-  margin: 0;
-  line-height: var(--line-height-heading);
-  color: var(--color-foreground);
-}
 .page-banner__text {
   line-height: var(--line-height-body);
   color: var(--color-foreground);

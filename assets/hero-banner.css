@@ -150,13 +150,6 @@ hero-banner {
   gap: 8px;
   max-width: 410px;
 }
-.hero-banner__heading {
-  margin: 0;
-  font-family: var(--font-heading--family);
-  font-style: var(--font-heading--style);
-  font-weight: var(--font-heading--weight);
-  line-height: var(--line-height-heading);
-}
 .hero-banner__row {
   display: flex;
   align-items: center;
@@ -202,33 +195,14 @@ hero-banner {
   flex: 1 1 0;
   min-width: 0;
 }
+/* Shared .media-thumb (base.css); this section sets size and tile color. */
 .hero-banner__thumb {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   height: 65px;
-  overflow: hidden;
-  border-radius: var(--card-radius-small);
   background-color: var(--color-background-secondary);
-  opacity: 0.6;
-  transition: opacity var(--motion-duration) var(--motion-ease);
-}
-.hero-banner__thumb::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background-color: var(--color-button);
-  scale: 0 1;
-  transition: scale var(--motion-duration) var(--motion-ease);
-}
-.hero-banner__thumb:hover,
-.hero-banner__thumb.is-active {
-  opacity: 1;
-}
-.hero-banner__thumb.is-active::after {
-  scale: 1 1;
 }
 .hero-banner__thumb-image {
   width: 100%;

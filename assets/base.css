@@ -284,6 +284,106 @@ input[type="submit"] {
   }
 }
 
+/* ---------- Shared components ----------
+   A feature that appears in more than one section uses one of these, so it
+   looks and behaves the same everywhere and follows Theme settings. A
+   section adds only its own layout (size, position) on top. */
+
+/* Section heading: size from heading-size--<size>, everything else from
+   Theme settings › Typography and the section's color scheme. */
+.section-heading {
+  margin: 0;
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: var(--font-heading--weight);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-foreground);
+}
+
+/* Media thumbnail: an image button in a strip (banner carousel, hero Shop
+   the look, product card, quick view). Inactive thumbnails sit under a
+   light wash of the card color. The active one ([aria-current="true"],
+   [aria-pressed="true"] or .is-active) shows clear, and a 2px line in the
+   button color grows along its bottom edge. Sections set the size. */
+.media-thumb {
+  position: relative;
+  display: block;
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--card-radius-small);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.media-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-background-secondary);
+  opacity: 0.4;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+  pointer-events: none;
+}
+.media-thumb::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 2px;
+  background-color: var(--color-button);
+  scale: 0 1;
+  transition: scale var(--motion-duration) var(--motion-ease);
+  pointer-events: none;
+}
+.media-thumb:is([aria-current="true"], [aria-pressed="true"], .is-active)::before {
+  scale: 1 1;
+}
+.media-thumb:is([aria-current="true"], [aria-pressed="true"], .is-active, :hover, :focus-visible)::after {
+  opacity: 0;
+}
+.media-thumb:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+/* Media toggle: the round play/pause button on autoplaying media (banner
+   carousel, editorial grid video). Scripts toggle .is-paused, which swaps
+   the .media-toggle__pause and .media-toggle__play icons. */
+.media-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-background-secondary);
+  color: var(--color-accent);
+  cursor: pointer;
+}
+.media-toggle[hidden],
+.media-toggle__play,
+.media-toggle.is-paused .media-toggle__pause {
+  display: none;
+}
+.media-toggle.is-paused .media-toggle__play {
+  display: block;
+}
+.media-toggle:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-thumb::before,
+  .media-thumb::after {
+    transition: none;
+  }
+}
+
 /* Buttons: primary (fill wipes out to the right on hover), secondary
    (transparent; fill sweeps in from the left on hover) and link (underlined
    text). Sizes small / medium / large (default) come from the Buttons theme

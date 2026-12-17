@@ -57,12 +57,6 @@ sale-countdown {
   text-transform: uppercase;
   color: var(--color-foreground);
 }
-.sale-countdown__heading {
-  margin: 0;
-  line-height: var(--line-height-heading);
-  letter-spacing: var(--letter-spacing-heading);
-  color: var(--color-foreground);
-}
 
 /* Timer */
 .sale-countdown__timer {

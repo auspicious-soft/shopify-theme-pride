@@ -214,7 +214,7 @@
           <li>
             <button
               type="button"
-              class="product-card__thumb"
+              class="product-card__thumb media-thumb"
               aria-label="{{ 'product_card.show_image' | t: index: forloop.index, count: image_count }}"
               aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
               data-src="{{ thumb | image_url: width: 1000 }}"

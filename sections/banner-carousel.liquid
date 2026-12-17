@@ -89,7 +89,7 @@
 
           <div class="banner-carousel__content">
             {%- if block.settings.heading != blank -%}
-              <{{ section.settings.heading_tag }} class="banner-carousel__heading heading-size--{{ section.settings.heading_size }}">{{ block.settings.heading }}</{{ section.settings.heading_tag }}>
+              <{{ section.settings.heading_tag }} class="banner-carousel__heading section-heading heading-size--{{ section.settings.heading_size }}">{{ block.settings.heading }}</{{ section.settings.heading_tag }}>
             {%- endif -%}
 
             {%- if block.settings.show_badge or block.settings.text != blank or block.settings.button_label != blank -%}
@@ -145,15 +145,15 @@
         {%- if section.settings.autoplay -%}
           <button
             type="button"
-            class="banner-carousel__pause"
+            class="banner-carousel__pause media-toggle"
             aria-label="{{ 'banner_carousel.pause' | t }}"
             data-label-pause="{{ 'banner_carousel.pause' | t }}"
             data-label-play="{{ 'banner_carousel.play' | t }}"
             data-pause
             hidden
           >
-            <svg class="banner-carousel__icon-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <svg class="banner-carousel__icon-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+            <svg class="media-toggle__pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="media-toggle__play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
           </button>
         {%- endif -%}
 
@@ -163,7 +163,7 @@
               {%- assign thumb = block.settings.thumbnail | default: block.settings.image -%}
               <button
                 type="button"
-                class="banner-carousel__thumb"
+                class="banner-carousel__thumb media-thumb"
                 aria-label="{{ 'banner_carousel.go_to' | t: index: forloop.index, count: slide_count }}"
                 aria-controls="BannerSlide-{{ block.id }}"
                 {% if forloop.first %}

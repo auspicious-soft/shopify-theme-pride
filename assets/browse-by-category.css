@@ -17,11 +17,6 @@
   margin-bottom: 40px;
   border-bottom: 1px solid var(--color-border);
 }
-.browse-by-category__heading {
-  margin: 0;
-  line-height: var(--line-height-heading);
-  color: var(--color-foreground);
-}
 
 /* Masonry: three columns, each optionally pushed down to stagger the grid */
 .browse-by-category__grid {

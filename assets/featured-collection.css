@@ -18,11 +18,6 @@
   margin-bottom: 40px;
   border-bottom: 1px solid var(--color-border);
 }
-.featured-collection__heading {
-  margin: 0;
-  line-height: var(--line-height-heading);
-  color: var(--color-foreground);
-}
 
 /* Slider track: native horizontal scroll with snap points. The track spans
    the full width (.full-width) and pads its start to the content column. */

@@ -49,7 +49,7 @@
           <li>
             <button
               type="button"
-              class="quick-view__thumb"
+              class="quick-view__thumb media-thumb"
               aria-label="{{ 'product_card.show_image' | t: index: forloop.index, count: product.images.size }}"
               aria-pressed="{% if thumb.id == image.id %}true{% else %}false{% endif %}"
               data-image-id="{{ thumb.id }}"

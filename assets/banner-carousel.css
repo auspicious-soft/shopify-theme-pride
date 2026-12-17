@@ -63,11 +63,6 @@ banner-carousel {
   max-width: calc(680px + var(--page-margin) + 128px);
   padding-inline: calc(var(--page-margin) + 128px) var(--page-margin);
 }
-.banner-carousel__heading {
-  margin: 0;
-  line-height: var(--line-height-heading);
-  color: var(--color-foreground);
-}
 .banner-carousel__row {
   display: flex;
   align-items: center;
@@ -138,71 +133,17 @@ banner-carousel {
   display: flex;
   gap: 8px;
 }
+/* Thumbnails and pause button: shared .media-thumb and .media-toggle
+   (base.css); this section sets only their size. */
 .banner-carousel__thumb {
-  position: relative;
   width: 72px;
   height: 72px;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--card-radius-small);
-  background: none;
-  cursor: pointer;
-  opacity: 0.85;
-  transition: opacity var(--motion-duration) var(--motion-ease);
-}
-/* Active thumbnail: a thin line along the bottom edge only, in the button
-   color, as in the hero banner's Shop the look thumbnails */
-.banner-carousel__thumb::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background-color: var(--color-button);
-  scale: 0 1;
-  transition: scale var(--motion-duration) var(--motion-ease);
-}
-.banner-carousel__thumb:hover {
-  opacity: 1;
-}
-.banner-carousel__thumb[aria-current="true"] {
-  opacity: 1;
-}
-.banner-carousel__thumb[aria-current="true"]::after {
-  scale: 1 1;
 }
 .banner-carousel__thumb-image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.banner-carousel__thumb:focus-visible,
-.banner-carousel__pause:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 2px;
-}
-.banner-carousel__pause {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background-color: var(--color-background-secondary);
-  color: var(--color-accent);
-  cursor: pointer;
-}
-.banner-carousel__pause[hidden] {
-  display: none;
-}
-.banner-carousel__icon-play,
-.banner-carousel__pause.is-paused .banner-carousel__icon-pause {
-  display: none;
-}
-.banner-carousel__pause.is-paused .banner-carousel__icon-play {
-  display: block;
 }
 
 /* ---------- Slide transitions (Transition setting) ---------- */
@@ -416,9 +357,7 @@ banner-carousel {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .banner-carousel__bar-fill,
-  .banner-carousel__thumb,
-  .banner-carousel__thumb::after {
+  .banner-carousel__bar-fill {
     transition: none;
   }
 }

@@ -172,6 +172,16 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   the Buttons theme settings as `--button-<size>-*` tokens. A section that
   renders a button exposes `button_style` and `button_size` selects instead
   of styling its own button.
+- **Shared components:** a feature that already exists in another section
+  reuses its shared class from `assets/base.css` instead of new styles, and
+  the section CSS adds only size and position. `.section-heading` (every
+  section's main heading), `.media-thumb` (image thumbnails in a strip:
+  wash when inactive, animated 2px button-color bottom line when
+  `aria-current`, `aria-pressed` or `.is-active`), `.media-toggle` (round
+  play/pause button; scripts toggle `.is-paused`, icons
+  `.media-toggle__pause` / `.media-toggle__play`), `.ring-badge`
+  (`snippets/badge`), `.button`. A new repeated pattern becomes a shared
+  class here rather than a second copy.
 - **Type sizes:** Theme settings › Typography holds the px size of every
   preset: headings small / medium / large / xlarge (plus a mobile percent)
   and body text small / medium / large (body text uses medium). They become

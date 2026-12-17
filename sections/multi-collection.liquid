@@ -20,7 +20,7 @@
   {%- if section.settings.heading != blank or show_tabs -%}
     <div class="multi-collection__header">
       {%- if section.settings.heading != blank -%}
-        <{{ section.settings.heading_tag }} class="multi-collection__heading heading-size--{{ section.settings.heading_size }}" id="MultiCollectionHeading-{{ section.id }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
+        <{{ section.settings.heading_tag }} class="multi-collection__heading section-heading heading-size--{{ section.settings.heading_size }}" id="MultiCollectionHeading-{{ section.id }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}
 
       {%- if show_tabs -%}
