@@ -12,12 +12,13 @@
     "banner": {
       "type": "page-banner",
       "settings": {
+        "image": "shopify://shop_images/Frame_215.png",
         "heading": "Explore Our Collections",
         "heading_size": "medium",
         "heading_tag": "h1",
         "text": "<p>Discover thoughtfully curated collections designed for every mood, moment, and expression of personal style. Find your favourites and explore pieces that feel uniquely you.</p>",
         "text_size": "medium",
-        "show_breadcrumb": true,
+        "show_breadcrumb": false,
         "breadcrumb_label": "Shop by Collection",
         "height": 410,
         "height_mobile": 320,
