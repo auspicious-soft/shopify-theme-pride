@@ -32,7 +32,7 @@
       "type": "main-list-collections",
       "settings": {
         "collections": [],
-        "pagination_style": "load_more",
+        "pagination_style": "infinite_scroll",
         "per_page": 12,
         "tall_ratio": 138,
         "short_ratio": 82,

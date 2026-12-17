@@ -1,7 +1,7 @@
 {%- liquid
   assign selected = section.settings.collections
   assign infinite = false
-  if section.settings.pagination_style == 'load_more'
+  if section.settings.pagination_style == 'infinite_scroll'
     assign infinite = true
   endif
   assign eager_count = 0
@@ -50,7 +50,9 @@
         {%- if paginate.pages > 1 -%}
           {%- if infinite -%}
             {%- liquid
-              assign shown = paginate.current_offset | plus: collections.size
+              # collections.size is the total of every collection, not this
+              # page's count: count up to the end of this page instead.
+              assign shown = paginate.current_offset | plus: paginate.page_size | at_most: paginate.items
             -%}
             <div class="collection-list__load-more" data-sentinel>
               <p class="collection-list__status" data-status>
@@ -133,8 +135,8 @@
           "label": "t:collection_list.pagination_styles.numbers"
         },
         {
-          "value": "load_more",
-          "label": "t:collection_list.pagination_styles.load_more"
+          "value": "infinite_scroll",
+          "label": "t:collection_list.pagination_styles.infinite_scroll"
         }
       ],
       "default": "numbers"
