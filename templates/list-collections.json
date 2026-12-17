@@ -32,7 +32,7 @@
       "type": "main-list-collections",
       "settings": {
         "collections": [],
-        "pagination_style": "numbers",
+        "pagination_style": "load_more",
         "per_page": 12,
         "button_style": "secondary",
         "button_size": "medium",
