@@ -247,23 +247,6 @@ banner-carousel {
   scale: 1;
 }
 
-/* Zoom blur: the old slide, on top, rushes toward the viewer, blurs and
-   fades out; the new one settles from a zoom underneath. */
-.banner-carousel--zoom_blur .banner-carousel__slide.is-leaving {
-  z-index: 3;
-  opacity: 0;
-}
-.banner-carousel--zoom_blur .banner-carousel__media {
-  scale: 1.2;
-}
-.banner-carousel--zoom_blur .is-active .banner-carousel__media {
-  scale: 1;
-}
-.banner-carousel--zoom_blur .is-leaving .banner-carousel__media {
-  scale: 1.5;
-  filter: blur(16px);
-}
-
 /* Blinds: the new slide shows through vertical strips that all open at
    once, in the direction of travel. */
 @property --carousel-blinds {
@@ -347,56 +330,6 @@ banner-carousel {
   filter: brightness(0.5);
 }
 
-/* Glitch: the new slide flickers in as jittering, color-shifted slices,
-   then locks in place. Only after the first change, so it never plays on
-   page load. */
-@keyframes banner-carousel-glitch {
-  0% {
-    clip-path: inset(0 0 100% 0);
-  }
-  8% {
-    clip-path: inset(12% 0 64% 0);
-    translate: -6% 0;
-    filter: hue-rotate(90deg) saturate(3);
-  }
-  16% {
-    clip-path: inset(58% 0 18% 0);
-    translate: 5% 0;
-    filter: hue-rotate(90deg) saturate(3);
-  }
-  24% {
-    clip-path: inset(30% 0 46% 0);
-    translate: -3% 0;
-    filter: hue-rotate(-60deg) saturate(2) contrast(1.4);
-  }
-  32% {
-    clip-path: inset(0 0 72% 0);
-    translate: 4% 0;
-    filter: hue-rotate(-60deg) saturate(2) contrast(1.4);
-  }
-  40% {
-    clip-path: inset(44% 0 0 0);
-    translate: -2% 0;
-    filter: invert(0.15);
-  }
-  52% {
-    clip-path: inset(0);
-    translate: 1.5% 0;
-    filter: hue-rotate(40deg);
-  }
-  64% {
-    clip-path: inset(0);
-    translate: -1% 0;
-    filter: none;
-  }
-  76%,
-  100% {
-    clip-path: inset(0);
-    translate: 0 0;
-    filter: none;
-  }
-}
-
 /* Animate text: the heading, then the row below it, rise out of a blur;
    the outgoing slide's text lifts away quickly. */
 .banner-carousel--text-reveal .banner-carousel__content > * {
@@ -427,15 +360,6 @@ banner-carousel {
     transition: scale calc(var(--carousel-duration) * 3) var(--motion-ease);
   }
 
-  .banner-carousel--zoom_blur .banner-carousel__slide.is-leaving {
-    transition: opacity calc(var(--carousel-duration) * 0.8) var(--motion-ease);
-  }
-  .banner-carousel--zoom_blur .is-leaving .banner-carousel__media {
-    transition:
-      scale var(--carousel-duration) var(--motion-ease),
-      filter var(--carousel-duration) var(--motion-ease);
-  }
-  .banner-carousel--zoom_blur .is-active .banner-carousel__media,
   .banner-carousel--split .is-active .banner-carousel__media,
   .banner-carousel--blinds .is-active .banner-carousel__media {
     transition: scale calc(var(--carousel-duration) * 1.8) var(--motion-ease);
@@ -458,10 +382,6 @@ banner-carousel {
   .banner-carousel--diagonal .banner-carousel__slide.is-active .banner-carousel__media,
   .banner-carousel--diagonal .banner-carousel__slide.is-leaving .banner-carousel__media {
     transition: translate calc(var(--carousel-duration) * 1.2) var(--motion-ease);
-  }
-
-  .banner-carousel--glitch.has-moved .banner-carousel__slide.is-active {
-    animation: banner-carousel-glitch var(--carousel-duration) steps(1, end);
   }
 
   .banner-carousel--text-reveal .is-active .banner-carousel__content > * {
@@ -496,7 +416,6 @@ banner-carousel {
 .banner-carousel.is-instant .banner-carousel__slide.is-leaving,
 .banner-carousel.is-instant .banner-carousel__slide .banner-carousel__media {
   transition: none;
-  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
