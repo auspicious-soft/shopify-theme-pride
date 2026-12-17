@@ -31,7 +31,10 @@
   gap: var(--fc-gap);
   margin: 0;
   padding: 0 var(--fc-inset);
-  overflow-x: auto;
+  /* overflow-x: auto alone turns overflow-y into auto too: any card part
+     that sticks out vertically then makes the track a vertical scroller
+     that swallows the mouse wheel. Lock the y axis so the page scrolls. */
+  overflow: auto hidden;
   overscroll-behavior-x: contain;
   scroll-behavior: smooth;
   scroll-padding-inline: var(--fc-inset);
