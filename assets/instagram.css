@@ -283,7 +283,7 @@ a.instagram__handle:hover {
   position: absolute;
   inset: 22px 0 auto;
   height: 2px;
-  background-color: var(--color-border);
+  background-color: var(--ig-line-color, var(--color-border));
 }
 /* The binder clip, drawn on the card so it sways with it: a steel wire
    (::before) hooks over the line, an accent body (::after) grips the frame. */
@@ -291,11 +291,11 @@ a.instagram__handle:hover {
 .instagram--clothesline .instagram__card::after {
   content: "";
   position: absolute;
-  top: -17px;
+  top: -22px;
   left: 50%;
   z-index: 2;
-  width: 28px;
-  height: 40px;
+  width: 40px;
+  height: 52px;
   translate: -50% 0;
   pointer-events: none;
   -webkit-mask: var(--ig-clip) center / contain no-repeat;
@@ -303,11 +303,14 @@ a.instagram__handle:hover {
 }
 .instagram--clothesline .instagram__card::before {
   --ig-clip: url("icon-binder-clip-wire.svg");
-  background-color: var(--color-foreground-secondary);
+  background-color: var(--ig-clip-wire-color, var(--color-foreground-secondary));
 }
 .instagram--clothesline .instagram__card::after {
   --ig-clip: url("icon-binder-clip.svg");
-  background-color: var(--color-accent);
+  /* A soft sheen over the chosen color */
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / 0.12)),
+    var(--ig-clip-color, var(--color-accent));
 }
 .instagram--clothesline .instagram__card {
   padding: 10px 10px 0;
