@@ -112,7 +112,7 @@
   color: var(--color-foreground);
 }
 .site-footer__brand-text {
-  margin-top: 30px;
+  margin-top: 16px;
   line-height: var(--line-height-body);
   color: var(--color-foreground-secondary);
 }

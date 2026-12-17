@@ -5,9 +5,9 @@
 -%}
 
 {{ 'featured-collection.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'featured-collection.js' | asset_url }}" type="module"></script>
+<script src="{{ 'scroll-slider.js' | asset_url }}" type="module"></script>
 
-<featured-collection
+<scroll-slider
   class="featured-collection block-container section-padding color-{{ section.settings.color_scheme.id }}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
   style="--fc-card-width: {{ section.settings.card_width }}px; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
@@ -62,14 +62,14 @@
   </ul>
 
   {%- if section.settings.show_navigation -%}
-    <div class="featured-collection__nav" data-motion="none" data-nav hidden>
-      <span class="featured-collection__progress" aria-hidden="true">
-        <span class="featured-collection__progress-fill" data-progress></span>
+    <div class="slider-nav" data-motion="none" data-nav hidden>
+      <span class="slider-progress" aria-hidden="true" data-progress>
+        <span class="slider-progress__fill"></span>
       </span>
-      <div class="featured-collection__arrows">
+      <div class="slider-arrows">
         <button
           type="button"
-          class="featured-collection__arrow featured-collection__arrow--prev"
+          class="slider-arrow slider-arrow--prev"
           aria-label="{{ 'featured_collection.previous' | t }}"
           data-prev
           disabled
@@ -78,7 +78,7 @@
         </button>
         <button
           type="button"
-          class="featured-collection__arrow featured-collection__arrow--next"
+          class="slider-arrow slider-arrow--next"
           aria-label="{{ 'featured_collection.next' | t }}"
           data-next
         >
@@ -91,7 +91,7 @@
   {%- if view_all != blank and section.settings.button_below_mobile -%}
     <div class="view-all--bottom">{{ view_all }}</div>
   {%- endif -%}
-</featured-collection>
+</scroll-slider>
 
 {% schema %}
 {

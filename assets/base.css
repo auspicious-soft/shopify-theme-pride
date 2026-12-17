@@ -319,6 +319,92 @@ input[type="submit"] {
   }
 }
 
+/* Slider navigation for <scroll-slider> (assets/scroll-slider.js): a
+   progress bar plus previous / next buttons, in the button color. */
+.slider-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+.slider-nav[hidden] {
+  display: none;
+}
+.slider-progress {
+  position: relative;
+  width: min(518px, 100%);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: color-mix(in srgb, var(--color-button) 20%, transparent);
+}
+.slider-progress__fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--slider-thumb, 50%);
+  border-radius: inherit;
+  background-color: var(--color-button);
+  transform: translateX(var(--slider-offset, 0%));
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+.slider-arrows {
+  display: flex;
+  flex: none;
+  gap: 12px;
+}
+.slider-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-button);
+  border-radius: var(--button-medium-radius);
+  background: none;
+  color: var(--color-button);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-duration) var(--motion-ease),
+    opacity var(--motion-duration) var(--motion-ease);
+}
+.slider-arrow:hover:not(:disabled) {
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+}
+.slider-arrow:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.slider-arrow:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+.slider-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+.slider-arrow--prev svg {
+  rotate: 90deg;
+}
+.slider-arrow--next svg {
+  rotate: -90deg;
+}
+@media screen and (max-width: 749px) {
+  .slider-nav {
+    gap: 16px;
+    margin-top: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slider-progress__fill,
+  .slider-arrow {
+    transition: none;
+  }
+}
+
 /* Media thumbnail: an image button in a strip (banner carousel, hero Shop
    the look, product card, quick view). Inactive thumbnails sit under a
    light wash of the card color. The active one ([aria-current="true"],

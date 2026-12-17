@@ -1,0 +1,542 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme
+  assign style = section.settings.slider_style | default: 'wave'
+  assign profile_url = section.settings.profile_url
+  assign photo_count = section.blocks.size
+
+  assign loading = 'lazy'
+  if section.index <= 2
+    assign loading = 'eager'
+  endif
+
+  case section.settings.image_ratio
+    when 'portrait'
+      assign ratio = '4 / 5'
+    when 'landscape'
+      assign ratio = '4 / 3'
+    else
+      assign ratio = '1 / 1'
+  endcase
+
+  # Wave: the photo set repeats until the strip is wider than any screen, then
+  # loops by one set width. Seconds per photo set the speed.
+  assign repeats = 1
+  if style == 'wave' and photo_count > 0
+    assign repeats = 12 | divided_by: photo_count | plus: 1 | at_least: 2
+  endif
+  case section.settings.speed
+    when 'slow'
+      assign seconds_per_photo = 6
+    when 'fast'
+      assign seconds_per_photo = 2.5
+    else
+      assign seconds_per_photo = 4
+  endcase
+  assign loop_duration = photo_count | times: seconds_per_photo
+-%}
+
+{{ 'instagram.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'scroll-slider.js' | asset_url }}" type="module"></script>
+
+<scroll-slider
+  class="instagram instagram--{{ style }} block-container section-padding color-{{ scheme.id }}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
+  style="--ig-card-width: {{ section.settings.card_width }}px; --ig-ratio: {{ ratio }}; --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  {% if style == 'focus' %}
+    data-focus
+  {% endif %}
+>
+  {%- capture view_all -%}
+    {%- if section.settings.button_label != blank and profile_url != blank -%}
+      <a
+        href="{{ profile_url }}"
+        class="instagram__follow button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+        target="_blank"
+        rel="noopener"
+      >
+        {{- 'icon-instagram.svg' | inline_asset_content -}}
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if section.settings.handle != blank or section.settings.heading != blank or section.settings.text != blank or view_all != blank -%}
+    <div class="instagram__header">
+      <div class="instagram__intro">
+        {%- if section.settings.handle != blank -%}
+          {%- if profile_url != blank -%}
+            <a class="instagram__handle text-size--medium" href="{{ profile_url }}" target="_blank" rel="noopener">
+              {{- 'icon-instagram.svg' | inline_asset_content -}}
+              {{- section.settings.handle | escape -}}
+            </a>
+          {%- else -%}
+            <p class="instagram__handle text-size--medium">
+              {{- 'icon-instagram.svg' | inline_asset_content -}}
+              {{- section.settings.handle | escape -}}
+            </p>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <{{ section.settings.heading_tag }} class="instagram__heading section-heading heading-size--{{ section.settings.heading_size }}" id="InstagramHeading-{{ section.id }}">
+            {{- section.settings.heading -}}
+          </{{ section.settings.heading_tag }}>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="instagram__text text-size--{{ section.settings.text_size }}">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+      {%- if view_all != blank -%}
+        <div class="view-all--top">{{ view_all }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <ul
+    class="instagram__track full-width"
+    role="list"
+    data-motion="none"
+    {% if style == 'focus' %}
+      data-track tabindex="0"
+    {% endif %}
+    {% if section.settings.heading != blank %}
+      aria-labelledby="InstagramHeading-{{ section.id }}"
+    {% else %}
+      aria-label="{{ 'instagram.slider_label' | t }}"
+    {% endif %}
+  >
+    {%- for copy in (1..repeats) -%}
+      {%- assign is_copy = false -%}
+      {%- if copy > 1 -%}
+        {%- assign is_copy = true -%}
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign link = block.settings.link | default: profile_url
+          assign caption = block.settings.caption
+          assign label = caption | default: block.settings.image.alt
+          if label == blank
+            assign label = 'instagram.view_post' | t
+          endif
+          assign card_tag = 'div'
+          if link != blank
+            assign card_tag = 'a'
+          endif
+          assign placeholder = 'lifestyle-1'
+          if forloop.index0 == 1 or forloop.index0 == 4
+            assign placeholder = 'lifestyle-2'
+          endif
+        -%}
+        <li
+          class="instagram__item"
+          {% if is_copy %}
+            aria-hidden="true"
+          {% else %}
+            {{ block.shopify_attributes }}
+          {% endif %}
+        >
+          <{{ card_tag }}
+            class="instagram__card"
+            {% if link != blank %}
+              href="{{ link }}" target="_blank" rel="noopener" aria-label="{{ label | escape }}"
+              {% if is_copy %}
+                tabindex="-1"
+              {% endif %}
+            {% endif %}
+          >
+              {%- if block.settings.image -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 900
+                  | image_tag:
+                    alt: block.settings.image.alt,
+                    class: 'instagram__image',
+                    sizes: '(min-width: 750px) 360px, 75vw',
+                    widths: '300, 450, 600, 900',
+                    loading: loading
+                }}
+              {%- else -%}
+                {{ placeholder | placeholder_svg_tag: 'instagram__image instagram__image--placeholder' }}
+              {%- endif -%}
+              {%- if section.settings.show_overlay -%}
+                <span class="instagram__overlay" aria-hidden="true">
+                  <span class="instagram__overlay-icon">{{ 'icon-instagram.svg' | inline_asset_content }}</span>
+                  {%- if caption != blank -%}
+                    <span class="instagram__caption text-size--small">{{ caption | escape }}</span>
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
+          </{{ card_tag }}>
+        </li>
+      {%- endfor -%}
+    {%- endfor -%}
+  </ul>
+
+  {%- if style == 'focus' and section.settings.show_navigation -%}
+    <div class="slider-nav" data-motion="none" data-nav hidden>
+      <span class="slider-progress" aria-hidden="true" data-progress>
+        <span class="slider-progress__fill"></span>
+      </span>
+      <div class="slider-arrows">
+        <button
+          type="button"
+          class="slider-arrow slider-arrow--prev"
+          aria-label="{{ 'instagram.previous' | t }}"
+          data-prev
+          disabled
+        >
+          {{- 'icon-chevron.svg' | inline_asset_content -}}
+        </button>
+        <button
+          type="button"
+          class="slider-arrow slider-arrow--next"
+          aria-label="{{ 'instagram.next' | t }}"
+          data-next
+        >
+          {{- 'icon-chevron.svg' | inline_asset_content -}}
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if view_all != blank and section.settings.button_below_mobile -%}
+    <div class="view-all--bottom">{{ view_all }}</div>
+  {%- endif -%}
+</scroll-slider>
+
+{% schema %}
+{
+  "name": "t:instagram.name",
+  "tag": "section",
+  "class": "instagram-section",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:instagram.content_header"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "t:instagram.handle",
+      "default": "t:instagram.defaults.handle"
+    },
+    {
+      "type": "url",
+      "id": "profile_url",
+      "label": "t:instagram.profile_url",
+      "info": "t:instagram.profile_url_info"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:instagram.heading",
+      "default": "t:instagram.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:instagram.text"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:instagram.button_header"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:instagram.button_label",
+      "default": "t:instagram.defaults.button_label"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:instagram.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:instagram.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:instagram.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:instagram.button_styles.link"
+        }
+      ],
+      "default": "secondary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:instagram.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:instagram.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:instagram.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:instagram.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_below_mobile",
+      "label": "t:labels.button_below_mobile",
+      "info": "t:labels.button_below_mobile_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:instagram.slider_header"
+    },
+    {
+      "type": "select",
+      "id": "slider_style",
+      "label": "t:instagram.slider_style",
+      "info": "t:instagram.slider_style_info",
+      "options": [
+        {
+          "value": "wave",
+          "label": "t:instagram.slider_styles.wave"
+        },
+        {
+          "value": "focus",
+          "label": "t:instagram.slider_styles.focus"
+        }
+      ],
+      "default": "wave"
+    },
+    {
+      "type": "select",
+      "id": "speed",
+      "label": "t:instagram.speed",
+      "info": "t:instagram.speed_info",
+      "options": [
+        {
+          "value": "slow",
+          "label": "t:instagram.speeds.slow"
+        },
+        {
+          "value": "medium",
+          "label": "t:instagram.speeds.medium"
+        },
+        {
+          "value": "fast",
+          "label": "t:instagram.speeds.fast"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "t:instagram.show_navigation",
+      "info": "t:instagram.show_navigation_info",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "t:instagram.card_width",
+      "min": 200,
+      "max": 480,
+      "step": 10,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:instagram.image_ratio",
+      "options": [
+        {
+          "value": "square",
+          "label": "t:instagram.image_ratios.square"
+        },
+        {
+          "value": "portrait",
+          "label": "t:instagram.image_ratios.portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "t:instagram.image_ratios.landscape"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "t:labels.card_gap",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "t:instagram.show_overlay",
+      "info": "t:instagram.show_overlay_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:instagram.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:instagram.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "t:instagram.photo.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:instagram.photo.image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:instagram.photo.link",
+          "info": "t:instagram.photo.link_info"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "t:instagram.photo.caption",
+          "info": "t:instagram.photo.caption_info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:instagram.name",
+      "blocks": [
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
