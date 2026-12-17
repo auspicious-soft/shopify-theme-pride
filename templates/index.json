@@ -586,7 +586,7 @@
         "button_style": "primary",
         "button_size": "small",
         "button_below_mobile": true,
-        "slider_style": "wave",
+        "slider_style": "clothesline",
         "columns": 5,
         "speed": "medium",
         "card_width": 300,
@@ -595,6 +595,9 @@
         "card_gap": 16,
         "show_overlay": true,
         "show_corner_icon": true,
+        "clip_color": "",
+        "clip_wire_color": "",
+        "line_color": "",
         "color_scheme": "",
         "padding_top": 60,
         "padding_bottom": 60
