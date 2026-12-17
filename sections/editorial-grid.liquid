@@ -153,11 +153,6 @@
                     | image_tag: alt: '', class: 'editorial-grid__icon-image', loading: 'lazy', widths: '120, 240'
                   -}}
                 </span>
-              {%- elsif block.settings.icon != 'none' and block.settings.icon != blank -%}
-                {%- assign icon_file = 'icon-' | append: block.settings.icon | append: '.svg' -%}
-                <span class="editorial-grid__icon" style="--editorial-icon-size: {{ block.settings.icon_size }}px;" aria-hidden="true">
-                  {{- icon_file | inline_asset_content -}}
-                </span>
               {%- endif -%}
               <div class="editorial-grid__card-body">
                 {%- if block.settings.title != blank -%}
@@ -501,54 +496,6 @@
         {
           "type": "header",
           "content": "t:editorial_grid.text_card.icon_header"
-        },
-        {
-          "type": "select",
-          "id": "icon",
-          "label": "t:editorial_grid.text_card.icon",
-          "options": [
-            {
-              "value": "none",
-              "label": "t:editorial_grid.text_card.icons.none"
-            },
-            {
-              "value": "star",
-              "label": "t:editorial_grid.text_card.icons.star"
-            },
-            {
-              "value": "heart",
-              "label": "t:editorial_grid.text_card.icons.heart"
-            },
-            {
-              "value": "bolt",
-              "label": "t:editorial_grid.text_card.icons.bolt"
-            },
-            {
-              "value": "leaf",
-              "label": "t:editorial_grid.text_card.icons.leaf"
-            },
-            {
-              "value": "check",
-              "label": "t:editorial_grid.text_card.icons.check"
-            },
-            {
-              "value": "shield",
-              "label": "t:editorial_grid.text_card.icons.shield"
-            },
-            {
-              "value": "truck",
-              "label": "t:editorial_grid.text_card.icons.truck"
-            },
-            {
-              "value": "gift",
-              "label": "t:editorial_grid.text_card.icons.gift"
-            },
-            {
-              "value": "globe",
-              "label": "t:editorial_grid.text_card.icons.globe"
-            }
-          ],
-          "default": "star"
         },
         {
           "type": "image_picker",
