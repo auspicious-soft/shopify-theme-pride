@@ -172,6 +172,7 @@
         "button_link": "",
         "button_style": "secondary",
         "button_size": "small",
+        "button_below_mobile": true,
         "title_size": "medium",
         "card_gap_x": 30,
         "card_gap_y": 50,
@@ -461,6 +462,7 @@
         "button_label": "View All",
         "button_style": "secondary",
         "button_size": "medium",
+        "button_below_mobile": true,
         "card_width": 328,
         "card_gap": 16,
         "show_navigation": true,
@@ -517,6 +519,85 @@
         "padding_top": 0,
         "padding_bottom": 60
       }
+    },
+    "instagram_8tpmJB": {
+      "type": "instagram",
+      "blocks": {
+        "photo_aTDyLK": {
+          "type": "photo",
+          "settings": {
+            "link": "",
+            "caption": ""
+          }
+        },
+        "photo_aGYPBy": {
+          "type": "photo",
+          "settings": {
+            "link": "",
+            "caption": ""
+          }
+        },
+        "photo_PmUUw7": {
+          "type": "photo",
+          "settings": {
+            "link": "",
+            "caption": ""
+          }
+        },
+        "photo_TRNbME": {
+          "type": "photo",
+          "settings": {
+            "link": "",
+            "caption": ""
+          }
+        },
+        "photo_gQXEeB": {
+          "type": "photo",
+          "settings": {
+            "link": "",
+            "caption": ""
+          }
+        },
+        "photo_LM93aJ": {
+          "type": "photo",
+          "settings": {
+            "link": "",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "photo_aTDyLK",
+        "photo_aGYPBy",
+        "photo_PmUUw7",
+        "photo_TRNbME",
+        "photo_gQXEeB",
+        "photo_LM93aJ"
+      ],
+      "name": "t:instagram.name",
+      "settings": {
+        "handle": "@yourstore",
+        "profile_url": "",
+        "heading": "Follow us on Instagram",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text": "",
+        "text_size": "medium",
+        "button_label": "Follow us",
+        "button_style": "secondary",
+        "button_size": "medium",
+        "button_below_mobile": true,
+        "slider_style": "wave",
+        "speed": "medium",
+        "show_navigation": true,
+        "card_width": 300,
+        "image_ratio": "portrait",
+        "card_gap": 16,
+        "show_overlay": true,
+        "color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
     }
   },
   "order": [
@@ -527,6 +608,7 @@
     "editorial_grid",
     "banner_carousel",
     "featured_collection",
-    "scroll_showcase"
+    "scroll_showcase",
+    "instagram_8tpmJB"
   ]
 }
