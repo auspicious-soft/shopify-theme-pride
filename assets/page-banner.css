@@ -39,7 +39,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 30px;
   padding: 40px;
 }
@@ -82,6 +82,30 @@
   display: grid;
   gap: 8px;
   max-width: 65%;
+}
+
+/* Content position (page-banner--<vertical> page-banner--<horizontal>).
+   The breadcrumb always stays at the top; the heading and text take the
+   chosen position in the space left, whether or not the breadcrumb shows. */
+.page-banner--middle .page-banner__copy {
+  margin-block: auto;
+}
+.page-banner--bottom .page-banner__copy {
+  margin-block-start: auto;
+}
+.page-banner--center .page-banner__content {
+  align-items: center;
+  text-align: center;
+}
+.page-banner--right .page-banner__content {
+  align-items: flex-end;
+  text-align: end;
+}
+.page-banner--center .page-banner__copy {
+  justify-items: center;
+}
+.page-banner--right .page-banner__copy {
+  justify-items: end;
 }
 .page-banner__heading {
   margin: 0;
