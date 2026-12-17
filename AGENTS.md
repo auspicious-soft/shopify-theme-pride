@@ -218,7 +218,7 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   progress, `.ring-badge`
   (`snippets/badge`), `.button`, `.pill-tabs` / `.pill-tabs__tab` (tab group,
   selected tab in the button color), `.visually-hidden`, and
-  `snippets/product-card-mini` (small horizontal product card). Scrollbars are styled once in base.css from the color tokens; sliders hide theirs with `scrollbar-width: none`. A new repeated pattern becomes a shared
+  `snippets/product-card-mini` (small horizontal product card). Image parallax is `<parallax-media data-strength>` (`assets/parallax.js`, with `data-motion="none"`) around a clipped media layer, driven by a `parallax` select (labels `t:labels.parallax*`: off/subtle/medium/strong). Scrollbars are styled once in base.css from the color tokens; sliders hide theirs with `scrollbar-width: none`. A new repeated pattern becomes a shared
   class here rather than a second copy.
 - **Type sizes:** Theme settings › Typography holds the px size of every
   preset: headings small / medium / large / xlarge (plus a mobile percent)
@@ -300,5 +300,5 @@ templates/            index.json, list-collections.json (sections); other *.liqu
 layout/               theme.liquid document shell: announcement-bar + header sections + <main> + footer section
 snippets/             css-variables, motion-settings,
                       badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, collection-list-card (main-list-collections), instagram-photo (instagram), drawer-class (drawer dialog classes), search-drawer, cart-drawer and quick-view-drawer (layout), cart-drawer-content, product-card-mini (search, cart), studio-* (Theme Studio panels)
-assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js, multi-collection.js, product-card.js, quick-view.js, editorial-grid.js, banner-carousel.js, scroll-slider.js (shared <scroll-slider>), drawer.js (shared drawers), search-drawer.js, cart-drawer.js, instagram.css, scroll-showcase.js), static assets
+assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js, multi-collection.js, product-card.js, quick-view.js, editorial-grid.js, banner-carousel.js, scroll-slider.js (shared <scroll-slider>), drawer.js (shared drawers), parallax.js (shared <parallax-media>), search-drawer.js, cart-drawer.js, instagram.css, scroll-showcase.js), static assets
 ```

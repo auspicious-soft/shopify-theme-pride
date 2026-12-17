@@ -197,7 +197,14 @@
     },
     "color_scheme": "Color scheme",
     "desktop_only": "Desktop only.",
-    "optional": "Optional."
+    "optional": "Optional.",
+    "parallax": "Image parallax",
+    "parallax_options": {
+      "off": "Off",
+      "subtle": "Subtle",
+      "medium": "Medium",
+      "strong": "Strong"
+    }
   },
   "options": {
     "alignment": {

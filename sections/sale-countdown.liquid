@@ -40,6 +40,21 @@
 {%- unless hide_section -%}
   {{ 'sale-countdown.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'sale-countdown.js' | asset_url }}" type="module"></script>
+  {%- liquid
+    case section.settings.parallax
+      when 'subtle'
+        assign parallax = 8
+      when 'medium'
+        assign parallax = 14
+      when 'strong'
+        assign parallax = 20
+      else
+        assign parallax = 0
+    endcase
+  -%}
+  {%- if parallax > 0 -%}
+    <script src="{{ 'parallax.js' | asset_url }}" type="module"></script>
+  {%- endif -%}
 
   <sale-countdown
     class="sale-countdown block-container section-padding color-{{ scheme.id }}"
@@ -51,7 +66,11 @@
     style="--sale-height: {{ section.settings.height }}px; --sale-height-mobile: {{ section.settings.height_mobile }}px; --sale-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   >
     <div class="sale-countdown__banner color-{{ banner_scheme.id }}">
-      <div class="sale-countdown__media">
+      {%- if parallax > 0 -%}
+        <parallax-media class="sale-countdown__media" data-strength="{{ parallax }}" data-motion="none">
+      {%- else -%}
+        <div class="sale-countdown__media">
+      {%- endif -%}
         {%- if section.settings.image -%}
           {%- liquid
             assign desktop_class = 'sale-countdown__image'
@@ -84,7 +103,11 @@
               loading: 'lazy'
           }}
         {%- endif -%}
-      </div>
+      {%- if parallax > 0 -%}
+        </parallax-media>
+      {%- else -%}
+        </div>
+      {%- endif -%}
 
       <div class="sale-countdown__content">
         {%- if section.settings.eyebrow != blank -%}
@@ -348,6 +371,30 @@
       "id": "image_mobile",
       "label": "t:sale_countdown.image_mobile",
       "info": "t:labels.optional"
+    },
+    {
+      "type": "select",
+      "id": "parallax",
+      "label": "t:labels.parallax",
+      "options": [
+        {
+          "value": "off",
+          "label": "t:labels.parallax_options.off"
+        },
+        {
+          "value": "subtle",
+          "label": "t:labels.parallax_options.subtle"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.parallax_options.medium"
+        },
+        {
+          "value": "strong",
+          "label": "t:labels.parallax_options.strong"
+        }
+      ],
+      "default": "medium"
     },
     {
       "type": "range",
