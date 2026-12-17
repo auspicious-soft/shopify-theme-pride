@@ -909,6 +909,7 @@
     "text": "Text",
     "button_header": "Follow button",
     "button_label": "Button label",
+    "button_label_info": "Shows once the Instagram profile link is set.",
     "button_style": "Button style",
     "button_styles": {
       "primary": "Primary",
