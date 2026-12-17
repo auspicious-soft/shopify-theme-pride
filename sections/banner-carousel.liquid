@@ -2,14 +2,14 @@
   assign scheme = section.settings.color_scheme
   assign slide_count = section.blocks.size
   assign total_label = slide_count | prepend: '0' | slice: -2, 2
-  assign transition = section.settings.transition | default: 'fade_zoom'
+  assign transition = section.settings.transition | default: 'portal'
 -%}
 
 {{ 'banner-carousel.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'banner-carousel.js' | asset_url }}" type="module"></script>
 
 <banner-carousel
-  class="banner-carousel block-container section-padding color-{{ scheme.id }}{% if settings.animations_enabled %} banner-carousel--animated{% endif %} banner-carousel--{{ transition }}{% if section.settings.text_reveal %} banner-carousel--text-reveal{% endif %}"
+  class="banner-carousel block-container section-padding color-{{ scheme.id }}{% if settings.animations_enabled %} banner-carousel--animated{% endif %} banner-carousel--{{ transition }}{% unless transition == 'slide' %} banner-carousel--stacked{% endunless %}{% if section.settings.text_reveal %} banner-carousel--text-reveal{% endif %}"
   data-transition="{{ transition }}"
   data-direction="next"
   style="--carousel-duration: {{ section.settings.transition_speed }}ms; --carousel-height: {{ section.settings.height }}px; --carousel-height-mobile: {{ section.settings.height_mobile }}px; --carousel-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
@@ -36,7 +36,6 @@
         <div
           class="banner-carousel__slide{% if forloop.first %} is-active{% endif %}"
           id="BannerSlide-{{ block.id }}"
-          style="--slide-offset: {{ forloop.index0 }};"
           role="group"
           aria-roledescription="{{ 'banner_carousel.slide' | t }}"
           aria-label="{{ 'banner_carousel.slide_label' | t: index: forloop.index, count: slide_count }}"
@@ -386,23 +385,23 @@
       "info": "t:banner_carousel.transition_info",
       "options": [
         {
-          "value": "fade_zoom",
-          "label": "t:banner_carousel.transitions.fade_zoom"
+          "value": "portal",
+          "label": "t:banner_carousel.transitions.portal"
         },
         {
-          "value": "wipe",
-          "label": "t:banner_carousel.transitions.wipe"
+          "value": "blinds",
+          "label": "t:banner_carousel.transitions.blinds"
         },
         {
-          "value": "parallax",
-          "label": "t:banner_carousel.transitions.parallax"
+          "value": "cube",
+          "label": "t:banner_carousel.transitions.cube"
         },
         {
           "value": "slide",
           "label": "t:banner_carousel.transitions.slide"
         }
       ],
-      "default": "fade_zoom"
+      "default": "portal"
     },
     {
       "type": "range",
@@ -413,7 +412,7 @@
       "max": 2000,
       "step": 100,
       "unit": "ms",
-      "default": 1000
+      "default": 1200
     },
     {
       "type": "checkbox",
