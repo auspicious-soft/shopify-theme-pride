@@ -1,0 +1,167 @@
+/* Collection list (sections/main-list-collections.liquid): every collection
+   as a card in three interlocking columns of tall and short cards. */
+.collection-list {
+  --list-gap-x: var(--card-gap-x, 30px);
+  --list-gap-y: var(--card-gap-y, 30px);
+  --list-card-padding: 10px;
+  --list-card-radius: var(--card-radius);
+}
+
+.collection-list__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--list-gap-x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.collection-list__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--list-gap-y);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.collection-list__column:has(.collection-list__stack:empty) {
+  display: none;
+}
+
+/* Card */
+.collection-list__card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--list-card-padding);
+  border-radius: var(--list-card-radius);
+  background-color: var(--color-background-secondary);
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+.collection-list__media {
+  position: relative;
+  aspect-ratio: 100 / var(--list-short-ratio, 82);
+  overflow: hidden;
+  border-radius: calc(var(--list-card-radius) - var(--list-card-padding) / 2);
+  background-color: var(--color-background);
+}
+.collection-list__card--tall .collection-list__media {
+  aspect-ratio: 100 / var(--list-tall-ratio, 138);
+}
+.collection-list__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale var(--motion-duration) var(--motion-ease);
+}
+.collection-list__image--placeholder {
+  fill: var(--color-foreground-secondary);
+}
+a.collection-list__card:hover .collection-list__image,
+a.collection-list__card:focus-visible .collection-list__image {
+  scale: 1.087;
+}
+.collection-list__card:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+.collection-list__info {
+  display: grid;
+  gap: 8px;
+  padding: 24px 10px 14px;
+}
+.collection-list__title {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--color-foreground);
+}
+.collection-list__text {
+  margin: 0;
+  font-size: var(--text-size-medium);
+  line-height: 1.6;
+  color: var(--color-foreground-secondary);
+}
+
+/* Pagination */
+.collection-list__pagination {
+  margin-top: 48px;
+}
+.collection-list__pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.collection-list__page {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--button-medium-radius, 8px);
+  color: var(--color-foreground);
+  font-size: var(--text-size-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-duration) var(--motion-ease);
+}
+a.collection-list__page:hover {
+  border-color: var(--color-button);
+  color: var(--color-button);
+}
+.collection-list__page[aria-current="page"] {
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+}
+.collection-list__page--arrow {
+  border-color: var(--color-button);
+  color: var(--color-button);
+}
+.collection-list__page--arrow svg {
+  width: 20px;
+  height: 20px;
+  rotate: 90deg;
+}
+.collection-list__page--next svg {
+  rotate: -90deg;
+}
+[dir="rtl"] .collection-list__page--arrow svg {
+  rotate: -90deg;
+}
+[dir="rtl"] .collection-list__page--next svg {
+  rotate: 90deg;
+}
+
+/* Mobile: one column in collection order, no stagger */
+@media screen and (max-width: 749px) {
+  .collection-list {
+    --list-gap-y: calc(var(--card-gap-y, 30px) * 0.6);
+  }
+  .collection-list__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--list-gap-y);
+  }
+  .collection-list__column,
+  .collection-list__stack {
+    display: contents;
+  }
+  .collection-list__item {
+    order: var(--item-order);
+  }
+  .collection-list__pagination {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-list__image,
+  .collection-list__page {
+    transition: none;
+  }
+}
