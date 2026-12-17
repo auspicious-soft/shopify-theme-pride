@@ -147,13 +147,19 @@
 }
 .editorial-grid__icon {
   display: block;
-  width: 46px;
-  height: 46px;
+  flex-shrink: 0;
+  width: var(--editorial-icon-size, 46px);
+  height: var(--editorial-icon-size, 46px);
   color: var(--color-accent);
 }
-.editorial-grid__icon svg {
+.editorial-grid__icon svg,
+.editorial-grid__icon-image {
+  display: block;
   width: 100%;
   height: 100%;
+}
+.editorial-grid__icon-image {
+  object-fit: contain;
 }
 .editorial-grid__card-body {
   display: grid;

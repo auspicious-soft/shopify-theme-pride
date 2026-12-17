@@ -290,7 +290,8 @@
         "text_1": {
           "type": "text",
           "settings": {
-            "show_icon": true,
+            "icon": "star",
+            "icon_size": 46,
             "title": "Born to Stand Out, Made to Move",
             "text": "<p>From everyday essentials to statement streetwear, discover styles that let your personality do the talking. Wear your attitude. Own your identity.</p>",
             "button_label": "Shop Now",
@@ -313,7 +314,8 @@
         "text_2": {
           "type": "text",
           "settings": {
-            "show_icon": true,
+            "icon": "star",
+            "icon_size": 46,
             "title": "Make Every Street Your Runway",
             "text": "<p>Explore bold graphics, relaxed fits, and contemporary essentials. Find your next favourite look and bring your own energy to the streets.</p>",
             "button_label": "Explore Collections",
