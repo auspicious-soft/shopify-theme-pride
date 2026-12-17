@@ -30,7 +30,7 @@
     "highlight_badge_tag": "best-seller",
     "highlight_badge_label": "Best Selling",
     "highlight_badge_bg": "#000000",
-    "drawer_position": "bottom",
+    "drawer_position": "right",
     "drawer_overlay_opacity": 50,
     "animation_heading": "kinetic",
     "animation_paragraph": "kinetic",
