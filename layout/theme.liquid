@@ -53,5 +53,8 @@
 
     {% section 'footer' %}
     {% render 'search-drawer' %}
+    {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
+      {% render 'cart-drawer' %}
+    {%- endif -%}
   </body>
 </html>

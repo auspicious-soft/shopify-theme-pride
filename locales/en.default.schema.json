@@ -231,7 +231,8 @@
       "badges": "Product badges",
       "product_cards": "Product cards",
       "drawers": "Drawers",
-      "search": "Search"
+      "search": "Search",
+      "cart": "Cart"
     },
     "logo": {
       "default_logo": "Default logo",
@@ -484,6 +485,60 @@
         "tab_articles": "Articles",
         "tab_pages": "Pages",
         "button_label": "See Results"
+      }
+    },
+    "cart": {
+      "general_header": "Cart",
+      "type": "Cart type",
+      "types": {
+        "drawer": "Drawer",
+        "page": "Page"
+      },
+      "open_on_add": "Open drawer after adding a product",
+      "content_header": "Heading",
+      "show_count": "Show item count",
+      "free_shipping_header": "Free shipping bar",
+      "show_free_shipping": "Show free shipping bar",
+      "free_shipping_threshold": "Free shipping from",
+      "free_shipping_threshold_info": "Amount in your store currency.",
+      "free_shipping_message": "Progress message",
+      "free_shipping_message_info": "[amount] shows the amount left.",
+      "free_shipping_success": "Reached message",
+      "recommendations_header": "Recommendations",
+      "show_recommendations": "Show recommendations",
+      "recommendations_intent": "Products",
+      "intents": {
+        "related": "Related",
+        "complementary": "Complementary"
+      },
+      "recommendations_intent_info": "Complementary uses the Search & Discovery app.",
+      "recommendations_limit": "Products to show",
+      "extras_header": "Note, shipping and discount",
+      "show_note": "Show order note",
+      "show_shipping": "Show shipping estimate",
+      "show_discount": "Show discount code",
+      "label": "Label",
+      "footer_header": "Footer",
+      "tax_note": "Tax note",
+      "show_view_cart": "Show view cart button",
+      "view_cart_label": "View cart label",
+      "checkout_label": "Checkout label",
+      "empty_header": "Empty cart",
+      "empty_button_link_info": "Empty links to all products.",
+      "defaults": {
+        "heading": "Cart",
+        "free_shipping_message": "Spend [amount] more to get free shipping",
+        "free_shipping_success": "You’ve unlocked free shipping!",
+        "recommendations_heading": "You may also like",
+        "note_label": "Order Note",
+        "shipping_label": "Shipping",
+        "discount_label": "Discount",
+        "tax_note": "Taxes and shipping calculated at checkout",
+        "view_cart_label": "View Cart",
+        "checkout_label": "Checkout",
+        "empty_heading": "Your Cart Is Looking Empty",
+        "empty_text": "Looks like you haven’t added anything yet. Explore our collection and find something you love.",
+        "empty_button_label": "Browse Collection"
       }
     }
   },
@@ -950,5 +1005,11 @@
   },
   "search_drawer": {
     "results_name": "Search results"
+  },
+  "cart_drawer": {
+    "name": "Cart drawer"
+  },
+  "cart_recommendations": {
+    "name": "Cart recommendations"
   }
 }

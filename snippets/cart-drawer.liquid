@@ -1,0 +1,33 @@
+{%- doc -%}
+  Cart drawer, rendered once by layout/theme.liquid when Theme settings › Cart
+  uses the drawer. Content: snippets/cart-drawer-content.liquid. Styles:
+  cart-drawer.css; script: cart-drawer.js.
+
+  @example
+  {% render 'cart-drawer' %}
+{%- enddoc -%}
+
+{{ 'cart-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'scroll-slider.js' | asset_url }}" type="module"></script>
+<script src="{{ 'cart-drawer.js' | asset_url }}" type="module"></script>
+
+<dialog
+  id="CartDrawer"
+  class="{% render 'drawer-class', class: 'cart-drawer' %}"
+  aria-labelledby="CartDrawerTitle"
+>
+  <cart-drawer
+    class="cart-drawer__inner"
+    data-change-url="{{ routes.cart_change_url }}"
+    data-update-url="{{ routes.cart_update_url }}"
+    data-cart-url="{{ routes.cart_url }}"
+    data-error="{{ 'cart_drawer.error' | t }}"
+    data-updated="{{ 'cart_drawer.updated' | t }}"
+    data-note-saved="{{ 'cart_drawer.note_saved' | t }}"
+    {% if settings.cart_open_on_add %}
+      data-open-on-add
+    {% endif %}
+  >
+    {%- render 'cart-drawer-content' -%}
+  </cart-drawer>
+</dialog>

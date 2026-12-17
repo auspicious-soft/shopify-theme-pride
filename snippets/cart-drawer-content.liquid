@@ -1,0 +1,428 @@
+{%- doc -%}
+  Cart drawer content. Rendered by snippets/cart-drawer.liquid and, for live
+  refreshes, by sections/cart-drawer.liquid. Options: Theme settings › Cart.
+
+  @example
+  {% render 'cart-drawer-content' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign heading = settings.cart_heading
+  if heading == blank
+    assign heading = 'cart_drawer.title' | t
+  endif
+  assign count = cart.item_count
+  assign count_text = count
+  if count < 10
+    assign count_text = '0' | append: count
+  endif
+
+  assign tax_note = settings.cart_tax_note
+  if tax_note == blank
+    assign tax_note = 'cart_drawer.tax_note' | t
+  endif
+  assign checkout_label = settings.cart_checkout_label
+  if checkout_label == blank
+    assign checkout_label = 'cart_drawer.checkout' | t
+  endif
+  assign view_cart_label = settings.cart_view_cart_label
+  if view_cart_label == blank
+    assign view_cart_label = 'cart_drawer.view_cart' | t
+  endif
+
+  # Free shipping: the threshold is in the store currency, so the bar only shows in it.
+  assign show_free_shipping = false
+  if settings.cart_show_free_shipping and settings.cart_free_shipping_threshold > 0 and cart.currency.iso_code == shop.currency
+    assign show_free_shipping = true
+    assign threshold = settings.cart_free_shipping_threshold | times: 100
+    assign remaining = threshold | minus: cart.total_price
+    assign progress = cart.total_price | times: 100 | divided_by: threshold
+    if progress > 100
+      assign progress = 100
+    endif
+  endif
+
+  # Extras row: order note, shipping estimate, discount code.
+  assign extras = ''
+  if settings.cart_show_note
+    assign extras = extras | append: 'note,'
+  endif
+  if settings.cart_show_shipping
+    assign extras = extras | append: 'shipping,'
+  endif
+  if settings.cart_show_discount
+    assign extras = extras | append: 'discount,'
+  endif
+  assign extras = extras | split: ','
+
+  assign cart_ids = cart.items | map: 'product_id' | uniq | join: ','
+  assign button_size = settings.cart_button_size
+-%}
+
+<div
+  id="CartDrawerContent"
+  class="cart-drawer__content"
+  data-item-count="{{ count }}"
+  data-codes="{{ cart.discount_codes | map: 'code' | join: ',' | escape }}"
+>
+  <div class="drawer__header">
+    <h2 id="CartDrawerTitle" class="drawer__title section-heading heading-size--{{ settings.drawer_heading_size }}">
+      {{- heading | escape -}}
+      {%- if settings.cart_show_count and count > 0 -%}
+        <span class="cart-drawer__count" aria-hidden="true">{{ count_text }}</span>
+        <span class="visually-hidden">({{ 'cart_drawer.count_label' | t: count: count }})</span>
+      {%- endif -%}
+    </h2>
+    <button type="button" class="drawer__close" data-drawer-close>
+      {{- 'icon-close.svg' | inline_asset_content -}}
+      <span class="visually-hidden">{{ 'cart_drawer.close' | t }}</span>
+    </button>
+  </div>
+
+  {%- if count == 0 -%}
+    {%- liquid
+      assign empty_heading = settings.cart_empty_heading
+      if empty_heading == blank
+        assign empty_heading = 'cart_drawer.empty_title' | t
+      endif
+      assign empty_button = settings.cart_empty_button_label
+      if empty_button == blank
+        assign empty_button = 'cart_drawer.empty_button' | t
+      endif
+      assign empty_link = settings.cart_empty_button_link | default: routes.all_products_collection_url
+    -%}
+    <div class="drawer__body cart-drawer__empty">
+      <span class="cart-drawer__empty-icon" aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+      <h3 class="cart-drawer__empty-title heading-size--small">{{ empty_heading | escape }}</h3>
+      {%- if settings.cart_empty_text != blank -%}
+        <p class="cart-drawer__empty-text">{{ settings.cart_empty_text | escape | newline_to_br }}</p>
+      {%- endif -%}
+      <a href="{{ empty_link }}" class="button button--primary button--{{ button_size }}">{{ empty_button | escape }}</a>
+    </div>
+  {%- else -%}
+    <form id="CartDrawerForm" action="{{ routes.cart_url }}" method="post" class="cart-drawer__form" novalidate>
+      <div class="drawer__body cart-drawer__body">
+        {%- if show_free_shipping -%}
+          <div class="cart-drawer__shipping-bar">
+            <p class="cart-drawer__shipping-message">
+              {%- if remaining > 0 -%}
+                {%- capture amount -%}<strong>{{ remaining | money }}</strong>{%- endcapture -%}
+                {%- assign message = settings.cart_free_shipping_message | escape -%}
+                {{- message | replace: '[amount]', amount -}}
+              {%- else -%}
+                {{- settings.cart_free_shipping_success | escape -}}
+              {%- endif -%}
+            </p>
+            <div
+              class="cart-drawer__progress"
+              role="progressbar"
+              aria-label="{{ 'cart_drawer.free_shipping_progress' | t }}"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="{{ progress }}"
+              style="--progress: {{ progress }}%;"
+            ></div>
+          </div>
+        {%- endif -%}
+
+        <ul class="cart-drawer__items" role="list">
+          {%- for item in cart.items -%}
+            {%- liquid
+              assign line = forloop.index
+              assign item_title = item.product.title | default: item.title
+            -%}
+            <li class="cart-item" data-line="{{ line }}">
+              <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
+                {%- if item.image -%}
+                  {{
+                    item.image
+                    | image_url: width: 300
+                    | image_tag: alt: '', class: 'cart-item__image', sizes: '100px', widths: '100, 200, 300', loading: 'lazy'
+                  }}
+                {%- else -%}
+                  {{ 'product-apparel-1' | placeholder_svg_tag: 'cart-item__image cart-item__image--placeholder' }}
+                {%- endif -%}
+              </a>
+
+              <div class="cart-item__info">
+                <h3 class="cart-item__title">
+                  <a href="{{ item.url }}" class="cart-item__link">{{ item_title | escape }}</a>
+                </h3>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="cart-item__meta">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                {%- if item.selling_plan_allocation -%}
+                  <p class="cart-item__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                {%- endif -%}
+                {%- for property in item.properties -%}
+                  {%- assign first_char = property.first | slice: 0 -%}
+                  {%- if property.last != blank and first_char != '_' -%}
+                    <p class="cart-item__meta">{{ property.first | escape }}: {{ property.last | escape }}</p>
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- for allocation in item.line_level_discount_allocations -%}
+                  <p class="cart-item__meta cart-item__discount">
+                    {{- allocation.discount_application.title | escape }} (-{{ allocation.amount | money -}})
+                  </p>
+                {%- endfor -%}
+
+                <div class="cart-item__price">
+                  {%- if item.original_line_price > item.final_line_price -%}
+                    <span class="visually-hidden">{{ 'cart_drawer.sale_price' | t }}</span>
+                    <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
+                    <span class="visually-hidden">{{ 'cart_drawer.regular_price' | t }}</span>
+                    <s class="cart-item__price-compare">{{ item.original_line_price | money }}</s>
+                  {%- else -%}
+                    <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
+                  {%- endif -%}
+                </div>
+
+                <a
+                  href="{{ item.url_to_remove }}"
+                  class="cart-item__remove"
+                  data-cart-remove="{{ line }}"
+                  aria-label="{{ 'cart_drawer.remove_label' | t: title: item_title | escape }}"
+                >
+                  {{- 'cart_drawer.remove' | t -}}
+                </a>
+                <p class="cart-item__error" role="alert" data-line-error hidden></p>
+              </div>
+
+              <div class="cart-item__quantity">
+                <button
+                  type="button"
+                  id="CartQtyUp-{{ line }}"
+                  class="cart-item__step cart-item__step--up"
+                  data-step="1"
+                  aria-label="{{ 'cart_drawer.increase' | t: title: item_title | escape }}"
+                >
+                  {{- 'icon-chevron.svg' | inline_asset_content -}}
+                </button>
+                <label for="CartQty-{{ line }}" class="visually-hidden">{{ 'cart_drawer.quantity' | t }}</label>
+                <input
+                  id="CartQty-{{ line }}"
+                  class="cart-item__input"
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  {% if item.variant.quantity_rule.max %}
+                    max="{{ item.variant.quantity_rule.max }}"
+                  {% endif %}
+                  step="{{ item.variant.quantity_rule.increment | default: 1 }}"
+                  inputmode="numeric"
+                  data-quantity="{{ item.quantity }}"
+                >
+                <button
+                  type="button"
+                  id="CartQtyDown-{{ line }}"
+                  class="cart-item__step cart-item__step--down"
+                  data-step="-1"
+                  aria-label="{{ 'cart_drawer.decrease' | t: title: item_title | escape }}"
+                >
+                  {{- 'icon-chevron.svg' | inline_asset_content -}}
+                </button>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        {%- if settings.cart_show_recommendations -%}
+          <cart-recommendations
+            class="cart-recommendations"
+            data-url="{{ routes.product_recommendations_url }}?product_id={{ cart.items.first.product_id }}&limit={{ settings.cart_recommendations_limit }}&intent={{ settings.cart_recommendations_intent }}&section_id=cart-recommendations"
+            data-key="{{ cart_ids }}"
+          ></cart-recommendations>
+        {%- endif -%}
+      </div>
+
+      <div class="drawer__footer cart-drawer__footer">
+        {%- if extras.size > 0 -%}
+          <div class="cart-drawer__extras">
+            {%- for extra in extras -%}
+              {%- liquid
+                case extra
+                  when 'note'
+                    assign extra_label = settings.cart_note_label
+                    if extra_label == blank
+                      assign extra_label = 'cart_drawer.note' | t
+                    endif
+                  when 'shipping'
+                    assign extra_label = settings.cart_shipping_label
+                    if extra_label == blank
+                      assign extra_label = 'cart_drawer.shipping' | t
+                    endif
+                  else
+                    assign extra_label = settings.cart_discount_label
+                    if extra_label == blank
+                      assign extra_label = 'cart_drawer.discount' | t
+                    endif
+                endcase
+              -%}
+              <button
+                type="button"
+                class="cart-drawer__extra"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="CartSheet-{{ extra }}"
+                data-sheet-open="{{ extra }}"
+              >
+                {{- extra_label | escape -}}
+                {%- if extra == 'note' and cart.note != blank %}<span class="cart-drawer__dot" aria-hidden="true"></span>{% endif -%}
+                {%- if extra == 'discount' and cart.discount_codes.size > 0 %}<span class="cart-drawer__dot" aria-hidden="true"></span>{% endif -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          <ul class="cart-drawer__discounts" role="list">
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <li class="cart-drawer__total-row">
+                <span>{{ discount.title | escape }}</span>
+                <span>-{{ discount.total_allocated_amount | money }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        <div class="cart-drawer__total-row cart-drawer__subtotal">
+          <span>{{ 'cart_drawer.subtotal' | t }}</span>
+          <span class="cart-drawer__subtotal-price">{{ cart.total_price | money_with_currency }}</span>
+        </div>
+        {%- if tax_note != blank -%}
+          <p class="cart-drawer__tax">{{ tax_note | escape }}</p>
+        {%- endif -%}
+
+        <div class="cart-drawer__buttons">
+          {%- if settings.cart_show_view_cart -%}
+            <a href="{{ routes.cart_url }}" class="button button--secondary button--{{ button_size }}">{{ view_cart_label | escape }}</a>
+          {%- endif -%}
+          <button type="submit" name="checkout" class="button button--primary button--{{ button_size }}">
+            {{- checkout_label | escape -}}
+          </button>
+        </div>
+      </div>
+    </form>
+
+    {%- for extra in extras -%}
+      {%- liquid
+        case extra
+          when 'note'
+            assign sheet_title = 'cart_drawer.note_title' | t
+          when 'shipping'
+            assign sheet_title = 'cart_drawer.shipping_title' | t
+          else
+            assign sheet_title = 'cart_drawer.discount_title' | t
+        endcase
+      -%}
+      <div
+        id="CartSheet-{{ extra }}"
+        class="cart-sheet"
+        role="dialog"
+        aria-labelledby="CartSheetTitle-{{ extra }}"
+        data-sheet="{{ extra }}"
+        hidden
+      >
+        <div class="cart-sheet__panel">
+          <div class="cart-sheet__header">
+            <h3 id="CartSheetTitle-{{ extra }}" class="cart-sheet__title heading-size--small">{{ sheet_title }}</h3>
+            <button type="button" class="drawer__close" data-sheet-close>
+              {{- 'icon-close.svg' | inline_asset_content -}}
+              <span class="visually-hidden">{{ 'cart_drawer.sheet_close' | t }}</span>
+            </button>
+          </div>
+
+          {%- case extra -%}
+            {%- when 'note' -%}
+              <form action="{{ routes.cart_update_url }}" method="post" class="cart-sheet__form" data-cart-note>
+                <label for="CartNote" class="visually-hidden">{{ 'cart_drawer.note_label' | t }}</label>
+                <textarea
+                  id="CartNote"
+                  class="cart-sheet__field cart-sheet__textarea"
+                  name="note"
+                  rows="4"
+                  placeholder="{{ 'cart_drawer.note_placeholder' | t }}"
+                >{{ cart.note }}</textarea>
+                <button type="submit" class="button button--primary button--{{ button_size }}">{{ 'cart_drawer.note_save' | t }}</button>
+              </form>
+
+            {%- when 'shipping' -%}
+              <form action="{{ routes.cart_url }}" method="get" class="cart-sheet__form" data-cart-shipping>
+                <div class="cart-sheet__row">
+                  <label for="CartShippingCountry" class="visually-hidden">{{ 'cart_drawer.country' | t }}</label>
+                  <select
+                    id="CartShippingCountry"
+                    class="cart-sheet__field"
+                    name="country"
+                    data-default="{{ localization.country.name | escape }}"
+                    data-shipping-country
+                  >
+                    {{ country_option_tags }}
+                  </select>
+                  <div class="cart-sheet__province" data-shipping-province-wrap hidden>
+                    <label for="CartShippingProvince" class="visually-hidden">{{ 'cart_drawer.province' | t }}</label>
+                    <select id="CartShippingProvince" class="cart-sheet__field" name="province" data-shipping-province></select>
+                  </div>
+                  <label for="CartShippingZip" class="visually-hidden">{{ 'cart_drawer.zip' | t }}</label>
+                  <input
+                    id="CartShippingZip"
+                    class="cart-sheet__field"
+                    type="text"
+                    name="zip"
+                    autocomplete="postal-code"
+                    placeholder="{{ 'cart_drawer.zip' | t }}"
+                  >
+                </div>
+                <button type="submit" class="button button--primary button--{{ button_size }}">{{ 'cart_drawer.shipping_submit' | t }}</button>
+                <div
+                  class="cart-sheet__results"
+                  role="status"
+                  data-shipping-results
+                  data-rates="{{ 'cart_drawer.shipping_rates' | t }}"
+                  data-none="{{ 'cart_drawer.shipping_none' | t }}"
+                ></div>
+              </form>
+
+            {%- else -%}
+              <form action="{{ routes.cart_update_url }}" method="post" class="cart-sheet__form" data-cart-discount>
+                <div class="cart-sheet__row cart-sheet__row--inline">
+                  <label for="CartDiscount" class="visually-hidden">{{ 'cart_drawer.discount_label' | t }}</label>
+                  <input
+                    id="CartDiscount"
+                    class="cart-sheet__field"
+                    type="text"
+                    name="discount"
+                    autocomplete="off"
+                    placeholder="{{ 'cart_drawer.discount_placeholder' | t }}"
+                    required
+                  >
+                  <button type="submit" class="button button--primary button--{{ button_size }}">{{ 'cart_drawer.discount_apply' | t }}</button>
+                </div>
+                <p class="cart-sheet__error" role="alert" data-discount-error data-message="{{ 'cart_drawer.discount_invalid' | t }}" hidden></p>
+                {%- if cart.discount_codes.size > 0 -%}
+                  <ul class="cart-sheet__codes" role="list">
+                    {%- for discount_code in cart.discount_codes -%}
+                      <li class="cart-sheet__code">
+                        {{- discount_code.code | escape -}}
+                        <button
+                          type="button"
+                          class="cart-sheet__code-remove"
+                          data-discount-remove="{{ discount_code.code | escape }}"
+                          aria-label="{{ 'cart_drawer.discount_remove' | t: code: discount_code.code | escape }}"
+                        >
+                          {{- 'icon-close.svg' | inline_asset_content -}}
+                        </button>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </form>
+          {%- endcase -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  {%- endif -%}
+
+  <p class="visually-hidden" role="status" data-cart-status></p>
+</div>

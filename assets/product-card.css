@@ -390,6 +390,26 @@ product-card:focus-within .product-card__action {
   color: var(--color-foreground-secondary);
   opacity: 0.75;
 }
+.product-mini__action {
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+}
+.product-mini__action form {
+  display: contents;
+}
+.product-mini__add {
+  padding: 0;
+  font-size: var(--text-size-small);
+}
+.product-mini__add[aria-busy="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.product-mini__sold-out {
+  font-size: var(--text-size-small);
+  color: var(--color-foreground-secondary);
+}
 @media (prefers-reduced-motion: reduce) {
   .product-mini__image {
     transition: none;

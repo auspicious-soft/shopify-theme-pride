@@ -230,7 +230,13 @@
             </li>
           {%- endif -%}
           <li>
-            <a href="{{ routes.cart_url }}" class="site-header__utility site-header__bag">
+            <a
+              href="{{ routes.cart_url }}"
+              class="site-header__utility site-header__bag"
+              {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
+                data-drawer-open="CartDrawer" aria-haspopup="dialog" aria-controls="CartDrawer" aria-expanded="false"
+              {% endif %}
+            >
               <span>{{ 'header.bag' | t }}</span>
               <span class="site-header__count" aria-hidden="true">{{ cart.item_count }}</span>
               <span class="site-header__sr">{{ 'header.cart_count' | t: count: cart.item_count }}</span>

@@ -1,0 +1,61 @@
+{%- comment -%} "You may also like" in the cart drawer; fetched by assets/cart-drawer.js. {%- endcomment -%}
+{%- liquid
+  assign in_cart = cart.items | map: 'product_id' | join: ','
+  assign in_cart = ',' | append: in_cart | append: ','
+  assign heading = settings.cart_recommendations_heading
+  if heading == blank
+    assign heading = 'cart_drawer.recommendations' | t
+  endif
+-%}
+
+{%- capture slides -%}
+  {%- for product in recommendations.products -%}
+    {%- assign key = ',' | append: product.id | append: ',' -%}
+    {%- unless in_cart contains key -%}
+      <li class="cart-recommendations__slide">
+        {%- render 'product-card-mini', product: product, index: forloop.index, show_add: true -%}
+      </li>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="cart-recommendations__inner" data-recommendations>
+  {%- if slides != blank -%}
+    <scroll-slider class="cart-recommendations__slider">
+      <div class="cart-recommendations__header">
+        <h3 class="cart-recommendations__title">{{ heading | escape }}</h3>
+        <div class="slider-nav" data-motion="none" data-nav hidden>
+          <div class="slider-arrows">
+            <button
+              type="button"
+              class="slider-arrow slider-arrow--prev"
+              aria-label="{{ 'cart_drawer.previous' | t }}"
+              data-prev
+              disabled
+            >
+              {{- 'icon-chevron.svg' | inline_asset_content -}}
+            </button>
+            <button
+              type="button"
+              class="slider-arrow slider-arrow--next"
+              aria-label="{{ 'cart_drawer.next' | t }}"
+              data-next
+            >
+              {{- 'icon-chevron.svg' | inline_asset_content -}}
+            </button>
+          </div>
+        </div>
+      </div>
+      <ul class="cart-recommendations__track" role="list" data-track>
+        {{- slides -}}
+      </ul>
+    </scroll-slider>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:cart_recommendations.name",
+  "settings": []
+}
+{% endschema %}

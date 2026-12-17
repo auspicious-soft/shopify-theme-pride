@@ -9,10 +9,9 @@
  *   <quick-view-product> then handles option picking, the image, quantity
  *   and adding to the cart.
  *
- * Both add paths ask the cart for the header section in the same request
- * and swap in its fresh bag link, so the count and its translated label stay
- * in sync. A `cart:updated` event carries the cart response for other parts
- * of the theme.
+ * Both add paths ask the cart for the header (and cart drawer) sections in
+ * the same request. A `cart:updated` event carries the response; its
+ * listener here swaps in the fresh bag link, and cart-drawer.js its content.
  */
 
 const SECTION_ID = "quick-view";
@@ -41,8 +40,10 @@ function updateHeader(html) {
   if (fresh && current) current.innerHTML = fresh.innerHTML;
 }
 
+document.addEventListener("cart:updated", (event) => updateHeader(event.detail?.sections?.header));
+
 async function addToCart(url, formData) {
-  formData.append("sections", "header");
+  formData.append("sections", document.getElementById("CartDrawer") ? "header,cart-drawer" : "header");
   formData.append("sections_url", window.location.pathname);
   const response = await fetch(url, {
     method: "POST",
@@ -53,7 +54,6 @@ async function addToCart(url, formData) {
   if (!response.ok || data.status) {
     throw new Error(data.description || data.message || "");
   }
-  updateHeader(data.sections?.header);
   document.dispatchEvent(new CustomEvent("cart:updated", { bubbles: true, detail: data }));
   return data;
 }
