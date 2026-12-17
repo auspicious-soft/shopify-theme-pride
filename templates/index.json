@@ -443,6 +443,7 @@
         "heading": "New Arrivals",
         "heading_size": "medium",
         "heading_tag": "h2",
+        "collection": "new-arrivals",
         "products_to_show": 8,
         "button_label": "View All",
         "button_style": "secondary",
