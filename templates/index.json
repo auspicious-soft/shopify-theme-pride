@@ -36,10 +36,10 @@
           "type": "hotspot",
           "settings": {
             "product": "the-everyday-barrel-pants",
-            "position_x": 18,
-            "position_y": 45,
-            "width": 58,
-            "height": 55
+            "position_x": 34,
+            "position_y": 55,
+            "width": 37,
+            "height": 43
           }
         },
         "hotspot_4": {
@@ -290,6 +290,7 @@
         "text_1": {
           "type": "text",
           "settings": {
+            "icon_image": "shopify://shop_images/logo-icon.svg",
             "icon_size": 46,
             "title": "Born to Stand Out, Made to Move",
             "text": "<p>From everyday essentials to statement streetwear, discover styles that let your personality do the talking. Wear your attitude. Own your identity.</p>",
