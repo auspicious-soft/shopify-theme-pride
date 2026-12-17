@@ -34,8 +34,6 @@
         "collections": [],
         "pagination_style": "load_more",
         "per_page": 12,
-        "button_style": "secondary",
-        "button_size": "medium",
         "tall_ratio": 138,
         "short_ratio": 82,
         "title_size": "medium",

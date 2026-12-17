@@ -1,83 +1,155 @@
 /**
- * Collection list "Load more" (sections/main-list-collections.liquid).
+ * Collection list pagination (sections/main-list-collections.liquid).
  *
- * The button is a link to the next page, so it works without JavaScript.
- * With JavaScript it fetches that page through the Section Rendering API,
- * appends each column's new cards to the matching column (the server already
- * numbered them from the page offset, so the tall/short pattern continues),
- * then updates the status text and the button, and moves focus to the first
- * new card.
+ * Both modes fetch pages through the Section Rendering API and keep working
+ * as plain links without JavaScript.
+ *
+ * - numbers: clicking a page link swaps the results region in place, pushes
+ *   the page URL to the history (Back / Forward fetch again), scrolls to the
+ *   top of the list, moves focus to the first card and announces the page.
+ * - infinite: when the end of the list comes near the viewport, the next
+ *   page's cards are appended to their columns (the server numbers them from
+ *   the page offset, so the tall/short pattern continues).
  */
 
 class CollectionList extends HTMLElement {
   connectedCallback() {
+    this.results = this.querySelector("[data-results]");
+    if (!this.results) return;
+
+    this.announcer = this.querySelector("[data-announce]");
     this.controller = new AbortController();
-    this.addEventListener(
-      "click",
-      (event) => {
-        const link = event.target.closest("[data-load-more]");
-        if (!link || !this.contains(link)) return;
-        event.preventDefault();
-        this.loadMore(link);
-      },
-      { signal: this.controller.signal },
-    );
+    const { signal } = this.controller;
+
+    if (this.dataset.mode === "infinite") {
+      this.setAttribute("data-ready", "");
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) this.loadNext();
+        },
+        { rootMargin: "0px 0px 600px 0px" },
+      );
+      this.observeSentinel();
+    } else {
+      this.addEventListener(
+        "click",
+        (event) => {
+          const link = event.target.closest("[data-pagination] a[href]");
+          if (!link || !this.contains(link)) return;
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          this.goTo(link.href, { push: true });
+        },
+        { signal },
+      );
+      window.addEventListener(
+        "popstate",
+        () => this.goTo(window.location.href, { push: false }),
+        { signal },
+      );
+    }
   }
 
   disconnectedCallback() {
     this.controller?.abort();
     this.request?.abort();
+    this.observer?.disconnect();
   }
 
-  async loadMore(link) {
-    if (this.getAttribute("aria-busy") === "true") return;
-
-    const url = new URL(link.href, window.location.href);
-    url.searchParams.set("section_id", this.dataset.sectionId);
-
+  /** Fetches a page of this section and returns its <collection-list>. */
+  async fetchSection(href) {
+    this.request?.abort();
     this.request = new AbortController();
+    const url = new URL(href, window.location.href);
+    url.searchParams.set("section_id", this.dataset.sectionId);
+    const response = await fetch(url, { signal: this.request.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const html = await response.text();
+    const section = new DOMParser().parseFromString(html, "text/html").querySelector("collection-list");
+    if (!section) throw new Error("Section markup not found");
+    return section;
+  }
+
+  /* Page numbers ------------------------------------------------------- */
+
+  async goTo(href, { push }) {
     this.setAttribute("aria-busy", "true");
-    link.setAttribute("aria-disabled", "true");
-
     try {
-      const response = await fetch(url, { signal: this.request.signal });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const html = await response.text();
-      const next = new DOMParser().parseFromString(html, "text/html").querySelector("collection-list");
-      if (!next) throw new Error("Section markup not found");
+      const next = await this.fetchSection(href);
+      const results = next.querySelector("[data-results]");
+      if (!results) throw new Error("Results not found");
 
-      let firstNew = null;
+      this.results.replaceChildren(...[...results.childNodes].map((node) => document.importNode(node, true)));
+
+      if (push) {
+        const url = new URL(href, window.location.href);
+        url.searchParams.delete("section_id");
+        history.pushState({}, "", url);
+      }
+
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      this.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      this.querySelector(".collection-list__card[href]")?.focus({ preventScroll: true });
+
+      const current = this.querySelector("[data-current-label]");
+      if (this.announcer && current) this.announcer.textContent = current.dataset.currentLabel;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      window.location.href = href;
+    } finally {
+      this.removeAttribute("aria-busy");
+    }
+  }
+
+  /* Infinite scroll ---------------------------------------------------- */
+
+  observeSentinel() {
+    this.observer.disconnect();
+    const sentinel = this.querySelector("[data-sentinel]");
+    if (sentinel && this.querySelector("[data-next]")) this.observer.observe(sentinel);
+  }
+
+  async loadNext() {
+    const link = this.querySelector("[data-next]");
+    if (!link || this.getAttribute("aria-busy") === "true") return;
+
+    this.setAttribute("aria-busy", "true");
+    try {
+      const next = await this.fetchSection(link.href);
+
       for (const column of next.querySelectorAll("[data-column]")) {
         const target = this.querySelector(`[data-column="${column.dataset.column}"]`);
         if (!target) continue;
-        for (const item of [...column.children]) {
-          const adopted = document.importNode(item, true);
-          target.append(adopted);
-          const order = Number(adopted.style.getPropertyValue("--item-order"));
-          if (!firstNew || order < Number(firstNew.style.getPropertyValue("--item-order"))) firstNew = adopted;
-        }
+        target.append(...[...column.children].map((item) => document.importNode(item, true)));
       }
 
       const status = this.querySelector("[data-status]");
       const nextStatus = next.querySelector("[data-status]");
-      if (status && nextStatus) status.textContent = nextStatus.textContent;
-
-      const nextLink = next.querySelector("[data-load-more]");
-      if (nextLink) {
-        link.href = nextLink.getAttribute("href");
-        link.removeAttribute("aria-disabled");
-      } else {
-        link.remove();
+      if (status && nextStatus) {
+        status.textContent = nextStatus.textContent;
+        if (this.announcer) this.announcer.textContent = nextStatus.textContent.trim();
       }
 
-      firstNew?.querySelector("a")?.focus({ preventScroll: true });
+      const nextLink = next.querySelector("[data-next]");
+      if (nextLink) {
+        link.href = nextLink.getAttribute("href");
+      } else {
+        link.remove();
+        this.querySelector(".collection-list__spinner")?.remove();
+      }
     } catch (error) {
       if (error.name === "AbortError") return;
-      // Fall back to a normal page load.
-      window.location.href = link.href;
+      // Leave the plain link visible as a fallback.
+      this.removeAttribute("data-ready");
+      this.observer.disconnect();
+      return;
     } finally {
       this.removeAttribute("aria-busy");
     }
+
+    // Still in view (short pages, tall screens)? The observer only fires on
+    // changes, so re-observe to load again if needed.
+    this.observeSentinel();
   }
 }
 

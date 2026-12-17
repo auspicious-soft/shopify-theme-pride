@@ -424,7 +424,7 @@
     "previous": "Previous page",
     "next": "Next page",
     "page": "Page {{ number }}",
-    "load_more": "Load more",
-    "showing": "Showing {{ shown }} of {{ total }} collections"
+    "showing": "Showing {{ shown }} of {{ total }} collections",
+    "page_of": "Page {{ number }} of {{ total }}"
   }
 }

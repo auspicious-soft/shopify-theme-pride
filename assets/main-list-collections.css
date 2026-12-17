@@ -83,7 +83,28 @@ a.collection-list__card:focus-visible .collection-list__image {
   color: var(--color-foreground-secondary);
 }
 
-/* Load more: status text and button */
+/* Leave room above the list when a page change scrolls back to it. */
+.collection-list {
+  scroll-margin-top: 100px;
+}
+.collection-list__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.collection-list__results {
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+.collection-list[data-mode="numbers"][aria-busy="true"] .collection-list__results {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Infinite scroll: status text, a spinner while loading, and a plain
+   next-page link that only shows without JavaScript. */
 .collection-list__load-more {
   display: grid;
   justify-items: center;
@@ -95,10 +116,30 @@ a.collection-list__card:focus-visible .collection-list__image {
   font-size: var(--text-size-small);
   color: var(--color-foreground-secondary);
 }
-.collection-list[aria-busy="true"] [data-load-more] {
-  opacity: 0.6;
-  cursor: progress;
-  pointer-events: none;
+.collection-list__next-link {
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.collection-list[data-ready] .collection-list__next-link {
+  display: none;
+}
+.collection-list__spinner {
+  display: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-button);
+  border-radius: 50%;
+  animation: collection-list-spin 0.8s linear infinite;
+}
+.collection-list[data-ready][aria-busy="true"] .collection-list__spinner {
+  display: block;
+}
+@keyframes collection-list-spin {
+  to {
+    rotate: 360deg;
+  }
 }
 
 /* Pagination */
@@ -180,7 +221,11 @@ a.collection-list__page:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .collection-list__image,
-  .collection-list__page {
+  .collection-list__page,
+  .collection-list__results {
     transition: none;
+  }
+  .collection-list__spinner {
+    animation-duration: 2.4s;
   }
 }
