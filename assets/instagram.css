@@ -276,6 +276,7 @@ a.instagram__handle:hover {
 @media screen and (max-width: 749px) {
   .instagram {
     --ig-gap: calc(var(--card-gap, 16px) * 0.6);
+    --ig-width: min(var(--ig-card-width-mobile, 180px), 72vw);
   }
   .instagram--wave .instagram__card {
     rotate: -1.5deg;

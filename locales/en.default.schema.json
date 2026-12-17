@@ -937,6 +937,7 @@
       "fast": "Fast"
     },
     "card_width": "Photo width",
+    "card_width_mobile": "Photo width on mobile",
     "image_ratio": "Photo shape",
     "show_overlay": "Show hover overlay",
     "show_overlay_info": "Dark wash with the Instagram icon and caption on hover.",

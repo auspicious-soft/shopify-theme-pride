@@ -599,6 +599,7 @@
         "columns": 5,
         "speed": "medium",
         "card_width": 300,
+        "card_width_mobile": 180,
         "image_ratio": "adapt",
         "image_ratio_custom": 124,
         "card_gap": 16,

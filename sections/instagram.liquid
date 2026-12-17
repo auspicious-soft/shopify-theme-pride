@@ -62,7 +62,7 @@
 {{ 'instagram.css' | asset_url | stylesheet_tag }}
 <div
   class="instagram instagram--{{ style }} block-container section-padding color-{{ scheme.id }}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
-  style="--ig-card-width: {{ section.settings.card_width }}px; --ig-columns: {{ section.settings.columns }}; {% if ratio != blank %}--ig-ratio: {{ ratio }}; {% endif %} --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  style="--ig-card-width: {{ section.settings.card_width }}px; --ig-card-width-mobile: {{ section.settings.card_width_mobile }}px; --ig-columns: {{ section.settings.columns }}; {% if ratio != blank %}--ig-ratio: {{ ratio }}; {% endif %} --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- comment -%}
     Profile (right of the heading, as in the design): avatar with a ring,
@@ -447,6 +447,17 @@
       "step": 10,
       "unit": "px",
       "default": 300
+    },
+    {
+      "type": "range",
+      "id": "card_width_mobile",
+      "label": "t:instagram.card_width_mobile",
+      "info": "t:instagram.card_width_info",
+      "min": 120,
+      "max": 320,
+      "step": 10,
+      "unit": "px",
+      "default": 180
     },
     {
       "type": "select",
