@@ -980,34 +980,6 @@
         "default": 400
       },
       {
-        "type": "select",
-        "id": "drawer_quick_view_position",
-        "label": "t:theme_settings.drawers.quick_view_position",
-        "options": [
-          {
-            "value": "inherit",
-            "label": "t:theme_settings.drawers.positions.inherit"
-          },
-          {
-            "value": "left",
-            "label": "t:theme_settings.drawers.positions.left"
-          },
-          {
-            "value": "right",
-            "label": "t:theme_settings.drawers.positions.right"
-          },
-          {
-            "value": "bottom",
-            "label": "t:theme_settings.drawers.positions.bottom"
-          },
-          {
-            "value": "top",
-            "label": "t:theme_settings.drawers.positions.top"
-          }
-        ],
-        "default": "inherit"
-      },
-      {
         "type": "range",
         "id": "drawer_quick_view_width",
         "label": "t:theme_settings.drawers.quick_view_width",
