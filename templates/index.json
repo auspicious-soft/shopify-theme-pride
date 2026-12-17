@@ -443,7 +443,7 @@
         "autoplay": false,
         "interval": 6,
         "transition": "split",
-        "transition_speed": 1200,
+        "transition_speed": 2000,
         "text_reveal": true,
         "color_scheme": "scheme-10",
         "padding_top": 0,
