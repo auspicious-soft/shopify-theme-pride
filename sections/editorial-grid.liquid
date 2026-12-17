@@ -145,7 +145,13 @@
               data-motion-card
               {{ block.shopify_attributes }}
             >
-              {%- if block.settings.icon_image != blank -%}
+              {%- if block.settings.icon_image != blank and block.settings.icon_color != blank -%}
+                <span
+                  class="editorial-grid__icon editorial-grid__icon--tinted"
+                  style="--editorial-icon-size: {{ block.settings.icon_size }}px; --editorial-icon-color: {{ block.settings.icon_color }}; --editorial-icon-mask: url('{{ block.settings.icon_image | image_url: width: 240 }}');"
+                  aria-hidden="true"
+                ></span>
+              {%- elsif block.settings.icon_image != blank -%}
                 <span class="editorial-grid__icon" style="--editorial-icon-size: {{ block.settings.icon_size }}px;">
                   {{-
                     block.settings.icon_image
@@ -502,6 +508,12 @@
           "id": "icon_image",
           "label": "t:editorial_grid.text_card.icon_image",
           "info": "t:editorial_grid.text_card.icon_image_info"
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "label": "t:editorial_grid.text_card.icon_color",
+          "info": "t:editorial_grid.text_card.icon_color_info"
         },
         {
           "type": "range",

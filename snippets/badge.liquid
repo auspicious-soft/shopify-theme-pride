@@ -14,7 +14,7 @@
   @param {string} [link] - Makes the badge a link when set.
   @param {object} [icon] - Uploaded image used instead of the star.
   @param {string} [circle_color] - Circle color. Default: the button color.
-  @param {string} [icon_color] - Color of the default star. Default: the button text color.
+  @param {string} [icon_color] - Icon color. Fills the star, or the shape of an uploaded icon (which otherwise keeps its own colors). Default: the button text color.
   @param {boolean} [spin] - Rotate the ring. Default: false.
   @param {string} [class] - Extra classes for the root element.
 
@@ -60,7 +60,13 @@
     </text>
   </svg>
   <span class="ring-badge__core">
-    {%- if icon != blank -%}
+    {%- if icon != blank and icon_color != blank -%}
+      <span
+        class="ring-badge__icon ring-badge__icon--tinted"
+        style="--badge-icon-mask: url('{{ icon | image_url: width: 120 }}');"
+        aria-hidden="true"
+      ></span>
+    {%- elsif icon != blank -%}
       {{ icon | image_url: width: 120 | image_tag: alt: '', class: 'ring-badge__icon', loading: 'lazy' }}
     {%- else -%}
       {{ 'icon-star.svg' | inline_asset_content }}
