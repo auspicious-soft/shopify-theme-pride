@@ -434,6 +434,25 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "New Arrivals",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "collection": "new-arrivals",
+        "products_to_show": 8,
+        "button_label": "View All",
+        "button_style": "secondary",
+        "button_size": "medium",
+        "card_width": 328,
+        "card_gap": 16,
+        "show_navigation": true,
+        "color_scheme": "scheme-9",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
     }
   },
   "order": [
@@ -442,6 +461,7 @@
     "sale_countdown",
     "multi_collection",
     "editorial_grid",
-    "banner_carousel"
+    "banner_carousel",
+    "featured_collection"
   ]
 }
