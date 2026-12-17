@@ -5,7 +5,7 @@
   @param {product} [product] - The product. Leave blank for a placeholder card.
   @param {number} [index] - Card position, used to vary the placeholder artwork.
   @param {string} [loading] - Image loading: 'lazy' (default) or 'eager'.
-  @param {boolean} [show_add] - Show an Add to Cart button (quick view for products with options).
+  @param {boolean} [show_add] - Show an Add to Cart button; it adds the first available variant directly.
 
   @example
   {% render 'product-card-mini', product: product %}
@@ -76,7 +76,7 @@
       <div class="product-mini__action">
         {%- if product.available == false -%}
           <span class="product-mini__sold-out">{{ 'product_card.sold_out' | t }}</span>
-        {%- elsif product.has_only_default_variant -%}
+        {%- else -%}
           <form
             method="post"
             action="{{ routes.cart_add_url }}"
@@ -91,17 +91,6 @@
               <span class="visually-hidden">: {{ title | escape }}</span>
             </button>
           </form>
-        {%- else -%}
-          {%- assign quick_view_url = routes.root_url | append: '/products/' | append: product.handle | replace: '//', '/' -%}
-          <button
-            type="button"
-            class="button button--link button--small product-mini__add"
-            aria-haspopup="dialog"
-            data-quick-view="{{ quick_view_url }}"
-          >
-            {{- 'cart_drawer.add' | t -}}
-            <span class="visually-hidden">: {{ title | escape }}</span>
-          </button>
         {%- endif -%}
       </div>
     {%- endif -%}
