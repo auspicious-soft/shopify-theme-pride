@@ -1,16 +1,20 @@
 /* Instagram (sections/instagram.liquid): handle, heading, text and follow
-   button, then a strip of photos in one of two styles:
-   - Wave: an endless auto-scrolling strip; photos lean alternately up and
-     down and straighten and lift on hover (the strip pauses meanwhile).
-   - Focus: a swipe slider (<scroll-slider>, assets/scroll-slider.js); the
-     photo in the centre is full size, its neighbours shrink and fade.
+   button, then the photos in one of six styles (Photos › Style):
+   - Wave: auto-scrolling strip; photos lean up and down, straighten on hover.
+   - Clothesline: framed photos hang from a line by pegs and sway.
+   - Two rows: two strips moving in opposite directions.
+   - Collage: a drifting mix of large, small, raised and lowered photos.
+   - Curve: the strip bends into an arc (assets/instagram.js).
+   - Card stack: a fanned deck that flicks the top photo away (instagram.js).
+   Every moving style pauses on hover and stays still for reduced motion.
    Shared parts: .section-heading, .button, .view-all--*, .slider-* (base.css). */
 .instagram {
   --ig-gap: var(--card-gap, 16px);
   --ig-width: min(var(--ig-card-width, 300px), 72vw);
+  --ig-flip: 550;
 }
 
-/* Header: handle, heading and text on the left, follow button on the right */
+/* ---------- Header ---------- */
 .instagram__header {
   display: flex;
   flex-wrap: wrap;
@@ -54,25 +58,36 @@ a.instagram__handle:hover {
   gap: 8px;
 }
 
-/* Track and photo card */
+/* ---------- Photo card (every style) ---------- */
+.instagram__stage {
+  position: relative;
+  overflow-x: clip;
+}
 .instagram__track {
   display: flex;
+  width: max-content;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .instagram__item {
-  flex: 0 0 var(--ig-width);
-  min-width: 0;
+  flex: none;
+  width: var(--ig-width);
+  margin-inline-end: var(--ig-gap);
 }
 .instagram__card {
+  position: relative;
+  display: block;
+  color: var(--color-button-text);
+  text-decoration: none;
+}
+.instagram__media {
   position: relative;
   display: block;
   aspect-ratio: var(--ig-ratio, 1 / 1);
   overflow: hidden;
   border-radius: var(--card-radius);
   background-color: var(--color-background-secondary);
-  color: var(--color-button-text);
 }
 .instagram__image {
   display: block;
@@ -127,17 +142,36 @@ a.instagram__handle:hover {
   translate: 0 0;
 }
 
-/* ---------- Wave ---------- */
-.instagram--wave {
-  overflow-x: clip;
+/* ---------- Looping strips: Wave, Clothesline, Two rows, Collage ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .instagram:is(.instagram--wave, .instagram--clothesline, .instagram--two_rows, .instagram--collage) .instagram__track {
+    /* One photo set is 1 / repeats of the track */
+    animation: instagram-loop var(--ig-duration, 24s) linear infinite;
+  }
+  .instagram__stage:is(:hover, :focus-within) .instagram__track {
+    animation-play-state: paused;
+  }
 }
+@keyframes instagram-loop {
+  to {
+    translate: calc(-100% / var(--ig-repeats, 2)) 0;
+  }
+}
+/* Still, for reduced motion: one set, scrolled by hand */
+@media (prefers-reduced-motion: reduce) {
+  .instagram:not(.instagram--stack) .instagram__stage {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .instagram:not(.instagram--stack) .instagram__item[aria-hidden="true"],
+  .instagram--two_rows .instagram__track--row-2 {
+    display: none;
+  }
+}
+
+/* Wave: photos lean alternately up and down */
 .instagram--wave .instagram__track {
-  width: max-content;
-  /* Room for the photos that lean up and down */
   padding-block: 28px;
-}
-.instagram--wave .instagram__item {
-  margin-inline-end: var(--ig-gap);
 }
 .instagram--wave .instagram__card {
   rotate: -2.5deg;
@@ -161,65 +195,175 @@ a.instagram__handle:hover {
   translate: 0 -6px;
   scale: 1.04;
 }
+
+/* Clothesline: a line across the top; each photo hangs in a frame from a
+   peg and sways, each a little out of step */
+.instagram--clothesline .instagram__track {
+  position: relative;
+  padding-block: 34px 24px;
+}
+.instagram--clothesline .instagram__track::before {
+  content: "";
+  position: absolute;
+  inset: 22px 0 auto;
+  height: 2px;
+  background-color: var(--color-border);
+}
+.instagram--clothesline .instagram__item {
+  position: relative;
+}
+/* The peg */
+.instagram--clothesline .instagram__item::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  z-index: 2;
+  width: 12px;
+  height: 30px;
+  translate: -50% 0;
+  border-radius: var(--radius-small);
+  background-color: var(--color-accent);
+}
+.instagram--clothesline .instagram__card {
+  padding: 10px 10px 0;
+  border-radius: var(--radius-small);
+  background-color: var(--color-background);
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--color-foreground) 45%, transparent);
+  color: var(--color-foreground);
+  transform-origin: 50% 0;
+  rotate: -2deg;
+}
+.instagram--clothesline .instagram__item:nth-child(even) .instagram__card {
+  rotate: 2deg;
+}
+.instagram--clothesline .instagram__media {
+  border-radius: var(--radius-small);
+}
+.instagram--clothesline .instagram__card:not(:has(.instagram__frame-caption)) {
+  padding-bottom: 34px;
+}
+.instagram--clothesline .instagram__frame-caption {
+  display: block;
+  padding: 12px 4px 14px;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-heading--family);
+}
 @media (prefers-reduced-motion: no-preference) {
-  .instagram--wave .instagram__track {
-    /* One photo set is 1 / repeats of the track */
-    animation: instagram-wave var(--ig-duration, 24s) linear infinite;
+  .instagram--clothesline .instagram__card {
+    animation: instagram-sway calc(var(--motion-duration) * 4) var(--motion-ease) infinite alternate;
   }
-  .instagram--wave .instagram__track:is(:hover, :focus-within) {
+  .instagram--clothesline .instagram__item:nth-child(even) .instagram__card {
+    animation-delay: calc(var(--motion-duration) * -2);
+  }
+  .instagram--clothesline .instagram__item:nth-child(3n) .instagram__card {
+    animation-delay: calc(var(--motion-duration) * -1);
+  }
+  .instagram--clothesline .instagram__card:is(:hover, :focus-visible) {
     animation-play-state: paused;
   }
 }
-@keyframes instagram-wave {
+@keyframes instagram-sway {
+  from {
+    rotate: -2.5deg;
+  }
   to {
-    translate: calc(-100% / var(--ig-repeats, 2)) 0;
-  }
-}
-/* No auto-scroll: one set, scrolled by hand */
-@media (prefers-reduced-motion: reduce) {
-  .instagram--wave .instagram__track {
-    width: auto;
-    overflow: auto hidden;
-    scrollbar-width: none;
-  }
-  .instagram--wave .instagram__item[aria-hidden="true"] {
-    display: none;
+    rotate: 2.5deg;
   }
 }
 
-/* ---------- Focus ---------- */
-.instagram--focus .instagram__track {
+/* Two rows: the second strip runs the other way, half a loop ahead */
+.instagram--two_rows .instagram__stage {
+  display: grid;
   gap: var(--ig-gap);
-  /* Half a screen of padding lets the first and last photos reach the centre */
-  padding: 12px calc(50% - var(--ig-width) / 2);
-  overflow: auto hidden;
-  overscroll-behavior-x: contain;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
 }
-.instagram--focus .instagram__track::-webkit-scrollbar {
-  display: none;
+.instagram--two_rows .instagram__item {
+  width: calc(var(--ig-width) * 0.8);
 }
-.instagram--focus .instagram__track:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 4px;
-}
-.instagram--focus .instagram__item {
-  scroll-snap-align: center;
-  transition:
-    scale var(--motion-duration) var(--motion-ease),
-    opacity var(--motion-duration) var(--motion-ease),
-    filter var(--motion-duration) var(--motion-ease);
-}
-/* Only once the slider script runs, so photos never stay dimmed without it */
-.instagram--focus:defined .instagram__item:not(.is-focused) {
-  scale: 0.84;
-  opacity: 0.55;
-  filter: saturate(0.4);
+@media (prefers-reduced-motion: no-preference) {
+  .instagram--two_rows .instagram__track--row-2 {
+    animation-direction: reverse;
+    animation-delay: calc(var(--ig-duration, 24s) / -2);
+  }
 }
 
-/* Mobile */
+/* Collage: sizes and heights vary along the strip */
+.instagram--collage .instagram__track {
+  align-items: center;
+  padding-block: 24px;
+}
+.instagram--collage .instagram__item:nth-child(4n + 1) {
+  width: calc(var(--ig-width) * 1.25);
+}
+.instagram--collage .instagram__item:nth-child(4n + 2) {
+  width: calc(var(--ig-width) * 0.75);
+  translate: 0 -24%;
+}
+.instagram--collage .instagram__item:nth-child(4n + 3) {
+  translate: 0 18%;
+}
+.instagram--collage .instagram__item:nth-child(4n + 4) {
+  width: calc(var(--ig-width) * 0.9);
+}
+.instagram--collage .instagram__item:nth-child(4n + 2) .instagram__media,
+.instagram--collage .instagram__item:nth-child(4n + 4) .instagram__media {
+  aspect-ratio: 1 / 1;
+}
+
+/* Curve: the script sets --curve-y and --curve-r on each photo */
+.instagram--curve .instagram__track {
+  padding-block: 8px 80px;
+  will-change: translate;
+}
+.instagram--curve .instagram__card {
+  translate: 0 var(--curve-y, 0);
+  rotate: var(--curve-r, 0deg);
+  transform-origin: 50% 0;
+}
+
+/* Card stack: one fanned deck; --pos 0 is on top (set by the script) */
+.instagram--stack .instagram__track {
+  display: grid;
+  width: auto;
+  justify-content: center;
+  padding-block: 12px 24px;
+}
+.instagram--stack .instagram__item {
+  --pos: 0;
+  grid-area: 1 / 1;
+  margin: 0;
+  z-index: calc(100 - var(--pos));
+  translate: calc(var(--pos) * 26px) calc(var(--pos) * -8px);
+  rotate: calc(var(--pos) * 4deg);
+  scale: calc(1 - var(--pos) * 0.05);
+  opacity: clamp(0, calc(5 - var(--pos)), 1);
+  transform-origin: 50% 100%;
+  transition:
+    translate calc(var(--ig-flip) * 1ms) var(--motion-ease),
+    rotate calc(var(--ig-flip) * 1ms) var(--motion-ease),
+    scale calc(var(--ig-flip) * 1ms) var(--motion-ease),
+    opacity calc(var(--ig-flip) * 1ms) var(--motion-ease);
+}
+.instagram--stack .instagram__item:not(.is-front) {
+  pointer-events: none;
+}
+.instagram--stack .instagram__item.is-leaving {
+  translate: -130% 6%;
+  rotate: -16deg;
+  opacity: 0;
+}
+.instagram--stack .instagram__card {
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--color-foreground) 50%, transparent);
+  border-radius: var(--card-radius);
+}
+.instagram__stack-nav {
+  margin-top: 16px;
+}
+
+/* ---------- Mobile ---------- */
 @media screen and (max-width: 749px) {
   .instagram {
     --ig-gap: calc(var(--card-gap, 16px) * 0.6);
@@ -238,6 +382,9 @@ a.instagram__handle:hover {
     rotate: 1.5deg;
     translate: 0 8px;
   }
+  .instagram--stack .instagram__item {
+    translate: calc(var(--pos) * 14px) calc(var(--pos) * -6px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -245,10 +392,7 @@ a.instagram__handle:hover {
   .instagram__overlay,
   .instagram__overlay-icon,
   .instagram--wave .instagram__card,
-  .instagram--focus .instagram__item {
+  .instagram--stack .instagram__item {
     transition: none;
-  }
-  .instagram--focus .instagram__track {
-    scroll-behavior: auto;
   }
 }

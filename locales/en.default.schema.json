@@ -912,20 +912,24 @@
     },
     "slider_header": "Photos",
     "slider_style": "Style",
-    "slider_style_info": "Wave scrolls on its own. Focus is swiped.",
+    "slider_style_info": "Card stack flips one photo at a time. The others move on their own.",
     "slider_styles": {
       "wave": "Wave",
-      "focus": "Focus"
+      "clothesline": "Clothesline",
+      "two_rows": "Two rows",
+      "collage": "Collage",
+      "curve": "Curve",
+      "stack": "Card stack"
     },
-    "speed": "Wave speed",
-    "speed_info": "Wave style only.",
+    "speed": "Speed",
+    "speed_info": "How fast photos move or flip.",
     "speeds": {
       "slow": "Slow",
       "medium": "Medium",
       "fast": "Fast"
     },
     "show_navigation": "Show arrows",
-    "show_navigation_info": "Focus style only.",
+    "show_navigation_info": "Card stack only.",
     "card_width": "Photo width",
     "image_ratio": "Photo shape",
     "image_ratios": {
@@ -943,7 +947,7 @@
       "link": "Post link",
       "link_info": "Optional. Defaults to the profile link.",
       "caption": "Caption",
-      "caption_info": "Shown on hover."
+      "caption_info": "Shown on hover, or in the frame for Clothesline."
     },
     "defaults": {
       "handle": "@yourstore",

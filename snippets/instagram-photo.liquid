@@ -1,0 +1,80 @@
+{%- doc -%}
+  Renders one photo card of the Instagram section (sections/instagram.liquid),
+  shared by every style. Styles live in `assets/instagram.css`.
+
+  @param {object} block - The section's photo block.
+  @param {string} [profile_url] - Profile link, used when the photo has no link of its own.
+  @param {boolean} [is_copy] - A repeat for the looping strip: hidden from assistive technology and skipped by the keyboard.
+  @param {string} [loading] - Image loading: 'lazy' (default) or 'eager'.
+  @param {boolean} [show_overlay] - Show the hover overlay with the Instagram icon and caption.
+  @param {boolean} [show_frame_caption] - Write the caption in the photo's frame (Clothesline style).
+  @param {number} [index] - Position in the set, used to vary the placeholder.
+
+  @example
+  {% render 'instagram-photo', block: block, profile_url: section.settings.profile_url %}
+{%- enddoc -%}
+
+{%- liquid
+  assign link = block.settings.link | default: profile_url
+  assign caption = block.settings.caption
+  assign label = caption | default: block.settings.image.alt
+  if label == blank
+    assign label = 'instagram.view_post' | t
+  endif
+  assign card_tag = 'div'
+  if link != blank
+    assign card_tag = 'a'
+  endif
+  assign placeholder = 'lifestyle-1'
+  assign remainder = index | modulo: 3
+  if remainder == 1
+    assign placeholder = 'lifestyle-2'
+  endif
+-%}
+
+<li
+  class="instagram__item"
+  {% if is_copy %}
+    aria-hidden="true"
+  {% else %}
+    {{ block.shopify_attributes }}
+  {% endif %}
+>
+  <{{ card_tag }}
+    class="instagram__card"
+    {% if link != blank %}
+      href="{{ link }}" target="_blank" rel="noopener" aria-label="{{ label | escape }}"
+      {% if is_copy %}
+        tabindex="-1"
+      {% endif %}
+    {% endif %}
+  >
+    <span class="instagram__media">
+      {%- if block.settings.image -%}
+        {{
+          block.settings.image
+          | image_url: width: 900
+          | image_tag:
+            alt: block.settings.image.alt,
+            class: 'instagram__image',
+            sizes: '(min-width: 750px) 420px, 75vw',
+            widths: '300, 450, 600, 900',
+            loading: loading
+        }}
+      {%- else -%}
+        {{ placeholder | placeholder_svg_tag: 'instagram__image instagram__image--placeholder' }}
+      {%- endif -%}
+      {%- if show_overlay -%}
+        <span class="instagram__overlay" aria-hidden="true">
+          <span class="instagram__overlay-icon">{{ 'icon-instagram.svg' | inline_asset_content }}</span>
+          {%- if caption != blank and show_frame_caption != true -%}
+            <span class="instagram__caption text-size--small">{{ caption | escape }}</span>
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+    </span>
+    {%- if show_frame_caption and caption != blank -%}
+      <span class="instagram__frame-caption text-size--small">{{ caption | escape }}</span>
+    {%- endif -%}
+  </{{ card_tag }}>
+</li>
