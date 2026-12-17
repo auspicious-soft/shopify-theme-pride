@@ -291,6 +291,7 @@
           "type": "text",
           "settings": {
             "icon_image": "shopify://shop_images/logo-icon.svg",
+            "icon_color": "",
             "icon_size": 46,
             "title": "Born to Stand Out, Made to Move",
             "text": "<p>From everyday essentials to statement streetwear, discover styles that let your personality do the talking. Wear your attitude. Own your identity.</p>",
@@ -314,6 +315,7 @@
         "text_2": {
           "type": "text",
           "settings": {
+            "icon_color": "",
             "icon_size": 46,
             "title": "Make Every Street Your Runway",
             "text": "<p>Explore bold graphics, relaxed fits, and contemporary essentials. Find your next favourite look and bring your own energy to the streets.</p>",
@@ -461,6 +463,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/Container_2.png",
             "heading": "Everyday Essentials. Elevated by Design.",
             "text": "<p>Discover thoughtfully designed pieces that bring comfort and character to your everyday wardrobe. From effortless layers to modern essentials, find styles that feel as good as they look.</p>",
             "button_label": "",
@@ -472,7 +475,8 @@
         "slide_2": {
           "type": "slide",
           "settings": {
-            "heading": "Wear Your Identity.<br>Define Your Style.",
+            "image": "shopify://shop_images/Container_1.png",
+            "heading": "Wear Your Identity. Define Your Style.",
             "text": "<p>Express yourself through distinctive designs, elevated details, and versatile pieces that make every outfit feel uniquely yours.</p>",
             "button_label": "",
             "button_link": "",
