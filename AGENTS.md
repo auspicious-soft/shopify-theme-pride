@@ -181,7 +181,10 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   wash when inactive, animated 2px button-color bottom line when
   `aria-current`, `aria-pressed` or `.is-active`), `.media-toggle` (round
   play/pause button; scripts toggle `.is-paused`, icons
-  `.media-toggle__pause` / `.media-toggle__play`), `.ring-badge`
+  `.media-toggle__pause` / `.media-toggle__play`), `.view-all--top` /
+  `.view-all--bottom` with `.view-all-below-mobile` on the root (the
+  `button_below_mobile` checkbox, labels `t:labels.button_below_mobile*`),
+  `.ring-badge`
   (`snippets/badge`), `.button`. A new repeated pattern becomes a shared
   class here rather than a second copy.
 - **Type sizes:** Theme settings › Typography holds the px size of every

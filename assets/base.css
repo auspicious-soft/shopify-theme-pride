@@ -301,6 +301,24 @@ input[type="submit"] {
   color: var(--color-foreground);
 }
 
+/* View all button that can move below the content on mobile: the section
+   renders it as .view-all--top (header) and .view-all--bottom (after the
+   content) and adds .view-all-below-mobile to its root when the setting
+   "Show button below on mobile" is on. */
+.view-all--bottom {
+  display: none;
+}
+@media screen and (max-width: 749px) {
+  .view-all-below-mobile .view-all--top {
+    display: none;
+  }
+  .view-all-below-mobile .view-all--bottom {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+}
+
 /* Media thumbnail: an image button in a strip (banner carousel, hero Shop
    the look, product card, quick view). Inactive thumbnails sit under a
    light wash of the card color. The active one ([aria-current="true"],

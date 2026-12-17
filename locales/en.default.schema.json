@@ -139,6 +139,8 @@
     }
   },
   "labels": {
+    "button_below_mobile": "Show button below on mobile",
+    "button_below_mobile_info": "Moves the button under the content on phones.",
     "heading_sizes": {
       "small": "Small",
       "medium": "Medium",

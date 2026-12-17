@@ -6,7 +6,7 @@
 {{ 'browse-by-category.css' | asset_url | stylesheet_tag }}
 
 <div
-  class="browse-by-category block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_center %} browse-by-category--sticky{% endif %}"
+  class="browse-by-category block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_center %} browse-by-category--sticky{% endif %}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
   style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --category-sticky-top: {{ section.settings.sticky_offset }}px; --category-offset-1: {{ section.settings.offset_left }}px; --category-offset-2: {{ section.settings.offset_center }}px; --category-offset-3: {{ section.settings.offset_right }}px;"
 >
   {%- capture view_all -%}
@@ -26,7 +26,7 @@
         <{{ section.settings.heading_tag }} class="browse-by-category__heading section-heading heading-size--{{ section.settings.heading_size }}">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
       {%- endif -%}
       {%- if view_all != blank -%}
-        <div class="browse-by-category__view-all browse-by-category__view-all--header">{{ view_all }}</div>
+        <div class="view-all--top">{{ view_all }}</div>
       {%- endif -%}
     </div>
   {%- endif -%}
@@ -106,9 +106,8 @@
     </div>
   {%- endif -%}
 
-  {%- comment -%} Mobile: the button moves below the cards (the header copy is hidden). {%- endcomment -%}
-  {%- if view_all != blank -%}
-    <div class="browse-by-category__view-all browse-by-category__view-all--footer">{{ view_all }}</div>
+  {%- if view_all != blank and section.settings.button_below_mobile -%}
+    <div class="view-all--bottom">{{ view_all }}</div>
   {%- endif -%}
 </div>
 
@@ -228,6 +227,13 @@
         }
       ],
       "default": "small"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_below_mobile",
+      "label": "t:labels.button_below_mobile",
+      "info": "t:labels.button_below_mobile_info",
+      "default": true
     },
     {
       "type": "header",

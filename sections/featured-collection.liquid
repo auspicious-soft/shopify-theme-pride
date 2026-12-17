@@ -8,9 +8,20 @@
 <script src="{{ 'featured-collection.js' | asset_url }}" type="module"></script>
 
 <featured-collection
-  class="featured-collection block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  class="featured-collection block-container section-padding color-{{ section.settings.color_scheme.id }}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
   style="--fc-card-width: {{ section.settings.card_width }}px; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
+  {%- capture view_all -%}
+    {%- if section.settings.button_label != blank -%}
+      <a
+        href="{{ view_all_url }}"
+        class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+      >
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  {%- endcapture -%}
+
   {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
     <div class="featured-collection__header">
       {%- if section.settings.heading != blank -%}
@@ -18,13 +29,8 @@
           {{- section.settings.heading -}}
         </{{ section.settings.heading_tag }}>
       {%- endif -%}
-      {%- if section.settings.button_label != blank -%}
-        <a
-          href="{{ view_all_url }}"
-          class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
-        >
-          {{- section.settings.button_label | escape -}}
-        </a>
+      {%- if view_all != blank -%}
+        <div class="view-all--top">{{ view_all }}</div>
       {%- endif -%}
     </div>
   {%- endif -%}
@@ -80,6 +86,10 @@
         </button>
       </div>
     </div>
+  {%- endif -%}
+
+  {%- if view_all != blank and section.settings.button_below_mobile -%}
+    <div class="view-all--bottom">{{ view_all }}</div>
   {%- endif -%}
 </featured-collection>
 
@@ -211,6 +221,13 @@
         }
       ],
       "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_below_mobile",
+      "label": "t:labels.button_below_mobile",
+      "info": "t:labels.button_below_mobile_info",
+      "default": true
     },
     {
       "type": "header",
