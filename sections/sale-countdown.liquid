@@ -43,11 +43,11 @@
   {%- liquid
     case section.settings.parallax
       when 'subtle'
-        assign parallax = 8
+        assign parallax = 12
       when 'medium'
-        assign parallax = 14
-      when 'strong'
         assign parallax = 20
+      when 'strong'
+        assign parallax = 28
       else
         assign parallax = 0
     endcase

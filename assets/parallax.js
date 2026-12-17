@@ -34,7 +34,7 @@ function listen(on) {
 
 class ParallaxMedia extends HTMLElement {
   connectedCallback() {
-    this.strength = Math.min(30, Math.max(0, Number(this.dataset.strength) || 0));
+    this.strength = Math.min(40, Math.max(0, Number(this.dataset.strength) || 0));
     if (!this.strength || reducedMotion.matches) return;
     if (items.size === 0) listen(true);
     items.add(this);
