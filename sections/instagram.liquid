@@ -33,6 +33,16 @@
   if style == 'wave'
     assign moving = true
   endif
+  # Browsers skip lazy images that a CSS animation slides into view, so the
+  # moving strip's photos load at once, at low priority. The repeats share
+  # the same files, so nothing is downloaded twice.
+  assign photo_loading = loading
+  assign photo_priority = 'auto'
+  if moving and loading == 'lazy'
+    assign photo_loading = 'eager'
+    assign photo_priority = 'low'
+  endif
+
   assign repeats = 1
   if moving and photo_count > 0
     assign repeats = 12 | divided_by: photo_count | plus: 1 | at_least: 2
@@ -165,7 +175,8 @@
             block: block,
             profile_url: profile_url,
             is_copy: is_copy,
-            loading: loading,
+            loading: photo_loading,
+            fetchpriority: photo_priority,
             show_overlay: section.settings.show_overlay,
             show_corner_icon: section.settings.show_corner_icon,
             index: forloop.index0

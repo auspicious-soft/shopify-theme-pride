@@ -6,6 +6,7 @@
   @param {string} [profile_url] - Profile link, used when the photo has no link of its own.
   @param {boolean} [is_copy] - A repeat for the looping strip: hidden from assistive technology and skipped by the keyboard.
   @param {string} [loading] - Image loading: 'lazy' (default) or 'eager'.
+  @param {string} [fetchpriority] - Image fetch priority: 'auto' (default), 'low' or 'high'.
   @param {boolean} [show_overlay] - Show the hover overlay with the Instagram icon and caption.
   @param {boolean} [show_corner_icon] - Show a small Instagram icon in the photo's top-right corner.
   @param {number} [index] - Position in the set, used to vary the placeholder.
@@ -64,7 +65,8 @@
             class: 'instagram__image',
             sizes: '(min-width: 750px) 420px, 75vw',
             widths: '300, 450, 600, 900',
-            loading: loading
+            loading: loading,
+            fetchpriority: fetchpriority | default: 'auto'
         }}
       {%- else -%}
         {{ placeholder | placeholder_svg_tag: 'instagram__image instagram__image--placeholder' }}
