@@ -446,7 +446,7 @@
     },
     "search": {
       "content_header": "Search drawer",
-      "placeholder": "Placeholder",
+      "placeholder": "Input placeholder",
       "popular_header": "Popular searches",
       "show_popular": "Show popular searches",
       "popular_terms": "Search terms",
