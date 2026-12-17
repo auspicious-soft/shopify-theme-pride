@@ -3,12 +3,19 @@
   floating gap, color scheme). Every drawer uses it, so they all match.
 
   @param {string} [class] - Extra classes.
+  @param {string} [position] - Own side setting value; 'inherit' or blank uses the shared side.
 
   @example
-  <dialog class="{% render 'drawer-class', class: 'search-drawer' %}">
+  <dialog class="{% render 'drawer-class', class: 'menu-drawer', position: settings.drawer_menu_position %}">
 {%- enddoc -%}
+{%- liquid
+  assign side = settings.drawer_position
+  if position != blank and position != 'inherit'
+    assign side = position
+  endif
+-%}
 {%- capture classes -%}
-  drawer drawer--{{ settings.drawer_position }} color-{{ settings.drawer_color_scheme.id }}
+  drawer drawer--{{ side }} color-{{ settings.drawer_color_scheme.id }}
   {%- unless settings.drawer_floating %} drawer--flush{% endunless -%}
   {%- if class != blank %} {{ class }}{% endif -%}
 {%- endcapture -%}

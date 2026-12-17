@@ -1,4 +1,7 @@
 /* Quick view (sections/quick-view.liquid) inside the shared .drawer (snippets/quick-view-drawer.liquid). */
+.quick-view-drawer {
+  --drawer-width: var(--drawer-quick-view-width, 900px);
+}
 .quick-view-drawer__body {
   container-type: inline-size;
 }

@@ -251,6 +251,7 @@
 
 /* Menu drawer: shell is the shared .drawer (base.css); this styles the menu. */
 .menu-drawer {
+  --drawer-width: var(--drawer-menu-width, 400px);
   font-family: var(--font-heading--family);
   font-style: var(--font-heading--style);
   font-size: var(--text-size-medium);

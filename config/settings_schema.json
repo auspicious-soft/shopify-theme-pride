@@ -939,6 +939,86 @@
       },
       {
         "type": "header",
+        "content": "t:theme_settings.drawers.menu_header"
+      },
+      {
+        "type": "select",
+        "id": "drawer_menu_position",
+        "label": "t:theme_settings.drawers.menu_position",
+        "options": [
+          {
+            "value": "inherit",
+            "label": "t:theme_settings.drawers.positions.inherit"
+          },
+          {
+            "value": "left",
+            "label": "t:theme_settings.drawers.positions.left"
+          },
+          {
+            "value": "right",
+            "label": "t:theme_settings.drawers.positions.right"
+          },
+          {
+            "value": "bottom",
+            "label": "t:theme_settings.drawers.positions.bottom"
+          },
+          {
+            "value": "top",
+            "label": "t:theme_settings.drawers.positions.top"
+          }
+        ],
+        "default": "left"
+      },
+      {
+        "type": "range",
+        "id": "drawer_menu_width",
+        "label": "t:theme_settings.drawers.menu_width",
+        "min": 300,
+        "max": 700,
+        "step": 10,
+        "unit": "px",
+        "default": 400
+      },
+      {
+        "type": "select",
+        "id": "drawer_quick_view_position",
+        "label": "t:theme_settings.drawers.quick_view_position",
+        "options": [
+          {
+            "value": "inherit",
+            "label": "t:theme_settings.drawers.positions.inherit"
+          },
+          {
+            "value": "left",
+            "label": "t:theme_settings.drawers.positions.left"
+          },
+          {
+            "value": "right",
+            "label": "t:theme_settings.drawers.positions.right"
+          },
+          {
+            "value": "bottom",
+            "label": "t:theme_settings.drawers.positions.bottom"
+          },
+          {
+            "value": "top",
+            "label": "t:theme_settings.drawers.positions.top"
+          }
+        ],
+        "default": "inherit"
+      },
+      {
+        "type": "range",
+        "id": "drawer_quick_view_width",
+        "label": "t:theme_settings.drawers.quick_view_width",
+        "min": 400,
+        "max": 1100,
+        "step": 10,
+        "unit": "px",
+        "default": 900
+      },
+      {
+        "type": "header",
         "content": "t:theme_settings.drawers.overlay_header"
       },
       {

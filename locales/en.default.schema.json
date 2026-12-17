@@ -431,6 +431,7 @@
       "position": "Slide in from",
       "position_info": "Phones always slide up from the bottom.",
       "positions": {
+        "inherit": "Same as other drawers",
         "bottom": "Bottom",
         "right": "Right",
         "left": "Left",
@@ -442,8 +443,13 @@
       "overlay_header": "Page overlay",
       "overlay_opacity": "Overlay opacity",
       "overlay_blur": "Blur the page behind",
-      "color_scheme_info": "Used by every drawer: search, cart and filters.",
-      "heading_size": "Heading size"
+      "color_scheme_info": "Used by every drawer: menu, search, cart, quick view and filters.",
+      "heading_size": "Heading size",
+      "menu_header": "Menu and quick view",
+      "quick_view_position": "Quick view slides in from",
+      "menu_position": "Menu slides in from",
+      "menu_width": "Menu width",
+      "quick_view_width": "Quick view width"
     },
     "search": {
       "content_header": "Search drawer",
