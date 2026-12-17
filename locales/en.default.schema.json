@@ -959,7 +959,6 @@
   },
   "collection_list": {
     "name": "Collection list",
-    "info": "Shows every collection in your store. Each card uses the collection image, title and description.",
     "per_page": "Collections per page",
     "card_header": "Cards",
     "tall_ratio": "Tall image height",
@@ -971,10 +970,8 @@
     "color_scheme": "Color scheme",
     "color_scheme_info": "Cards use the scheme’s secondary background; pagination uses the button color.",
     "collections": "Collections",
-    "collections_info": "Pick the collections to show, in your order. Leave empty to show every collection. Picked collections show on one page, without pagination.",
     "pagination_header": "Pagination",
     "pagination_style": "Pagination style",
-    "pagination_style_info": "Applies when showing every collection. Page numbers change the page without reloading it; infinite scroll adds the next page as visitors reach the end of the list.",
     "pagination_styles": {
       "numbers": "Page numbers",
       "infinite_scroll": "Infinite scroll"
