@@ -39,7 +39,7 @@
 {{ 'page-banner.css' | asset_url | stylesheet_tag }}
 
 <div
-  class="page-banner block-container section-padding"
+  class="page-banner block-container section-padding page-banner--{{ section.settings.content_position | split: '_' | first }} page-banner--{{ section.settings.content_position | split: '_' | last }}"
   style="--banner-height: {{ section.settings.height }}px; --banner-height-mobile: {{ section.settings.height_mobile }}px; --banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   {% render 'header-overlay', setting: section.settings.transparent_header %}
 >
@@ -198,6 +198,50 @@
         }
       ],
       "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "t:page_banner.content_position",
+      "options": [
+        {
+          "value": "top_left",
+          "label": "t:page_banner.content_positions.top_left"
+        },
+        {
+          "value": "top_center",
+          "label": "t:page_banner.content_positions.top_center"
+        },
+        {
+          "value": "top_right",
+          "label": "t:page_banner.content_positions.top_right"
+        },
+        {
+          "value": "middle_left",
+          "label": "t:page_banner.content_positions.middle_left"
+        },
+        {
+          "value": "middle_center",
+          "label": "t:page_banner.content_positions.middle_center"
+        },
+        {
+          "value": "middle_right",
+          "label": "t:page_banner.content_positions.middle_right"
+        },
+        {
+          "value": "bottom_left",
+          "label": "t:page_banner.content_positions.bottom_left"
+        },
+        {
+          "value": "bottom_center",
+          "label": "t:page_banner.content_positions.bottom_center"
+        },
+        {
+          "value": "bottom_right",
+          "label": "t:page_banner.content_positions.bottom_right"
+        }
+      ],
+      "default": "bottom_left"
     },
     {
       "type": "checkbox",

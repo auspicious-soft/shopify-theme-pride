@@ -12,11 +12,13 @@
     "banner": {
       "type": "page-banner",
       "settings": {
+        "image": "shopify://shop_images/Frame_215.png",
         "heading": "Explore Our Collections",
         "heading_size": "medium",
         "heading_tag": "h1",
         "text": "<p>Discover thoughtfully curated collections designed for every mood, moment, and expression of personal style. Find your favourites and explore pieces that feel uniquely you.</p>",
         "text_size": "medium",
+        "content_position": "bottom_left",
         "show_breadcrumb": true,
         "breadcrumb_label": "Shop by Collection",
         "height": 410,
@@ -31,7 +33,17 @@
     "collection_list": {
       "type": "main-list-collections",
       "settings": {
-        "collections": [],
+        "collections": [
+          "accessories",
+          "autumn",
+          "mens",
+          "unisex",
+          "womens",
+          "oversized-fit-wear",
+          "regular-fit-wear",
+          "relaxed-fit-wear",
+          "slim-fit-wear"
+        ],
         "pagination_style": "numbers",
         "per_page": 12,
         "tall_ratio": 138,
