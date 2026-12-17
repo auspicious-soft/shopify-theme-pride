@@ -10,10 +10,21 @@
     assign types = types | append: ',page'
   endif
 
+  # Empty settings fall back to store data, so the drawer is never bare.
   assign terms = section.settings.popular_terms | split: ','
+  if section.settings.popular_terms == blank
+    assign terms = shop.types | slice: 0, 6
+  endif
   assign menu_1 = section.settings.menu_1
   assign menu_2 = section.settings.menu_2
-  assign products_collection = section.settings.products_collection
+  if menu_2 == blank
+    assign menu_2 = linklists['main-menu']
+  endif
+  assign products_collection = section.settings.products_collection | default: collections.all
+  assign list_1_heading = section.settings.menu_1_heading | default: menu_1.title
+  if list_1_heading == blank
+    assign list_1_heading = 'search_drawer.collections' | t
+  endif
   assign products_count = section.settings.products_count
 
   assign heading = section.settings.heading
@@ -35,7 +46,7 @@
 
 <dialog
   id="SearchDrawer"
-  class="{% render 'drawer-class', class: 'search-drawer' %}"
+  class="{% render 'drawer-class', class: 'search-drawer', scheme: section.settings.color_scheme %}"
   aria-labelledby="SearchDrawerTitle"
 >
   <search-drawer
@@ -104,39 +115,42 @@
             </div>
           {%- endif -%}
 
-          {%- if menu_1 != blank or menu_2 != blank -%}
-            <div class="search-drawer__menus">
-              {%- for menu in (1..2) -%}
-                {%- liquid
-                  if menu == 1
-                    assign links = menu_1
-                    assign menu_heading = section.settings.menu_1_heading | default: menu_1.title
-                  else
-                    assign links = menu_2
-                    assign menu_heading = section.settings.menu_2_heading | default: menu_2.title
-                  endif
-                -%}
-                {%- if links != blank -%}
-                  <div class="search-drawer__group">
-                    <h3 class="search-drawer__group-title">{{ menu_heading | escape }}</h3>
-                    <ul class="search-drawer__links" role="list">
-                      {%- for link in links.links -%}
-                        <li>
-                          <a href="{{ link.url }}" class="search-drawer__link">{{ link.title | escape }}</a>
-                        </li>
-                      {%- endfor -%}
-                    </ul>
-                  </div>
+          <div class="search-drawer__menus">
+            <div class="search-drawer__group">
+              <h3 class="search-drawer__group-title">
+                {{- list_1_heading | escape -}}
+              </h3>
+              <ul class="search-drawer__links" role="list">
+                {%- if menu_1 != blank -%}
+                  {%- for link in menu_1.links -%}
+                    <li><a href="{{ link.url }}" class="search-drawer__link">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                {%- else -%}
+                  {%- for collection in collections limit: 6 -%}
+                    <li><a href="{{ collection.url }}" class="search-drawer__link">{{ collection.title | escape }}</a></li>
+                  {%- endfor -%}
                 {%- endif -%}
-              {%- endfor -%}
+              </ul>
             </div>
-          {%- endif -%}
+            {%- if menu_2.links.size > 0 -%}
+              <div class="search-drawer__group">
+                <h3 class="search-drawer__group-title">
+                  {{- section.settings.menu_2_heading | default: menu_2.title | escape -}}
+                </h3>
+                <ul class="search-drawer__links" role="list">
+                  {%- for link in menu_2.links -%}
+                    <li><a href="{{ link.url }}" class="search-drawer__link">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </div>
 
-          {%- if products_collection != blank or request.design_mode -%}
+          {%- if products_collection.products_count > 0 or request.design_mode -%}
             <div class="search-drawer__group">
               <h3 class="search-drawer__group-title">{{ section.settings.products_heading }}</h3>
               <ul class="search-drawer__products" role="list">
-                {%- if products_collection != blank -%}
+                {%- if products_collection.products_count > 0 -%}
                   {%- for product in products_collection.products limit: products_count -%}
                     <li>{% render 'product-card-mini', product: product, index: forloop.index %}</li>
                   {%- endfor -%}
@@ -239,7 +253,8 @@
     {
       "type": "link_list",
       "id": "menu_1",
-      "label": "t:search_drawer.menu_1"
+      "label": "t:search_drawer.menu_1",
+      "info": "t:search_drawer.menu_1_info"
     },
     {
       "type": "text",
@@ -251,7 +266,8 @@
     {
       "type": "link_list",
       "id": "menu_2",
-      "label": "t:search_drawer.menu_2"
+      "label": "t:search_drawer.menu_2",
+      "info": "t:search_drawer.menu_2_info"
     },
     {
       "type": "text",
@@ -273,7 +289,8 @@
     {
       "type": "collection",
       "id": "products_collection",
-      "label": "t:search_drawer.products_collection"
+      "label": "t:search_drawer.products_collection",
+      "info": "t:search_drawer.products_collection_info"
     },
     {
       "type": "range",
@@ -364,6 +381,16 @@
         }
       ],
       "default": "large"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "info": "t:search_drawer.color_scheme_info"
     }
   ]
 }

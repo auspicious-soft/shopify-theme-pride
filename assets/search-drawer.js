@@ -65,6 +65,7 @@ class SearchDrawer extends HTMLElement {
     url.searchParams.set("resources[limit]", this.dataset.limit || "6");
     url.searchParams.set("resources[limit_scope]", "each");
     url.searchParams.set("resources[options][prefix]", "last");
+    url.searchParams.set("resources[options][fields]", "title,product_type,variants.title,vendor,tag,body,author");
     url.searchParams.set("section_id", SECTION_ID);
 
     this.setAttribute("aria-busy", "true");

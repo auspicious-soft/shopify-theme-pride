@@ -909,7 +909,7 @@
     "placeholder": "Placeholder",
     "popular_header": "Popular searches",
     "popular_terms": "Search terms",
-    "popular_terms_info": "Separate with commas.",
+    "popular_terms_info": "Separate with commas. Empty uses your product types.",
     "links_header": "Links",
     "menu_1": "First menu",
     "menu_2": "Second menu",
@@ -928,6 +928,10 @@
       "popular_heading": "Popular Searches",
       "products_heading": "Products",
       "button_label": "See Results"
-    }
+    },
+    "menu_1_info": "Empty lists your collections.",
+    "menu_2_info": "Empty uses the main menu.",
+    "products_collection_info": "Empty shows all products.",
+    "color_scheme_info": "Empty uses Theme settings › Drawers."
   }
 }

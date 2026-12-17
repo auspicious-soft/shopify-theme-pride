@@ -99,6 +99,7 @@
     "submit": "Search",
     "clear": "Clear",
     "see_results": "See results",
+    "collections": "Collections",
     "tabs_label": "Result types",
     "tabs": {
       "products": "Product",
@@ -110,7 +111,8 @@
       "one": "{{ count }} result for “{{ terms }}”",
       "other": "{{ count }} results for “{{ terms }}”"
     },
-    "no_results": "No results for “{{ terms }}”"
+    "no_results": "No results for “{{ terms }}”",
+    "no_type_results": "Nothing here for “{{ terms }}”."
   },
   "search": {
     "title": "Search",

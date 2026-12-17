@@ -1,13 +1,20 @@
 {%- doc -%}
   Class list for a drawer <dialog>, from Theme settings › Drawers.
 
+  @param {object} [scheme] - A color scheme that overrides the Drawers color scheme.
   @param {string} [class] - Extra classes.
 
   @example
   <dialog class="{% render 'drawer-class', class: 'search-drawer' %}">
 {%- enddoc -%}
+{%- liquid
+  assign drawer_scheme = settings.drawer_color_scheme
+  if scheme != blank
+    assign drawer_scheme = scheme
+  endif
+-%}
 {%- capture classes -%}
-  drawer drawer--{{ settings.drawer_position }} color-{{ settings.drawer_color_scheme.id }}
+  drawer drawer--{{ settings.drawer_position }} color-{{ drawer_scheme.id }}
   {%- unless settings.drawer_floating %} drawer--flush{% endunless -%}
   {%- if class != blank %} {{ class }}{% endif -%}
 {%- endcapture -%}
