@@ -263,10 +263,10 @@
         "products_to_show": 6,
         "banner_ratio": 149,
         "banner_title_size": "small",
-        "button_style": "primary",
-        "button_size": "medium",
         "sticky_banner": true,
         "sticky_offset": 100,
+        "button_style": "primary",
+        "button_size": "medium",
         "card_gap_x": 16,
         "card_gap_y": 30,
         "color_scheme": "scheme-9",
@@ -607,7 +607,7 @@
         "show_corner_icon": false,
         "color_scheme": "scheme-9",
         "padding_top": 0,
-        "padding_bottom": 60
+        "padding_bottom": 64
       }
     }
   },
