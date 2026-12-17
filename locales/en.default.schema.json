@@ -751,11 +751,14 @@
     "interval": "Change slides every",
     "transition_header": "Slide transition",
     "transition": "Transition",
-    "transition_info": "Portal reveal opens the new banner as a circle from the clicked thumbnail. Blinds opens it through vertical strips. 3D cube turns the banners like faces of a cube. Visitors who prefer reduced motion see an instant change.",
+    "transition_info": "How one banner changes to the next. Visitors who prefer reduced motion see an instant change.",
     "transitions": {
-      "portal": "Portal reveal",
+      "fade_zoom": "Fade and zoom",
+      "zoom_blur": "Zoom blur",
       "blinds": "Blinds",
-      "cube": "3D cube",
+      "diagonal": "Diagonal sweep",
+      "split": "Center split",
+      "glitch": "Glitch",
       "slide": "Slide"
     },
     "transition_speed": "Transition speed",
