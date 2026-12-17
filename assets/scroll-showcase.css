@@ -1,0 +1,147 @@
+/* Scroll showcase (sections/scroll-showcase.liquid): a split card, text on
+   one side and an image on the other. While the visitor scrolls, the card
+   stays pinned and moves to the next slide: the text column slides up while
+   the image column slides down.
+
+   Without JavaScript (no [data-ready]) the slides simply stack as rows. */
+.scroll-showcase {
+  --ss-height: var(--ss-height-desktop, 692px);
+  --ss-radius: var(--banner-radius);
+  --ss-panel-height: var(--ss-height);
+}
+
+.scroll-showcase__stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: var(--ss-radius);
+}
+.scroll-showcase--image-left .scroll-showcase__column--media {
+  order: -1;
+}
+.scroll-showcase__column {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+.scroll-showcase__track {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Text panel: heading at the top, text (and button) at the bottom */
+.scroll-showcase__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: var(--ss-panel-height);
+  padding: 60px 40px;
+}
+.scroll-showcase__panel--secondary {
+  background-color: var(--color-background-secondary);
+}
+.scroll-showcase__heading {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--color-foreground);
+}
+.scroll-showcase__body {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+.scroll-showcase__text {
+  line-height: 1.6;
+  color: var(--color-foreground-secondary);
+}
+.scroll-showcase__text > * {
+  margin: 0;
+}
+.scroll-showcase__text > * + * {
+  margin-top: 0.8em;
+}
+
+/* Image */
+.scroll-showcase__media {
+  position: relative;
+  height: var(--ss-panel-height);
+  background-color: var(--color-background-secondary);
+}
+.scroll-showcase__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scroll-showcase__image--placeholder {
+  fill: var(--color-foreground-secondary);
+}
+
+/* Pinned slider (JavaScript ready). The runway is the scroll distance: the
+   card height plus one step per slide. */
+.scroll-showcase[data-ready] .scroll-showcase__runway {
+  height: calc(var(--ss-stage-height) + var(--ss-step) * var(--ss-count));
+}
+.scroll-showcase[data-ready] {
+  --ss-stage-height: min(var(--ss-height), calc(100svh - var(--ss-offset) - 20px));
+  --ss-panel-height: var(--ss-stage-height);
+}
+.scroll-showcase[data-ready] .scroll-showcase__stage {
+  position: sticky;
+  top: max(var(--ss-offset), calc((100svh - var(--ss-stage-height)) / 2));
+  height: var(--ss-stage-height);
+}
+.scroll-showcase[data-ready] .scroll-showcase__track {
+  height: calc(100% * var(--ss-count));
+  transition: transform var(--ss-duration, 1250ms) var(--motion-ease);
+  will-change: transform;
+}
+.scroll-showcase[data-ready] .scroll-showcase__panel,
+.scroll-showcase[data-ready] .scroll-showcase__media {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+}
+/* Text: slide i sits i panels down, so the column moves up. */
+.scroll-showcase[data-ready] .scroll-showcase__track {
+  transform: translateY(calc(var(--ss-index) * -100% / var(--ss-count)));
+}
+/* Images run in reverse (last slide on top), so the column moves down. */
+.scroll-showcase[data-ready] .scroll-showcase__track--media {
+  flex-direction: column-reverse;
+  transform: translateY(calc((var(--ss-count) - 1 - var(--ss-index)) * -100% / var(--ss-count)));
+}
+
+@media screen and (max-width: 749px) {
+  .scroll-showcase {
+    --ss-height: var(--ss-height-mobile);
+  }
+  .scroll-showcase__panel {
+    gap: 20px;
+    padding: 32px 20px;
+  }
+  .scroll-showcase:not([data-ready]) .scroll-showcase__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scroll-showcase:not([data-ready]) .scroll-showcase__media {
+    height: calc(var(--ss-height) * 0.55);
+  }
+  .scroll-showcase:not([data-ready]) .scroll-showcase__panel {
+    min-height: 0;
+  }
+  /* Pinned on mobile: image on top, text below. */
+  .scroll-showcase[data-ready] .scroll-showcase__stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 55% 45%;
+  }
+  .scroll-showcase[data-ready] .scroll-showcase__column--media {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-showcase[data-ready] .scroll-showcase__track {
+    transition: none;
+  }
+}

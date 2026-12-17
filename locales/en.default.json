@@ -408,5 +408,9 @@
     "slider_label": "Featured products",
     "previous": "Previous products",
     "next": "Next products"
+  },
+  "scroll_showcase": {
+    "slide": "slide",
+    "slide_label": "{{ index }} of {{ count }}"
   }
 }

@@ -863,5 +863,62 @@
       "heading": "New Arrivals",
       "button_label": "View All"
     }
+  },
+  "scroll_showcase": {
+    "name": "Scroll showcase",
+    "layout_header": "Layout",
+    "image_position": "Image position",
+    "image_positions": {
+      "right": "Right",
+      "left": "Left"
+    },
+    "height": "Height",
+    "height_info": "Never taller than the screen. On mobile the image takes the top part and the text the bottom.",
+    "height_mobile": "Height on mobile",
+    "scroll_header": "Scroll animation",
+    "scroll_info": "The section stays in place while visitors scroll and moves to the next slide: the text slides up while the image slides down.",
+    "scroll_length": "Scroll distance per slide",
+    "scroll_length_info": "In % of the screen height.",
+    "transition_duration": "Transition duration",
+    "sticky_offset": "Space above pinned section",
+    "sticky_offset_info": "Leave room for a sticky header.",
+    "text_header": "Text",
+    "button_style": "Button style",
+    "button_size": "Button size",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "style_header": "Style",
+    "color_scheme": "Color scheme",
+    "color_scheme_info": "Background around the card. Each slide sets its own text panel colors.",
+    "slide": {
+      "name": "Slide",
+      "image": "Image",
+      "heading": "Heading",
+      "text": "Text",
+      "button_label": "Button label",
+      "button_label_info": "Optional. Leave empty to hide the button.",
+      "button_link": "Button link",
+      "color_scheme": "Text panel color scheme",
+      "panel_background": "Text panel background",
+      "panel_background_info": "Use the scheme’s background or its secondary background.",
+      "panel_backgrounds": {
+        "primary": "Background",
+        "secondary": "Secondary background"
+      }
+    },
+    "defaults": {
+      "heading_1": "Everyday Essentials. Elevated by Design.",
+      "text_1": "<p>Discover thoughtfully designed pieces that bring comfort and character to your everyday wardrobe. From effortless layers to modern essentials, find styles that feel as good as they look.</p>",
+      "heading_2": "Wear Your Identity. Define Your Style.",
+      "text_2": "<p>Express yourself through distinctive designs, elevated details, and versatile pieces that make every outfit feel uniquely yours.</p>"
+    }
   }
 }
