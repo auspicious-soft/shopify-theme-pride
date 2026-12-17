@@ -1,0 +1,147 @@
+/* Featured collection (sections/featured-collection.liquid): heading row,
+   a product-card slider that starts at the page margin and runs to the right
+   edge of the screen, then a progress bar with previous / next buttons. */
+.featured-collection {
+  --fc-gap: var(--card-gap, 16px);
+  /* Offset of the content column from the screen edge (matches .block-container). */
+  --fc-inset: calc((100% - var(--content-width)) / 2);
+}
+
+/* Header: heading, "View all" button and divider */
+.featured-collection__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--color-border);
+}
+.featured-collection__heading {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--color-foreground);
+}
+
+/* Slider track: native horizontal scroll with snap points. The track spans
+   the full width (.full-width) and pads its start to the content column. */
+.featured-collection__track {
+  display: flex;
+  gap: var(--fc-gap);
+  margin: 0;
+  padding: 0 var(--fc-inset);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-padding-inline: var(--fc-inset);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+.featured-collection__track::-webkit-scrollbar {
+  display: none;
+}
+.featured-collection__track:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 4px;
+}
+.featured-collection__item {
+  display: grid;
+  flex: 0 0 min(var(--fc-card-width, 328px), 80vw);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Navigation: progress bar + arrows */
+.featured-collection__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+.featured-collection__nav[hidden] {
+  display: none;
+}
+.featured-collection__progress {
+  position: relative;
+  width: min(518px, 100%);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 28px;
+  background-color: color-mix(in srgb, var(--color-button) 20%, transparent);
+}
+.featured-collection__progress-fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--fc-thumb, 50%);
+  border-radius: inherit;
+  background-color: var(--color-button);
+  transform: translateX(var(--fc-offset, 0%));
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+.featured-collection__arrows {
+  display: flex;
+  flex: none;
+  gap: 12px;
+}
+.featured-collection__arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-button);
+  border-radius: var(--button-medium-radius, 8px);
+  background: none;
+  color: var(--color-button);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-duration) var(--motion-ease),
+    opacity var(--motion-duration) var(--motion-ease);
+}
+.featured-collection__arrow:hover:not(:disabled) {
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+}
+.featured-collection__arrow:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.featured-collection__arrow svg {
+  width: 20px;
+  height: 20px;
+}
+.featured-collection__arrow--prev svg {
+  rotate: 90deg;
+}
+.featured-collection__arrow--next svg {
+  rotate: -90deg;
+}
+
+@media screen and (max-width: 749px) {
+  .featured-collection {
+    --fc-gap: calc(var(--card-gap, 16px) * 0.6);
+  }
+  .featured-collection__header {
+    margin-bottom: 24px;
+  }
+  .featured-collection__nav {
+    gap: 16px;
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-collection__track {
+    scroll-behavior: auto;
+  }
+  .featured-collection__progress-fill,
+  .featured-collection__arrow {
+    transition: none;
+  }
+}

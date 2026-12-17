@@ -403,5 +403,10 @@
       "youtube": "YouTube",
       "pinterest": "Pinterest"
     }
+  },
+  "featured_collection": {
+    "slider_label": "Featured products",
+    "previous": "Previous products",
+    "next": "Next products"
   }
 }

@@ -1,0 +1,289 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign products_to_show = section.settings.products_to_show
+  assign view_all_url = collection.url | default: routes.all_products_collection_url
+-%}
+
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+{{ 'featured-collection.css' | asset_url | stylesheet_tag }}
+{{ 'quick-view.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-card.js' | asset_url }}" type="module"></script>
+<script src="{{ 'quick-view.js' | asset_url }}" type="module"></script>
+<script src="{{ 'featured-collection.js' | asset_url }}" type="module"></script>
+
+<featured-collection
+  class="featured-collection block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--fc-card-width: {{ section.settings.card_width }}px; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- if section.settings.heading != blank or section.settings.button_label != blank -%}
+    <div class="featured-collection__header">
+      {%- if section.settings.heading != blank -%}
+        <{{ section.settings.heading_tag }} class="featured-collection__heading heading-size--{{ section.settings.heading_size }}" id="FeaturedCollectionHeading-{{ section.id }}">
+          {{- section.settings.heading -}}
+        </{{ section.settings.heading_tag }}>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a
+          href="{{ view_all_url }}"
+          class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+        >
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <ul
+    class="featured-collection__track full-width"
+    role="list"
+    tabindex="0"
+    {% if section.settings.heading != blank %}
+      aria-labelledby="FeaturedCollectionHeading-{{ section.id }}"
+    {% else %}
+      aria-label="{{ 'featured_collection.slider_label' | t }}"
+    {% endif %}
+    data-track
+  >
+    {%- if collection != blank and collection.products_count > 0 -%}
+      {%- for product in collection.products limit: products_to_show -%}
+        <li class="featured-collection__item">
+          {%- render 'product-card', product: product, index: forloop.index -%}
+        </li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..products_to_show) -%}
+        <li class="featured-collection__item">
+          {%- render 'product-card', index: i -%}
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+
+  {%- if section.settings.show_navigation -%}
+    <div class="featured-collection__nav" data-motion="none" data-nav hidden>
+      <span class="featured-collection__progress" aria-hidden="true">
+        <span class="featured-collection__progress-fill" data-progress></span>
+      </span>
+      <div class="featured-collection__arrows">
+        <button
+          type="button"
+          class="featured-collection__arrow featured-collection__arrow--prev"
+          aria-label="{{ 'featured_collection.previous' | t }}"
+          data-prev
+          disabled
+        >
+          {{- 'icon-chevron.svg' | inline_asset_content -}}
+        </button>
+        <button
+          type="button"
+          class="featured-collection__arrow featured-collection__arrow--next"
+          aria-label="{{ 'featured_collection.next' | t }}"
+          data-next
+        >
+          {{- 'icon-chevron.svg' | inline_asset_content -}}
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+</featured-collection>
+
+{% schema %}
+{
+  "name": "t:featured_collection.name",
+  "tag": "section",
+  "class": "featured-collection-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:featured_collection.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:featured_collection.heading",
+      "default": "t:featured_collection.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:featured_collection.collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:featured_collection.products_to_show",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "t:featured_collection.button_header"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:featured_collection.button_label",
+      "info": "t:featured_collection.button_label_info",
+      "default": "t:featured_collection.defaults.button_label"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:featured_collection.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:featured_collection.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:featured_collection.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:featured_collection.button_styles.link"
+        }
+      ],
+      "default": "secondary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:featured_collection.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:featured_collection.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:featured_collection.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:featured_collection.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:featured_collection.slider_header"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "t:featured_collection.card_width",
+      "info": "t:featured_collection.card_width_info",
+      "min": 240,
+      "max": 440,
+      "step": 4,
+      "unit": "px",
+      "default": 328
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "t:labels.card_gap",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "t:featured_collection.show_navigation",
+      "info": "t:featured_collection.show_navigation_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:featured_collection.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:featured_collection.color_scheme",
+      "info": "t:featured_collection.color_scheme_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:featured_collection.name"
+    }
+  ]
+}
+{% endschema %}

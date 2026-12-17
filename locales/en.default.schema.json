@@ -839,5 +839,39 @@
       "youtube": "YouTube link",
       "pinterest": "Pinterest link"
     }
+  },
+  "featured_collection": {
+    "name": "Featured collection",
+    "content_header": "Content",
+    "heading": "Heading",
+    "collection": "Collection",
+    "products_to_show": "Products to show",
+    "button_header": "View all button",
+    "button_label": "Button label",
+    "button_label_info": "Links to the collection. Leave empty to hide the button.",
+    "button_style": "Button style",
+    "button_size": "Button size",
+    "button_styles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "link": "Link"
+    },
+    "button_sizes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "slider_header": "Slider",
+    "card_width": "Card width",
+    "card_width_info": "Cards run past the right edge of the screen. On mobile a card takes at most 80% of the screen.",
+    "show_navigation": "Show progress bar and arrows",
+    "show_navigation_info": "Hidden automatically when every card fits.",
+    "style_header": "Style",
+    "color_scheme": "Color scheme",
+    "color_scheme_info": "Cards use the scheme’s secondary background; the button, arrows and progress bar use the button color.",
+    "defaults": {
+      "heading": "New Arrivals",
+      "button_label": "View All"
+    }
   }
 }
