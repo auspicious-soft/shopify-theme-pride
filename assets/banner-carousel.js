@@ -5,8 +5,7 @@
  * visible. The section's Transition setting (data-transition) picks the
  * effect, all drawn in CSS: "slide" moves the track, while the others
  * stack the slides and swap the is-active / is-leaving classes.
- * data-direction tells the CSS which way to move; has-moved (added on the
- * first change) keeps the Glitch effect from playing on page load.
+ * data-direction tells the CSS which way to move.
  * This element changes slides when a thumbnail is clicked,
  * updates the side counter and progress bar, and supports swiping and the
  * arrow keys on the thumbnails. Inactive slides are hidden from assistive
@@ -104,11 +103,12 @@ class BannerCarousel extends HTMLElement {
     this.index = (index + count) % count;
     if (this.index === previous && !instant) return;
 
-    // Direction first, and applied, so the effect starts from the correct
-    // edge (Blinds, Diagonal sweep).
+    // Set the direction, and reset the incoming slide to its starting state,
+    // then apply both before animating. Without the reset, going back to the
+    // slide that just left (still fully shown underneath) would not animate.
     this.dataset.direction = index < previous ? "prev" : "next";
     if (instant) this.classList.add("is-instant");
-    else this.classList.add("has-moved");
+    this.slides[this.index].classList.remove("is-leaving");
     this.offsetWidth;
 
     // Slide moves the track; the other transitions stack the slides.

@@ -754,11 +754,9 @@
     "transition_info": "How one banner changes to the next. Visitors who prefer reduced motion see an instant change.",
     "transitions": {
       "fade_zoom": "Fade and zoom",
-      "zoom_blur": "Zoom blur",
       "blinds": "Blinds",
       "diagonal": "Diagonal sweep",
       "split": "Center split",
-      "glitch": "Glitch",
       "slide": "Slide"
     },
     "transition_speed": "Transition speed",
