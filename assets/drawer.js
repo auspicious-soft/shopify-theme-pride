@@ -97,4 +97,14 @@ document.addEventListener("shopify:section:deselect", (event) => {
   closeDrawer(event.target.querySelector?.("dialog.drawer"));
 });
 
+// Theme editor: a drawer left open stays open after the preview reloads.
+if (window.Shopify?.designMode) {
+  const KEY = "theme-drawer-open";
+  document.addEventListener("drawer:open", (event) => sessionStorage.setItem(KEY, event.target.id));
+  document.addEventListener("drawer:close", () => sessionStorage.removeItem(KEY));
+  const reopen = () => openDrawer(drawerFor(sessionStorage.getItem(KEY)));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reopen);
+  else reopen();
+}
+
 window.themeDrawer = { open: openDrawer, close: closeDrawer };

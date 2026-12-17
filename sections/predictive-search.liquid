@@ -35,16 +35,23 @@
             tabindex="{% if type == first_type %}0{% else %}-1{% endif %}"
             data-search-tab
           >
-            {%- case type -%}
-              {%- when 'products' -%}
-                {{- 'search_drawer.tabs.products' | t -}}
-              {%- when 'collections' -%}
-                {{- 'search_drawer.tabs.collections' | t -}}
-              {%- when 'articles' -%}
-                {{- 'search_drawer.tabs.articles' | t -}}
-              {%- else -%}
-                {{- 'search_drawer.tabs.pages' | t -}}
-            {%- endcase -%}
+            {%- liquid
+              case type
+                when 'products'
+                  assign tab_label = settings.search_tab_products
+                  assign tab_fallback = 'search_drawer.tabs.products' | t
+                when 'collections'
+                  assign tab_label = settings.search_tab_collections
+                  assign tab_fallback = 'search_drawer.tabs.collections' | t
+                when 'articles'
+                  assign tab_label = settings.search_tab_articles
+                  assign tab_fallback = 'search_drawer.tabs.articles' | t
+                else
+                  assign tab_label = settings.search_tab_pages
+                  assign tab_fallback = 'search_drawer.tabs.pages' | t
+              endcase
+            -%}
+            {{- tab_label | default: tab_fallback | escape -}}
           </button>
       {%- endfor -%}
     </div>

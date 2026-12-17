@@ -230,7 +230,8 @@
       "corners": "Corner radius",
       "badges": "Product badges",
       "product_cards": "Product cards",
-      "drawers": "Drawers"
+      "drawers": "Drawers",
+      "search": "Search"
     },
     "logo": {
       "default_logo": "Default logo",
@@ -442,6 +443,48 @@
       "overlay_blur": "Blur the page behind",
       "color_scheme_info": "Used by every drawer: search, cart and filters.",
       "heading_size": "Heading size"
+    },
+    "search": {
+      "content_header": "Search drawer",
+      "placeholder": "Placeholder",
+      "popular_header": "Popular searches",
+      "show_popular": "Show popular searches",
+      "popular_terms": "Search terms",
+      "popular_terms_info": "Separate with commas. Empty uses your product types.",
+      "categories_header": "Categories",
+      "show_categories": "Show categories",
+      "categories": "Collections",
+      "categories_info": "Empty lists your collections.",
+      "pages_header": "Pages",
+      "show_pages_list": "Show pages",
+      "pages_menu": "Menu",
+      "pages_menu_info": "Empty uses the main menu.",
+      "products_header": "Products",
+      "show_products_list": "Show products",
+      "products": "Products",
+      "products_info": "Empty shows 4 products.",
+      "results_header": "Search results",
+      "results_info": "Tabs shown while typing. Turn off any you don’t need.",
+      "show_products": "Show products tab",
+      "show_collections": "Show collections tab",
+      "show_articles": "Show articles tab",
+      "show_pages": "Show pages tab",
+      "tab_label": "Tab label",
+      "results_limit": "Results per tab",
+      "button_header": "Button",
+      "defaults": {
+        "heading": "Search",
+        "placeholder": "Search products, categories, or collections…",
+        "popular_heading": "Popular Searches",
+        "categories_heading": "Collections",
+        "pages_heading": "Pages",
+        "products_heading": "Products",
+        "tab_products": "Product",
+        "tab_collections": "Collection",
+        "tab_articles": "Articles",
+        "tab_pages": "Pages",
+        "button_label": "See Results"
+      }
     }
   },
   "hero_banner": {
@@ -906,33 +949,6 @@
     }
   },
   "search_drawer": {
-    "name": "Search drawer",
-    "results_name": "Search results",
-    "placeholder": "Placeholder",
-    "popular_header": "Popular searches",
-    "popular_terms": "Search terms",
-    "popular_terms_info": "Separate with commas. Empty uses your product types.",
-    "links_header": "Links",
-    "menu_1": "First menu",
-    "menu_2": "Second menu",
-    "menu_heading_info": "Empty uses the menu name.",
-    "products_header": "Products",
-    "products_collection": "Collection",
-    "products_count": "Products to show",
-    "results_header": "Live results",
-    "results_limit": "Results per type",
-    "show_collections": "Show collections",
-    "show_articles": "Show articles",
-    "show_pages": "Show pages",
-    "defaults": {
-      "heading": "Search",
-      "placeholder": "Search products, categories, or collections…",
-      "popular_heading": "Popular Searches",
-      "products_heading": "Products",
-      "button_label": "See Results"
-    },
-    "menu_1_info": "Empty lists your collections.",
-    "menu_2_info": "Empty uses the main menu.",
-    "products_collection_info": "Empty shows all products."
+    "results_name": "Search results"
   }
 }

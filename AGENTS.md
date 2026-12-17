@@ -157,9 +157,15 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 
 ## Theme settings, tokens and motion
 
-- `config/settings_schema.json` defines ten categories: Logo & favicon,
+- `config/settings_schema.json` defines eleven categories: Logo & favicon,
   Colors (a `color_scheme_group`), Typography, Container, Corner radius,
-  Buttons, Product cards, Product badges, Drawers, Animation.
+  Buttons, Product cards, Product badges, Drawers, Search, Animation.
+- **Search:** `snippets/search-drawer.liquid` (rendered once by the layout)
+  reads every option from Theme settings › Search: heading, placeholder,
+  popular terms, categories (collection_list), pages (menu), products
+  (product_list), each with a heading and show switch, plus the live result
+  tabs (show switch and label each), results per tab and the button. Live
+  results come from `sections/predictive-search.liquid`.
 - **Drawers:** every popup panel (search, cart, filters) is a
   `<dialog class="{% render 'drawer-class' %}">` with `.drawer__header`,
   `.drawer__title`, `.drawer__close` (`data-drawer-close`), `.drawer__body`
@@ -279,10 +285,10 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 
 ```
 blocks/               container, hello-world, liquid-tips
-sections/             announcement-bar, header, footer (static), hero-banner, browse-by-category, sale-countdown, multi-collection, editorial-grid, banner-carousel, featured-collection, scroll-showcase, instagram (homepage), search-drawer (static, layout), predictive-search (no presets: live search results), page-banner (reusable page banner with breadcrumb), main-list-collections (list-collections only), quick-view (no presets: fetched by quick-view.js via the Section Rendering API); new storefront UI goes here
+sections/             announcement-bar, header, footer (static), hero-banner, browse-by-category, sale-countdown, multi-collection, editorial-grid, banner-carousel, featured-collection, scroll-showcase, instagram (homepage), predictive-search (no presets: live search results), page-banner (reusable page banner with breadcrumb), main-list-collections (list-collections only), quick-view (no presets: fetched by quick-view.js via the Section Rendering API); new storefront UI goes here
 templates/            index.json, list-collections.json (sections); other *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections + <main> + footer section
 snippets/             css-variables, motion-settings,
-                      badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, collection-list-card (main-list-collections), instagram-photo (instagram), drawer-class (drawer dialog classes), product-card-mini (search, cart), studio-* (Theme Studio panels)
+                      badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, collection-list-card (main-list-collections), instagram-photo (instagram), drawer-class (drawer dialog classes), search-drawer (layout), product-card-mini (search, cart), studio-* (Theme Studio panels)
 assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js, multi-collection.js, product-card.js, quick-view.js, editorial-grid.js, banner-carousel.js, scroll-slider.js (shared <scroll-slider>), drawer.js (shared drawers), search-drawer.js, instagram.css, scroll-showcase.js), static assets
 ```
