@@ -974,10 +974,10 @@
     "collections_info": "Pick the collections to show, in your order. Leave empty to show every collection. Picked collections show on one page, without pagination.",
     "pagination_header": "Pagination",
     "pagination_style": "Pagination style",
-    "pagination_style_info": "Applies when showing every collection. Page numbers change the page without reloading it; load on scroll adds the next page as visitors reach the end of the list.",
+    "pagination_style_info": "Applies when showing every collection. Page numbers change the page without reloading it; infinite scroll adds the next page as visitors reach the end of the list.",
     "pagination_styles": {
       "numbers": "Page numbers",
-      "load_more": "Load on scroll"
+      "infinite_scroll": "Infinite scroll"
     }
   }
 }

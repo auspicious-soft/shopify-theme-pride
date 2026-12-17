@@ -1,7 +1,7 @@
 {%- liquid
   assign selected = section.settings.collections
   assign infinite = false
-  if section.settings.pagination_style == 'load_more'
+  if section.settings.pagination_style == 'infinite_scroll'
     assign infinite = true
   endif
   assign eager_count = 0
@@ -135,8 +135,8 @@
           "label": "t:collection_list.pagination_styles.numbers"
         },
         {
-          "value": "load_more",
-          "label": "t:collection_list.pagination_styles.load_more"
+          "value": "infinite_scroll",
+          "label": "t:collection_list.pagination_styles.infinite_scroll"
         }
       ],
       "default": "numbers"
