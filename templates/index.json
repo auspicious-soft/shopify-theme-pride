@@ -581,7 +581,6 @@
         "handle": "@yourstore",
         "profile_url": "",
         "show_avatar": true,
-        "avatar": "shopify://shop_images/logo-icon.svg",
         "avatar_ring": "gradient",
         "button_label": "Follow",
         "button_style": "primary",
