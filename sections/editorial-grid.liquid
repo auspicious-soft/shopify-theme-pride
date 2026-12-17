@@ -145,14 +145,22 @@
               data-motion-card
               {{ block.shopify_attributes }}
             >
+              {%- liquid
+                assign icon_class = 'editorial-grid__icon'
+                assign icon_style = '--editorial-icon-size: ' | append: block.settings.icon_size | append: 'px;'
+                if block.settings.icon_spin
+                  assign icon_class = icon_class | append: ' editorial-grid__icon--spin'
+                  assign icon_style = icon_style | append: ' --editorial-icon-spin: ' | append: block.settings.icon_spin_speed | append: 's;'
+                endif
+              -%}
               {%- if block.settings.icon_image != blank and block.settings.icon_color != blank -%}
                 <span
-                  class="editorial-grid__icon editorial-grid__icon--tinted"
-                  style="--editorial-icon-size: {{ block.settings.icon_size }}px; --editorial-icon-color: {{ block.settings.icon_color }}; --editorial-icon-mask: url('{{ block.settings.icon_image | image_url: width: 240 }}');"
+                  class="{{ icon_class }} editorial-grid__icon--tinted"
+                  style="{{ icon_style }} --editorial-icon-color: {{ block.settings.icon_color }}; --editorial-icon-mask: url('{{ block.settings.icon_image | image_url: width: 240 }}');"
                   aria-hidden="true"
                 ></span>
               {%- elsif block.settings.icon_image != blank -%}
-                <span class="editorial-grid__icon" style="--editorial-icon-size: {{ block.settings.icon_size }}px;">
+                <span class="{{ icon_class }}" style="{{ icon_style }}">
                   {{-
                     block.settings.icon_image
                     | image_url: width: 240
@@ -524,6 +532,24 @@
           "step": 2,
           "unit": "px",
           "default": 46
+        },
+        {
+          "type": "checkbox",
+          "id": "icon_spin",
+          "label": "t:editorial_grid.text_card.icon_spin",
+          "info": "t:editorial_grid.text_card.icon_spin_info",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "icon_spin_speed",
+          "label": "t:editorial_grid.text_card.icon_spin_speed",
+          "info": "t:editorial_grid.text_card.icon_spin_speed_info",
+          "min": 2,
+          "max": 30,
+          "step": 1,
+          "unit": "s",
+          "default": 8
         },
         {
           "type": "header",

@@ -161,6 +161,17 @@
 .editorial-grid__icon-image {
   object-fit: contain;
 }
+/* Rotate icon: endless turn; skipped for visitors who prefer reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-grid__icon--spin {
+    animation: editorial-icon-spin var(--editorial-icon-spin, 8s) linear infinite;
+  }
+}
+@keyframes editorial-icon-spin {
+  to {
+    rotate: 360deg;
+  }
+}
 /* Custom icon with a chosen color: the icon's shape masks a solid fill */
 .editorial-grid__icon--tinted {
   background-color: var(--editorial-icon-color, var(--color-accent));
