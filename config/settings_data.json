@@ -33,6 +33,7 @@
     "drawer_position": "bottom",
     "drawer_heading_size": "medium",
     "drawer_color_scheme": "scheme-1",
+    "drawer_menu_position": "inherit",
     "drawer_overlay_opacity": 50,
     "cart_show_free_shipping": true,
     "animation_heading": "kinetic",
@@ -113,7 +114,7 @@
         "type": "header",
         "settings": {
           "logo_position": "left",
-          "menu_type": "drawer",
+          "menu_type": "inline",
           "menu": "main-menu",
           "show_localization": true,
           "show_language": true,
