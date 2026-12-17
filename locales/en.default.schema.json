@@ -938,5 +938,38 @@
       "heading_2": "Wear Your Identity. Define Your Style.",
       "text_2": "<p>Express yourself through distinctive designs, elevated details, and versatile pieces that make every outfit feel uniquely yours.</p>"
     }
+  },
+  "page_banner": {
+    "name": "Page banner",
+    "content_header": "Content",
+    "content_info": "Empty fields use the current page: on a collection page, its title, description and image.",
+    "image": "Image",
+    "heading": "Heading",
+    "text": "Text",
+    "show_breadcrumb": "Show breadcrumb",
+    "breadcrumb_label": "Current page label",
+    "breadcrumb_label_info": "Last item of the breadcrumb. Leave empty to use the page title.",
+    "layout_header": "Layout",
+    "height": "Minimum height",
+    "height_mobile": "Minimum height on mobile",
+    "overlay_opacity": "Overlay opacity",
+    "overlay_opacity_info": "The color scheme’s background, laid over the image.",
+    "style_header": "Style",
+    "color_scheme": "Color scheme",
+    "color_scheme_info": "Text sets the copy color, background the overlay."
+  },
+  "collection_list": {
+    "name": "Collection list",
+    "info": "Shows every collection in your store. Each card uses the collection image, title and description.",
+    "per_page": "Collections per page",
+    "card_header": "Cards",
+    "tall_ratio": "Tall image height",
+    "short_ratio": "Short image height",
+    "ratio_info": "In % of the image width.",
+    "show_description": "Show description",
+    "description_words": "Description length (words)",
+    "style_header": "Style",
+    "color_scheme": "Color scheme",
+    "color_scheme_info": "Cards use the scheme’s secondary background; pagination uses the button color."
   }
 }

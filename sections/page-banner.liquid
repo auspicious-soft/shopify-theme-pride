@@ -1,0 +1,308 @@
+{%- liquid
+  # Content falls back to the current page: a collection's title, description
+  # and image on collection pages, the page title everywhere else.
+  assign image = section.settings.image
+  assign heading = section.settings.heading
+  assign text = section.settings.text
+  assign current_label = section.settings.breadcrumb_label
+
+  if template.name == 'collection' and collection
+    if image == blank
+      assign image = collection.image
+    endif
+    if heading == blank
+      assign heading = collection.title | escape
+    endif
+    if text == blank
+      assign text = collection.description
+    endif
+    if current_label == blank
+      assign current_label = collection.title
+    endif
+  endif
+
+  if heading == blank
+    assign heading = page_title | escape
+  endif
+  if current_label == blank
+    assign current_label = page_title
+  endif
+
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if section.index <= 2
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+-%}
+
+{{ 'page-banner.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="page-banner block-container section-padding"
+  style="--banner-height: {{ section.settings.height }}px; --banner-height-mobile: {{ section.settings.height_mobile }}px; --banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  {% render 'header-overlay', setting: section.settings.transparent_header %}
+>
+  <div class="page-banner__inner color-{{ section.settings.color_scheme.id }}">
+    <div class="page-banner__media">
+      {%- if image -%}
+        {%- liquid
+          assign focal_style = ''
+          if image.presentation.focal_point
+            assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+          endif
+        -%}
+        {{
+          image
+          | image_url: width: 2800
+          | image_tag:
+            alt: '',
+            class: 'page-banner__image',
+            sizes: '100vw',
+            widths: '750, 1100, 1500, 2000, 2800',
+            loading: loading,
+            fetchpriority: priority,
+            style: focal_style
+        }}
+      {%- else -%}
+        {{ 'hero-apparel-1' | placeholder_svg_tag: 'page-banner__image page-banner__image--placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="page-banner__content">
+      {%- if section.settings.show_breadcrumb -%}
+        <nav class="page-banner__breadcrumb" aria-label="{{ 'page_banner.breadcrumb' | t }}">
+          <ol role="list">
+            <li>
+              <a href="{{ routes.root_url }}">{{ 'page_banner.home' | t }}</a>
+              {{- 'icon-chevron.svg' | inline_asset_content -}}
+            </li>
+            {%- if template.name == 'collection' -%}
+              <li>
+                <a href="{{ routes.collections_url }}">{{ 'page_banner.collections' | t }}</a>
+                {{- 'icon-chevron.svg' | inline_asset_content -}}
+              </li>
+            {%- endif -%}
+            <li>
+              <span aria-current="page">{{ current_label | escape }}</span>
+            </li>
+          </ol>
+        </nav>
+      {%- endif -%}
+
+      <div class="page-banner__copy">
+        <{{ section.settings.heading_tag }} class="page-banner__heading heading-size--{{ section.settings.heading_size }}">
+          {{- heading -}}
+        </{{ section.settings.heading_tag }}>
+        {%- if text != blank -%}
+          <div class="page-banner__text text-size--{{ section.settings.text_size }}">{{ text }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:page_banner.name",
+  "tag": "section",
+  "class": "page-banner-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:page_banner.content_header"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:page_banner.content_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:page_banner.image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:page_banner.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:page_banner.text"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "t:page_banner.show_breadcrumb",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_label",
+      "label": "t:page_banner.breadcrumb_label",
+      "info": "t:page_banner.breadcrumb_label_info"
+    },
+    {
+      "type": "header",
+      "content": "t:page_banner.layout_header"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:page_banner.height",
+      "min": 200,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 410
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "t:page_banner.height_mobile",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:page_banner.overlay_opacity",
+      "info": "t:page_banner.overlay_opacity_info",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "t:page_banner.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:page_banner.color_scheme",
+      "info": "t:page_banner.color_scheme_info",
+      "default": "scheme-2"
+    },
+    {
+      "type": "select",
+      "id": "transparent_header",
+      "label": "t:transparent_header.label",
+      "info": "t:transparent_header.info",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:transparent_header.options.default"
+        },
+        {
+          "value": "on",
+          "label": "t:transparent_header.options.on"
+        },
+        {
+          "value": "off",
+          "label": "t:transparent_header.options.off"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:page_banner.name"
+    }
+  ]
+}
+{% endschema %}

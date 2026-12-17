@@ -1,0 +1,262 @@
+{%- liquid
+  assign columns = 3
+  assign eager_count = 0
+  if section.index <= 2
+    assign eager_count = columns
+  endif
+-%}
+
+{{ 'main-list-collections.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="collection-list block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --list-tall-ratio: {{ section.settings.tall_ratio }}; --list-short-ratio: {{ section.settings.short_ratio }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- paginate collections by section.settings.per_page -%}
+    {%- liquid
+      assign show_placeholders = false
+      if collections.size == 0
+        assign show_placeholders = true
+      endif
+      assign description_words = nil
+      if section.settings.show_description
+        assign description_words = section.settings.description_words
+      endif
+    -%}
+
+    {%- comment -%}
+      Staggered grid: item i goes to column (i mod 3). Cards alternate tall and
+      short down each column, starting short in the middle column, so the
+      columns interlock (tall/short, short/tall, tall/short). Mobile shows one
+      column in list order (--item-order).
+    {%- endcomment -%}
+    <div class="collection-list__grid">
+      {%- for column in (1..columns) -%}
+        {%- assign column_index = column | minus: 1 -%}
+        <div class="collection-list__column">
+          <ul class="collection-list__stack" role="list">
+            {%- if show_placeholders -%}
+              {%- for i in (1..6) -%}
+                {%- liquid
+                  assign index0 = forloop.index0
+                  assign item_column = index0 | modulo: columns
+                  if item_column != column_index
+                    continue
+                  endif
+                  assign row = index0 | divided_by: columns
+                  assign parity = row | plus: column_index | modulo: 2
+                  assign shape = 'short'
+                  if parity == 0
+                    assign shape = 'tall'
+                  endif
+                -%}
+                {%- render 'collection-list-card', shape: shape, index: forloop.index, title_size: section.settings.title_size -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for item in collections -%}
+                {%- liquid
+                  assign index0 = forloop.index0
+                  assign item_column = index0 | modulo: columns
+                  if item_column != column_index
+                    continue
+                  endif
+                  assign row = index0 | divided_by: columns
+                  assign parity = row | plus: column_index | modulo: 2
+                  assign shape = 'short'
+                  if parity == 0
+                    assign shape = 'tall'
+                  endif
+                  assign loading = 'lazy'
+                  if forloop.index <= eager_count
+                    assign loading = 'eager'
+                  endif
+                -%}
+                {%- render 'collection-list-card',
+                  item: item,
+                  shape: shape,
+                  index: forloop.index,
+                  loading: loading,
+                  title_size: section.settings.title_size,
+                  description_words: description_words
+                -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="collection-list__pagination" aria-label="{{ 'collection_list.pagination' | t }}">
+        <ul role="list">
+          {%- if paginate.previous -%}
+            <li>
+              <a href="{{ paginate.previous.url }}" class="collection-list__page collection-list__page--arrow" aria-label="{{ 'collection_list.previous' | t }}">
+                {{- 'icon-chevron.svg' | inline_asset_content -}}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- for part in paginate.parts -%}
+            <li>
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}" class="collection-list__page" aria-label="{{ 'collection_list.page' | t: number: part.title }}">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}
+                <span class="collection-list__page" aria-current="page" aria-label="{{ 'collection_list.page' | t: number: part.title }}">{{ part.title }}</span>
+              {%- else -%}
+                <span class="collection-list__page collection-list__page--gap">{{ part.title }}</span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+          {%- if paginate.next -%}
+            <li>
+              <a href="{{ paginate.next.url }}" class="collection-list__page collection-list__page--arrow collection-list__page--next" aria-label="{{ 'collection_list.next' | t }}">
+                {{- 'icon-chevron.svg' | inline_asset_content -}}
+              </a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:collection_list.name",
+  "tag": "section",
+  "class": "collection-list-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:collection_list.info"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "t:collection_list.per_page",
+      "min": 6,
+      "max": 48,
+      "step": 3,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "t:collection_list.card_header"
+    },
+    {
+      "type": "range",
+      "id": "tall_ratio",
+      "label": "t:collection_list.tall_ratio",
+      "info": "t:collection_list.ratio_info",
+      "min": 80,
+      "max": 180,
+      "step": 2,
+      "unit": "%",
+      "default": 138
+    },
+    {
+      "type": "range",
+      "id": "short_ratio",
+      "label": "t:collection_list.short_ratio",
+      "info": "t:collection_list.ratio_info",
+      "min": 50,
+      "max": 150,
+      "step": 2,
+      "unit": "%",
+      "default": 82
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.title_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.title_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.title_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:collection_list.show_description",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "description_words",
+      "label": "t:collection_list.description_words",
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "default": 12,
+      "visible_if": "{{ section.settings.show_description }}"
+    },
+    {
+      "type": "range",
+      "id": "card_gap_x",
+      "label": "t:labels.card_gap_x",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_gap_y",
+      "label": "t:labels.card_gap_y",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "t:collection_list.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:collection_list.color_scheme",
+      "info": "t:collection_list.color_scheme_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:collection_list.name"
+    }
+  ]
+}
+{% endschema %}

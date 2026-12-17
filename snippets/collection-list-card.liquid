@@ -1,0 +1,64 @@
+{%- doc -%}
+  Renders one collection card of the collection list
+  (sections/main-list-collections.liquid): image, title and an optional
+  short description. Styles live in `main-list-collections.css`.
+
+  @param {collection} [item] - The collection. Leave blank for a placeholder card.
+  @param {string} shape - 'tall' or 'short': sets the image ratio.
+  @param {number} index - Position in the list, from 1: sets the mobile order and placeholder art.
+  @param {string} [loading] - Image loading: 'eager' or 'lazy' (default).
+  @param {string} [title_size] - Title size preset: small, medium or large.
+  @param {number} [description_words] - Words of the description to show. Leave blank to hide it.
+
+  @example
+  {% render 'collection-list-card', item: collection, shape: 'tall', index: 1, loading: 'eager', title_size: 'medium', description_words: 12 %}
+{%- enddoc -%}
+
+{%- liquid
+  assign placeholder_index = index | minus: 1 | modulo: 4 | plus: 1
+  assign placeholder = 'collection-apparel-' | append: placeholder_index
+  assign loading = loading | default: 'lazy'
+  assign title_size = title_size | default: 'medium'
+  assign text = blank
+  if item and description_words and item.description != blank
+    assign text = item.description | strip_html | truncatewords: description_words
+  endif
+-%}
+
+<li class="collection-list__item" style="--item-order: {{ index }};">
+  {%- if item -%}
+    <a href="{{ item.url }}" class="collection-list__card collection-list__card--{{ shape }}" data-motion-card>
+      <div class="collection-list__media">
+        {%- if item.featured_image -%}
+          {{
+            item.featured_image
+            | image_url: width: 1200
+            | image_tag:
+              alt: item.featured_image.alt,
+              class: 'collection-list__image',
+              sizes: '(min-width: 750px) 33vw, 100vw',
+              widths: '400, 600, 800, 1000, 1200',
+              loading: loading
+          }}
+        {%- else -%}
+          {{ placeholder | placeholder_svg_tag: 'collection-list__image collection-list__image--placeholder' }}
+        {%- endif -%}
+      </div>
+      <div class="collection-list__info">
+        <h3 class="collection-list__title title-size--{{ title_size }}">{{ item.title | escape }}</h3>
+        {%- if text != blank -%}
+          <p class="collection-list__text">{{ text }}</p>
+        {%- endif -%}
+      </div>
+    </a>
+  {%- else -%}
+    <div class="collection-list__card collection-list__card--{{ shape }}">
+      <div class="collection-list__media">
+        {{ placeholder | placeholder_svg_tag: 'collection-list__image collection-list__image--placeholder' }}
+      </div>
+      <div class="collection-list__info">
+        <h3 class="collection-list__title title-size--{{ title_size }}">{{ 'collection_list.placeholder_title' | t }}</h3>
+      </div>
+    </div>
+  {%- endif -%}
+</li>

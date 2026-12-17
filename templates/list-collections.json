@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "heading": "Explore Our Collections",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "text": "<p>Discover thoughtfully curated collections designed for every mood, moment, and expression of personal style. Find your favourites and explore pieces that feel uniquely you.</p>",
+        "text_size": "medium",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Shop by Collection",
+        "height": 410,
+        "height_mobile": 320,
+        "overlay_opacity": 50,
+        "color_scheme": "scheme-10",
+        "transparent_header": "off",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "collection_list": {
+      "type": "main-list-collections",
+      "settings": {
+        "per_page": 24,
+        "tall_ratio": 138,
+        "short_ratio": 82,
+        "title_size": "medium",
+        "show_description": true,
+        "description_words": 12,
+        "card_gap_x": 30,
+        "card_gap_y": 30,
+        "color_scheme": "scheme-9",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "collection_list"
+  ]
+}

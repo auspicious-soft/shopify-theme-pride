@@ -1,0 +1,110 @@
+/* Page banner (sections/page-banner.liquid): a rounded image banner inside
+   the page margins with a breadcrumb at the top and the heading and text at
+   the bottom. The color scheme sets the text color, and its background is
+   the overlay laid over the image. */
+.page-banner__inner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: var(--banner-height);
+  overflow: hidden;
+  border-radius: var(--banner-radius);
+  background-color: transparent;
+  color: var(--color-foreground);
+}
+.page-banner__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-background-secondary);
+}
+.page-banner__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-background);
+  opacity: var(--banner-overlay, 0.5);
+}
+.page-banner__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-banner__image--placeholder {
+  fill: var(--color-foreground-secondary);
+}
+
+.page-banner__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 40px;
+}
+
+/* Breadcrumb: Home > … > current page */
+.page-banner__breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-size-small);
+  line-height: 1.2;
+}
+.page-banner__breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-banner__breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+.page-banner__breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.page-banner__breadcrumb svg {
+  width: 16px;
+  height: 16px;
+  rotate: -90deg;
+}
+[dir="rtl"] .page-banner__breadcrumb svg {
+  rotate: 90deg;
+}
+
+.page-banner__copy {
+  display: grid;
+  gap: 8px;
+  max-width: 65%;
+}
+.page-banner__heading {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--color-foreground);
+}
+.page-banner__text {
+  line-height: 1.6;
+  color: var(--color-foreground);
+}
+.page-banner__text > * {
+  margin: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .page-banner__inner {
+    min-height: var(--banner-height-mobile);
+  }
+  .page-banner__content {
+    gap: 24px;
+    padding: 20px;
+  }
+  .page-banner__copy {
+    max-width: none;
+  }
+}

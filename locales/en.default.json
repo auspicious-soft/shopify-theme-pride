@@ -412,5 +412,17 @@
   "scroll_showcase": {
     "slide": "slide",
     "slide_label": "{{ index }} of {{ count }}"
+  },
+  "page_banner": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "collections": "Collections"
+  },
+  "collection_list": {
+    "placeholder_title": "Collection title",
+    "pagination": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{ number }}"
   }
 }
