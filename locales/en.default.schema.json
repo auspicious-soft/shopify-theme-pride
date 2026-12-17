@@ -987,6 +987,13 @@
     "pagination_styles": {
       "numbers": "Page numbers",
       "infinite_scroll": "Infinite scroll"
+    },
+    "image_height": "Image height",
+    "image_heights": {
+      "staggered": "Staggered (tall and short)",
+      "adapt": "Adapt to image",
+      "square": "Square",
+      "portrait": "Portrait"
     }
   }
 }

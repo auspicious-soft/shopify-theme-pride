@@ -48,6 +48,21 @@
 .collection-list__card--tall .collection-list__media {
   aspect-ratio: 100 / var(--list-tall-ratio, 138);
 }
+
+/* Image height setting: other than staggered, every card uses one rule. */
+.collection-list--height-adapt .collection-list__media,
+.collection-list--height-adapt .collection-list__card--tall .collection-list__media {
+  /* The image's own width / height; placeholders keep the short ratio. */
+  aspect-ratio: var(--image-ratio, 100 / var(--list-short-ratio, 82));
+}
+.collection-list--height-square .collection-list__media,
+.collection-list--height-square .collection-list__card--tall .collection-list__media {
+  aspect-ratio: 1;
+}
+.collection-list--height-portrait .collection-list__media,
+.collection-list--height-portrait .collection-list__card--tall .collection-list__media {
+  aspect-ratio: 3 / 4;
+}
 .collection-list__image {
   display: block;
   width: 100%;

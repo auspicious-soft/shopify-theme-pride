@@ -36,7 +36,12 @@
 <li class="collection-list__item" style="--item-order: {{ index }};">
   {%- if item -%}
     <a href="{{ item.url }}" class="collection-list__card collection-list__card--{{ shape }}" data-motion-card>
-      <div class="collection-list__media">
+      <div
+        class="collection-list__media"
+        {% if image %}
+          style="--image-ratio: {{ image.aspect_ratio }};"
+        {% endif %}
+      >
         {%- if image -%}
           {{
             image

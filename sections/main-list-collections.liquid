@@ -20,7 +20,7 @@
 {%- endif -%}
 
 <collection-list
-  class="collection-list block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  class="collection-list block-container section-padding color-{{ section.settings.color_scheme.id }} collection-list--height-{{ section.settings.image_height }}"
   style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --list-tall-ratio: {{ section.settings.tall_ratio }}; --list-short-ratio: {{ section.settings.short_ratio }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   data-section-id="{{ section.id }}"
   data-mode="{% if infinite %}infinite{% else %}numbers{% endif %}"
@@ -149,6 +149,30 @@
       "content": "t:collection_list.card_header"
     },
     {
+      "type": "select",
+      "id": "image_height",
+      "label": "t:collection_list.image_height",
+      "options": [
+        {
+          "value": "staggered",
+          "label": "t:collection_list.image_heights.staggered"
+        },
+        {
+          "value": "adapt",
+          "label": "t:collection_list.image_heights.adapt"
+        },
+        {
+          "value": "square",
+          "label": "t:collection_list.image_heights.square"
+        },
+        {
+          "value": "portrait",
+          "label": "t:collection_list.image_heights.portrait"
+        }
+      ],
+      "default": "staggered"
+    },
+    {
       "type": "range",
       "id": "tall_ratio",
       "label": "t:collection_list.tall_ratio",
@@ -157,7 +181,8 @@
       "max": 180,
       "step": 2,
       "unit": "%",
-      "default": 138
+      "default": 138,
+      "visible_if": "{{ section.settings.image_height == 'staggered' }}"
     },
     {
       "type": "range",
@@ -168,7 +193,8 @@
       "max": 150,
       "step": 2,
       "unit": "%",
-      "default": 82
+      "default": 82,
+      "visible_if": "{{ section.settings.image_height == 'staggered' }}"
     },
     {
       "type": "select",
