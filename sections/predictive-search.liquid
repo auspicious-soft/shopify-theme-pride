@@ -1,0 +1,113 @@
+{%- comment -%} Live search results, fetched by assets/search-drawer.js. Styles: search-drawer.css. {%- endcomment -%}
+{%- liquid
+  assign types = 'products,collections,articles,pages' | split: ','
+  assign total = 0
+  assign first_type = blank
+  for type in types
+    assign count = predictive_search.resources[type].size | default: 0
+    assign total = total | plus: count
+    if first_type == blank and count > 0
+      assign first_type = type
+    endif
+  endfor
+-%}
+
+<div id="PredictiveSearchResults" class="predictive-search" data-count="{{ total }}">
+  {%- if predictive_search.performed and total > 0 -%}
+    <p hidden data-search-status-text>
+      {{- 'search_drawer.results_count' | t: count: total, terms: predictive_search.terms -}}
+    </p>
+
+    <div class="pill-tabs predictive-search__tabs" role="tablist" aria-label="{{ 'search_drawer.tabs_label' | t }}">
+      {%- for type in types -%}
+        {%- if predictive_search.resources[type].size > 0 -%}
+          {%- assign label_key = 'search_drawer.tabs.' | append: type -%}
+          <button
+            type="button"
+            class="pill-tabs__tab"
+            role="tab"
+            id="PredictiveTab-{{ type }}"
+            aria-controls="PredictivePanel-{{ type }}"
+            aria-selected="{% if type == first_type %}true{% else %}false{% endif %}"
+            tabindex="{% if type == first_type %}0{% else %}-1{% endif %}"
+            data-search-tab
+          >
+            {{- label_key | t -}}
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- for type in types -%}
+      {%- assign items = predictive_search.resources[type] -%}
+      {%- if items.size > 0 -%}
+        <div
+          class="predictive-search__panel"
+          role="tabpanel"
+          id="PredictivePanel-{{ type }}"
+          aria-labelledby="PredictiveTab-{{ type }}"
+          tabindex="0"
+          {% unless type == first_type %}
+            hidden
+          {% endunless %}
+        >
+          {%- case type -%}
+            {%- when 'products' -%}
+              <ul class="search-drawer__products" role="list">
+                {%- for product in items -%}
+                  <li>{% render 'product-card-mini', product: product, loading: 'eager' %}</li>
+                {%- endfor -%}
+              </ul>
+            {%- when 'pages' -%}
+              <ul class="search-drawer__links" role="list">
+                {%- for page in items -%}
+                  <li><a href="{{ page.url }}" class="search-drawer__link">{{ page.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <ul class="predictive-search__cards" role="list">
+                {%- for item in items -%}
+                  {%- liquid
+                    if type == 'collections'
+                      assign image = item.featured_image
+                    else
+                      assign image = item.image
+                    endif
+                  -%}
+                  <li class="predictive-search__card">
+                    <div class="predictive-search__card-media">
+                      {%- if image -%}
+                        {{
+                          image
+                          | image_url: width: 480
+                          | image_tag:
+                            alt: '',
+                            class: 'predictive-search__card-image',
+                            sizes: '(min-width: 750px) 200px, 45vw',
+                            widths: '240, 360, 480'
+                        }}
+                      {%- else -%}
+                        {{ 'collection-1' | placeholder_svg_tag: 'predictive-search__card-image predictive-search__card-image--placeholder' }}
+                      {%- endif -%}
+                    </div>
+                    <a href="{{ item.url }}" class="predictive-search__card-link">{{ item.title | escape }}</a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+          {%- endcase -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elsif predictive_search.performed -%}
+    <p class="predictive-search__empty" data-search-status-text>
+      {{- 'search_drawer.no_results' | t: terms: predictive_search.terms -}}
+    </p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:search_drawer.results_name",
+  "settings": []
+}
+{% endschema %}

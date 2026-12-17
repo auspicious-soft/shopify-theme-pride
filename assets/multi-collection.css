@@ -6,38 +6,7 @@
   --multi-padding: 10px;
 }
 
-/* Header: heading, tabs and divider */
-.multi-collection__tabs {
-  display: flex;
-  max-width: 100%;
-  overflow-x: auto;
-  border-radius: var(--style-border-radius-inputs);
-  background-color: var(--color-background-secondary);
-  scrollbar-width: none;
-}
-.multi-collection__tab {
-  flex: none;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: max(0px, calc(var(--style-border-radius-inputs) - 1px));
-  background: none;
-  color: var(--color-foreground);
-  font: inherit;
-  font-size: var(--text-size-medium);
-  line-height: var(--line-height-body);
-  cursor: pointer;
-  transition:
-    background-color var(--motion-duration) var(--motion-ease),
-    color var(--motion-duration) var(--motion-ease);
-}
-.multi-collection__tab[aria-selected="true"] {
-  background-color: var(--color-button);
-  color: var(--color-button-text);
-}
-.multi-collection__tab:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 2px;
-}
+/* Tabs: shared .pill-tabs (base.css) */
 .multi-collection__panel:focus-visible {
   outline: 2px solid var(--color-foreground);
   outline-offset: 6px;
@@ -145,8 +114,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .multi-collection__tab {
-    transition: none;
-  }
-}

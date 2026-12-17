@@ -1,0 +1,247 @@
+/* Search drawer (sections/search-drawer.liquid, predictive-search.liquid). Shell: .drawer (base.css). */
+.search-drawer__inner [hidden] {
+  display: none !important;
+}
+.search-drawer__inner,
+.search-drawer__form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Search field */
+.search-drawer__field {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 24px var(--drawer-padding) 0;
+  border-radius: var(--style-border-radius-inputs);
+  background-color: var(--color-background-secondary);
+}
+.search-drawer__field .search-drawer__input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: var(--text-size-medium);
+  appearance: none;
+}
+.search-drawer__input::placeholder {
+  color: var(--color-foreground-secondary);
+  opacity: 0.8;
+}
+.search-drawer__input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-drawer__input:focus-visible {
+  outline: none;
+}
+.search-drawer__field:has(.search-drawer__input:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+.search-drawer__clear,
+.search-drawer__submit {
+  flex: none;
+  margin-inline-end: 8px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--color-foreground-secondary);
+  font: inherit;
+  font-size: var(--text-size-small);
+  cursor: pointer;
+}
+.search-drawer__submit svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.search-drawer__clear:hover,
+.search-drawer__submit:hover {
+  color: var(--color-foreground);
+}
+.search-drawer__inner[aria-busy="true"] .search-drawer__field::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  left: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-button), transparent) 0 0 / 40% 100% no-repeat;
+  animation: search-drawer-busy 1s linear infinite;
+}
+@keyframes search-drawer-busy {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+/* Before typing: popular terms, menus, products */
+.search-drawer__suggestions {
+  display: grid;
+  gap: 32px;
+}
+.search-drawer__group-title {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-heading--family);
+  font-size: var(--text-size-large);
+  font-weight: var(--font-heading--weight);
+  line-height: var(--line-height-heading);
+}
+.search-drawer__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.search-drawer__tag {
+  display: block;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background-color: var(--color-background-secondary);
+  color: var(--color-foreground);
+  font-size: var(--text-size-small);
+  line-height: var(--line-height-body);
+  text-decoration: none;
+  transition: border-color var(--motion-duration) var(--motion-ease);
+}
+.search-drawer__tag:hover {
+  border-color: var(--color-foreground);
+}
+.search-drawer__menus {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px 40px;
+}
+.search-drawer__links {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.search-drawer__link {
+  color: var(--color-foreground);
+  font-size: var(--text-size-medium);
+  line-height: var(--line-height-body);
+  text-decoration: none;
+}
+.search-drawer__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.search-drawer__products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* While typing: tabs and results */
+.predictive-search__tabs {
+  margin-bottom: 16px;
+}
+.predictive-search__panel:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 4px;
+}
+.predictive-search__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.predictive-search__card {
+  position: relative;
+  padding: 6px;
+  border-radius: var(--card-radius);
+  background-color: var(--color-background-secondary);
+}
+.predictive-search__card-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  background-color: var(--color-background);
+}
+.predictive-search__card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale var(--motion-duration) var(--motion-ease);
+}
+.predictive-search__card-image--placeholder {
+  fill: var(--color-foreground-secondary);
+}
+.predictive-search__card:hover .predictive-search__card-image {
+  scale: 1.05;
+}
+.predictive-search__card-link {
+  display: block;
+  padding: 12px 6px 8px;
+  color: var(--color-foreground);
+  font-family: var(--font-heading--family);
+  font-size: var(--text-size-medium);
+  font-weight: var(--font-heading--weight);
+  line-height: var(--line-height-heading);
+  text-decoration: none;
+}
+.predictive-search__card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.predictive-search__card:has(.predictive-search__card-link:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+.predictive-search__card-link:focus-visible {
+  outline: none;
+}
+.predictive-search__empty {
+  margin: 0;
+  color: var(--color-foreground-secondary);
+}
+
+.search-drawer__see-all {
+  width: 100%;
+}
+
+@media screen and (max-width: 749px) {
+  .search-drawer__products {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .predictive-search__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-drawer__tag,
+  .predictive-search__card-image {
+    transition: none;
+  }
+  .search-drawer__inner[aria-busy="true"] .search-drawer__field::after {
+    animation: none;
+  }
+}

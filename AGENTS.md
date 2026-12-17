@@ -157,9 +157,18 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 
 ## Theme settings, tokens and motion
 
-- `config/settings_schema.json` defines nine categories: Logo & favicon,
+- `config/settings_schema.json` defines ten categories: Logo & favicon,
   Colors (a `color_scheme_group`), Typography, Container, Corner radius,
-  Buttons, Product cards, Product badges, Animation.
+  Buttons, Product cards, Product badges, Drawers, Animation.
+- **Drawers:** every popup panel (search, cart, filters) is a
+  `<dialog class="{% render 'drawer-class' %}">` with `.drawer__header`,
+  `.drawer__title`, `.drawer__close` (`data-drawer-close`), `.drawer__body`
+  and `.drawer__footer` from base.css. `assets/drawer.js` (loaded by the
+  layout) opens it from any `[data-drawer-open="<id>"]` (keep an `href` as
+  the no-JS fallback), animates the close, handles backdrop/Escape and opens
+  it when its section is selected in the editor. Theme settings › Drawers
+  sets the side (default bottom), width, floating gap, color scheme and
+  overlay; phones always get a bottom sheet.
 - **Product cards and badges:** `snippets/product-card.liquid` reads the
   Product cards theme settings directly (image height, vendor, title size,
   thumbnails, quick add; image height and thumbnails in view become
@@ -188,7 +197,9 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   `<scroll-slider>` (`assets/scroll-slider.js`) with `.slider-nav`,
   `.slider-progress`, `.slider-arrow` for any swipe slider with arrows and
   progress, `.ring-badge`
-  (`snippets/badge`), `.button`. A new repeated pattern becomes a shared
+  (`snippets/badge`), `.button`, `.pill-tabs` / `.pill-tabs__tab` (tab group,
+  selected tab in the button color), `.visually-hidden`, and
+  `snippets/product-card-mini` (small horizontal product card). A new repeated pattern becomes a shared
   class here rather than a second copy.
 - **Type sizes:** Theme settings › Typography holds the px size of every
   preset: headings small / medium / large / xlarge (plus a mobile percent)
@@ -265,10 +276,10 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 
 ```
 blocks/               container, hello-world, liquid-tips
-sections/             announcement-bar, header, footer (static), hero-banner, browse-by-category, sale-countdown, multi-collection, editorial-grid, banner-carousel, featured-collection, scroll-showcase, instagram (homepage), page-banner (reusable page banner with breadcrumb), main-list-collections (list-collections only), quick-view (no presets: fetched by quick-view.js via the Section Rendering API); new storefront UI goes here
+sections/             announcement-bar, header, footer (static), hero-banner, browse-by-category, sale-countdown, multi-collection, editorial-grid, banner-carousel, featured-collection, scroll-showcase, instagram (homepage), search-drawer (static, layout), predictive-search (no presets: live search results), page-banner (reusable page banner with breadcrumb), main-list-collections (list-collections only), quick-view (no presets: fetched by quick-view.js via the Section Rendering API); new storefront UI goes here
 templates/            index.json, list-collections.json (sections); other *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections + <main> + footer section
 snippets/             css-variables, motion-settings,
-                      badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, collection-list-card (main-list-collections), instagram-photo (instagram), studio-* (Theme Studio panels)
-assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js, multi-collection.js, product-card.js, quick-view.js, editorial-grid.js, banner-carousel.js, scroll-slider.js (shared <scroll-slider>), instagram.css, scroll-showcase.js), static assets
+                      badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, collection-list-card (main-list-collections), instagram-photo (instagram), drawer-class (drawer dialog classes), product-card-mini (search, cart), studio-* (Theme Studio panels)
+assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js, multi-collection.js, product-card.js, quick-view.js, editorial-grid.js, banner-carousel.js, scroll-slider.js (shared <scroll-slider>), drawer.js (shared drawers), search-drawer.js, instagram.css, scroll-showcase.js), static assets
 ```

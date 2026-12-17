@@ -146,6 +146,12 @@
     --button-large-padding: {{ settings.button_large_padding }}px;
     --button-large-radius: {{ settings.button_large_radius }}px;
 
+    /* Drawers */
+    --drawer-width: {{ settings.drawer_width }}px;
+    --drawer-inset: {% if settings.drawer_floating %}16px{% else %}0px{% endif %};
+    --drawer-overlay: {{ settings.drawer_overlay_opacity }}%;
+    --drawer-blur: {% if settings.drawer_overlay_blur %}6px{% else %}0px{% endif %};
+
     /* Motion */
     --motion-duration: {{ settings.animation_speed }}ms;
     --motion-delay: {{ settings.animation_delay }}ms;

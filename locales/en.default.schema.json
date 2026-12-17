@@ -229,7 +229,8 @@
       "animation": "Animation",
       "corners": "Corner radius",
       "badges": "Product badges",
-      "product_cards": "Product cards"
+      "product_cards": "Product cards",
+      "drawers": "Drawers"
     },
     "logo": {
       "default_logo": "Default logo",
@@ -423,6 +424,22 @@
         "secondary": "Secondary",
         "link": "Link"
       }
+    },
+    "drawers": {
+      "position": "Slide in from",
+      "position_info": "Phones always slide up from the bottom.",
+      "positions": {
+        "bottom": "Bottom",
+        "right": "Right",
+        "left": "Left",
+        "top": "Top"
+      },
+      "width": "Width",
+      "floating": "Float off the screen edges",
+      "floating_info": "Leaves a small gap around the drawer.",
+      "overlay_header": "Page overlay",
+      "overlay_opacity": "Overlay opacity",
+      "overlay_blur": "Blur the page behind"
     }
   },
   "hero_banner": {
@@ -884,6 +901,33 @@
       "adapt": "Adapt to image",
       "square": "Square",
       "portrait": "Portrait"
+    }
+  },
+  "search_drawer": {
+    "name": "Search drawer",
+    "results_name": "Search results",
+    "placeholder": "Placeholder",
+    "popular_header": "Popular searches",
+    "popular_terms": "Search terms",
+    "popular_terms_info": "Separate with commas.",
+    "links_header": "Links",
+    "menu_1": "First menu",
+    "menu_2": "Second menu",
+    "menu_heading_info": "Empty uses the menu name.",
+    "products_header": "Products",
+    "products_collection": "Collection",
+    "products_count": "Products to show",
+    "results_header": "Live results",
+    "results_limit": "Results per type",
+    "show_collections": "Show collections",
+    "show_articles": "Show articles",
+    "show_pages": "Show pages",
+    "defaults": {
+      "heading": "Search",
+      "placeholder": "Search products, categories, or collections…",
+      "popular_heading": "Popular Searches",
+      "products_heading": "Products",
+      "button_label": "See Results"
     }
   }
 }

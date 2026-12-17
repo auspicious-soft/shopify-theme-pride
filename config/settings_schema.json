@@ -862,6 +862,79 @@
     ]
   },
   {
+    "name": "t:theme_settings.categories.drawers",
+    "settings": [
+      {
+        "type": "select",
+        "id": "drawer_position",
+        "label": "t:theme_settings.drawers.position",
+        "info": "t:theme_settings.drawers.position_info",
+        "options": [
+          {
+            "value": "bottom",
+            "label": "t:theme_settings.drawers.positions.bottom"
+          },
+          {
+            "value": "right",
+            "label": "t:theme_settings.drawers.positions.right"
+          },
+          {
+            "value": "left",
+            "label": "t:theme_settings.drawers.positions.left"
+          },
+          {
+            "value": "top",
+            "label": "t:theme_settings.drawers.positions.top"
+          }
+        ],
+        "default": "bottom"
+      },
+      {
+        "type": "range",
+        "id": "drawer_width",
+        "label": "t:theme_settings.drawers.width",
+        "min": 400,
+        "max": 900,
+        "step": 10,
+        "unit": "px",
+        "default": 700
+      },
+      {
+        "type": "checkbox",
+        "id": "drawer_floating",
+        "label": "t:theme_settings.drawers.floating",
+        "info": "t:theme_settings.drawers.floating_info",
+        "default": true
+      },
+      {
+        "type": "color_scheme",
+        "id": "drawer_color_scheme",
+        "label": "t:labels.color_scheme",
+        "default": "scheme-1"
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.drawers.overlay_header"
+      },
+      {
+        "type": "range",
+        "id": "drawer_overlay_opacity",
+        "label": "t:theme_settings.drawers.overlay_opacity",
+        "min": 0,
+        "max": 90,
+        "step": 5,
+        "unit": "%",
+        "default": 40
+      },
+      {
+        "type": "checkbox",
+        "id": "drawer_overlay_blur",
+        "label": "t:theme_settings.drawers.overlay_blur",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "t:theme_settings.categories.animation",
     "settings": [
       {

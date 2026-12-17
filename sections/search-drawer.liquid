@@ -1,0 +1,370 @@
+{%- liquid
+  assign types = 'product'
+  if section.settings.show_collections
+    assign types = types | append: ',collection'
+  endif
+  if section.settings.show_articles
+    assign types = types | append: ',article'
+  endif
+  if section.settings.show_pages
+    assign types = types | append: ',page'
+  endif
+
+  assign terms = section.settings.popular_terms | split: ','
+  assign menu_1 = section.settings.menu_1
+  assign menu_2 = section.settings.menu_2
+  assign products_collection = section.settings.products_collection
+  assign products_count = section.settings.products_count
+
+  assign heading = section.settings.heading
+  if heading == blank
+    assign heading = 'search_drawer.title' | t
+  endif
+  assign placeholder = section.settings.placeholder
+  if placeholder == blank
+    assign placeholder = 'search_drawer.placeholder' | t
+  endif
+  assign button_label = section.settings.button_label
+  if button_label == blank
+    assign button_label = 'search_drawer.see_results' | t
+  endif
+-%}
+
+{{ 'search-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'search-drawer.js' | asset_url }}" type="module"></script>
+
+<dialog
+  id="SearchDrawer"
+  class="{% render 'drawer-class', class: 'search-drawer' %}"
+  aria-labelledby="SearchDrawerTitle"
+>
+  <search-drawer
+    class="search-drawer__inner"
+    data-url="{{ routes.predictive_search_url }}"
+    data-types="{{ types }}"
+    data-limit="{{ section.settings.results_limit }}"
+  >
+    <div class="drawer__header">
+      <h2 id="SearchDrawerTitle" class="drawer__title section-heading heading-size--{{ section.settings.heading_size }}">
+        {{- heading | escape -}}
+      </h2>
+      <button type="button" class="drawer__close" data-drawer-close>
+        {{- 'icon-close.svg' | inline_asset_content -}}
+        <span class="visually-hidden">{{ 'search_drawer.close' | t }}</span>
+      </button>
+    </div>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-drawer__form">
+      <div class="search-drawer__field">
+        <label for="SearchDrawerInput" class="visually-hidden">{{ 'search_drawer.label' | t }}</label>
+        <input
+          id="SearchDrawerInput"
+          class="search-drawer__input"
+          type="search"
+          name="q"
+          placeholder="{{ placeholder | escape }}"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          autofocus
+          aria-controls="SearchDrawerResults"
+          data-search-input
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="button" class="search-drawer__clear" data-search-clear hidden>
+          {{- 'search_drawer.clear' | t -}}
+        </button>
+        <button type="submit" class="search-drawer__submit" data-search-submit>
+          {{- 'icon-search.svg' | inline_asset_content -}}
+          <span class="visually-hidden">{{ 'search_drawer.submit' | t }}</span>
+        </button>
+      </div>
+
+      <div class="drawer__body search-drawer__body">
+        <div class="search-drawer__suggestions" data-search-suggestions>
+          {%- if terms.size > 0 -%}
+            <div class="search-drawer__group">
+              <h3 class="search-drawer__group-title">{{ section.settings.popular_heading }}</h3>
+              <ul class="search-drawer__tags" role="list">
+                {%- for term in terms -%}
+                  {%- assign term = term | strip -%}
+                  {%- if term != blank -%}
+                    <li>
+                      <a
+                        class="search-drawer__tag"
+                        href="{{ routes.search_url }}?q={{ term | url_encode }}"
+                        data-search-term="{{ term | escape }}"
+                      >
+                        {{- term | escape -}}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- if menu_1 != blank or menu_2 != blank -%}
+            <div class="search-drawer__menus">
+              {%- for menu in (1..2) -%}
+                {%- liquid
+                  if menu == 1
+                    assign links = menu_1
+                    assign menu_heading = section.settings.menu_1_heading | default: menu_1.title
+                  else
+                    assign links = menu_2
+                    assign menu_heading = section.settings.menu_2_heading | default: menu_2.title
+                  endif
+                -%}
+                {%- if links != blank -%}
+                  <div class="search-drawer__group">
+                    <h3 class="search-drawer__group-title">{{ menu_heading | escape }}</h3>
+                    <ul class="search-drawer__links" role="list">
+                      {%- for link in links.links -%}
+                        <li>
+                          <a href="{{ link.url }}" class="search-drawer__link">{{ link.title | escape }}</a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- if products_collection != blank or request.design_mode -%}
+            <div class="search-drawer__group">
+              <h3 class="search-drawer__group-title">{{ section.settings.products_heading }}</h3>
+              <ul class="search-drawer__products" role="list">
+                {%- if products_collection != blank -%}
+                  {%- for product in products_collection.products limit: products_count -%}
+                    <li>{% render 'product-card-mini', product: product, index: forloop.index %}</li>
+                  {%- endfor -%}
+                {%- else -%}
+                  {%- for i in (1..products_count) -%}
+                    <li>{% render 'product-card-mini', index: i %}</li>
+                  {%- endfor -%}
+                {%- endif -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div
+          id="SearchDrawerResults"
+          class="search-drawer__results"
+          data-search-results
+          hidden
+        ></div>
+      </div>
+
+      <div class="drawer__footer search-drawer__footer" data-search-footer hidden>
+        <button
+          type="submit"
+          class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }} search-drawer__see-all"
+        >
+          {{- button_label | escape -}}
+        </button>
+      </div>
+    </form>
+
+    <p class="visually-hidden" role="status" data-search-status></p>
+  </search-drawer>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:search_drawer.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:search_drawer.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "t:search_drawer.placeholder",
+      "default": "t:search_drawer.defaults.placeholder"
+    },
+    {
+      "type": "header",
+      "content": "t:search_drawer.popular_header"
+    },
+    {
+      "type": "text",
+      "id": "popular_heading",
+      "label": "t:labels.heading",
+      "default": "t:search_drawer.defaults.popular_heading"
+    },
+    {
+      "type": "text",
+      "id": "popular_terms",
+      "label": "t:search_drawer.popular_terms",
+      "info": "t:search_drawer.popular_terms_info"
+    },
+    {
+      "type": "header",
+      "content": "t:search_drawer.links_header"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "t:search_drawer.menu_1"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_heading",
+      "label": "t:labels.heading",
+      "info": "t:search_drawer.menu_heading_info",
+      "visible_if": "{{ section.settings.menu_1 != blank }}"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "t:search_drawer.menu_2"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_heading",
+      "label": "t:labels.heading",
+      "info": "t:search_drawer.menu_heading_info",
+      "visible_if": "{{ section.settings.menu_2 != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:search_drawer.products_header"
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "label": "t:labels.heading",
+      "default": "t:search_drawer.defaults.products_heading"
+    },
+    {
+      "type": "collection",
+      "id": "products_collection",
+      "label": "t:search_drawer.products_collection"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "t:search_drawer.products_count",
+      "min": 2,
+      "max": 8,
+      "step": 2,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "t:search_drawer.results_header"
+    },
+    {
+      "type": "range",
+      "id": "results_limit",
+      "label": "t:search_drawer.results_limit",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collections",
+      "label": "t:search_drawer.show_collections",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_articles",
+      "label": "t:search_drawer.show_articles",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pages",
+      "label": "t:search_drawer.show_pages",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "t:search_drawer.defaults.button_label"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:labels.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:labels.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:labels.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:labels.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:labels.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.button_sizes.large"
+        }
+      ],
+      "default": "large"
+    }
+  ]
+}
+{% endschema %}

@@ -210,7 +210,14 @@
         <ul class="site-header__utilities" role="list">
           {%- if section.settings.show_search -%}
             <li>
-              <a href="{{ routes.search_url }}" class="site-header__utility">
+              <a
+                href="{{ routes.search_url }}"
+                class="site-header__utility"
+                data-drawer-open="SearchDrawer"
+                aria-haspopup="dialog"
+                aria-controls="SearchDrawer"
+                aria-expanded="false"
+              >
                 {{- 'header.search' | t -}}
               </a>
             </li>

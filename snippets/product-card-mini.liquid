@@ -1,0 +1,75 @@
+{%- doc -%}
+  Small horizontal product card: image, vendor, title and price. Used in the
+  search drawer and cart recommendations. Styles: assets/product-card.css.
+
+  @param {product} [product] - The product. Leave blank for a placeholder card.
+  @param {number} [index] - Card position, used to vary the placeholder artwork.
+  @param {string} [loading] - Image loading: 'lazy' (default) or 'eager'.
+
+  @example
+  {% render 'product-card-mini', product: product %}
+{%- enddoc -%}
+
+{%- liquid
+  assign placeholder_index = index | default: 1 | minus: 1 | modulo: 4 | plus: 1
+  if product
+    assign url = product.url
+    assign title = product.title
+    assign vendor = product.vendor
+    assign price = product.price
+    assign compare_price = product.compare_at_price
+    assign image = product.featured_image
+  else
+    assign url = routes.all_products_collection_url
+    assign title = 'product_card.placeholder_title' | t
+    assign vendor = blank
+    assign price = 9900
+    assign compare_price = 12900
+    assign image = nil
+  endif
+  assign on_sale = false
+  if compare_price > price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="product-mini">
+  <div class="product-mini__media">
+    {%- if image -%}
+      {{
+        image
+        | image_url: width: 240
+        | image_tag:
+          alt: '',
+          class: 'product-mini__image',
+          sizes: '80px',
+          widths: '80, 160, 240',
+          loading: loading | default: 'lazy'
+      }}
+    {%- else -%}
+      {{
+        'product-apparel-'
+        | append: placeholder_index
+        | placeholder_svg_tag: 'product-mini__image product-mini__image--placeholder'
+      }}
+    {%- endif -%}
+  </div>
+  <div class="product-mini__info">
+    {%- if settings.product_card_show_vendor and vendor != blank -%}
+      <p class="product-mini__vendor">{{ vendor | escape }}</p>
+    {%- endif -%}
+    <h3 class="product-mini__title">
+      <a href="{{ url }}" class="product-mini__link">{{ title | escape }}</a>
+    </h3>
+    <div class="product-mini__price">
+      {%- if on_sale -%}
+        <span class="visually-hidden">{{ 'product_card.sale_price' | t }}</span>
+      {%- endif -%}
+      <span class="product-mini__price-current">{{ price | money }}</span>
+      {%- if on_sale -%}
+        <span class="visually-hidden">{{ 'product_card.regular_price' | t }}</span>
+        <s class="product-mini__price-compare">{{ compare_price | money }}</s>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

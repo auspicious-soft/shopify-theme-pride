@@ -91,6 +91,27 @@
     "password": "Password",
     "enter": "Enter"
   },
+  "search_drawer": {
+    "title": "Search",
+    "close": "Close search",
+    "label": "Search",
+    "placeholder": "Search products, categories, or collections…",
+    "submit": "Search",
+    "clear": "Clear",
+    "see_results": "See results",
+    "tabs_label": "Result types",
+    "tabs": {
+      "products": "Product",
+      "collections": "Collection",
+      "articles": "Articles",
+      "pages": "Pages"
+    },
+    "results_count": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "no_results": "No results for “{{ terms }}”"
+  },
   "search": {
     "title": "Search",
     "placeholder": "Search articles, pages, or products",

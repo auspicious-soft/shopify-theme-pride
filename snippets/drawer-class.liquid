@@ -1,0 +1,14 @@
+{%- doc -%}
+  Class list for a drawer <dialog>, from Theme settings › Drawers.
+
+  @param {string} [class] - Extra classes.
+
+  @example
+  <dialog class="{% render 'drawer-class', class: 'search-drawer' %}">
+{%- enddoc -%}
+{%- capture classes -%}
+  drawer drawer--{{ settings.drawer_position }} color-{{ settings.drawer_color_scheme.id }}
+  {%- unless settings.drawer_floating %} drawer--flush{% endunless -%}
+  {%- if class != blank %} {{ class }}{% endif -%}
+{%- endcapture -%}
+{{- classes | strip -}}

@@ -21,7 +21,7 @@
 
       {%- if show_tabs -%}
         <div
-          class="multi-collection__tabs"
+          class="multi-collection__tabs pill-tabs"
           role="tablist"
           {% if section.settings.heading != blank %}
             aria-labelledby="MultiCollectionHeading-{{ section.id }}"
@@ -33,7 +33,7 @@
             {%- assign tab_label = block.settings.tab_label | default: block.settings.collection.title | default: block.settings.banner_title -%}
             <button
               type="button"
-              class="multi-collection__tab"
+              class="multi-collection__tab pill-tabs__tab"
               role="tab"
               id="MultiCollectionTab-{{ block.id }}"
               aria-controls="MultiCollectionPanel-{{ block.id }}"

@@ -30,6 +30,7 @@
     {{ 'quick-view.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'product-card.js' | asset_url }}" type="module"></script>
     <script src="{{ 'quick-view.js' | asset_url }}" type="module"></script>
+    <script src="{{ 'drawer.js' | asset_url }}" type="module"></script>
 
     {% # Social, title, favicon, etc. %}
     {% render 'meta-tags' %}
@@ -51,5 +52,6 @@
     </main>
 
     {% section 'footer' %}
+    {% section 'search-drawer' %}
   </body>
 </html>
