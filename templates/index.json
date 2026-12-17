@@ -442,7 +442,7 @@
         "show_thumbnails": true,
         "autoplay": false,
         "interval": 6,
-        "transition": "blinds",
+        "transition": "split",
         "transition_speed": 1200,
         "text_reveal": true,
         "color_scheme": "scheme-10",
