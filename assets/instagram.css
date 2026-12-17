@@ -1,9 +1,9 @@
 /* Instagram (sections/instagram.liquid): heading and text on the left, the
-   profile (avatar ring, handle, follow button) on the right, then the photos in one of three styles (Photos › Style):
+   profile (avatar ring, handle, follow button) on the right, then the
+   photos in one of two styles (Photos › Style):
    - Normal: a still grid (Columns setting; two on mobile).
    - Wave: auto-scrolling strip; photos lean up and down, straighten on hover.
-   - Clothesline: framed photos hang from a line by clothespins and sway.
-   The moving styles pause on hover and stay still for reduced motion.
+     It pauses on hover and stays still for reduced motion.
    Shared parts: .section-heading, .button, .view-all--*, .slider-* (base.css). */
 .instagram {
   --ig-gap: var(--card-gap, 16px);
@@ -219,9 +219,9 @@ a.instagram__handle:hover {
   margin: 0;
 }
 
-/* ---------- Looping strips: Wave, Clothesline ---------- */
+/* ---------- Looping strip: Wave ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .instagram:is(.instagram--wave, .instagram--clothesline) .instagram__track {
+  .instagram--wave .instagram__track {
     /* One photo set is 1 / repeats of the track */
     animation: instagram-loop var(--ig-duration, 24s) linear infinite;
   }
@@ -236,7 +236,7 @@ a.instagram__handle:hover {
 }
 /* Still, for reduced motion: one set, scrolled by hand */
 @media (prefers-reduced-motion: reduce) {
-  .instagram:is(.instagram--wave, .instagram--clothesline) .instagram__stage {
+  .instagram--wave .instagram__stage {
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -270,96 +270,6 @@ a.instagram__handle:hover {
   rotate: 0deg;
   translate: 0 -6px;
   scale: 1.04;
-}
-
-/* Clothesline: a line across the top; each photo hangs in a frame from a
-   peg and sways, each a little out of step */
-.instagram--clothesline .instagram__track {
-  position: relative;
-  padding-block: 34px 24px;
-}
-.instagram--clothesline .instagram__track::before {
-  content: "";
-  position: absolute;
-  inset: 22px 0 auto;
-  height: 2px;
-  background-color: var(--ig-line-color, var(--color-border));
-}
-/* The clothespin, drawn on the card so it sways with it: two wooden halves
-   (::before, with a rounded sheen) and a metal spring (::after). The line
-   runs through the notch near the top. */
-.instagram--clothesline .instagram__card::before,
-.instagram--clothesline .instagram__card::after {
-  content: "";
-  position: absolute;
-  top: -34px;
-  left: 50%;
-  z-index: 2;
-  width: 20px;
-  height: 70px;
-  translate: -50% 0;
-  pointer-events: none;
-  -webkit-mask: var(--ig-peg) center / contain no-repeat;
-  mask: var(--ig-peg) center / contain no-repeat;
-}
-.instagram--clothesline .instagram__card::before {
-  --ig-peg: url("icon-clothespin.svg");
-  background:
-    linear-gradient(90deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 35%, rgb(0 0 0 / 0) 60%, rgb(0 0 0 / 0.18)),
-    var(--ig-clip-color, var(--color-accent));
-}
-.instagram--clothesline .instagram__card::after {
-  --ig-peg: url("icon-clothespin-spring.svg");
-  background-color: var(--ig-clip-wire-color, var(--color-foreground-secondary));
-}
-.instagram--clothesline .instagram__card {
-  padding: 10px 10px 0;
-  border-radius: var(--radius-small);
-  background-color: var(--color-background);
-  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--color-foreground) 45%, transparent);
-  color: var(--color-foreground);
-  transform-origin: 50% 0;
-  rotate: -2deg;
-}
-.instagram--clothesline .instagram__item:nth-child(even) .instagram__card {
-  rotate: 2deg;
-}
-.instagram--clothesline .instagram__media {
-  border-radius: var(--radius-small);
-}
-.instagram--clothesline .instagram__card:not(:has(.instagram__frame-caption)) {
-  padding-bottom: 34px;
-}
-.instagram--clothesline .instagram__frame-caption {
-  display: block;
-  padding: 12px 4px 14px;
-  overflow: hidden;
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-heading--family);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .instagram--clothesline .instagram__card {
-    animation: instagram-sway calc(var(--motion-duration) * 4) var(--motion-ease) infinite alternate;
-  }
-  .instagram--clothesline .instagram__item:nth-child(even) .instagram__card {
-    animation-delay: calc(var(--motion-duration) * -2);
-  }
-  .instagram--clothesline .instagram__item:nth-child(3n) .instagram__card {
-    animation-delay: calc(var(--motion-duration) * -1);
-  }
-  .instagram--clothesline .instagram__card:is(:hover, :focus-visible) {
-    animation-play-state: paused;
-  }
-}
-@keyframes instagram-sway {
-  from {
-    rotate: -2.5deg;
-  }
-  to {
-    rotate: 2.5deg;
-  }
 }
 
 /* ---------- Mobile ---------- */

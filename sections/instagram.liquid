@@ -27,10 +27,10 @@
       assign ratio = blank
   endcase
 
-  # Wave and Clothesline repeat the photo set until the strip is wider than
+  # Wave repeats the photo set until the strip is wider than
   # any screen, then loop by one set width. Normal shows the set once.
   assign moving = false
-  if style == 'wave' or style == 'clothesline'
+  if style == 'wave'
     assign moving = true
   endif
   assign repeats = 1
@@ -47,17 +47,12 @@
       assign seconds_per_photo = 4
   endcase
   assign loop_duration = photo_count | times: seconds_per_photo
-
-  assign frame_caption = false
-  if style == 'clothesline'
-    assign frame_caption = true
-  endif
 -%}
 
 {{ 'instagram.css' | asset_url | stylesheet_tag }}
 <div
   class="instagram instagram--{{ style }} block-container section-padding color-{{ scheme.id }}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
-  style="--ig-card-width: {{ section.settings.card_width }}px; --ig-columns: {{ section.settings.columns }}; {% if ratio != blank %}--ig-ratio: {{ ratio }}; {% endif %} --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; {% if style == 'clothesline' %}{% if section.settings.clip_color != blank %}--ig-clip-color: {{ section.settings.clip_color }}; {% endif %}{% if section.settings.clip_wire_color != blank %}--ig-clip-wire-color: {{ section.settings.clip_wire_color }}; {% endif %}{% if section.settings.line_color != blank %}--ig-line-color: {{ section.settings.line_color }}; {% endif %}{% endif %} --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  style="--ig-card-width: {{ section.settings.card_width }}px; --ig-columns: {{ section.settings.columns }}; {% if ratio != blank %}--ig-ratio: {{ ratio }}; {% endif %} --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- comment -%}
     Profile (right of the heading, as in the design): avatar with a ring,
@@ -173,7 +168,6 @@
             loading: loading,
             show_overlay: section.settings.show_overlay,
             show_corner_icon: section.settings.show_corner_icon,
-            show_frame_caption: frame_caption,
             index: forloop.index0
           -%}
         {%- endfor -%}
@@ -396,10 +390,6 @@
         {
           "value": "wave",
           "label": "t:instagram.slider_styles.wave"
-        },
-        {
-          "value": "clothesline",
-          "label": "t:instagram.slider_styles.clothesline"
         }
       ],
       "default": "normal"
@@ -511,32 +501,6 @@
       "id": "show_corner_icon",
       "label": "t:instagram.show_corner_icon",
       "default": true
-    },
-    {
-      "type": "header",
-      "content": "t:instagram.clothesline_header",
-      "visible_if": "{{ section.settings.slider_style == 'clothesline' }}"
-    },
-    {
-      "type": "color",
-      "id": "clip_color",
-      "label": "t:instagram.clip_color",
-      "info": "t:instagram.clip_color_info",
-      "visible_if": "{{ section.settings.slider_style == 'clothesline' }}"
-    },
-    {
-      "type": "color",
-      "id": "clip_wire_color",
-      "label": "t:instagram.clip_wire_color",
-      "info": "t:instagram.clip_wire_color_info",
-      "visible_if": "{{ section.settings.slider_style == 'clothesline' }}"
-    },
-    {
-      "type": "color",
-      "id": "line_color",
-      "label": "t:instagram.line_color",
-      "info": "t:instagram.line_color_info",
-      "visible_if": "{{ section.settings.slider_style == 'clothesline' }}"
     },
     {
       "type": "header",

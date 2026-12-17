@@ -8,7 +8,6 @@
   @param {string} [loading] - Image loading: 'lazy' (default) or 'eager'.
   @param {boolean} [show_overlay] - Show the hover overlay with the Instagram icon and caption.
   @param {boolean} [show_corner_icon] - Show a small Instagram icon in the photo's top-right corner.
-  @param {boolean} [show_frame_caption] - Write the caption in the photo's frame (Clothesline style).
   @param {number} [index] - Position in the set, used to vary the placeholder.
 
   @example
@@ -76,14 +75,11 @@
       {%- if show_overlay -%}
         <span class="instagram__overlay" aria-hidden="true">
           <span class="instagram__overlay-icon">{{ 'icon-instagram.svg' | inline_asset_content }}</span>
-          {%- if caption != blank and show_frame_caption != true -%}
+          {%- if caption != blank -%}
             <span class="instagram__caption text-size--small">{{ caption | escape }}</span>
           {%- endif -%}
         </span>
       {%- endif -%}
     </span>
-    {%- if show_frame_caption and caption != blank -%}
-      <span class="instagram__frame-caption text-size--small">{{ caption | escape }}</span>
-    {%- endif -%}
   </{{ card_tag }}>
 </li>

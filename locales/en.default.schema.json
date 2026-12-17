@@ -905,13 +905,6 @@
       "none": "None"
     },
     "show_corner_icon": "Show Instagram icon on photos",
-    "clothesline_header": "Clothesline",
-    "clip_color": "Clothespin color",
-    "clip_color_info": "Empty uses the scheme’s accent color.",
-    "clip_wire_color": "Spring color",
-    "clip_wire_color_info": "Empty uses the scheme’s secondary text color.",
-    "line_color": "Line color",
-    "line_color_info": "Empty uses the scheme’s border color.",
     "heading": "Heading",
     "text": "Text",
     "button_header": "Follow button",
@@ -930,14 +923,13 @@
     },
     "slider_header": "Photos",
     "slider_style": "Style",
-    "slider_style_info": "Normal is a still grid. Wave and Clothesline move on their own.",
+    "slider_style_info": "Normal is a still grid. Wave moves on its own.",
     "slider_styles": {
       "normal": "Normal",
-      "wave": "Wave",
-      "clothesline": "Clothesline"
+      "wave": "Wave"
     },
     "speed": "Speed",
-    "speed_info": "Wave and Clothesline only.",
+    "speed_info": "Wave only.",
     "speeds": {
       "slow": "Slow",
       "medium": "Medium",
@@ -955,7 +947,7 @@
       "link": "Post link",
       "link_info": "Optional. Defaults to the profile link.",
       "caption": "Caption",
-      "caption_info": "Shown on hover, or in the frame for Clothesline."
+      "caption_info": "Shown on hover."
     },
     "defaults": {
       "handle": "@yourstore",
@@ -964,7 +956,7 @@
     },
     "columns": "Columns",
     "columns_info": "Normal style only. Two on mobile.",
-    "card_width_info": "Wave and Clothesline only."
+    "card_width_info": "Wave only."
   },
   "scroll_showcase": {
     "name": "Scroll showcase",
