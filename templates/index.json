@@ -594,7 +594,7 @@
         "image_ratio_custom": 124,
         "card_gap": 16,
         "show_overlay": true,
-        "show_corner_icon": true,
+        "show_corner_icon": false,
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 60
