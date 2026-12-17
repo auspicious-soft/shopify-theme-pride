@@ -261,6 +261,11 @@ input[type="submit"] {
   height: 34px;
   object-fit: contain;
 }
+/* Theme editor only, until an icon is uploaded */
+.ring-badge__icon--placeholder {
+  fill: currentcolor;
+  opacity: 0.6;
+}
 /* Uploaded icon with an icon color: the icon's shape masks a solid fill */
 .ring-badge__icon--tinted {
   display: block;

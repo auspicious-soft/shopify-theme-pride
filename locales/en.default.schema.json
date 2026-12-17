@@ -747,7 +747,7 @@
     "interval": "Change slides every",
     "style_header": "Style",
     "color_scheme": "Color scheme",
-    "color_scheme_info": "Text sets the copy and counter color, background the overlay, secondary background the badge circle, accent the star.",
+    "color_scheme_info": "Text sets the copy and counter color, background the overlay, secondary background the badge circle, accent the badge icon color.",
     "slide_block": {
       "name": "Slide",
       "image": "Image",
@@ -774,10 +774,11 @@
     "text_2_info": "Leave empty to use the store name.",
     "link": "Badge link",
     "icon": "Icon",
+    "icon_info": "Use a square SVG or PNG with a transparent background. Without an icon the circle stays empty.",
     "circle_color": "Circle color",
     "color_info": "Leave empty to use the section's default color.",
     "icon_color": "Icon color",
-    "icon_color_info": "Fills the star, or the shape of an uploaded icon. Clear it to keep an uploaded icon's own colors."
+    "icon_color_info": "Fills the shape of the uploaded icon. Clear it to keep the icon's own colors."
   },
   "footer": {
     "color_scheme": "Color scheme",
