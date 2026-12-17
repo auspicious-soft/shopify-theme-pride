@@ -440,7 +440,8 @@
       "overlay_header": "Page overlay",
       "overlay_opacity": "Overlay opacity",
       "overlay_blur": "Blur the page behind",
-      "color_scheme_info": "Used by every drawer: search, cart and filters."
+      "color_scheme_info": "Used by every drawer: search, cart and filters.",
+      "heading_size": "Heading size"
     }
   },
   "hero_banner": {

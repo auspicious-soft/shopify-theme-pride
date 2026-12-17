@@ -88,7 +88,7 @@
         "look_button_style": "primary",
         "look_button_size": "small",
         "show_markers": true,
-        "color_scheme": "scheme-8",
+        "color_scheme": "scheme-4",
         "transparent_header": "default"
       }
     },
@@ -181,7 +181,7 @@
         "offset_right": 30,
         "sticky_center": true,
         "sticky_offset": 100,
-        "color_scheme": "scheme-9",
+        "color_scheme": "scheme-1",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -205,8 +205,8 @@
         "overlay_opacity": 50,
         "height": 540,
         "height_mobile": 480,
-        "color_scheme": "scheme-9",
-        "banner_color_scheme": "scheme-10",
+        "color_scheme": "scheme-1",
+        "banner_color_scheme": "scheme-5",
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -269,7 +269,7 @@
         "button_size": "medium",
         "card_gap_x": 16,
         "card_gap_y": 30,
-        "color_scheme": "scheme-9",
+        "color_scheme": "scheme-1",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -363,8 +363,8 @@
         "card_title_size": "medium",
         "button_style": "primary",
         "button_size": "medium",
-        "color_scheme": "scheme-9",
-        "card_color_scheme": "scheme-11",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-3",
         "padding_top": 24,
         "padding_bottom": 64
       }
@@ -446,7 +446,7 @@
         "transition": "split",
         "transition_speed": 2000,
         "text_reveal": true,
-        "color_scheme": "scheme-10",
+        "color_scheme": "scheme-5",
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -466,7 +466,7 @@
         "card_width": 328,
         "card_gap": 16,
         "show_navigation": true,
-        "color_scheme": "scheme-9",
+        "color_scheme": "scheme-1",
         "padding_top": 60,
         "padding_bottom": 60
       }
@@ -482,7 +482,7 @@
             "text": "<p>Discover thoughtfully designed pieces that bring comfort and character to your everyday wardrobe. From effortless layers to modern essentials, find styles that feel as good as they look.</p>",
             "button_label": "",
             "button_link": "",
-            "color_scheme": "scheme-11",
+            "color_scheme": "scheme-3",
             "panel_background": "primary"
           }
         },
@@ -494,7 +494,7 @@
             "text": "<p>Express yourself through distinctive designs, elevated details, and versatile pieces that make every outfit feel uniquely yours.</p>",
             "button_label": "",
             "button_link": "",
-            "color_scheme": "scheme-11",
+            "color_scheme": "scheme-3",
             "panel_background": "secondary"
           }
         }
@@ -515,7 +515,7 @@
         "text_size": "large",
         "button_style": "primary",
         "button_size": "medium",
-        "color_scheme": "scheme-9",
+        "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 60
       }
@@ -605,7 +605,7 @@
         "card_gap": 16,
         "show_overlay": true,
         "show_corner_icon": false,
-        "color_scheme": "scheme-9",
+        "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 64
       }

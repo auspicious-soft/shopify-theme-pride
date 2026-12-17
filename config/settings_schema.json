@@ -900,6 +900,30 @@
         "default": 700
       },
       {
+        "type": "select",
+        "id": "drawer_heading_size",
+        "label": "t:theme_settings.drawers.heading_size",
+        "options": [
+          {
+            "value": "small",
+            "label": "t:labels.heading_sizes.small"
+          },
+          {
+            "value": "medium",
+            "label": "t:labels.heading_sizes.medium"
+          },
+          {
+            "value": "large",
+            "label": "t:labels.heading_sizes.large"
+          },
+          {
+            "value": "xlarge",
+            "label": "t:labels.heading_sizes.xlarge"
+          }
+        ],
+        "default": "large"
+      },
+      {
         "type": "checkbox",
         "id": "drawer_floating",
         "label": "t:theme_settings.drawers.floating",

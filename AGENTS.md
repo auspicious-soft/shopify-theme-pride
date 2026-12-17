@@ -167,8 +167,11 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   layout) opens it from any `[data-drawer-open="<id>"]` (keep an `href` as
   the no-JS fallback), animates the close, handles backdrop/Escape and opens
   it when its section is selected in the editor. Theme settings › Drawers
-  sets the side (default bottom), width, floating gap, color scheme and
-  overlay; phones always get a bottom sheet.
+  sets the side (default bottom), width, title size
+  (`heading-size--{{ settings.drawer_heading_size }}`), floating gap, color
+  scheme and overlay for every drawer; phones always get a bottom sheet. A
+  drawer's section holds only its own content (title text, lists, buttons),
+  never a second color scheme or title size.
 - **Product cards and badges:** `snippets/product-card.liquid` reads the
   Product cards theme settings directly (image height, vendor, title size,
   thumbnails, quick add; image height and thumbnails in view become
@@ -249,9 +252,9 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   element. `css-variables` outputs each scheme as `.color-<scheme id>`, which
   re-declares the ten `--color-*` roles and sets background and text color;
   the first scheme is also `:root`. Inside a section, always use the
-  `--color-*` tokens so the chosen scheme applies. Default schemes (scheme-1
-  light, scheme-2 dark, then curated palettes) live in
-  `config/settings_data.json`.
+  `--color-*` tokens so the chosen scheme applies. The theme ships five
+  Pride schemes (scheme-1 light, scheme-2 dark, scheme-3 beige, scheme-4
+  taupe, scheme-5 black) in `config/settings_data.json`; keep it to these.
 - **Transparent header:** `layout/theme.liquid` wraps the announcement bar
   and header in `.site-top` (`display: contents` unless transparent).
   Template-level control lives in each JSON template's first section: a

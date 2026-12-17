@@ -56,7 +56,7 @@
     data-limit="{{ section.settings.results_limit }}"
   >
     <div class="drawer__header">
-      <h2 id="SearchDrawerTitle" class="drawer__title section-heading heading-size--{{ section.settings.heading_size }}">
+      <h2 id="SearchDrawerTitle" class="drawer__title section-heading heading-size--{{ settings.drawer_heading_size }}">
         {{- heading | escape -}}
       </h2>
       <button type="button" class="drawer__close" data-drawer-close>
@@ -199,30 +199,6 @@
       "id": "heading",
       "label": "t:labels.heading",
       "default": "t:search_drawer.defaults.heading"
-    },
-    {
-      "type": "select",
-      "id": "heading_size",
-      "label": "t:labels.heading_size",
-      "options": [
-        {
-          "value": "small",
-          "label": "t:labels.heading_sizes.small"
-        },
-        {
-          "value": "medium",
-          "label": "t:labels.heading_sizes.medium"
-        },
-        {
-          "value": "large",
-          "label": "t:labels.heading_sizes.large"
-        },
-        {
-          "value": "xlarge",
-          "label": "t:labels.heading_sizes.xlarge"
-        }
-      ],
-      "default": "large"
     },
     {
       "type": "text",
