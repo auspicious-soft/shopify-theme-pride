@@ -21,6 +21,7 @@
     "layout_type": "wide",
     "container_width": 1920,
     "gutter_desktop": 48,
+    "corner_radius_small": 4,
     "product_card_image_shape": "adapt",
     "product_card_thumbnails_visible": 6,
     "show_sale_badge": true,
