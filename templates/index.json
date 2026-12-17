@@ -465,6 +465,7 @@
         "button_below_mobile": true,
         "card_width": 328,
         "card_gap": 16,
+        "show_navigation": true,
         "color_scheme": "scheme-9",
         "padding_top": 60,
         "padding_bottom": 60
@@ -525,6 +526,7 @@
         "photo_aTDyLK": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/insta-1.png",
             "link": "",
             "caption": ""
           }
@@ -532,6 +534,7 @@
         "photo_aGYPBy": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/insta-2.png",
             "link": "",
             "caption": ""
           }
@@ -539,6 +542,7 @@
         "photo_PmUUw7": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/insta-3.png",
             "link": "",
             "caption": ""
           }
@@ -546,6 +550,7 @@
         "photo_TRNbME": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/insta-4.png",
             "link": "",
             "caption": ""
           }
@@ -553,13 +558,7 @@
         "photo_gQXEeB": {
           "type": "photo",
           "settings": {
-            "link": "",
-            "caption": ""
-          }
-        },
-        "photo_LM93aJ": {
-          "type": "photo",
-          "settings": {
+            "image": "shopify://shop_images/insta-6.png",
             "link": "",
             "caption": ""
           }
@@ -570,8 +569,7 @@
         "photo_aGYPBy",
         "photo_PmUUw7",
         "photo_TRNbME",
-        "photo_gQXEeB",
-        "photo_LM93aJ"
+        "photo_gQXEeB"
       ],
       "name": "t:instagram.name",
       "settings": {
@@ -587,9 +585,11 @@
         "button_size": "medium",
         "button_below_mobile": true,
         "slider_style": "clothesline",
+        "columns": 5,
         "speed": "medium",
         "card_width": 300,
-        "image_ratio": "portrait",
+        "image_ratio": "adapt",
+        "image_ratio_custom": 124,
         "card_gap": 16,
         "show_overlay": true,
         "color_scheme": "",
