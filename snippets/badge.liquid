@@ -12,9 +12,9 @@
   @param {string} [text] - First ring text. Default: the store name.
   @param {string} [text_2] - Second ring text. Default: the store name.
   @param {string} [link] - Makes the badge a link when set.
-  @param {object} [icon] - Uploaded image used instead of the star.
+  @param {object} [icon] - Uploaded icon shown in the circle. Without it the theme editor shows a placeholder and the live store shows the plain circle.
   @param {string} [circle_color] - Circle color. Default: the button color.
-  @param {string} [icon_color] - Icon color. Fills the star, or the shape of an uploaded icon (which otherwise keeps its own colors). Default: the button text color.
+  @param {string} [icon_color] - Fills the shape of the uploaded icon, which otherwise keeps its own colors.
   @param {boolean} [spin] - Rotate the ring. Default: false.
   @param {string} [class] - Extra classes for the root element.
 
@@ -68,8 +68,9 @@
       ></span>
     {%- elsif icon != blank -%}
       {{ icon | image_url: width: 120 | image_tag: alt: '', class: 'ring-badge__icon', loading: 'lazy' }}
-    {%- else -%}
-      {{ 'icon-star.svg' | inline_asset_content }}
+    {%- elsif request.design_mode -%}
+      {%- comment -%} Editor only: prompts the merchant to upload an icon. The live store shows the plain circle. {%- endcomment -%}
+      {{ 'image' | placeholder_svg_tag: 'ring-badge__icon ring-badge__icon--placeholder' }}
     {%- endif -%}
   </span>
 </{{ badge_tag }}>
