@@ -27,7 +27,7 @@ product-card {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 18px 16px 14px;
+  padding: 20px 16px 16px;
   /* The section background shows through as the divider (color scheme › Background) */
   border-bottom: 1px solid var(--color-background);
 }
@@ -100,7 +100,7 @@ product-card {
 /* Image */
 .product-card__media {
   position: relative;
-  margin: var(--product-card-padding) var(--product-card-padding) 0;
+  margin: 16px var(--product-card-padding) 0;
   aspect-ratio: 100 / var(--product-card-ratio, 136);
   overflow: hidden;
   border-radius: calc(var(--product-card-radius) - var(--product-card-padding) / 2);
@@ -208,7 +208,7 @@ product-card:focus-within .product-card__action {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 16px var(--product-card-padding) 20px;
+  padding: 16px var(--product-card-padding) 24px;
 }
 .product-card__thumb-list {
   display: flex;
