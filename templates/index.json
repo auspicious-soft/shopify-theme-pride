@@ -586,7 +586,7 @@
         "button_style": "secondary",
         "button_size": "medium",
         "button_below_mobile": true,
-        "slider_style": "wave",
+        "slider_style": "clothesline",
         "speed": "medium",
         "card_width": 300,
         "image_ratio": "portrait",
