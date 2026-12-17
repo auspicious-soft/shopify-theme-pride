@@ -927,11 +927,6 @@
     },
     "card_width": "Photo width",
     "image_ratio": "Photo shape",
-    "image_ratios": {
-      "square": "Square",
-      "portrait": "Portrait",
-      "landscape": "Landscape"
-    },
     "show_overlay": "Show hover overlay",
     "show_overlay_info": "Instagram icon and caption on hover.",
     "style_header": "Style",

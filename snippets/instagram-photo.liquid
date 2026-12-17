@@ -49,7 +49,12 @@
       {% endif %}
     {% endif %}
   >
-    <span class="instagram__media">
+    <span
+      class="instagram__media"
+      {% if block.settings.image %}
+        style="--ig-photo-ratio: {{ block.settings.image.aspect_ratio }};"
+      {% endif %}
+    >
       {%- if block.settings.image -%}
         {{
           block.settings.image

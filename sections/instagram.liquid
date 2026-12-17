@@ -9,13 +9,22 @@
     assign loading = 'eager'
   endif
 
-  case section.settings.image_ratio
+  # Photo shape: a fixed ratio for every photo, or (Original image) each
+  # photo's own ratio, set per photo by the instagram-photo snippet.
+  assign shape = section.settings.image_ratio | default: 'adapt'
+  case shape
     when 'portrait'
-      assign ratio = '4 / 5'
+      assign ratio = '3 / 4'
+    when 'tall'
+      assign ratio = '2 / 3'
+    when 'square'
+      assign ratio = '1 / 1'
     when 'landscape'
       assign ratio = '4 / 3'
+    when 'custom'
+      assign ratio = '100 / ' | append: section.settings.image_ratio_custom
     else
-      assign ratio = '1 / 1'
+      assign ratio = blank
   endcase
 
   # Wave and Clothesline repeat the photo set until the strip is wider than
@@ -48,7 +57,7 @@
 {{ 'instagram.css' | asset_url | stylesheet_tag }}
 <div
   class="instagram instagram--{{ style }} block-container section-padding color-{{ scheme.id }}{% if section.settings.button_below_mobile %} view-all-below-mobile{% endif %}"
-  style="--ig-card-width: {{ section.settings.card_width }}px; --ig-columns: {{ section.settings.columns }}; --ig-ratio: {{ ratio }}; --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  style="--ig-card-width: {{ section.settings.card_width }}px; --ig-columns: {{ section.settings.columns }}; {% if ratio != blank %}--ig-ratio: {{ ratio }}; {% endif %} --card-gap: {{ section.settings.card_gap }}px; --ig-repeats: {{ repeats }}; --ig-duration: {{ loop_duration }}s; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- capture view_all -%}
     {%- if section.settings.button_label != blank and profile_url != blank -%}
@@ -364,19 +373,42 @@
       "label": "t:instagram.image_ratio",
       "options": [
         {
-          "value": "square",
-          "label": "t:instagram.image_ratios.square"
+          "value": "portrait",
+          "label": "t:theme_settings.product_cards.image_shapes.portrait"
         },
         {
-          "value": "portrait",
-          "label": "t:instagram.image_ratios.portrait"
+          "value": "tall",
+          "label": "t:theme_settings.product_cards.image_shapes.tall"
+        },
+        {
+          "value": "square",
+          "label": "t:theme_settings.product_cards.image_shapes.square"
         },
         {
           "value": "landscape",
-          "label": "t:instagram.image_ratios.landscape"
+          "label": "t:theme_settings.product_cards.image_shapes.landscape"
+        },
+        {
+          "value": "adapt",
+          "label": "t:theme_settings.product_cards.image_shapes.adapt"
+        },
+        {
+          "value": "custom",
+          "label": "t:theme_settings.product_cards.image_shapes.custom"
         }
       ],
-      "default": "portrait"
+      "default": "adapt"
+    },
+    {
+      "type": "range",
+      "id": "image_ratio_custom",
+      "label": "t:theme_settings.product_cards.image_ratio",
+      "min": 50,
+      "max": 180,
+      "step": 2,
+      "unit": "%",
+      "default": 124,
+      "visible_if": "{{ section.settings.image_ratio == 'custom' }}"
     },
     {
       "type": "range",
