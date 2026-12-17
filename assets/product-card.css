@@ -28,7 +28,8 @@ product-card {
   justify-content: space-between;
   gap: 12px;
   padding: 18px 16px 14px;
-  border-bottom: 1px solid var(--color-border);
+  /* The section background shows through as the divider (color scheme › Background) */
+  border-bottom: 1px solid var(--color-background);
 }
 .product-card__heading {
   display: grid;
