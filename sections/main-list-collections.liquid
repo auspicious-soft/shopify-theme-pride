@@ -1,124 +1,101 @@
 {%- liquid
-  assign columns = 3
+  assign selected = section.settings.collections
+  assign load_more = false
+  if section.settings.pagination_style == 'load_more'
+    assign load_more = true
+  endif
   assign eager_count = 0
   if section.index <= 2
-    assign eager_count = columns
+    assign eager_count = 3
+  endif
+  assign description_words = nil
+  if section.settings.show_description
+    assign description_words = section.settings.description_words
   endif
 -%}
 
 {{ 'main-list-collections.css' | asset_url | stylesheet_tag }}
+{%- if load_more and selected == blank -%}
+  <script src="{{ 'main-list-collections.js' | asset_url }}" type="module"></script>
+{%- endif -%}
 
-<div
+<collection-list
   class="collection-list block-container section-padding color-{{ section.settings.color_scheme.id }}"
   style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --list-tall-ratio: {{ section.settings.tall_ratio }}; --list-short-ratio: {{ section.settings.short_ratio }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  data-section-id="{{ section.id }}"
 >
-  {%- paginate collections by section.settings.per_page -%}
-    {%- liquid
-      assign show_placeholders = false
-      if collections.size == 0
-        assign show_placeholders = true
-      endif
-      assign description_words = nil
-      if section.settings.show_description
-        assign description_words = section.settings.description_words
-      endif
+  {%- if selected != blank -%}
+    {%- comment -%} Chosen collections: shown in the picked order, all on one page. {%- endcomment -%}
+    {%- render 'collection-list-grid',
+      items: selected,
+      eager_count: eager_count,
+      title_size: section.settings.title_size,
+      description_words: description_words
     -%}
+  {%- else -%}
+    {%- paginate collections by section.settings.per_page -%}
+      {%- render 'collection-list-grid',
+        items: collections,
+        offset: paginate.current_offset,
+        eager_count: eager_count,
+        title_size: section.settings.title_size,
+        description_words: description_words
+      -%}
 
-    {%- comment -%}
-      Staggered grid: item i goes to column (i mod 3). Cards alternate tall and
-      short down each column, starting short in the middle column, so the
-      columns interlock (tall/short, short/tall, tall/short). Mobile shows one
-      column in list order (--item-order).
-    {%- endcomment -%}
-    <div class="collection-list__grid">
-      {%- for column in (1..columns) -%}
-        {%- assign column_index = column | minus: 1 -%}
-        <div class="collection-list__column">
-          <ul class="collection-list__stack" role="list">
-            {%- if show_placeholders -%}
-              {%- for i in (1..6) -%}
-                {%- liquid
-                  assign index0 = forloop.index0
-                  assign item_column = index0 | modulo: columns
-                  if item_column != column_index
-                    continue
-                  endif
-                  assign row = index0 | divided_by: columns
-                  assign parity = row | plus: column_index | modulo: 2
-                  assign shape = 'short'
-                  if parity == 0
-                    assign shape = 'tall'
-                  endif
-                -%}
-                {%- render 'collection-list-card', shape: shape, index: forloop.index, title_size: section.settings.title_size -%}
-              {%- endfor -%}
-            {%- else -%}
-              {%- for item in collections -%}
-                {%- liquid
-                  assign index0 = forloop.index0
-                  assign item_column = index0 | modulo: columns
-                  if item_column != column_index
-                    continue
-                  endif
-                  assign row = index0 | divided_by: columns
-                  assign parity = row | plus: column_index | modulo: 2
-                  assign shape = 'short'
-                  if parity == 0
-                    assign shape = 'tall'
-                  endif
-                  assign loading = 'lazy'
-                  if forloop.index <= eager_count
-                    assign loading = 'eager'
-                  endif
-                -%}
-                {%- render 'collection-list-card',
-                  item: item,
-                  shape: shape,
-                  index: forloop.index,
-                  loading: loading,
-                  title_size: section.settings.title_size,
-                  description_words: description_words
-                -%}
-              {%- endfor -%}
+      {%- if paginate.pages > 1 -%}
+        {%- if load_more -%}
+          {%- liquid
+            assign shown = paginate.current_offset | plus: collections.size
+          -%}
+          <div class="collection-list__load-more">
+            <p class="collection-list__status" role="status" data-status>
+              {{- 'collection_list.showing' | t: shown: shown, total: paginate.items -}}
+            </p>
+            {%- if paginate.next -%}
+              <a
+                href="{{ paginate.next.url }}"
+                class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+                data-load-more
+              >
+                {{- 'collection_list.load_more' | t -}}
+              </a>
             {%- endif -%}
-          </ul>
-        </div>
-      {%- endfor -%}
-    </div>
-
-    {%- if paginate.pages > 1 -%}
-      <nav class="collection-list__pagination" aria-label="{{ 'collection_list.pagination' | t }}">
-        <ul role="list">
-          {%- if paginate.previous -%}
-            <li>
-              <a href="{{ paginate.previous.url }}" class="collection-list__page collection-list__page--arrow" aria-label="{{ 'collection_list.previous' | t }}">
-                {{- 'icon-chevron.svg' | inline_asset_content -}}
-              </a>
-            </li>
-          {%- endif -%}
-          {%- for part in paginate.parts -%}
-            <li>
-              {%- if part.is_link -%}
-                <a href="{{ part.url }}" class="collection-list__page" aria-label="{{ 'collection_list.page' | t: number: part.title }}">{{ part.title }}</a>
-              {%- elsif part.title == paginate.current_page -%}
-                <span class="collection-list__page" aria-current="page" aria-label="{{ 'collection_list.page' | t: number: part.title }}">{{ part.title }}</span>
-              {%- else -%}
-                <span class="collection-list__page collection-list__page--gap">{{ part.title }}</span>
+          </div>
+        {%- else -%}
+          <nav class="collection-list__pagination" aria-label="{{ 'collection_list.pagination' | t }}">
+            <ul role="list">
+              {%- if paginate.previous -%}
+                <li>
+                  <a href="{{ paginate.previous.url }}" class="collection-list__page collection-list__page--arrow" aria-label="{{ 'collection_list.previous' | t }}">
+                    {{- 'icon-chevron.svg' | inline_asset_content -}}
+                  </a>
+                </li>
               {%- endif -%}
-            </li>
-          {%- endfor -%}
-          {%- if paginate.next -%}
-            <li>
-              <a href="{{ paginate.next.url }}" class="collection-list__page collection-list__page--arrow collection-list__page--next" aria-label="{{ 'collection_list.next' | t }}">
-                {{- 'icon-chevron.svg' | inline_asset_content -}}
-              </a>
-            </li>
-          {%- endif -%}
-        </ul>
-      </nav>
-    {%- endif -%}
-  {%- endpaginate -%}
-</div>
+              {%- for part in paginate.parts -%}
+                <li>
+                  {%- if part.is_link -%}
+                    <a href="{{ part.url }}" class="collection-list__page" aria-label="{{ 'collection_list.page' | t: number: part.title }}">{{ part.title }}</a>
+                  {%- elsif part.title == paginate.current_page -%}
+                    <span class="collection-list__page" aria-current="page" aria-label="{{ 'collection_list.page' | t: number: part.title }}">{{ part.title }}</span>
+                  {%- else -%}
+                    <span class="collection-list__page collection-list__page--gap">{{ part.title }}</span>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+              {%- if paginate.next -%}
+                <li>
+                  <a href="{{ paginate.next.url }}" class="collection-list__page collection-list__page--arrow collection-list__page--next" aria-label="{{ 'collection_list.next' | t }}">
+                    {{- 'icon-chevron.svg' | inline_asset_content -}}
+                  </a>
+                </li>
+              {%- endif -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</collection-list>
 
 {% schema %}
 {
@@ -131,6 +108,34 @@
       "content": "t:collection_list.info"
     },
     {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "t:collection_list.collections",
+      "info": "t:collection_list.collections_info",
+      "limit": 50
+    },
+    {
+      "type": "header",
+      "content": "t:collection_list.pagination_header"
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:collection_list.pagination_style",
+      "info": "t:collection_list.pagination_style_info",
+      "options": [
+        {
+          "value": "numbers",
+          "label": "t:collection_list.pagination_styles.numbers"
+        },
+        {
+          "value": "load_more",
+          "label": "t:collection_list.pagination_styles.load_more"
+        }
+      ],
+      "default": "numbers"
+    },
+    {
       "type": "range",
       "id": "per_page",
       "label": "t:collection_list.per_page",
@@ -138,6 +143,48 @@
       "max": 48,
       "step": 3,
       "default": 24
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:collection_list.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:collection_list.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:collection_list.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:collection_list.button_styles.link"
+        }
+      ],
+      "default": "secondary",
+      "visible_if": "{{ section.settings.pagination_style == 'load_more' }}"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:collection_list.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:collection_list.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:collection_list.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:collection_list.button_sizes.large"
+        }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.pagination_style == 'load_more' }}"
     },
     {
       "type": "header",

@@ -83,6 +83,24 @@ a.collection-list__card:focus-visible .collection-list__image {
   color: var(--color-foreground-secondary);
 }
 
+/* Load more: status text and button */
+.collection-list__load-more {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 48px;
+}
+.collection-list__status {
+  margin: 0;
+  font-size: var(--text-size-small);
+  color: var(--color-foreground-secondary);
+}
+.collection-list[aria-busy="true"] [data-load-more] {
+  opacity: 0.6;
+  cursor: progress;
+  pointer-events: none;
+}
+
 /* Pagination */
 .collection-list__pagination {
   margin-top: 48px;
@@ -154,7 +172,8 @@ a.collection-list__page:hover {
   .collection-list__item {
     order: var(--item-order);
   }
-  .collection-list__pagination {
+  .collection-list__pagination,
+  .collection-list__load-more {
     margin-top: 32px;
   }
 }

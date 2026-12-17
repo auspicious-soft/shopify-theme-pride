@@ -1,0 +1,84 @@
+{%- doc -%}
+  Renders the staggered collection grid of the collection list
+  (sections/main-list-collections.liquid): three columns of tall and short
+  cards. Card i goes to column (i mod 3), and cards alternate tall and short
+  down each column, starting short in the middle column, so the columns
+  interlock. Positions count from `offset`, so a page loaded with "Load more"
+  continues the pattern; mobile shows one column in list order.
+
+  @param {object} [items] - The collections to show (the paginated `collections` or a collection list setting). Leave blank for six placeholder cards.
+  @param {number} [offset] - Number of collections before this page (paginate.current_offset). Defaults to 0.
+  @param {number} [eager_count] - Cards (counted from the top of the list) whose image loads eagerly. Defaults to 0.
+  @param {string} [title_size] - Title size preset: small, medium or large.
+  @param {number} [description_words] - Words of each description to show. Leave blank to hide descriptions.
+
+  @example
+  {% render 'collection-list-grid', items: collections, offset: paginate.current_offset, eager_count: 3, title_size: 'medium', description_words: 12 %}
+{%- enddoc -%}
+
+{%- liquid
+  assign columns = 3
+  assign offset = offset | default: 0
+  assign eager_count = eager_count | default: 0
+  assign show_placeholders = false
+  if items == blank or items.size == 0
+    assign show_placeholders = true
+  endif
+-%}
+
+<div class="collection-list__grid">
+  {%- for column in (1..columns) -%}
+    {%- assign column_index = column | minus: 1 -%}
+    <div class="collection-list__column">
+      <ul class="collection-list__stack" role="list" data-column="{{ column_index }}">
+        {%- if show_placeholders -%}
+          {%- for i in (1..6) -%}
+            {%- liquid
+              assign index0 = forloop.index0
+              assign item_column = index0 | modulo: columns
+              if item_column != column_index
+                continue
+              endif
+              assign row = index0 | divided_by: columns
+              assign parity = row | plus: column_index | modulo: 2
+              assign shape = 'short'
+              if parity == 0
+                assign shape = 'tall'
+              endif
+            -%}
+            {%- render 'collection-list-card', shape: shape, index: forloop.index, title_size: title_size -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for item in items -%}
+            {%- liquid
+              assign index0 = forloop.index0 | plus: offset
+              assign item_column = index0 | modulo: columns
+              if item_column != column_index
+                continue
+              endif
+              assign row = index0 | divided_by: columns
+              assign parity = row | plus: column_index | modulo: 2
+              assign shape = 'short'
+              if parity == 0
+                assign shape = 'tall'
+              endif
+              assign position = index0 | plus: 1
+              assign loading = 'lazy'
+              if position <= eager_count
+                assign loading = 'eager'
+              endif
+            -%}
+            {%- render 'collection-list-card',
+              item: item,
+              shape: shape,
+              index: position,
+              loading: loading,
+              title_size: title_size,
+              description_words: description_words
+            -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  {%- endfor -%}
+</div>

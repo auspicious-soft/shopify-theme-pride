@@ -22,7 +22,10 @@
     "collection_list": {
       "type": "main-list-collections",
       "settings": {
+        "pagination_style": "numbers",
         "per_page": 24,
+        "button_style": "secondary",
+        "button_size": "medium",
         "tall_ratio": 138,
         "short_ratio": 82,
         "title_size": "medium",
