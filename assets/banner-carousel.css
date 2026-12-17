@@ -151,28 +151,15 @@ banner-carousel {
   opacity: 0.85;
   transition: opacity var(--motion-duration) var(--motion-ease);
 }
-/* Active border, drawn over the image so the thumbnail keeps its size */
-.banner-carousel__thumb::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border: 2px solid transparent;
-  border-radius: inherit;
-  pointer-events: none;
-  transition: border-color var(--motion-duration) var(--motion-ease);
-}
-.banner-carousel__thumb[aria-current="true"]::before {
-  border-color: var(--color-foreground);
-}
+/* Active thumbnail: a thin line along the bottom edge only, in the button
+   color, as in the hero banner's Shop the look thumbnails */
 .banner-carousel__thumb::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 4px;
-  background-color: var(--color-foreground);
-  scale: 1 0;
-  transform-origin: bottom;
+  height: 2px;
+  background-color: var(--color-button);
+  scale: 0 1;
   transition: scale var(--motion-duration) var(--motion-ease);
 }
 .banner-carousel__thumb:hover {
@@ -431,7 +418,6 @@ banner-carousel {
 @media (prefers-reduced-motion: reduce) {
   .banner-carousel__bar-fill,
   .banner-carousel__thumb,
-  .banner-carousel__thumb::before,
   .banner-carousel__thumb::after {
     transition: none;
   }
