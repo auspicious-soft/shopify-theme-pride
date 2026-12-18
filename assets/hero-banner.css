@@ -269,15 +269,11 @@ hero-banner {
   opacity: calc(1 - var(--p) * 1.4);
   transform: translate3d(0, calc(var(--p) * -30%), 0);
 }
-.hero-banner--logo-parallax .hero-banner__logo {
-  transform: translate3d(0, calc(var(--p) * 120%), 0);
-}
 .hero-banner--logo-zoom .hero-banner__logo {
-  opacity: calc(1 - var(--p) * 1.2);
   transform: scale(calc(1 + var(--p) * 0.45));
 }
 .hero-banner--logo-shrink .hero-banner__logo {
-  opacity: calc(1 - var(--p) * 0.5);
+  transform-origin: center;
   transform: scale(calc(1 - var(--p) * 0.55));
 }
 

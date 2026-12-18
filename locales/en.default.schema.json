@@ -595,7 +595,6 @@
     "logo_scroll_options": {
       "none": "None",
       "fade": "Fade",
-      "parallax": "Parallax",
       "zoom": "Zoom out",
       "shrink": "Shrink"
     }
