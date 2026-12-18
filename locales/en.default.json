@@ -53,7 +53,7 @@
   "header": {
     "main_menu": "Main menu",
     "country_label": "Country/region",
-    "country_submit": "Update",
+    "localization_label": "Country/region and language",
     "search": "Search",
     "account": "Account",
     "bag": "Bag",

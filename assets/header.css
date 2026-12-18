@@ -770,25 +770,28 @@ a.mega-menu__card:hover .mega-menu__card-caption {
   line-height: 1;
 }
 
-/* Country and language selectors */
+/* Country and language selector: a <details> dropdown in the .header-dropdown shell */
 .header-localization {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 44px;
 }
-.header-localization__form {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.header-localization[aria-busy="true"] {
+  opacity: 0.6;
+  pointer-events: none;
 }
-.header-localization__field {
+.header-localization__menu {
   position: relative;
+}
+.header-localization__toggle {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 24px;
+  min-height: 44px;
+  white-space: nowrap;
 }
-.header-localization__field:has(select:focus-visible) {
+.header-localization__toggle:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
@@ -802,22 +805,73 @@ a.mega-menu__card:hover .mega-menu__card-caption {
 .header-localization__value {
   white-space: nowrap;
 }
-.header-localization__select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
-  font-size: max(16px, var(--text-size-medium)); /* at least 16px so iOS does not zoom on focus */
+.header-localization__chevron {
+  display: flex;
+  width: 16px;
+  height: 16px;
 }
-.header-localization__submit {
-  font: inherit;
-  color: inherit;
+.header-localization .header-localization__panel {
+  top: calc(100% + var(--header-padding, 10px));
+  right: 0;
+  left: auto;
+  width: max-content;
+  min-width: 260px;
+  max-width: min(340px, calc(100vw - 2 * var(--page-margin, 16px)));
+}
+.header-localization .header-localization__panel--up {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+.header-localization__panel--up::before {
+  top: 100%;
+  bottom: auto;
+}
+.header-localization__form {
+  display: grid;
+  gap: 8px;
+}
+.header-localization__group + .header-localization__group {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+.header-localization__heading {
+  margin: 0;
+  padding: 6px 12px 4px;
+  color: var(--color-foreground-secondary);
+  font-size: var(--text-size-small);
+}
+.header-localization__list {
+  max-height: min(280px, 45vh);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.header-localization__option {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  border: 0;
   background: none;
-  border: 1px solid currentcolor;
-  border-radius: var(--style-border-radius-inputs);
-  padding: 2px 8px;
+  color: inherit;
+  font: inherit;
+  text-align: start;
   cursor: pointer;
+}
+.header-localization__option:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.header-localization__option[aria-current="true"] {
+  background-color: var(--color-background-secondary);
+}
+.header-localization__name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-localization__currency {
+  flex: none;
+  color: var(--color-foreground-secondary);
+  font-size: var(--text-size-small);
 }
 
 /* Menu drawer: shell is the shared .drawer (base.css); this styles the menu. */

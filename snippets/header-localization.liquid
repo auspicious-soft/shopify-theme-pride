@@ -1,99 +1,136 @@
 {%- doc -%}
-  Renders the header's localization form: a country/currency selector and a
-  language selector, each a <custom-select> (assets/custom-select.js) whose
-  button shows the current value (the country's flag and currency, or the
-  language code). Without JavaScript that value sits over a transparent
-  native select. assets/header.js submits the form on change; without
-  JavaScript a submit button shows. The caller checks that more than one country or language is
-  available.
+  Renders the header's localization selector: a <details> dropdown whose
+  summary shows the current country's flag and currency (or the language
+  code when only languages are shown) and whose panel is the shared
+  .header-dropdown with a Country/region list and a Language list. Every
+  option is a submit button of the localization form, so it works without
+  JavaScript; assets/header.js keeps one dropdown open at a time and closes
+  it on Escape or an outside click. The caller checks that more than one
+  country or language is available.
 
   @param {string} id - Unique id for the form. Pass a different id for each
     copy on the page (the header bar and the menu drawer).
-  @param {boolean} [show_country] - Render the country selector.
-  @param {boolean} [show_language] - Render the language selector.
+  @param {boolean} [show_country] - Render the country list.
+  @param {boolean} [show_language] - Render the language list.
+  @param {string} [scheme_id] - Color scheme id for the dropdown panel.
+  @param {boolean} [open_up] - Open the panel above the trigger (menu drawer footer).
   @param {string} [class] - Extra classes for the wrapper.
 
   @example
-  {% render 'header-localization', id: 'HeaderLocalization', show_country: true, show_language: true %}
+  {% render 'header-localization', id: 'HeaderLocalization', show_country: true, show_language: true, scheme_id: 'scheme-1' %}
 {%- enddoc -%}
 
 <localization-form class="header-localization {{ class }}">
-  {%- form 'localization', id: id, class: 'header-localization__form' -%}
-    <input type="hidden" name="return_to" value="{{ request.path }}">
-
-    {%- if show_country -%}
-      <custom-select class="select select--bare header-localization__field" data-align="end">
-        <span class="select__display" aria-hidden="true">
-          {{
-            localization.country
-            | image_url: width: 40
-            | image_tag: alt: '', width: 20, height: 20, class: 'header-localization__flag', loading: 'eager'
-          }}
-          <span class="header-localization__value">
-            {{- localization.country.currency.iso_code }}
-            {{ localization.country.currency.symbol -}}
-          </span>
-        </span>
-        <label class="visually-hidden" for="{{ id }}-Country">
+  <details class="header-menu header-localization__menu" data-header-menu>
+    <summary class="header-localization__toggle">
+      <span class="visually-hidden">
+        {%- if show_country and show_language -%}
+          {{- 'header.localization_label' | t -}}
+        {%- elsif show_country -%}
           {{- 'header.country_label' | t -}}
-        </label>
-        <select
-          id="{{ id }}-Country"
-          class="header-localization__select"
-          name="country_code"
-          data-localization-select
-        >
-          {%- for country in localization.available_countries -%}
-            <option
-              value="{{ country.iso_code }}"
-              {% if country.iso_code == localization.country.iso_code %}
-                selected
-              {% endif %}
-            >
-              {{- country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol -}})
-            </option>
-          {%- endfor -%}
-        </select>
-        <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
-      </custom-select>
-    {%- endif -%}
-
-    {%- if show_language -%}
-      <custom-select class="select select--bare header-localization__field" data-align="end">
-        <span class="select__display" aria-hidden="true">
-          <span class="header-localization__value">
-            {{- localization.language.iso_code | upcase -}}
-          </span>
-        </span>
-        <label class="visually-hidden" for="{{ id }}-Language">
+        {%- else -%}
           {{- 'header.language_label' | t -}}
-        </label>
-        <select
-          id="{{ id }}-Language"
-          class="header-localization__select"
-          name="language_code"
-          data-localization-select
-        >
-          {%- for language in localization.available_languages -%}
-            <option
-              value="{{ language.iso_code }}"
-              lang="{{ language.iso_code }}"
-              {% if language.iso_code == localization.language.iso_code %}
-                selected
-              {% endif %}
-            >
-              {{- language.endonym_name | capitalize -}}
-            </option>
-          {%- endfor -%}
-        </select>
-        <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
-      </custom-select>
-    {%- endif -%}
+        {%- endif -%}
+      </span>
+      {%- if show_country -%}
+        {{
+          localization.country
+          | image_url: width: 40
+          | image_tag: alt: '', width: 20, height: 20, class: 'header-localization__flag', loading: 'eager'
+        }}
+        <span class="header-localization__value">
+          {{- localization.country.currency.iso_code }}
+          {{ localization.country.currency.symbol -}}
+        </span>
+      {%- else -%}
+        <span class="header-localization__value">
+          {{- localization.language.iso_code | upcase -}}
+        </span>
+      {%- endif -%}
+      <span class="site-header__chevron header-localization__chevron" aria-hidden="true">
+        {{- 'icon-chevron.svg' | inline_asset_content -}}
+      </span>
+    </summary>
 
-    <noscript>
-      <button type="submit" class="header-localization__submit">
-        {{- 'header.country_submit' | t -}}
-      </button>
-    </noscript>
-  {%- endform -%}
+    <div class="header-dropdown header-localization__panel{% if open_up %} header-localization__panel--up{% endif %} color-{{ scheme_id }}">
+      {%- form 'localization', id: id, class: 'header-localization__form' -%}
+        <input type="hidden" name="return_to" value="{{ request.path }}">
+
+        {%- if show_country -%}
+          <div class="header-localization__group">
+            <p class="header-localization__heading" id="{{ id }}-CountryHeading">
+              {{- 'header.country_label' | t -}}
+            </p>
+            <ul
+              class="header-dropdown__list header-localization__list"
+              role="list"
+              aria-labelledby="{{ id }}-CountryHeading"
+            >
+              {%- for country in localization.available_countries -%}
+                {%- liquid
+                  assign is_current = false
+                  if country.iso_code == localization.country.iso_code
+                    assign is_current = true
+                  endif
+                -%}
+                <li class="header-dropdown__item">
+                  <button
+                    type="submit"
+                    class="header-dropdown__link header-localization__option"
+                    name="country_code"
+                    value="{{ country.iso_code }}"
+                    {% if is_current %}
+                      aria-current="true"
+                    {% endif %}
+                  >
+                    {{
+                      country
+                      | image_url: width: 40
+                      | image_tag: alt: '', width: 20, height: 20, class: 'header-localization__flag', loading: 'lazy'
+                    }}
+                    <span class="header-localization__name">{{ country.name }}</span>
+                    <span class="header-localization__currency">
+                      {{- country.currency.iso_code }}
+                      {{ country.currency.symbol -}}
+                    </span>
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if show_language -%}
+          <div class="header-localization__group">
+            <p class="header-localization__heading" id="{{ id }}-LanguageHeading">
+              {{- 'header.language_label' | t -}}
+            </p>
+            <ul
+              class="header-dropdown__list header-localization__list"
+              role="list"
+              aria-labelledby="{{ id }}-LanguageHeading"
+            >
+              {%- for language in localization.available_languages -%}
+                <li class="header-dropdown__item">
+                  <button
+                    type="submit"
+                    class="header-dropdown__link header-localization__option"
+                    name="language_code"
+                    value="{{ language.iso_code }}"
+                    lang="{{ language.iso_code }}"
+                    {% if language.iso_code == localization.language.iso_code %}
+                      aria-current="true"
+                    {% endif %}
+                  >
+                    <span class="header-localization__name">{{ language.endonym_name | capitalize }}</span>
+                    <span class="header-localization__currency">{{ language.iso_code | upcase }}</span>
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </details>
 </localization-form>

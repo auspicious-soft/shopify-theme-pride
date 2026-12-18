@@ -12,8 +12,8 @@
  *   "Open menus on" setting is Hover, keeps one open at a time, closes on
  *   Escape, an outside click or when focus leaves, and flips a dropdown that
  *   would run off the right edge.
- * - <localization-form>: submits the country selector as soon as a country
- *   is picked. Without JavaScript a submit button shows.
+ * - <localization-form>: a <details> dropdown (same open/close handling as
+ *   the menus) whose options are submit buttons; marks itself busy on submit.
  *
  * As custom elements they set themselves up again whenever the theme editor
  * re-renders the section.
@@ -65,8 +65,8 @@ class SiteHeader extends HTMLElement {
   setupMenus(signal) {
     const nav = this.querySelector(".site-header__nav");
     this.menus = [...this.querySelectorAll("details[data-header-menu]")];
-    if (!nav || this.menus.length === 0) return;
-    const hover = nav.dataset.menuTrigger === "hover";
+    if (this.menus.length === 0) return;
+    const hover = nav?.dataset.menuTrigger === "hover";
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 
     for (const menu of this.menus) {
@@ -84,7 +84,8 @@ class SiteHeader extends HTMLElement {
       const item = menu.closest("li");
       const summary = menu.querySelector("summary");
 
-      if (hover) {
+      // Hover opens only the main menus; the localization dropdown opens on click.
+      if (hover && nav.contains(menu)) {
         item.addEventListener(
           "pointerenter",
           (event) => {
@@ -135,6 +136,7 @@ class SiteHeader extends HTMLElement {
         if (event.key !== "Escape") return;
         const open = this.menus.find((menu) => menu.open);
         if (!open) return;
+        event.preventDefault(); // keeps the menu drawer open when its localization dropdown closes
         open.open = false;
         open.querySelector("summary")?.focus();
       },
@@ -264,16 +266,9 @@ class SiteHeader extends HTMLElement {
 class LocalizationForm extends HTMLElement {
   connectedCallback() {
     this.controller = new AbortController();
-    this.addEventListener(
-      "change",
-      (event) => {
-        const select = event.target.closest("[data-localization-select]");
-        if (!select?.form) return;
-        this.setAttribute("aria-busy", "true");
-        select.form.requestSubmit();
-      },
-      { signal: this.controller.signal },
-    );
+    this.addEventListener("submit", () => this.setAttribute("aria-busy", "true"), {
+      signal: this.controller.signal,
+    });
   }
 
   disconnectedCallback() {

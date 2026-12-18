@@ -279,6 +279,7 @@
             id: 'HeaderLocalization',
             show_country: show_country,
             show_language: show_language,
+            scheme_id: section.settings.menu_color_scheme.id,
             class: 'site-header__localization'
           -%}
         {%- endif -%}
@@ -435,6 +436,8 @@
             id: 'DrawerLocalization',
             show_country: show_country,
             show_language: show_language,
+            scheme_id: section.settings.menu_color_scheme.id,
+            open_up: true,
             class: 'menu-drawer__localization'
           -%}
         {%- endif -%}
