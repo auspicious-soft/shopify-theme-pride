@@ -111,6 +111,8 @@
                       | image_url: width: 96
                       | image_tag: alt: '', class: 'page-banner__link-image', width: 48, height: 48, loading: 'lazy'
                     }}
+                  {%- else -%}
+                    {{ 'collection-1' | placeholder_svg_tag: 'page-banner__link-image page-banner__link-image--placeholder' }}
                   {%- endif -%}
                   <span>{{ link_collection.title | escape }}</span>
                 </a>

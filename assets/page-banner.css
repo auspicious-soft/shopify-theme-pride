@@ -170,6 +170,10 @@
   border-radius: calc(var(--radius-small) * 0.75);
   object-fit: cover;
 }
+.page-banner__link-image--placeholder {
+  background-color: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+  fill: color-mix(in srgb, var(--color-foreground) 35%, transparent);
+}
 @media (prefers-reduced-motion: reduce) {
   .page-banner__link {
     transition: none;
