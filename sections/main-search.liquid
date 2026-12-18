@@ -109,6 +109,7 @@
           <a
             href="{{ search_base }}"
             class="pill-tabs__tab"
+            data-collection-replace
             {% if active_type == blank %}
               aria-current="page"
             {% endif %}
@@ -132,6 +133,7 @@
             <a
               href="{{ search_base }}&type={{ type }}"
               class="pill-tabs__tab"
+              data-collection-replace
               {% if active_type == type %}
                 aria-current="page"
               {% endif %}

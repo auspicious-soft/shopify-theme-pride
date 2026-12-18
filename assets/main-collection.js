@@ -7,7 +7,8 @@
  * the section through the Section Rendering API and swap only the regions
  * marked [data-collection-region], push the URL (Back / Forward fetch again),
  * keep open filter groups open, close the drawer and ask pride-motion.js to
- * animate the new cards.
+ * animate the new cards. Links marked [data-collection-replace] (search type
+ * tabs) swap the whole section instead of the regions.
  *
  * Infinite scroll (data-mode="infinite"): when the end of the grid nears the
  * viewport, the next page's cards are appended (the URL stays the same).
@@ -42,16 +43,28 @@ class MainCollection extends HTMLElement {
     this.addEventListener(
       "click",
       (event) => {
-        const link = event.target.closest("[data-pagination] a[href], a[data-filter-clear]");
+        const link = event.target.closest("[data-pagination] a[href], a[data-filter-clear], a[data-collection-replace]");
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
+        if (link.hasAttribute("data-collection-replace")) {
+          for (const tab of link.parentElement.querySelectorAll("[data-collection-replace]")) {
+            if (tab === link) tab.setAttribute("aria-current", "page");
+            else tab.removeAttribute("aria-current");
+          }
+          this.goTo(link.href, { push: true, replaceAll: true });
+          return;
+        }
         const isPage = Boolean(link.closest("[data-pagination]"));
         this.goTo(link.href, { push: true, scroll: true, focusGrid: isPage });
       },
       { signal },
     );
 
-    window.addEventListener("popstate", () => this.goTo(window.location.href, { push: false }), { signal });
+    window.addEventListener(
+      "popstate",
+      () => this.goTo(window.location.href, { push: false, replaceAll: Boolean(this.querySelector("[data-collection-replace]")) }),
+      { signal },
+    );
 
     if (this.dataset.mode === "infinite") {
       this.setAttribute("data-ready", "");
@@ -140,7 +153,7 @@ class MainCollection extends HTMLElement {
     return url.toString();
   }
 
-  async goTo(href, { push = false, scroll = false, focusGrid = false } = {}) {
+  async goTo(href, { push = false, scroll = false, focusGrid = false, replaceAll = false } = {}) {
     this.setAttribute("aria-busy", "true");
 
     const openGroups = new Set(
@@ -150,9 +163,15 @@ class MainCollection extends HTMLElement {
     try {
       const next = await this.fetchSection(href);
 
-      for (const region of this.querySelectorAll("[data-collection-region]")) {
-        const fresh = next.querySelector(`[data-collection-region="${region.dataset.collectionRegion}"]`);
-        if (fresh) region.replaceWith(document.importNode(fresh, true));
+      if (replaceAll) {
+        const hadFocus = this.contains(document.activeElement) && document.activeElement.matches("[data-collection-replace]");
+        this.replaceChildren(...[...next.childNodes].map((node) => document.importNode(node, true)));
+        if (hadFocus) this.querySelector('[data-collection-replace][aria-current="page"]')?.focus({ preventScroll: true });
+      } else {
+        for (const region of this.querySelectorAll("[data-collection-region]")) {
+          const fresh = next.querySelector(`[data-collection-region="${region.dataset.collectionRegion}"]`);
+          if (fresh) region.replaceWith(document.importNode(fresh, true));
+        }
       }
 
       // Keep groups the shopper opened; groups with a selected value open on their own.
@@ -166,7 +185,7 @@ class MainCollection extends HTMLElement {
       const drawer = this.querySelector("dialog.drawer[open]");
       if (drawer) window.themeDrawer?.close(drawer);
 
-      const results = this.querySelector('[data-collection-region="results"]');
+      const results = this.querySelector('[data-collection-region="results"]') || this;
       results?.dispatchEvent(new CustomEvent("motion:content", { bubbles: true }));
 
       if (scroll && this.getBoundingClientRect().top < 0) {
