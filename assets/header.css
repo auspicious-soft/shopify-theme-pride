@@ -373,6 +373,38 @@
 .mega-menu__intro:hover .mega-menu__intro-image {
   scale: 1.05;
 }
+/* Full background: the image fills the panel, an overlay in the panel scheme's background keeps the text readable */
+.mega-menu__intro--background {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: flex-end;
+  min-height: 320px;
+  color: var(--color-foreground);
+}
+.mega-menu__intro--background .mega-menu__intro-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.mega-menu__intro--background .mega-menu__intro-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-background) var(--intro-overlay, 50%), transparent),
+    color-mix(in srgb, var(--color-background) calc(var(--intro-overlay, 50%) * 0.3), transparent)
+  );
+}
+.mega-menu__intro--background .mega-menu__intro-content {
+  flex: none;
+}
+.mega-menu__intro--background :is(.mega-menu__eyebrow, .mega-menu__text) {
+  color: var(--color-foreground);
+}
 .mega-menu__intro-content {
   display: flex;
   flex: 1;

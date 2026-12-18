@@ -672,6 +672,42 @@
           "label": "t:header.mega_menu.left_image"
         },
         {
+          "type": "select",
+          "id": "left_image_layout",
+          "label": "t:header.mega_menu.left_image_layout",
+          "options": [
+            {
+              "value": "top",
+              "label": "t:header.mega_menu.left_image_layouts.top"
+            },
+            {
+              "value": "background",
+              "label": "t:header.mega_menu.left_image_layouts.background"
+            }
+          ],
+          "default": "background",
+          "visible_if": "{{ block.settings.left_image != blank }}"
+        },
+        {
+          "type": "color_scheme",
+          "id": "left_color_scheme",
+          "label": "t:header.mega_menu.left_color_scheme",
+          "info": "t:header.mega_menu.left_color_scheme_info",
+          "default": "scheme-2",
+          "visible_if": "{{ block.settings.left_image != blank and block.settings.left_image_layout == 'background' }}"
+        },
+        {
+          "type": "range",
+          "id": "left_overlay",
+          "label": "t:header.mega_menu.left_overlay",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "%",
+          "default": 50,
+          "visible_if": "{{ block.settings.left_image != blank and block.settings.left_image_layout == 'background' }}"
+        },
+        {
           "type": "text",
           "id": "left_heading",
           "label": "t:labels.heading",

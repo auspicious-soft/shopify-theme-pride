@@ -118,6 +118,14 @@
       "menu_item_info": "Title of a top-level menu link with sub-links, e.g. Women.",
       "left_header": "Left panel",
       "left_image": "Image",
+      "left_image_layout": "Image layout",
+      "left_image_layouts": {
+        "top": "Above the text",
+        "background": "Full background"
+      },
+      "left_color_scheme": "Text color scheme",
+      "left_color_scheme_info": "Text, button and overlay colors over the image.",
+      "left_overlay": "Overlay opacity",
       "left_heading_info": "Leave blank to use the menu item's title.",
       "button_label_info": "Leave blank for \"View all\". Hidden when the header's View all link is off.",
       "button_link_info": "Leave blank for the menu item's page.",
