@@ -101,7 +101,7 @@
                     <div class="header-localization__fact">
                       <dt>{{ 'header.localization_currency' | t }}</dt>
                       <dd data-ticket-currency-name>
-                        {{- current_country.currency.name }} ({{ current_country.currency.iso_code }} {{ current_country.currency.symbol }})
+                        {{- current_country.currency.iso_code }} {{ current_country.currency.symbol -}}
                       </dd>
                     </div>
                   {%- endif -%}
@@ -178,7 +178,6 @@
                           value="{{ country.iso_code }}"
                           data-label="{{ country.name | escape }}"
                           data-currency="{{ country.currency.iso_code }} {{ country.currency.symbol | escape }}"
-                      data-currency-name="{{ country.currency.name | escape }} ({{ country.currency.iso_code }} {{ country.currency.symbol | escape }})"
                           data-flag="{{ country | image_url: width: 160 }}"
                           {% if country.iso_code == current_country.iso_code %}
                             checked
@@ -312,7 +311,6 @@
                       value="{{ country.iso_code }}"
                       data-label="{{ country.name | escape }}"
                       data-currency="{{ country.currency.iso_code }} {{ country.currency.symbol | escape }}"
-                      data-currency-name="{{ country.currency.name | escape }} ({{ country.currency.iso_code }} {{ country.currency.symbol | escape }})"
                       data-flag="{{ country | image_url: width: 64 }}"
                       {% if country.iso_code == current_country.iso_code %}
                         checked
