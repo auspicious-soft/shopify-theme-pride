@@ -685,6 +685,33 @@ select {
   white-space: nowrap;
 }
 
+/* Link dash: on hover (or the current page) a short line slides in before the text. Put it on the link, or on the text span inside a link. */
+.link-dash {
+  display: inline-flex;
+  align-items: center;
+}
+.link-dash::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 1px;
+  margin-inline-end: 0;
+  background-color: currentcolor;
+  transition:
+    width var(--motion-duration) var(--motion-ease),
+    margin var(--motion-duration) var(--motion-ease);
+}
+.link-dash:is(:hover, :focus-visible, [aria-current="page"])::before,
+:is(a:hover, a:focus-visible, a[aria-current="page"]) > .link-dash::before {
+  width: 12px;
+  margin-inline-end: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-dash::before {
+    transition: none;
+  }
+}
+
 /* Pill tabs: a tinted group; the selected tab fills with the button color. */
 .pill-tabs {
   display: flex;

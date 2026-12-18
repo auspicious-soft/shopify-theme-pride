@@ -217,7 +217,7 @@
                             <li class="header-dropdown__item">
                               {%- if child.links.size > 0 -%}
                                 <a href="{{ child.url }}" class="header-dropdown__link" aria-haspopup="true"{% if child.current %} aria-current="page"{% endif %}>
-                                  <span>{{ child.title | escape }}</span>
+                                  <span class="link-dash">{{ child.title | escape }}</span>
                                   <span class="header-dropdown__chevron" aria-hidden="true">
                                     {{- 'icon-chevron.svg' | inline_asset_content -}}
                                   </span>
@@ -226,14 +226,14 @@
                                   {%- for grandchild in child.links -%}
                                     <li class="header-dropdown__item">
                                       <a href="{{ grandchild.url }}" class="header-dropdown__link"{% if grandchild.current %} aria-current="page"{% endif %}>
-                                        <span>{{ grandchild.title | escape }}</span>
+                                        <span class="link-dash">{{ grandchild.title | escape }}</span>
                                       </a>
                                     </li>
                                   {%- endfor -%}
                                 </ul>
                               {%- else -%}
                                 <a href="{{ child.url }}" class="header-dropdown__link"{% if child.current %} aria-current="page"{% endif %}>
-                                  <span>{{ child.title | escape }}</span>
+                                  <span class="link-dash">{{ child.title | escape }}</span>
                                 </a>
                               {%- endif -%}
                             </li>
@@ -381,7 +381,7 @@
                                       aria-current="page"
                                     {% endif %}
                                   >
-                                    {{- grandchild.title | escape -}}
+                                    <span class="link-dash">{{ grandchild.title | escape }}</span>
                                   </a>
                                 </li>
                               {%- endfor -%}
@@ -395,7 +395,7 @@
                               aria-current="page"
                             {% endif %}
                           >
-                            {{- child.title | escape -}}
+                            <span class="link-dash">{{ child.title | escape }}</span>
                           </a>
                         {%- endif -%}
                       </li>

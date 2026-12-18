@@ -137,8 +137,7 @@
   text-decoration: none;
 }
 .search-drawer__link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--color-foreground);
 }
 .search-drawer__products {
   display: grid;

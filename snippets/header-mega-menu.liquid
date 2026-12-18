@@ -79,7 +79,7 @@
               <ul class="mega-menu__list" role="list">
                 {%- for grandchild in child.links -%}
                   <li>
-                    <a href="{{ grandchild.url }}" class="mega-menu__link"{% if grandchild.current %} aria-current="page"{% endif %}>
+                    <a href="{{ grandchild.url }}" class="mega-menu__link link-dash"{% if grandchild.current %} aria-current="page"{% endif %}>
                       <span>{{ grandchild.title | escape }}</span>
                     </a>
                   </li>

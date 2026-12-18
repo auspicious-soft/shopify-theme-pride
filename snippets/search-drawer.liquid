@@ -134,11 +134,11 @@
                   <ul class="search-drawer__links" role="list">
                     {%- if settings.search_categories != blank -%}
                       {%- for collection in settings.search_categories -%}
-                        <li><a href="{{ collection.url }}" class="search-drawer__link">{{ collection.title | escape }}</a></li>
+                        <li><a href="{{ collection.url }}" class="search-drawer__link link-dash">{{ collection.title | escape }}</a></li>
                       {%- endfor -%}
                     {%- else -%}
                       {%- for collection in collections limit: 6 -%}
-                        <li><a href="{{ collection.url }}" class="search-drawer__link">{{ collection.title | escape }}</a></li>
+                        <li><a href="{{ collection.url }}" class="search-drawer__link link-dash">{{ collection.title | escape }}</a></li>
                       {%- endfor -%}
                     {%- endif -%}
                   </ul>
@@ -151,7 +151,7 @@
                   {%- endif -%}
                   <ul class="search-drawer__links" role="list">
                     {%- for link in pages_menu.links -%}
-                      <li><a href="{{ link.url }}" class="search-drawer__link">{{ link.title | escape }}</a></li>
+                      <li><a href="{{ link.url }}" class="search-drawer__link link-dash">{{ link.title | escape }}</a></li>
                     {%- endfor -%}
                   </ul>
                 </div>
