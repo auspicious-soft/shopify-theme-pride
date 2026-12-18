@@ -61,7 +61,8 @@
       --transparent-color-background-secondary: {{ header_scheme.settings.background_secondary }};
       --transparent-color-foreground: {{ header_scheme.settings.foreground }};
       --transparent-color-foreground-secondary: {{ header_scheme.settings.foreground_secondary }};
-      --transparent-color-border: {{ header_scheme.settings.border }};
+      {%- comment -%} A see-through line in the text color, so it suits any banner image. {%- endcomment -%}
+      --transparent-color-border: {{ header_scheme.settings.foreground | color_modify: 'alpha', 0.3 }};
       --transparent-color-button: {{ header_scheme.settings.button }};
       --transparent-color-button-text: {{ header_scheme.settings.button_text }};
     }
