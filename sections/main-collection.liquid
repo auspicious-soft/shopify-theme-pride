@@ -1,5 +1,9 @@
 {%- liquid
   assign per_page = section.settings.products_per_page
+  assign infinite = false
+  if section.settings.pagination_style == 'infinite_scroll'
+    assign infinite = true
+  endif
   assign drawer_id = 'FilterDrawer-' | append: section.id
   assign form_id = 'CollectionFilters-' | append: section.id
   assign sort_by = collection.sort_by | default: collection.default_sort_by
@@ -32,6 +36,7 @@
   class="main-collection block-container section-padding color-{{ section.settings.color_scheme.id }}"
   style="--collection-columns: {{ section.settings.columns_desktop }}; --collection-columns-mobile: {{ section.settings.columns_mobile }}; --card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   data-section-id="{{ section.id }}"
+  data-mode="{% if infinite %}infinite{% else %}numbers{% endif %}"
 >
   <p class="visually-hidden" aria-live="polite" data-collection-announce></p>
 
@@ -139,7 +144,22 @@
             </li>
           {%- endfor -%}
         </ul>
-        {%- render 'pagination', paginate: paginate -%}
+        {%- if infinite -%}
+          {%- if paginate.pages > 1 -%}
+            {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
+            <div class="load-more" data-sentinel>
+              <p class="load-more__status">
+                {{- 'main_collection.showing' | t: shown: shown, total: collection.products_count -}}
+              </p>
+              {%- if paginate.next -%}
+                <span class="load-more__spinner" aria-hidden="true"></span>
+                <a href="{{ paginate.next.url }}" class="load-more__link" data-next>{{ 'pagination.next' | t }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endif -%}
       {%- else -%}
         <div class="main-collection__empty">
           {%- if active_count > 0 -%}
@@ -209,7 +229,23 @@
     },
     {
       "type": "header",
-      "content": "t:main_collection.grid_header"
+      "content": "t:collection_list.pagination_header"
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:collection_list.pagination_style",
+      "options": [
+        {
+          "value": "numbers",
+          "label": "t:collection_list.pagination_styles.numbers"
+        },
+        {
+          "value": "infinite_scroll",
+          "label": "t:collection_list.pagination_styles.infinite_scroll"
+        }
+      ],
+      "default": "numbers"
     },
     {
       "type": "range",
@@ -219,6 +255,10 @@
       "max": 48,
       "step": 4,
       "default": 16
+    },
+    {
+      "type": "header",
+      "content": "t:main_collection.grid_header"
     },
     {
       "type": "range",

@@ -42,14 +42,14 @@
 
   {%- if pages > 1 -%}
     {%- if infinite -%}
-      <div class="collection-list__load-more" data-sentinel>
-        <p class="collection-list__status" data-status>
+      <div class="load-more" data-sentinel>
+        <p class="load-more__status" data-status>
           {{- 'collection_list.showing' | t: shown: shown, total: total -}}
         </p>
         {%- if current_page < pages -%}
-          <span class="collection-list__spinner" aria-hidden="true"></span>
+          <span class="load-more__spinner" aria-hidden="true"></span>
           {%- comment -%} Without JavaScript: a plain link to the next page. {%- endcomment -%}
-          <a href="{{ base_url }}{{ next_page }}" class="collection-list__next-link" data-next>
+          <a href="{{ base_url }}{{ next_page }}" class="load-more__link" data-next>
             {{- 'collection_list.next' | t -}}
           </a>
         {%- endif -%}

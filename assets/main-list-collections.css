@@ -118,45 +118,6 @@ a.collection-list__card:focus-visible .collection-list__image {
   pointer-events: none;
 }
 
-/* Infinite scroll: status text, a spinner while loading, and a plain
-   next-page link that only shows without JavaScript. */
-.collection-list__load-more {
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  margin-top: 48px;
-}
-.collection-list__status {
-  margin: 0;
-  font-size: var(--text-size-small);
-  color: var(--color-foreground-secondary);
-}
-.collection-list__next-link {
-  color: var(--color-foreground);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.collection-list[data-ready] .collection-list__next-link {
-  display: none;
-}
-.collection-list__spinner {
-  display: none;
-  width: 28px;
-  height: 28px;
-  border: 2px solid var(--color-border);
-  border-top-color: var(--color-button);
-  border-radius: 50%;
-  animation: collection-list-spin 0.8s linear infinite;
-}
-.collection-list[data-ready][aria-busy="true"] .collection-list__spinner {
-  display: block;
-}
-@keyframes collection-list-spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
 /* Mobile: one column in collection order, no stagger */
 @media screen and (max-width: 749px) {
   .collection-list {
@@ -173,17 +134,11 @@ a.collection-list__card:focus-visible .collection-list__image {
   .collection-list__item {
     order: var(--item-order);
   }
-  .collection-list__load-more {
-    margin-top: 32px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .collection-list__image,
   .collection-list__results {
     transition: none;
-  }
-  .collection-list__spinner {
-    animation-duration: 2.4s;
   }
 }

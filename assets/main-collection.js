@@ -8,6 +8,9 @@
  * marked [data-collection-region], push the URL (Back / Forward fetch again),
  * keep open filter groups open, close the drawer and ask pride-motion.js to
  * animate the new cards.
+ *
+ * Infinite scroll (data-mode="infinite"): when the end of the grid nears the
+ * viewport, the next page's cards are appended (the URL stays the same).
  */
 
 class MainCollection extends HTMLElement {
@@ -49,11 +52,82 @@ class MainCollection extends HTMLElement {
     );
 
     window.addEventListener("popstate", () => this.goTo(window.location.href, { push: false }), { signal });
+
+    if (this.dataset.mode === "infinite") {
+      this.setAttribute("data-ready", "");
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) this.loadNext();
+        },
+        { rootMargin: "0px 0px 600px 0px" },
+      );
+      this.observeSentinel();
+    }
   }
 
   disconnectedCallback() {
     this.controller?.abort();
     this.request?.abort();
+    this.observer?.disconnect();
+  }
+
+  /** Fetches this section at a URL and returns its <main-collection>. */
+  async fetchSection(href) {
+    this.request?.abort();
+    this.request = new AbortController();
+    const url = new URL(href, window.location.href);
+    url.searchParams.set("section_id", this.dataset.sectionId);
+    const response = await fetch(url, { signal: this.request.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const next = new DOMParser().parseFromString(await response.text(), "text/html").querySelector("main-collection");
+    if (!next) throw new Error("Section markup not found");
+    return next;
+  }
+
+  /* Infinite scroll ---------------------------------------------------- */
+
+  observeSentinel() {
+    if (!this.observer) return;
+    this.observer.disconnect();
+    const sentinel = this.querySelector("[data-sentinel]");
+    if (sentinel && sentinel.querySelector("[data-next]")) this.observer.observe(sentinel);
+  }
+
+  async loadNext() {
+    const link = this.querySelector("[data-next]");
+    if (!link || this.getAttribute("aria-busy") === "true") return;
+
+    this.setAttribute("aria-busy", "true");
+    this.classList.add("is-loading-more");
+    try {
+      const next = await this.fetchSection(link.href);
+      const grid = this.querySelector(".main-collection__grid");
+      const items = next.querySelectorAll(".main-collection__grid > li");
+      grid?.append(...[...items].map((item) => document.importNode(item, true)));
+
+      const count = this.querySelector('[data-collection-region="count"]');
+      const freshCount = next.querySelector('[data-collection-region="count"]');
+      if (count && freshCount) count.replaceWith(document.importNode(freshCount, true));
+      const sentinel = this.querySelector("[data-sentinel]");
+      const freshSentinel = next.querySelector("[data-sentinel]");
+      if (sentinel && freshSentinel) sentinel.replaceWith(document.importNode(freshSentinel, true));
+
+      grid?.dispatchEvent(new CustomEvent("motion:content", { bubbles: true }));
+      const status = this.querySelector(".load-more__status");
+      const announcer = this.querySelector("[data-collection-announce]");
+      if (announcer && status) announcer.textContent = status.textContent.trim();
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      // Leave the plain next link visible as a fallback.
+      this.removeAttribute("data-ready");
+      this.observer.disconnect();
+      return;
+    } finally {
+      this.classList.remove("is-loading-more");
+      this.removeAttribute("aria-busy");
+    }
+    // Still in view (short pages, tall screens)? Observe again to keep loading.
+    this.observeSentinel();
   }
 
   /** The form's URL with empty fields (blank price) left out. */
@@ -67,8 +141,6 @@ class MainCollection extends HTMLElement {
   }
 
   async goTo(href, { push = false, scroll = false, focusGrid = false } = {}) {
-    this.request?.abort();
-    this.request = new AbortController();
     this.setAttribute("aria-busy", "true");
 
     const openGroups = new Set(
@@ -76,13 +148,7 @@ class MainCollection extends HTMLElement {
     );
 
     try {
-      const url = new URL(href, window.location.href);
-      url.searchParams.set("section_id", this.dataset.sectionId);
-      const response = await fetch(url, { signal: this.request.signal });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const html = new DOMParser().parseFromString(await response.text(), "text/html");
-      const next = html.querySelector("main-collection");
-      if (!next) throw new Error("Section markup not found");
+      const next = await this.fetchSection(href);
 
       for (const region of this.querySelectorAll("[data-collection-region]")) {
         const fresh = next.querySelector(`[data-collection-region="${region.dataset.collectionRegion}"]`);
@@ -94,10 +160,8 @@ class MainCollection extends HTMLElement {
         if (openGroups.has(group.dataset.filterParam)) group.open = true;
       }
 
-      if (push) {
-        url.searchParams.delete("section_id");
-        history.pushState({}, "", url);
-      }
+      if (push) history.pushState({}, "", new URL(href, window.location.href));
+      this.observeSentinel();
 
       const drawer = this.querySelector("dialog.drawer[open]");
       if (drawer) window.themeDrawer?.close(drawer);

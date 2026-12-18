@@ -142,7 +142,7 @@ class CollectionList extends HTMLElement {
         link.href = nextLink.getAttribute("href");
       } else {
         link.remove();
-        this.querySelector(".collection-list__spinner")?.remove();
+        this.querySelector(".load-more__spinner")?.remove();
       }
     } catch (error) {
       if (error.name === "AbortError") return;

@@ -122,7 +122,7 @@
 .main-collection__results {
   transition: opacity var(--motion-duration) var(--motion-ease);
 }
-.main-collection[aria-busy="true"] .main-collection__results {
+.main-collection[aria-busy="true"]:not(.is-loading-more) .main-collection__results {
   opacity: 0.5;
   pointer-events: none;
 }
