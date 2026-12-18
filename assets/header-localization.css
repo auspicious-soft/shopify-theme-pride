@@ -23,16 +23,7 @@
   height: 3px;
   background-color: var(--color-button);
   transform-origin: left;
-  animation: header-localization-loading 4s cubic-bezier(0.1, 0.6, 0.3, 1) forwards;
-}
-/* Fills left to right, slowing near the end, until the new page replaces it */
-@keyframes header-localization-loading {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 0.92 1;
-  }
+  scale: 0 1; /* assets/header.js fills it, then completes it once the change is saved */
 }
 .header-localization__menu {
   position: relative;
@@ -618,8 +609,7 @@
     transition: none;
   }
   .header-localization__ticket.is-stamped .header-localization__stamp,
-  .header-localization__postage.is-stamped .header-localization__postage-stamp,
-  .header-localization[aria-busy="true"] .header-localization__panel::after {
+  .header-localization__postage.is-stamped .header-localization__postage-stamp {
     animation: none;
   }
   .header-localization__code,

@@ -266,7 +266,8 @@ class SiteHeader extends HTMLElement {
 /**
  * Boarding-pass localization selector (snippets/header-localization.liquid).
  * Clicking a country or language radio stamps the choice into the ticket and
- * submits the form straight away. Adds the country search and A–Z rail
+ * applies it at once: the form posts in the background while a bar fills
+ * the panel top, the bar completes, then the page moves to the new locale. Adds the country search and A–Z rail
  * (hidden without JavaScript, where a fallback button submits).
  */
 class LocalizationForm extends HTMLElement {
@@ -281,9 +282,8 @@ class LocalizationForm extends HTMLElement {
     this.form.addEventListener("change", (event) => {
       if (event.target.type !== "radio") return;
       this.updateTicket();
-      this.form.requestSubmit();
+      this.apply();
     }, { signal });
-    this.form.addEventListener("submit", () => this.setAttribute("aria-busy", "true"), { signal });
 
     this.details?.addEventListener("toggle", () => {
       if (this.details.open) this.revealCurrent();
@@ -294,6 +294,40 @@ class LocalizationForm extends HTMLElement {
 
   disconnectedCallback() {
     this.controller?.abort();
+  }
+
+  /** Posts the form, fills the progress bar to the end, then loads the returned page. */
+  async apply() {
+    if (this.busy) return;
+    this.busy = true;
+    this.setAttribute("aria-busy", "true");
+    const panel = this.querySelector(".header-localization__panel");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const bar = (keyframes, options) =>
+      panel?.animate?.(keyframes, { ...options, fill: "forwards", pseudoElement: "::after" });
+
+    const filling = still
+      ? null
+      : bar([{ scale: "0 1" }, { scale: "0.9 1" }], { duration: 4000, easing: "cubic-bezier(0.1, 0.6, 0.3, 1)" });
+
+    let url;
+    try {
+      const response = await fetch(this.form.action, { method: "POST", body: new FormData(this.form) });
+      if (!response.ok) throw new Error(String(response.status));
+      url = response.url;
+    } catch {
+      this.form.submit(); // normal page post as a fallback
+      return;
+    }
+
+    const from = panel ? getComputedStyle(panel, "::after").scale : "0 1";
+    filling?.cancel();
+    const finish = bar([{ scale: from === "none" ? "1 1" : from }, { scale: "1 1" }], {
+      duration: still ? 0 : 300,
+      easing: "ease-out",
+    });
+    await finish?.finished.catch(() => {});
+    window.location.assign(url);
   }
 
   selection() {
