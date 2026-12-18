@@ -5,8 +5,8 @@
   a ticket stub ("Shopping from": flag, country, currency and language,
   updated live while choosing), language pills, a searchable country list
   grouped by letter with an A–Z rail, and one button that applies both.
-  Postcard: a postage stamp, language codes and the button beside a grid of
-  country tiles. Both layouts share the same data-ticket hooks.
+  Postcard: a postage stamp, the place, currency and language facts and the
+  button beside language codes and a grid of country tiles. Both layouts share the same data-ticket hooks.
   Options are radio inputs of the localization form, so it works without
   JavaScript (search and the letter rail need it). assets/header.js opens
   and closes it like the menus and runs the ticket (<localization-form>).
@@ -19,7 +19,7 @@
   @param {boolean} [show_language] - Render the language list.
   @param {string} [scheme_id] - Color scheme id for the panel.
   @param {string} [layout] - 'ticket' (boarding pass) or 'postcard' (stamp and
-    languages beside a grid of country tiles).
+    facts beside language codes and a grid of country tiles).
   @param {boolean} [open_up] - Open the panel above the trigger (menu drawer footer).
   @param {string} [class] - Extra classes for the wrapper.
 
@@ -74,7 +74,7 @@
         <input type="hidden" name="return_to" value="{{ request.path }}">
 
         {%- if layout == 'postcard' -%}
-          {%- comment -%} Postcard: stamp, languages and button on the left, country tiles on the right {%- endcomment -%}
+          {%- comment -%} Postcard: stamp, place, currency/language facts and button on the left; language codes and country tiles on the right {%- endcomment -%}
           <div class="header-localization__postcard">
             <div class="header-localization__aside">
               <div class="header-localization__postage" data-ticket aria-live="polite">
@@ -96,108 +96,113 @@
                     {{- current_language.endonym_name | capitalize -}}
                   {%- endif -%}
                 </p>
-                <p class="header-localization__chips">
+                <dl class="header-localization__facts">
                   {%- if show_country -%}
-                    <span class="header-localization__chip" data-ticket-currency>
-                      {{- current_country.currency.iso_code }}
-                      {{ current_country.currency.symbol -}}
-                    </span>
+                    <div class="header-localization__fact">
+                      <dt>{{ 'header.localization_currency' | t }}</dt>
+                      <dd data-ticket-currency-name>
+                        {{- current_country.currency.name }} ({{ current_country.currency.iso_code }} {{ current_country.currency.symbol }})
+                      </dd>
+                    </div>
                   {%- endif -%}
                   {%- if show_language -%}
-                    <span class="header-localization__chip" data-ticket-language>
-                      {{- current_language.iso_code | upcase -}}
-                    </span>
+                    <div class="header-localization__fact">
+                      <dt>{{ 'header.language_label' | t }}</dt>
+                      <dd data-ticket-language-name>{{ current_language.endonym_name | capitalize }}</dd>
+                    </div>
                   {%- endif -%}
-                </p>
+                </dl>
               </div>
-
-              {%- if show_language -%}
-                <fieldset class="header-localization__group">
-                  <legend class="header-localization__heading">{{ 'header.language_label' | t }}</legend>
-                  <div class="header-localization__codes">
-                    {%- for language in localization.available_languages -%}
-                      <label class="header-localization__code" lang="{{ language.iso_code }}">
-                        <input
-                          type="radio"
-                          class="visually-hidden"
-                          name="language_code"
-                          value="{{ language.iso_code }}"
-                          data-label="{{ language.iso_code | upcase }}"
-                          data-name="{{ language.endonym_name | capitalize | escape }}"
-                          {% if language.iso_code == current_language.iso_code %}
-                            checked
-                          {% endif %}
-                        >
-                        <span aria-hidden="true">{{ language.iso_code | upcase }}</span>
-                        <span class="visually-hidden">{{ language.endonym_name | capitalize }}</span>
-                      </label>
-                    {%- endfor -%}
-                  </div>
-                </fieldset>
-              {%- endif -%}
 
               <button type="submit" class="button button--primary button--small header-localization__submit">
                 {{- 'header.localization_submit' | t -}}
               </button>
             </div>
 
-            {%- if show_country -%}
-              <fieldset class="header-localization__group header-localization__main">
-                <legend class="header-localization__heading">{{ 'header.country_label' | t }}</legend>
-                {%- if show_search -%}
-                  <div class="header-localization__search" data-country-search hidden>
-                    <span class="header-localization__search-icon" aria-hidden="true">
-                      {{- 'icon-search.svg' | inline_asset_content -}}
-                    </span>
-                    <label class="visually-hidden" for="{{ id }}-CountrySearch">
-                      {{- 'header.localization_search' | t -}}
-                    </label>
-                    <input
-                      type="search"
-                      id="{{ id }}-CountrySearch"
-                      class="header-localization__search-input"
-                      placeholder="{{ 'header.localization_search' | t }}"
-                      autocomplete="off"
-                      data-country-filter
-                    >
-                  </div>
+            <div class="header-localization__main">
+                {%- if show_language -%}
+                  <fieldset class="header-localization__group">
+                    <legend class="header-localization__heading">{{ 'header.language_label' | t }}</legend>
+                    <div class="header-localization__codes">
+                      {%- for language in localization.available_languages -%}
+                        <label class="header-localization__code" lang="{{ language.iso_code }}">
+                          <input
+                            type="radio"
+                            class="visually-hidden"
+                            name="language_code"
+                            value="{{ language.iso_code }}"
+                            data-label="{{ language.iso_code | upcase }}"
+                            data-name="{{ language.endonym_name | capitalize | escape }}"
+                            {% if language.iso_code == current_language.iso_code %}
+                              checked
+                            {% endif %}
+                          >
+                          <span aria-hidden="true">{{ language.iso_code | upcase }}</span>
+                          <span class="visually-hidden">{{ language.endonym_name | capitalize }}</span>
+                        </label>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
                 {%- endif -%}
-                <div class="header-localization__tiles" data-country-list>
-                  {%- for country in localization.available_countries -%}
-                    <label
-                      class="header-localization__tile"
-                      data-country-name="{{ country.name | downcase | escape }} {{ country.iso_code | downcase }} {{ country.currency.iso_code | downcase }}"
-                    >
-                      <input
-                        type="radio"
-                        class="visually-hidden"
-                        name="country_code"
-                        value="{{ country.iso_code }}"
-                        data-label="{{ country.name | escape }}"
-                        data-currency="{{ country.currency.iso_code }} {{ country.currency.symbol | escape }}"
-                        data-flag="{{ country | image_url: width: 160 }}"
-                        {% if country.iso_code == current_country.iso_code %}
-                          checked
-                        {% endif %}
-                      >
-                      {{
-                        country
-                        | image_url: width: 64
-                        | image_tag: alt: '', width: 28, height: 28, class: 'header-localization__flag header-localization__tile-flag', loading: 'lazy'
-                      }}
-                      <span class="header-localization__tile-name">{{ country.name }}</span>
-                      <span class="header-localization__currency">
-                        {{- country.currency.iso_code }}
-                        {{ country.currency.symbol -}}
+              {%- if show_country -%}
+                <fieldset class="header-localization__group">
+                  <legend class="header-localization__heading">{{ 'header.country_label' | t }}</legend>
+                  {%- if show_search -%}
+                    <div class="header-localization__search" data-country-search hidden>
+                      <span class="header-localization__search-icon" aria-hidden="true">
+                        {{- 'icon-search.svg' | inline_asset_content -}}
                       </span>
-                    </label>
-                  {%- endfor -%}
-                  <p class="header-localization__empty" data-country-empty hidden>
-                    {{- 'header.localization_no_results' | t -}}
-                  </p>
-                </div>
-              </fieldset>
-            {%- endif -%}
+                      <label class="visually-hidden" for="{{ id }}-CountrySearch">
+                        {{- 'header.localization_search' | t -}}
+                      </label>
+                      <input
+                        type="search"
+                        id="{{ id }}-CountrySearch"
+                        class="header-localization__search-input"
+                        placeholder="{{ 'header.localization_search' | t }}"
+                        autocomplete="off"
+                        data-country-filter
+                      >
+                    </div>
+                  {%- endif -%}
+                  <div class="header-localization__tiles" data-country-list>
+                    {%- for country in localization.available_countries -%}
+                      <label
+                        class="header-localization__tile"
+                        data-country-name="{{ country.name | downcase | escape }} {{ country.iso_code | downcase }} {{ country.currency.iso_code | downcase }}"
+                      >
+                        <input
+                          type="radio"
+                          class="visually-hidden"
+                          name="country_code"
+                          value="{{ country.iso_code }}"
+                          data-label="{{ country.name | escape }}"
+                          data-currency="{{ country.currency.iso_code }} {{ country.currency.symbol | escape }}"
+                      data-currency-name="{{ country.currency.name | escape }} ({{ country.currency.iso_code }} {{ country.currency.symbol | escape }})"
+                          data-flag="{{ country | image_url: width: 160 }}"
+                          {% if country.iso_code == current_country.iso_code %}
+                            checked
+                          {% endif %}
+                        >
+                        {{
+                          country
+                          | image_url: width: 64
+                          | image_tag: alt: '', width: 28, height: 28, class: 'header-localization__flag header-localization__tile-flag', loading: 'lazy'
+                        }}
+                        <span class="header-localization__tile-name">{{ country.name }}</span>
+                        <span class="header-localization__currency">
+                          {{- country.currency.iso_code }}
+                          {{ country.currency.symbol -}}
+                        </span>
+                      </label>
+                    {%- endfor -%}
+                    <p class="header-localization__empty" data-country-empty hidden>
+                      {{- 'header.localization_no_results' | t -}}
+                    </p>
+                  </div>
+                </fieldset>
+              {%- endif -%}
+            </div>
           </div>
         {%- else -%}
         {%- comment -%} Ticket stub: the current (then the chosen) country, currency and language {%- endcomment -%}
@@ -307,6 +312,7 @@
                       value="{{ country.iso_code }}"
                       data-label="{{ country.name | escape }}"
                       data-currency="{{ country.currency.iso_code }} {{ country.currency.symbol | escape }}"
+                      data-currency-name="{{ country.currency.name | escape }} ({{ country.currency.iso_code }} {{ country.currency.symbol | escape }})"
                       data-flag="{{ country | image_url: width: 64 }}"
                       {% if country.iso_code == current_country.iso_code %}
                         checked

@@ -375,9 +375,6 @@
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
 }
-.header-localization__postcard:not(:has(.header-localization__main)) {
-  grid-template-columns: minmax(0, 1fr);
-}
 .header-localization__aside {
   display: flex;
   flex-direction: column;
@@ -387,13 +384,32 @@
   background-color: var(--color-background-secondary);
 }
 .header-localization__main {
+  display: grid;
   align-content: start;
+  gap: 18px;
+  min-width: 0;
   padding: 18px;
 }
-/* Float takes the legend out of the fieldset border so it sits inside the padding */
-.header-localization__main > .header-localization__heading {
-  float: left;
-  width: 100%;
+
+/* Facts: currency and language spelled out under the place */
+.header-localization__facts {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border);
+}
+.header-localization__fact {
+  display: grid;
+  gap: 2px;
+}
+.header-localization__fact dt {
+  color: var(--color-foreground-secondary);
+  font-size: var(--text-size-small);
+}
+.header-localization__fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Postage stamp: dotted border in the aside color cuts the perforated edge */

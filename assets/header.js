@@ -317,6 +317,10 @@ class LocalizationForm extends HTMLElement {
     if (place) place.textContent = country?.dataset.label ?? language?.dataset.name ?? place.textContent;
     if (currency && country) currency.textContent = country.dataset.currency;
     if (lang && language) lang.textContent = language.dataset.label;
+    const currencyName = this.querySelector("[data-ticket-currency-name]");
+    const languageName = this.querySelector("[data-ticket-language-name]");
+    if (currencyName && country) currencyName.textContent = country.dataset.currencyName;
+    if (languageName && language) languageName.textContent = language.dataset.name;
 
     if (flag && country && flag.dataset.src !== country.dataset.flag) {
       flag.dataset.src = country.dataset.flag;
