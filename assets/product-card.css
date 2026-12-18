@@ -163,21 +163,8 @@ product-card:hover .product-card__image {
 }
 /* Solid base under the button's fill, so its hover state (the fill wiping
    away) shows the card color instead of the photo behind it. */
-.product-card__action-button:not(.button--link) {
-  background-color: var(--color-background-secondary);
-}
-/* Primary: the base matches the fill at rest (no light seam at the rounded corners), switches under the fill on hover and back once the fill has returned. */
-.product-card__action-button.button--primary {
-  background-color: var(--color-button);
-  transition:
-    color var(--motion-duration) var(--motion-ease),
-    background-color 0s linear var(--motion-duration);
-}
-.product-card__action-button.button--primary:hover {
-  background-color: var(--color-background-secondary);
-  transition:
-    color var(--motion-duration) var(--motion-ease),
-    background-color 0s;
+.product-card__action-button {
+  --button-base: var(--color-background-secondary);
 }
 product-card:hover .product-card__action,
 product-card:focus-within .product-card__action {

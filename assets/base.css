@@ -560,7 +560,8 @@ input[type="submit"] {
   overflow: hidden;
   border: 1px solid var(--color-button);
   border-radius: var(--button-radius);
-  background-color: transparent;
+  /* --button-base: what shows once the fill has wiped away (transparent unless a section sets it). */
+  background-color: var(--button-base, transparent);
   color: var(--color-button);
   font-family: var(--font-heading--family);
   font-style: var(--font-heading--style);
@@ -571,7 +572,9 @@ input[type="submit"] {
   text-transform: capitalize;
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--motion-duration) var(--motion-ease);
+  transition:
+    color var(--motion-duration) var(--motion-ease),
+    background-color 0s;
 }
 .button--medium {
   --button-padding-block: var(--button-medium-padding-block);
@@ -594,15 +597,24 @@ input[type="submit"] {
   transform: scaleX(0);
   transition: transform var(--motion-duration) var(--motion-ease);
 }
+/* While the fill covers the button, its background is the button color too, so no seam shows at the rounded corners (the fill is clipped inside the border). It switches under the fill: at once when the fill leaves, after it has fully arrived. */
 .button--primary {
+  background-color: var(--color-button);
   color: var(--color-button-text);
+  transition:
+    color var(--motion-duration) var(--motion-ease),
+    background-color 0s linear var(--motion-duration);
 }
 .button--primary::before {
   transform: scaleX(1);
   transform-origin: right center;
 }
 .button--primary:hover {
+  background-color: var(--button-base, transparent);
   color: var(--color-button);
+  transition:
+    color var(--motion-duration) var(--motion-ease),
+    background-color 0s;
 }
 .button--primary:hover::before {
   transform: scaleX(0);
@@ -611,7 +623,11 @@ input[type="submit"] {
   transform-origin: left center;
 }
 .button--secondary:hover {
+  background-color: var(--color-button);
   color: var(--color-button-text);
+  transition:
+    color var(--motion-duration) var(--motion-ease),
+    background-color 0s linear var(--motion-duration);
 }
 .button--secondary:hover::before {
   transform: scaleX(1);
@@ -619,6 +635,7 @@ input[type="submit"] {
 .button--link {
   padding: 8px 16px;
   border: 0;
+  background-color: transparent;
   border-radius: var(--style-border-radius-inputs);
   color: var(--color-foreground);
   text-decoration: underline;
