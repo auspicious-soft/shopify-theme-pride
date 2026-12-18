@@ -571,7 +571,7 @@ a.mega-menu__card:hover .mega-menu__card-image {
 }
 .mega-menu__slider .mega-menu__cards {
   grid-auto-columns: 100%;
-  align-items: start;
+  align-items: stretch;
   overflow: auto hidden;
   overscroll-behavior-x: contain;
   scroll-behavior: smooth;
@@ -585,8 +585,15 @@ a.mega-menu__card:hover .mega-menu__card-image {
   scroll-snap-align: start;
 }
 /* Product: a card (secondary background) with the image and the title below */
+/* Equal height: every card fills its slide, titles keep two lines of room */
+.mega-menu__slider .mega-menu__card-item {
+  display: grid;
+}
 .mega-menu__card--caption {
   display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  height: 100%;
   gap: 12px;
   padding: 8px 8px 16px;
   border-radius: var(--card-radius);
@@ -597,8 +604,15 @@ a.mega-menu__card:hover .mega-menu__card-image {
   background-color: var(--color-background);
 }
 .mega-menu__card-caption {
+  display: -webkit-box;
+  min-height: 2.8em;
   padding-inline: 8px;
+  overflow: hidden;
   font-size: var(--text-size-medium);
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   text-decoration-line: underline;
   text-decoration-color: transparent;
   text-underline-offset: 4px;
