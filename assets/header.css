@@ -504,7 +504,7 @@
 }
 .mega-menu__list {
   display: grid;
-  gap: 12px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
