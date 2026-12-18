@@ -371,7 +371,7 @@
   padding: 10px 10px 24px;
 }
 .mega-menu__intro-media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 100 / var(--intro-ratio, 75);
   overflow: hidden;
   border-radius: var(--radius-small);
 }
@@ -392,7 +392,7 @@
 }
 .mega-menu__intro--banner .mega-menu__intro-media {
   flex: 1;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 100 / var(--intro-ratio, 150);
 }
 .mega-menu__intro--banner .banner-card__box {
   gap: 12px;
@@ -409,7 +409,7 @@
   isolation: isolate;
   overflow: hidden;
   justify-content: flex-end;
-  min-height: 320px;
+  aspect-ratio: 100 / var(--intro-ratio, 150);
   color: var(--color-foreground);
 }
 .mega-menu__intro--background .mega-menu__intro-media {

@@ -699,6 +699,18 @@
           "visible_if": "{{ block.settings.left_image != blank }}"
         },
         {
+          "type": "range",
+          "id": "left_image_height",
+          "label": "t:header.mega_menu.left_image_height",
+          "info": "t:header.mega_menu.left_image_height_info",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 150,
+          "visible_if": "{{ block.settings.left_image != blank }}"
+        },
+        {
           "type": "color_scheme",
           "id": "left_color_scheme",
           "label": "t:header.mega_menu.left_color_scheme",

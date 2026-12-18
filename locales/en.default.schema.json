@@ -119,6 +119,8 @@
       "left_header": "Left panel",
       "left_image": "Image",
       "left_image_layout": "Image layout",
+      "left_image_height": "Image height",
+      "left_image_height_info": "In % of the panel width. Full background sets the whole panel's height.",
       "left_image_layouts": {
         "banner": "Banner card (box over the image)",
         "top": "Above the text",
