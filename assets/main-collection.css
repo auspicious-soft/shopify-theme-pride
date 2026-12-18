@@ -162,9 +162,46 @@
   .main-collection__grid {
     grid-template-columns: repeat(var(--collection-columns-mobile, 1), minmax(0, 1fr));
   }
+  /* Mobile toolbar: Filters + Sort on one row, chips scroll in the next, then the count */
+  .main-collection__toolbar {
+    gap: 12px 10px;
+  }
   .main-collection__toolbar-end {
-    width: 100%;
-    justify-content: space-between;
+    display: contents;
+  }
+  .main-collection__filter-button {
+    flex: none;
+    order: 1;
+  }
+  .main-collection__sort {
+    flex: 1 1 0;
+    order: 2;
+    min-width: 0;
+  }
+  .main-collection__active {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .main-collection__chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--page-margin) * -1);
+    padding-inline: var(--page-margin);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .main-collection__chips::-webkit-scrollbar {
+    display: none;
+  }
+  .main-collection__chips > li {
+    flex: none;
+  }
+  .main-collection__chip,
+  .main-collection__clear {
+    white-space: nowrap;
+  }
+  .main-collection__count {
+    flex-basis: 100%;
+    order: 4;
   }
 }
 
