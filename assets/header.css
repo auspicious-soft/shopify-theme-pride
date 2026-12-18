@@ -345,16 +345,43 @@
   }
 }
 
-/* Intro: the menu's title, a short line and View all */
+/* Left panel: optional image, the title, a short line and the button */
 .mega-menu__intro {
   display: flex;
-  flex: 0 0 250px;
+  flex: 0 0 260px;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  gap: 20px;
   padding: 28px;
   border-radius: var(--radius-medium);
   background-color: var(--color-background-secondary);
+}
+.mega-menu__intro--image {
+  padding: 10px 10px 24px;
+}
+.mega-menu__intro-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+}
+.mega-menu__intro-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale calc(var(--motion-duration) * 1.5) var(--motion-ease);
+}
+.mega-menu__intro:hover .mega-menu__intro-image {
+  scale: 1.05;
+}
+.mega-menu__intro-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.mega-menu__intro--image .mega-menu__intro-content {
+  padding-inline: 14px;
 }
 .mega-menu__eyebrow {
   margin: 0;
@@ -438,15 +465,7 @@
 .mega-menu__link:is(:hover, [aria-current="page"]) {
   color: var(--color-foreground);
 }
-.mega-menu__view-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: auto;
-  font-size: var(--text-size-medium);
-}
-
-/* Round arrow, shared by View all and the cards */
+/* Round arrow on the image cards */
 .mega-menu__arrow {
   display: grid;
   flex: none;
@@ -464,9 +483,6 @@
   width: 14px;
   height: 14px;
   rotate: -90deg;
-}
-.mega-menu__view-all:hover .mega-menu__arrow {
-  translate: 4px 0;
 }
 a.mega-menu__card:hover .mega-menu__arrow {
   rotate: -45deg;
@@ -632,8 +648,11 @@ a.mega-menu__card:hover .mega-menu__card-caption {
     gap: 32px;
   }
   .mega-menu__intro {
-    flex-basis: 210px;
+    flex-basis: 220px;
     padding: 22px;
+  }
+  .mega-menu__intro--image {
+    padding: 8px 8px 20px;
   }
 }
 
@@ -836,6 +855,7 @@ a.mega-menu__card:hover .mega-menu__card-caption {
   }
   .header-dropdown__list--nested,
   .mega-menu__card-image,
+  .mega-menu__intro-image,
   .mega-menu__arrow,
   .mega-menu__heading::after,
   .mega-menu__link {

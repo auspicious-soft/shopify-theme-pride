@@ -119,7 +119,6 @@
             "type": "mega_menu",
             "settings": {
               "menu_item": "Shop",
-              "show_intro": true,
               "intro_text": "",
               "promo_type": "products",
               "products": [

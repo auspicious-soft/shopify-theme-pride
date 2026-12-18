@@ -1,6 +1,6 @@
 {%- doc -%}
   Mega menu panel for one top-level header link (sections/header.liquid): the
-  link's title and a short line in an intro panel, its sub-links as columns
+  link's title, a short line, an optional image and a button in a left panel, its sub-links as columns
   (a heading with its own sub-links under it) and, beside them, a slider of
   products (image with the title below) or up to three image cards from the
   Mega menu block. Styles: header.css (.mega-menu).
@@ -29,9 +29,15 @@
     assign has_cards = true
   endif
   assign link_title = link.title | escape
-  assign show_intro = settings_block.show_intro
-  if show_intro == nil
-    assign show_intro = true
+  assign left_heading = settings_block.left_heading | default: link.title | escape
+  assign button_label = settings_block.button_label | escape
+  if settings_block.button_label == blank
+    assign button_label = 'header.view_all' | t
+  endif
+  assign button_url = settings_block.button_link | default: link.url
+  assign button_class = 'button button--' | append: settings_block.button_style
+  if settings_block.button_size != 'large'
+    assign button_class = button_class | append: ' button--' | append: settings_block.button_size
   endif
 
   # Card image height in % of its width; blank for the original image shape.
@@ -53,20 +59,29 @@
 
 <div class="mega-menu color-{{ scheme_id }}" {{ block.shopify_attributes }}>
   <div class="mega-menu__inner">
-    {%- if show_intro -%}
-      <div class="mega-menu__intro" style="--i: 0;">
+    <div class="mega-menu__intro{% if settings_block.left_image %} mega-menu__intro--image{% endif %}" style="--i: 0;">
+      {%- if settings_block.left_image -%}
+        <div class="mega-menu__intro-media">
+          {{
+            settings_block.left_image
+            | image_url: width: 600
+            | image_tag: alt: settings_block.left_image.alt, class: 'mega-menu__intro-image', loading: 'lazy', sizes: '260px'
+          }}
+        </div>
+      {%- endif -%}
+      <div class="mega-menu__intro-content">
         <p class="mega-menu__eyebrow">{{ 'header.mega_count' | t: count: link.links.size }}</p>
-        <p class="mega-menu__title">{{ link_title }}</p>
+        <p class="mega-menu__title">{{ left_heading }}</p>
         {%- if settings_block.intro_text != blank -%}
           <p class="mega-menu__text">{{ settings_block.intro_text | escape }}</p>
         {%- endif -%}
         {%- if show_view_all -%}
-          <a href="{{ link.url }}" class="button button--primary button--small mega-menu__intro-button">
-            {{- 'header.view_all' | t -}}
+          <a href="{{ button_url }}" class="{{ button_class }} mega-menu__intro-button">
+            {{- button_label -}}
           </a>
         {%- endif -%}
       </div>
-    {%- endif -%}
+    </div>
 
     <div class="mega-menu__links">
       <ul class="mega-menu__columns" role="list">
@@ -89,12 +104,6 @@
           </li>
         {%- endfor -%}
       </ul>
-      {%- if show_view_all and show_intro == false -%}
-        <a href="{{ link.url }}" class="mega-menu__view-all">
-          <span>{{ 'header.view_all_title' | t: title: link_title }}</span>
-          <span class="mega-menu__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
-        </a>
-      {%- endif -%}
     </div>
 
     {%- if has_cards -%}

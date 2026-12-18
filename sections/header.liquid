@@ -663,17 +663,84 @@
           "info": "t:header.mega_menu.menu_item_info"
         },
         {
-          "type": "checkbox",
-          "id": "show_intro",
-          "label": "t:header.mega_menu.show_intro",
-          "info": "t:header.mega_menu.show_intro_info",
-          "default": true
+          "type": "header",
+          "content": "t:header.mega_menu.left_header"
+        },
+        {
+          "type": "image_picker",
+          "id": "left_image",
+          "label": "t:header.mega_menu.left_image"
+        },
+        {
+          "type": "text",
+          "id": "left_heading",
+          "label": "t:labels.heading",
+          "info": "t:header.mega_menu.left_heading_info"
         },
         {
           "type": "text",
           "id": "intro_text",
-          "label": "t:header.mega_menu.intro_text",
-          "visible_if": "{{ block.settings.show_intro }}"
+          "label": "t:labels.text"
+        },
+        {
+          "type": "header",
+          "content": "t:labels.button_header"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:labels.button_label",
+          "info": "t:header.mega_menu.button_label_info"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:labels.button_link",
+          "info": "t:header.mega_menu.button_link_info"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:labels.button_style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "t:labels.button_styles.primary"
+            },
+            {
+              "value": "secondary",
+              "label": "t:labels.button_styles.secondary"
+            },
+            {
+              "value": "link",
+              "label": "t:labels.button_styles.link"
+            }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "select",
+          "id": "button_size",
+          "label": "t:labels.button_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "t:labels.button_sizes.small"
+            },
+            {
+              "value": "medium",
+              "label": "t:labels.button_sizes.medium"
+            },
+            {
+              "value": "large",
+              "label": "t:labels.button_sizes.large"
+            }
+          ],
+          "default": "small"
+        },
+        {
+          "type": "header",
+          "content": "t:header.mega_menu.cards_header"
         },
         {
           "type": "select",
