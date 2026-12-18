@@ -77,7 +77,7 @@
 /* Ticket stub: perforated edge with notches, flag stamp, chosen place and chips */
 .header-localization__ticket {
   position: relative;
-  padding: 16px 18px 18px;
+  padding: 10px 14px 12px;
   border-radius: var(--radius-small);
   border-bottom: 2px dashed var(--color-border);
   background-color: var(--color-background-secondary);
@@ -86,20 +86,20 @@
 .header-localization__ticket::after {
   content: "";
   position: absolute;
-  bottom: -10px;
-  width: 18px;
-  height: 18px;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background-color: var(--color-background);
 }
 .header-localization__ticket::before {
-  left: -19px;
+  left: -17px;
 }
 .header-localization__ticket::after {
-  right: -19px;
+  right: -17px;
 }
 .header-localization__eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 6px;
   color: var(--color-foreground-secondary);
   font-size: var(--text-size-small);
   letter-spacing: 0.12em;
@@ -108,18 +108,18 @@
 .header-localization__route {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 .header-localization__stamp {
   display: flex;
   flex: none;
-  padding: 4px;
-  border: 1.5px dashed var(--color-button);
+  padding: 2px;
+  border: 1px dashed var(--color-button);
   border-radius: 50%;
 }
 .header-localization__stamp-flag {
-  width: 44px;
-  height: 44px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -138,8 +138,10 @@
   }
 }
 .header-localization__route-copy {
-  display: grid;
-  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
   min-width: 0;
 }
 .header-localization__place {
@@ -147,7 +149,7 @@
   overflow: hidden;
   font-family: var(--font-heading--family);
   font-style: var(--font-heading--style);
-  font-size: var(--text-size-large);
+  font-size: var(--text-size-medium);
   line-height: var(--line-height-heading, 1.2);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -155,11 +157,11 @@
 .header-localization__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
   margin: 0;
 }
 .header-localization__chip {
-  padding: 2px 10px;
+  padding: 0 8px;
   border: 1px solid var(--color-border);
   border-radius: var(--style-border-radius-inputs);
   background-color: var(--color-background);

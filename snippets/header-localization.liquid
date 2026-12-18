@@ -25,6 +25,11 @@
 {%- liquid
   assign current_country = localization.country
   assign current_language = localization.language
+  assign currency_count = localization.available_countries | map: 'currency' | map: 'iso_code' | uniq | size
+  assign show_search = false
+  if currency_count > 5
+    assign show_search = true
+  endif
 -%}
 
 <localization-form class="header-localization {{ class }}">
@@ -71,8 +76,8 @@
               <span class="header-localization__stamp">
                 {{
                   current_country
-                  | image_url: width: 96
-                  | image_tag: alt: '', width: 44, height: 44, class: 'header-localization__stamp-flag', loading: 'lazy'
+                  | image_url: width: 64
+                  | image_tag: alt: '', width: 28, height: 28, class: 'header-localization__stamp-flag', loading: 'lazy'
                 }}
               </span>
             {%- endif -%}
@@ -128,6 +133,7 @@
           <fieldset class="header-localization__group">
             <legend class="header-localization__heading">{{ 'header.country_label' | t }}</legend>
 
+            {%- if show_search -%}
             <div class="header-localization__search" data-country-search hidden>
               <span class="header-localization__search-icon" aria-hidden="true">
                 {{- 'icon-search.svg' | inline_asset_content -}}
@@ -144,6 +150,7 @@
                 data-country-filter
               >
             </div>
+            {%- endif -%}
 
             <div class="header-localization__browser">
               <div class="header-localization__countries" data-country-list>
@@ -166,7 +173,7 @@
                       value="{{ country.iso_code }}"
                       data-label="{{ country.name | escape }}"
                       data-currency="{{ country.currency.iso_code }} {{ country.currency.symbol | escape }}"
-                      data-flag="{{ country | image_url: width: 96 }}"
+                      data-flag="{{ country | image_url: width: 64 }}"
                       {% if country.iso_code == current_country.iso_code %}
                         checked
                       {% endif %}
@@ -187,6 +194,7 @@
                   {{- 'header.localization_no_results' | t -}}
                 </p>
               </div>
+              {%- if show_search -%}
               <div class="header-localization__rail" data-letter-rail hidden>
                 {%- assign previous_letter = '' -%}
                 {%- for country in localization.available_countries -%}
@@ -204,6 +212,7 @@
                   {%- endif -%}
                 {%- endfor -%}
               </div>
+              {%- endif -%}
             </div>
           </fieldset>
         {%- endif -%}
