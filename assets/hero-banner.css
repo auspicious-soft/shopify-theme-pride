@@ -250,14 +250,6 @@ hero-banner {
   background-color: var(--color-button);
 }
 
-.hero-banner__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 /* Logo scroll effects: --logo-progress (0 → 1) comes from hero-banner.js */
 .hero-banner[class*="hero-banner--logo-"] .hero-banner__logo {

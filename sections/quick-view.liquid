@@ -111,7 +111,7 @@
                       endif
                     -%}
                     <span class="quick-view__swatch" style="{{ swatch_style }}" title="{{ value | escape }}"></span>
-                    <span class="quick-view__sr">{{ value | escape }}</span>
+                    <span class="visually-hidden">{{ value | escape }}</span>
                   {%- else -%}
                     <span class="quick-view__pill">{{ value | escape }}</span>
                   {%- endif -%}
@@ -124,7 +124,7 @@
 
       <div class="quick-view__buy">
         <div class="quick-view__quantity">
-          <label class="quick-view__sr" for="QuickViewQuantity-{{ product.id }}">{{ 'quick_view.quantity' | t }}</label>
+          <label class="visually-hidden" for="QuickViewQuantity-{{ product.id }}">{{ 'quick_view.quantity' | t }}</label>
           <button type="button" class="quick-view__step" aria-label="{{ 'quick_view.decrease' | t }}" data-step="-1">&minus;</button>
           <input
             type="number"

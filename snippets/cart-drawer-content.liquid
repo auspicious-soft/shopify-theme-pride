@@ -61,7 +61,7 @@
 
 <div
   id="CartDrawerContent"
-  class="cart-drawer__content"
+  class="cart-drawer__content drawer__content"
   data-item-count="{{ count }}"
   data-codes="{{ cart.discount_codes | map: 'code' | join: ',' | escape }}"
 >
@@ -100,7 +100,7 @@
       <a href="{{ empty_link }}" class="button button--primary button--medium cart-drawer__empty-button">{{ empty_button | escape }}</a>
     </div>
   {%- else -%}
-    <form id="CartDrawerForm" action="{{ routes.cart_url }}" method="post" class="cart-drawer__form" novalidate>
+    <form id="CartDrawerForm" action="{{ routes.cart_url }}" method="post" class="cart-drawer__form drawer__content" novalidate>
       <div class="drawer__body cart-drawer__body">
         {%- if show_free_shipping -%}
           <div class="cart-drawer__shipping-bar">

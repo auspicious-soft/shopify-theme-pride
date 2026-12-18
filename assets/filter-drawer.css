@@ -1,12 +1,6 @@
 /* Filter drawer (snippets/filter-drawer.liquid): groups that fold open,
    checkboxes in two columns, color swatches, an in-stock switch and a price
    range. The shell (.drawer__*) comes from base.css. */
-.filter-drawer__form {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-}
 .filter-drawer__body {
   padding-block: 0;
 }

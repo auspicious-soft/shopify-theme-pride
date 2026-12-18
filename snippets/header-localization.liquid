@@ -34,7 +34,7 @@
             {{ localization.country.currency.symbol -}}
           </span>
         </span>
-        <label class="site-header__sr" for="{{ id }}-Country">
+        <label class="visually-hidden" for="{{ id }}-Country">
           {{- 'header.country_label' | t -}}
         </label>
         <select
@@ -65,7 +65,7 @@
             {{- localization.language.iso_code | upcase -}}
           </span>
         </span>
-        <label class="site-header__sr" for="{{ id }}-Language">
+        <label class="visually-hidden" for="{{ id }}-Language">
           {{- 'header.language_label' | t -}}
         </label>
         <select

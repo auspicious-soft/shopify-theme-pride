@@ -639,7 +639,7 @@ input[type="submit"] {
   }
 }
 
-input:not([type="submit"], [type="checkbox"], [type="radio"]),
+input:not([type="submit"], [type="checkbox"], [type="radio"], [type="range"]),
 textarea,
 select {
   border: 1px solid var(--color-border);
@@ -927,6 +927,14 @@ select {
 html:has(.drawer[open]) {
   overflow: hidden;
 }
+/* Drawer content column: a wrapper or form that fills the drawer between header and footer. */
+.drawer__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
 /* Phones: a bottom sheet */
 @media screen and (max-width: 749px) {
   .drawer {
@@ -1339,37 +1347,6 @@ main > .block-container {
   padding: 3px 10px 5px;
   text-decoration: none;
   cursor: pointer;
-}
-
-/** Text block */
-.text {
-  text-align: var(--text-align);
-}
-.text--title {
-  font-family: var(--font-heading--family);
-  font-size: var(--heading-size-small);
-  font-weight: var(--font-heading--weight);
-}
-.text--subtitle {
-  font-size: var(--font-size-h4);
-}
-
-/** Collections list page */
-.collections {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(var(--collection-card-size), 100%), 1fr));
-  gap: var(--grid-gap);
-}
-.collections--compact {
-  --collection-card-size: 160px;
-}
-.collections--full {
-  --collection-card-size: 280px;
-}
-.collection-card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
 }
 
 /** Search page */

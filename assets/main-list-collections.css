@@ -102,14 +102,6 @@ a.collection-list__card:focus-visible .collection-list__image {
 .collection-list {
   scroll-margin-top: 100px;
 }
-.collection-list__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 .collection-list__results {
   transition: opacity var(--motion-duration) var(--motion-ease);
 }

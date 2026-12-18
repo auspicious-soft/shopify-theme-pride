@@ -23,7 +23,7 @@
   data-section-id="{{ section.id }}"
   data-mode="{% if infinite %}infinite{% else %}numbers{% endif %}"
 >
-  <p class="collection-list__sr" aria-live="polite" data-announce></p>
+  <p class="visually-hidden" aria-live="polite" data-announce></p>
 
   {%- comment -%} paginate reads ?page=; Shopify does not slice a collection list setting, so chosen collections are paged by hand. {%- endcomment -%}
   {%- paginate collections by section.settings.per_page -%}

@@ -39,7 +39,7 @@
     </button>
   </div>
 
-  <form id="{{ form_id }}" class="filter-drawer__form" action="{{ url }}" method="get" data-filter-form>
+  <form id="{{ form_id }}" class="filter-drawer__form drawer__content" action="{{ url }}" method="get" data-filter-form>
     <div class="drawer__body filter-drawer__body" data-collection-region="filters">
       {%- for filter in filters -%}
         {%- case filter.type -%}

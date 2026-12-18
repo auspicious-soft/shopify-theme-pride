@@ -83,14 +83,6 @@ announcement-bar {
   outline: 2px solid currentcolor;
   outline-offset: -2px;
 }
-.announcement-bar__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 /* Static and slider */
 .announcement-bar__inner {

@@ -155,7 +155,7 @@
                   {%- else -%}
                     {{ 'product-apparel-1' | placeholder_svg_tag: 'hero-banner__thumb-image' }}
                   {%- endif -%}
-                  <span class="hero-banner__sr">
+                  <span class="visually-hidden">
                     {%- if product -%}{{ product.title | escape }}{%- else -%}{{ 'hero_banner.product_placeholder' | t }}{%- endif -%}
                   </span>
                 </a>

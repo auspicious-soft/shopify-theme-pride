@@ -23,7 +23,7 @@ function announce(message) {
   if (!message) return;
   if (!statusRegion) {
     statusRegion = document.createElement("div");
-    statusRegion.className = "quick-view-status";
+    statusRegion.className = "visually-hidden";
     statusRegion.setAttribute("role", "status");
     document.body.append(statusRegion);
   }

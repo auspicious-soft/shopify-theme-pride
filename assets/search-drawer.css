@@ -2,13 +2,6 @@
 .search-drawer__inner [hidden] {
   display: none !important;
 }
-.search-drawer__inner,
-.search-drawer__form {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-}
 
 /* Search field */
 .search-drawer__field {

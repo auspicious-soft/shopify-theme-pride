@@ -6,10 +6,6 @@
 .cart-drawer__content,
 .cart-drawer__form {
   position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
 }
 .cart-drawer__content[aria-busy="true"] .cart-drawer__items,
 .cart-drawer__content[aria-busy="true"] .cart-drawer__footer {

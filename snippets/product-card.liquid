@@ -118,11 +118,11 @@
     </div>
     <div class="product-card__price">
       {%- if on_sale -%}
-        <span class="product-card__sr">{{ 'product_card.sale_price' | t }}</span>
+        <span class="visually-hidden">{{ 'product_card.sale_price' | t }}</span>
       {%- endif -%}
       <span class="product-card__price-current">{{ price | money }}</span>
       {%- if on_sale -%}
-        <span class="product-card__sr">{{ 'product_card.regular_price' | t }}</span>
+        <span class="visually-hidden">{{ 'product_card.regular_price' | t }}</span>
         <s class="product-card__price-compare">{{ compare_price | money }}</s>
       {%- endif -%}
     </div>
@@ -184,7 +184,7 @@
             <input type="hidden" name="quantity" value="1">
             <button type="submit" class="{{ button_class }}">
               {{- 'product_card.add_to_cart' | t -}}
-              <span class="product-card__sr">: {{ title | escape }}</span>
+              <span class="visually-hidden">: {{ title | escape }}</span>
             </button>
           </form>
         {%- else -%}
@@ -195,7 +195,7 @@
             data-quick-view="{{ quick_view_url }}"
           >
             {{- 'product_card.choose_options' | t -}}
-            <span class="product-card__sr">: {{ title | escape }}</span>
+            <span class="visually-hidden">: {{ title | escape }}</span>
           </button>
         {%- endif -%}
       </div>

@@ -10,14 +10,6 @@ product-card {
   background-color: var(--color-background-secondary);
   color: var(--color-foreground);
 }
-.product-card__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 /* Header: vendor + title on the left, prices on the right */
 .product-card__header {

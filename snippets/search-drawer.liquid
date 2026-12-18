@@ -57,7 +57,7 @@
   aria-labelledby="SearchDrawerTitle"
 >
   <search-drawer
-    class="search-drawer__inner"
+    class="search-drawer__inner drawer__content"
     data-url="{{ routes.predictive_search_url }}"
     data-types="{{ types }}"
     data-limit="{{ settings.search_results_limit }}"
@@ -72,7 +72,7 @@
       </button>
     </div>
 
-    <form action="{{ routes.search_url }}" method="get" role="search" class="search-drawer__form">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-drawer__form drawer__content">
       <div class="search-drawer__field">
         <label for="SearchDrawerInput" class="visually-hidden">{{ 'search_drawer.label' | t }}</label>
         <input

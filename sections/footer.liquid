@@ -37,7 +37,7 @@
       {%- form 'customer', id: 'FooterNewsletterForm', class: 'site-footer__newsletter-form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
         <div class="site-footer__field">
-          <label class="site-footer__sr" for="FooterNewsletterEmail-{{ section.id }}">
+          <label class="visually-hidden" for="FooterNewsletterEmail-{{ section.id }}">
             {{- 'footer.newsletter.email_label' | t -}}
           </label>
           <input
@@ -257,7 +257,7 @@
 
     {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
       <div class="site-footer__payment">
-        <span class="site-footer__sr">{{ 'footer.payment_methods' | t }}</span>
+        <span class="visually-hidden">{{ 'footer.payment_methods' | t }}</span>
         <ul class="site-footer__payment-list" role="list">
           {%- for type in shop.enabled_payment_types -%}
             <li>{{ type | payment_type_svg_tag: class: 'site-footer__payment-icon' }}</li>
