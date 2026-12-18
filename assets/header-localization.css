@@ -478,13 +478,13 @@
   display: grid;
   place-items: center;
   min-width: 44px;
-  min-height: 34px;
-  padding-inline: 8px;
+  padding: 5px 8px; /* with the 1px border: the cart drawer count's 6px */
   border: 1px solid var(--color-border);
   border-radius: var(--radius-small);
   background-color: var(--color-background);
   font-family: var(--font-heading--family);
-  font-size: var(--text-size-small);
+  font-size: var(--text-size-medium);
+  line-height: 1.2;
   letter-spacing: 0.06em;
   cursor: pointer;
   transition:
