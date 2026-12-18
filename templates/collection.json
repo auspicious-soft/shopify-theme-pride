@@ -1,13 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
       "type": "page-banner",
       "settings": {
+        "heading": "",
         "heading_size": "medium",
         "heading_tag": "h1",
+        "text": "",
         "text_size": "medium",
         "content_position": "bottom_left",
         "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collections": "{{ collection.metafields.custom.sub_collections.value }}",
         "sub_collection_scheme": "scheme-1",
         "full_width": false,
         "height": 410,
@@ -39,5 +52,8 @@
       }
     }
   },
-  "order": ["banner", "products"]
+  "order": [
+    "banner",
+    "products"
+  ]
 }
