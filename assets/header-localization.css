@@ -390,6 +390,11 @@
   align-content: start;
   padding: 18px;
 }
+/* Float takes the legend out of the fieldset border so it sits inside the padding */
+.header-localization__main > .header-localization__heading {
+  float: left;
+  width: 100%;
+}
 
 /* Postage stamp: dotted border in the aside color cuts the perforated edge */
 .header-localization__postage {
