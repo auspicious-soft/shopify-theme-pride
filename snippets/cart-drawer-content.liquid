@@ -361,18 +361,24 @@
               <form action="{{ routes.cart_url }}" method="get" class="cart-sheet__form" data-cart-shipping>
                 <div class="cart-sheet__row cart-sheet__row--split">
                   <label for="CartShippingCountry" class="visually-hidden">{{ 'cart_drawer.country' | t }}</label>
-                  <select
-                    id="CartShippingCountry"
-                    class="cart-sheet__field"
-                    name="country"
-                    data-default="{{ localization.country.name | escape }}"
-                    data-shipping-country
-                  >
-                    {{ country_option_tags }}
-                  </select>
+                  <custom-select class="select select--field">
+                    <select
+                      id="CartShippingCountry"
+                      class="cart-sheet__field"
+                      name="country"
+                      data-default="{{ localization.country.name | escape }}"
+                      data-shipping-country
+                    >
+                      {{ country_option_tags }}
+                    </select>
+                    <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+                  </custom-select>
                   <div class="cart-sheet__province" data-shipping-province-wrap hidden>
                     <label for="CartShippingProvince" class="visually-hidden">{{ 'cart_drawer.province' | t }}</label>
-                    <select id="CartShippingProvince" class="cart-sheet__field" name="province" data-shipping-province></select>
+                    <custom-select class="select select--field">
+                      <select id="CartShippingProvince" class="cart-sheet__field" name="province" data-shipping-province></select>
+                      <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+                    </custom-select>
                   </div>
                   <label for="CartShippingZip" class="visually-hidden">{{ 'cart_drawer.zip' | t }}</label>
                   <input

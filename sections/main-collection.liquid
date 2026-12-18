@@ -65,9 +65,9 @@
         {%- endif -%}
 
         {%- if section.settings.show_sort -%}
-          <label class="main-collection__sort">
-            <span class="main-collection__sort-label">{{ 'main_collection.sort_by' | t }}</span>
-            <select name="sort_by" form="{{ form_id }}" data-collection-sort>
+          <custom-select class="select select--pill main-collection__sort" data-align="end">
+            <span class="select__prefix" aria-hidden="true">{{ 'main_collection.sort_by' | t }}</span>
+            <select name="sort_by" form="{{ form_id }}" aria-label="{{ 'main_collection.sort_label' | t }}" data-collection-sort>
               {%- for option in collection.sort_options -%}
                 <option
                   value="{{ option.value }}"
@@ -79,8 +79,8 @@
                 </option>
               {%- endfor -%}
             </select>
-            {{- 'icon-chevron.svg' | inline_asset_content -}}
-          </label>
+            <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+          </custom-select>
         {%- endif -%}
       </div>
     </div>

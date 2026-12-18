@@ -530,6 +530,10 @@
     "showing": "Showing {{ shown }} of {{ total }} products",
     "sort_by": "Sort by:",
     "no_matches": "No products match these filters.",
-    "empty": "This collection has no products yet."
+    "empty": "This collection has no products yet.",
+    "sort_label": "Sort by"
+  },
+  "product": {
+    "variant_label": "Variant"
   }
 }

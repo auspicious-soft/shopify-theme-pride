@@ -337,6 +337,8 @@ class CartDrawer extends HTMLElement {
       country.dataset.ready = "true";
       const match = [...country.options].find((option) => option.value === country.dataset.default);
       if (match) country.value = match.value;
+      // Setting .value fires no event: refresh the custom dropdown button.
+      country.closest("custom-select")?.sync?.();
       this.fillProvinces(country);
     }
     // preventScroll: focusing mid-slide would scroll the whole drawer and make it jump.

@@ -1,9 +1,10 @@
 {%- doc -%}
   Renders the header's localization form: a country/currency selector and a
-  language selector. Each shows its current value (the country's flag and
-  currency, or the language code) over a transparent native select.
-  assets/header.js submits the form on change; without JavaScript a submit
-  button shows. The caller checks that more than one country or language is
+  language selector, each a <custom-select> (assets/custom-select.js) whose
+  button shows the current value (the country's flag and currency, or the
+  language code). Without JavaScript that value sits over a transparent
+  native select. assets/header.js submits the form on change; without
+  JavaScript a submit button shows. The caller checks that more than one country or language is
   available.
 
   @param {string} id - Unique id for the form. Pass a different id for each
@@ -21,18 +22,17 @@
     <input type="hidden" name="return_to" value="{{ request.path }}">
 
     {%- if show_country -%}
-      <div class="header-localization__field">
-        {{
-          localization.country
-          | image_url: width: 40
-          | image_tag: alt: '', width: 20, height: 20, class: 'header-localization__flag', loading: 'eager'
-        }}
-        <span class="header-localization__value" aria-hidden="true">
-          {{- localization.country.currency.iso_code }}
-          {{ localization.country.currency.symbol -}}
-        </span>
-        <span class="site-header__chevron" aria-hidden="true">
-          {{- 'icon-chevron.svg' | inline_asset_content -}}
+      <custom-select class="select select--bare header-localization__field" data-align="end">
+        <span class="select__display" aria-hidden="true">
+          {{
+            localization.country
+            | image_url: width: 40
+            | image_tag: alt: '', width: 20, height: 20, class: 'header-localization__flag', loading: 'eager'
+          }}
+          <span class="header-localization__value">
+            {{- localization.country.currency.iso_code }}
+            {{ localization.country.currency.symbol -}}
+          </span>
         </span>
         <label class="site-header__sr" for="{{ id }}-Country">
           {{- 'header.country_label' | t -}}
@@ -54,16 +54,16 @@
             </option>
           {%- endfor -%}
         </select>
-      </div>
+        <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+      </custom-select>
     {%- endif -%}
 
     {%- if show_language -%}
-      <div class="header-localization__field">
-        <span class="header-localization__value" aria-hidden="true">
-          {{- localization.language.iso_code | upcase -}}
-        </span>
-        <span class="site-header__chevron" aria-hidden="true">
-          {{- 'icon-chevron.svg' | inline_asset_content -}}
+      <custom-select class="select select--bare header-localization__field" data-align="end">
+        <span class="select__display" aria-hidden="true">
+          <span class="header-localization__value">
+            {{- localization.language.iso_code | upcase -}}
+          </span>
         </span>
         <label class="site-header__sr" for="{{ id }}-Language">
           {{- 'header.language_label' | t -}}
@@ -86,7 +86,8 @@
             </option>
           {%- endfor -%}
         </select>
-      </div>
+        <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+      </custom-select>
     {%- endif -%}
 
     <noscript>

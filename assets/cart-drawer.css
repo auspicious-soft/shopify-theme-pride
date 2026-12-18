@@ -489,6 +489,10 @@
   font-size: var(--text-size-medium);
   line-height: 1.6;
 }
+/* Selects (<custom-select>): leave room for the arrow before the script runs. */
+.cart-sheet__form .select > .cart-sheet__field {
+  padding-inline-end: 44px;
+}
 .cart-sheet__form .cart-sheet__field::placeholder {
   color: var(--color-foreground-secondary);
 }
