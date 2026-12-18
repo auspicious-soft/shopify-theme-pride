@@ -403,7 +403,7 @@
   translate: 4px 0;
 }
 .mega-menu__cards {
-  --mega-card-ratio: 4 / 5;
+  --mega-card-ratio: 3 / 4;
   display: grid;
   grid-auto-columns: clamp(170px, 15vw, 240px);
   grid-auto-flow: column;
@@ -412,12 +412,20 @@
   padding: 0;
   list-style: none;
 }
-.mega-menu__cards--square {
-  --mega-card-ratio: 1;
+.mega-menu__cards--adapt .mega-menu__card-media {
+  aspect-ratio: auto;
 }
-.mega-menu__cards--landscape {
-  --mega-card-ratio: 4 / 3;
-  grid-auto-columns: clamp(200px, 18vw, 300px);
+.mega-menu__cards--adapt .mega-menu__card-image {
+  height: auto;
+}
+/* Product cards: the shared product card (product-card.css), a little wider */
+.mega-menu__cards--products {
+  grid-auto-columns: clamp(200px, 17vw, 260px);
+  align-items: start;
+}
+.mega-menu__product {
+  display: grid;
+  min-width: 0;
 }
 .mega-menu__card {
   display: grid;

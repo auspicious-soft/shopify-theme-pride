@@ -1,8 +1,8 @@
 {%- doc -%}
   Mega menu panel for one top-level header link (sections/header.liquid): the
   link's sub-links as columns (a heading with its own sub-links under it) and,
-  beside them, up to three collection cards or two image cards from the Mega
-  menu block. Styles: header.css (.mega-menu).
+  beside them, up to three collection or product cards or two image cards
+  from the Mega menu block. Product cards are the shared snippets/product-card. Styles: header.css (.mega-menu).
 
   @param {object} link - The top-level menu link.
   @param {object} block - The Mega menu block matched to the link.
@@ -19,6 +19,8 @@
   assign has_cards = false
   if promo == 'collections' and settings_block.collections.size > 0
     assign has_cards = true
+  elsif promo == 'products' and settings_block.products.size > 0
+    assign has_cards = true
   elsif promo == 'images'
     if settings_block.image_1 or settings_block.image_2 or settings_block.heading_1 != blank or settings_block.heading_2 != blank
       assign has_cards = true
@@ -28,6 +30,22 @@
     assign has_cards = true
   endif
   assign link_title = link.title | escape
+
+  # Card image height in % of its width; blank for the original image shape.
+  case settings_block.image_ratio
+    when 'portrait'
+      assign card_ratio = 133.33
+    when 'tall'
+      assign card_ratio = 150
+    when 'square'
+      assign card_ratio = 100
+    when 'landscape'
+      assign card_ratio = 75
+    when 'custom'
+      assign card_ratio = settings_block.image_ratio_custom
+    else
+      assign card_ratio = nil
+  endcase
 -%}
 
 <div class="mega-menu color-{{ scheme_id }}" {{ block.shopify_attributes }}>
@@ -62,8 +80,26 @@
     </div>
 
     {%- if has_cards -%}
-      <ul class="mega-menu__cards mega-menu__cards--{{ settings_block.image_ratio }}" role="list">
-        {%- if promo == 'collections' -%}
+      <ul
+        class="mega-menu__cards mega-menu__cards--{{ promo }}{% if card_ratio == nil %} mega-menu__cards--adapt{% endif %}"
+        role="list"
+        {% if card_ratio %}
+          style="--mega-card-ratio: 100 / {{ card_ratio }};"
+        {% endif %}
+      >
+        {%- if promo == 'products' -%}
+          {%- for card_product in settings_block.products -%}
+            <li class="mega-menu__product">
+              {%- render 'product-card', product: card_product, index: forloop.index -%}
+            </li>
+          {%- else -%}
+            {%- for i in (1..2) -%}
+              <li class="mega-menu__product">
+                {%- render 'product-card', product: nil, index: i -%}
+              </li>
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- elsif promo == 'collections' -%}
           {%- for card_collection in settings_block.collections -%}
             <li>
               <a href="{{ card_collection.url }}" class="mega-menu__card">

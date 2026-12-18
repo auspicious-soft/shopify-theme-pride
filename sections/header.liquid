@@ -677,9 +677,21 @@
             {
               "value": "images",
               "label": "t:header.mega_menu.promo_types.images"
+            },
+            {
+              "value": "products",
+              "label": "t:header.mega_menu.promo_types.products"
             }
           ],
           "default": "collections"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "t:header.mega_menu.products",
+          "info": "t:header.mega_menu.products_info",
+          "limit": 3,
+          "visible_if": "{{ block.settings.promo_type == 'products' }}"
         },
         {
           "type": "collection_list",
@@ -732,19 +744,42 @@
           "options": [
             {
               "value": "portrait",
-              "label": "t:header.mega_menu.image_ratios.portrait"
+              "label": "t:theme_settings.product_cards.image_shapes.portrait"
+            },
+            {
+              "value": "tall",
+              "label": "t:theme_settings.product_cards.image_shapes.tall"
             },
             {
               "value": "square",
-              "label": "t:header.mega_menu.image_ratios.square"
+              "label": "t:theme_settings.product_cards.image_shapes.square"
             },
             {
               "value": "landscape",
-              "label": "t:header.mega_menu.image_ratios.landscape"
+              "label": "t:theme_settings.product_cards.image_shapes.landscape"
+            },
+            {
+              "value": "adapt",
+              "label": "t:theme_settings.product_cards.image_shapes.adapt"
+            },
+            {
+              "value": "custom",
+              "label": "t:theme_settings.product_cards.image_shapes.custom"
             }
           ],
           "default": "portrait",
-          "visible_if": "{{ block.settings.promo_type != 'none' }}"
+          "visible_if": "{{ block.settings.promo_type == 'collections' or block.settings.promo_type == 'images' }}"
+        },
+        {
+          "type": "range",
+          "id": "image_ratio_custom",
+          "label": "t:theme_settings.product_cards.image_ratio",
+          "min": 50,
+          "max": 180,
+          "step": 2,
+          "unit": "%",
+          "default": 125,
+          "visible_if": "{{ block.settings.image_ratio == 'custom' and block.settings.promo_type != 'none' and block.settings.promo_type != 'products' }}"
         }
       ]
     }

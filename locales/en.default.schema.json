@@ -120,20 +120,18 @@
       "promo_types": {
         "none": "None",
         "collections": "Collections",
-        "images": "Images"
+        "images": "Images",
+        "products": "Products"
       },
+      "products": "Products",
+      "products_info": "Up to 3, shown as product cards.",
       "collections": "Collections",
       "collections_info": "Up to 3, with their image and title.",
       "image_1": "Image 1",
       "image_2": "Image 2",
       "heading": "Heading",
       "link": "Link",
-      "image_ratio": "Image shape",
-      "image_ratios": {
-        "portrait": "Portrait",
-        "square": "Square",
-        "landscape": "Landscape"
-      }
+      "image_ratio": "Image shape"
     },
     "show_localization": "Show country selector",
     "show_localization_info": "Needs more than one country.",
