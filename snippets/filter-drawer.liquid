@@ -1,5 +1,5 @@
 {%- doc -%}
-  Filter drawer for a product listing (collection, later search). Filters come
+  Filter drawer for a product listing (collection, search). Filters come
   from Shopify (Search & Discovery app): availability shows as an "In stock
   only" switch, price as a range with min / max fields, swatch filters as
   color dots and every other filter as checkboxes. A plain GET form, so it
@@ -12,15 +12,29 @@
   @param {string} url - The listing URL the form submits to.
   @param {string} [sort_by] - Current sort, kept by "Clear all".
   @param {boolean} [open_groups] - Start every group open (groups with a selected value always open).
+  @param {string} [terms] - Search terms: kept as hidden fields and by "Clear all" on the search page.
+  @param {string} [type] - Search type (product, article, page), kept with the terms.
 
   @example
   {% render 'filter-drawer', id: 'FilterDrawer', form_id: 'CollectionFilters', filters: collection.filters, url: collection.url, sort_by: collection.sort_by, open_groups: false %}
 {%- enddoc -%}
 
 {%- liquid
-  assign clear_url = url
+  assign clear_params = ''
+  if terms != blank
+    assign encoded_terms = terms | url_encode
+    assign clear_params = clear_params | append: '&q=' | append: encoded_terms
+    assign clear_params = clear_params | append: '&options%5Bprefix%5D=last'
+    if type != blank
+      assign clear_params = clear_params | append: '&type=' | append: type
+    endif
+  endif
   if sort_by != blank
-    assign clear_url = url | append: '?sort_by=' | append: sort_by
+    assign clear_params = clear_params | append: '&sort_by=' | append: sort_by
+  endif
+  assign clear_url = url
+  if clear_params != blank
+    assign clear_url = url | append: '?' | append: clear_params | remove_first: '&'
   endif
 -%}
 
@@ -40,6 +54,13 @@
   </div>
 
   <form id="{{ form_id }}" class="filter-drawer__form drawer__content" action="{{ url }}" method="get" data-filter-form>
+    {%- if terms != blank -%}
+      <input type="hidden" name="q" value="{{ terms | escape }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      {%- if type != blank -%}
+        <input type="hidden" name="type" value="{{ type }}">
+      {%- endif -%}
+    {%- endif -%}
     <div class="drawer__body filter-drawer__body" data-collection-region="filters">
       {%- for filter in filters -%}
         {%- case filter.type -%}

@@ -73,11 +73,11 @@
     </div>
 
     <form action="{{ routes.search_url }}" method="get" role="search" class="search-drawer__form drawer__content">
-      <div class="search-drawer__field">
+      <div class="search-field search-drawer__field">
         <label for="SearchDrawerInput" class="visually-hidden">{{ 'search_drawer.label' | t }}</label>
         <input
           id="SearchDrawerInput"
-          class="search-drawer__input"
+          class="search-field__input"
           type="search"
           name="q"
           placeholder="{{ placeholder | escape }}"
@@ -89,10 +89,10 @@
           data-search-input
         >
         <input type="hidden" name="options[prefix]" value="last">
-        <button type="button" class="search-drawer__clear" data-search-clear hidden>
+        <button type="button" class="search-field__button search-field__clear" data-search-clear hidden>
           {{- 'search_drawer.clear' | t -}}
         </button>
-        <button type="submit" class="search-drawer__submit" data-search-submit>
+        <button type="submit" class="search-field__button" data-search-submit>
           {{- 'icon-search.svg' | inline_asset_content -}}
           <span class="visually-hidden">{{ 'search_drawer.submit' | t }}</span>
         </button>
@@ -105,13 +105,13 @@
               {%- if settings.search_popular_heading != blank -%}
                 <h3 class="search-drawer__group-title">{{ settings.search_popular_heading | escape }}</h3>
               {%- endif -%}
-              <ul class="search-drawer__tags" role="list">
+              <ul class="search-tags" role="list">
                 {%- for term in terms -%}
                   {%- assign term = term | strip -%}
                   {%- if term != blank -%}
                     <li>
                       <a
-                        class="search-drawer__tag"
+                        class="search-tag"
                         href="{{ routes.search_url }}?q={{ term | url_encode }}"
                         data-search-term="{{ term | escape }}"
                       >

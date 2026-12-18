@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "heading": "",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "text": "",
+        "text_size": "medium",
+        "content_position": "bottom_left",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collection_scheme": "scheme-1",
+        "full_width": false,
+        "height": 320,
+        "height_mobile": 260,
+        "overlay_opacity": 50,
+        "transparent_header": "off",
+        "header_custom_scheme": false,
+        "header_color_scheme": "scheme-2",
+        "color_scheme": "scheme-5",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "results": {
+      "type": "main-search",
+      "settings": {
+        "show_search_form": true,
+        "show_type_tabs": true,
+        "show_filters": true,
+        "open_filter_groups": false,
+        "show_count": true,
+        "show_sort": true,
+        "pagination_style": "numbers",
+        "results_per_page": 16,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "card_gap_x": 10,
+        "card_gap_y": 30,
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": ["banner", "results"]
+}

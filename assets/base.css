@@ -771,6 +771,7 @@ select {
 }
 .pill-tabs__tab {
   flex: none;
+  text-decoration: none;
   padding: 8px 16px;
   border: 0;
   border-radius: max(0px, calc(var(--style-border-radius-inputs) - 1px));
@@ -784,7 +785,8 @@ select {
     background-color var(--motion-duration) var(--motion-ease),
     color var(--motion-duration) var(--motion-ease);
 }
-.pill-tabs__tab[aria-selected="true"] {
+.pill-tabs__tab[aria-selected="true"],
+.pill-tabs__tab[aria-current="page"] {
   background-color: var(--color-button);
   color: var(--color-button-text);
 }
@@ -1169,6 +1171,93 @@ html:has(.drawer[open]) {
 @media (prefers-reduced-motion: reduce) {
   .pill-tabs__tab,
   .drawer__close {
+    transition: none;
+  }
+}
+
+/* Search field (search drawer, search page): input + icon button in one bordered box. */
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: var(--input-border-width) solid var(--color-border);
+  border-radius: var(--style-border-radius-inputs);
+  background-color: var(--color-background-secondary);
+}
+.search-field .search-field__input {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--input-height) - var(--input-border-width) * 2);
+  min-height: 0;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: var(--text-size-medium);
+  appearance: none;
+}
+.search-field__input::placeholder {
+  color: var(--color-foreground-secondary);
+  opacity: 0.8;
+}
+.search-field__input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-field__input:focus-visible {
+  outline: none;
+}
+.search-field:has(.search-field__input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+.search-field__button {
+  flex: none;
+  margin-inline-end: 8px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--color-foreground-secondary);
+  font: inherit;
+  font-size: var(--text-size-small);
+  cursor: pointer;
+}
+.search-field__button svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.search-field__button:hover {
+  color: var(--color-foreground);
+}
+
+/* Search term tags (popular searches) */
+.search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.search-tag {
+  display: block;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background-color: var(--color-background-secondary);
+  color: var(--color-foreground);
+  font-size: var(--text-size-small);
+  line-height: var(--line-height-body);
+  text-decoration: none;
+  transition: border-color var(--motion-duration) var(--motion-ease);
+}
+.search-tag:hover,
+.search-tag[aria-current="true"] {
+  border-color: var(--color-foreground);
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-tag {
     transition: none;
   }
 }

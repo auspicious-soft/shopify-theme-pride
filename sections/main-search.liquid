@@ -1,0 +1,506 @@
+{%- liquid
+  assign per_page = section.settings.results_per_page
+  assign infinite = false
+  if section.settings.pagination_style == 'infinite_scroll'
+    assign infinite = true
+  endif
+  assign drawer_id = 'FilterDrawer-' | append: section.id
+  assign form_id = 'SearchFilters-' | append: section.id
+  assign sort_by = search.sort_by | default: search.default_sort_by
+
+  # One searched type means a type tab is active; otherwise "All".
+  assign active_type = ''
+  if search.types.size == 1
+    assign active_type = search.types | first
+  endif
+  assign encoded_terms = search.terms | url_encode
+  assign search_base = routes.search_url | append: '?q=' | append: encoded_terms | append: '&options%5Bprefix%5D=last'
+
+  # Type tabs follow Theme settings › Search (collections have no full results page).
+  assign tab_types = ''
+  if settings.search_show_products
+    assign tab_types = tab_types | append: 'product,'
+  endif
+  if settings.search_show_articles
+    assign tab_types = tab_types | append: 'article,'
+  endif
+  if settings.search_show_pages
+    assign tab_types = tab_types | append: 'page,'
+  endif
+  assign tab_types = tab_types | split: ','
+
+  assign show_filters = false
+  if section.settings.show_filters and search.performed and search.filters.size > 0
+    assign show_filters = true
+  endif
+
+  assign active_count = 0
+  for filter in search.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+
+  assign clear_url = search_base
+  if active_type != blank
+    assign clear_url = clear_url | append: '&type=' | append: active_type
+  endif
+  assign clear_url = clear_url | append: '&sort_by=' | append: sort_by
+
+  assign placeholder_fallback = 'search.placeholder' | t
+  assign placeholder = settings.search_placeholder | default: placeholder_fallback
+  assign escaped_terms = search.terms | escape
+  assign popular_terms = settings.search_popular_terms | split: ','
+  if settings.search_popular_terms == blank
+    assign popular_terms = shop.types | slice: 0, 6
+  endif
+-%}
+
+{{ 'main-collection.css' | asset_url | stylesheet_tag }}
+{{ 'main-search.css' | asset_url | stylesheet_tag }}
+{%- if show_filters -%}
+  {{ 'filter-drawer.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+<script src="{{ 'main-collection.js' | asset_url }}" type="module"></script>
+
+<main-collection
+  class="main-collection main-search block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--collection-columns: {{ section.settings.columns_desktop }}; --collection-columns-mobile: {{ section.settings.columns_mobile }}; --card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  data-section-id="{{ section.id }}"
+  data-mode="{% if infinite %}infinite{% else %}numbers{% endif %}"
+>
+  <p class="visually-hidden" aria-live="polite" data-collection-announce></p>
+
+  {%- if section.settings.show_search_form or section.settings.show_type_tabs and search.performed -%}
+    <div class="main-search__head">
+      {%- if section.settings.show_search_form -%}
+        <form action="{{ routes.search_url }}" method="get" role="search" class="main-search__form">
+          <div class="search-field">
+            <label for="SearchInput-{{ section.id }}" class="visually-hidden">{{ 'search.label' | t }}</label>
+            <input
+              id="SearchInput-{{ section.id }}"
+              class="search-field__input"
+              type="search"
+              name="q"
+              value="{{ search.terms | escape }}"
+              placeholder="{{ placeholder | escape }}"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            >
+            <input type="hidden" name="options[prefix]" value="last">
+            {%- if active_type != blank -%}
+              <input type="hidden" name="type" value="{{ active_type }}">
+            {%- endif -%}
+            <button type="submit" class="search-field__button">
+              {{- 'icon-search.svg' | inline_asset_content -}}
+              <span class="visually-hidden">{{ 'search.submit' | t }}</span>
+            </button>
+          </div>
+        </form>
+      {%- endif -%}
+
+      {%- if section.settings.show_type_tabs and search.performed and tab_types.size > 1 -%}
+        <nav class="pill-tabs main-search__tabs" aria-label="{{ 'search.tabs_label' | t }}">
+          <a
+            href="{{ search_base }}"
+            class="pill-tabs__tab"
+            {% if active_type == blank %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- 'search.all' | t -}}
+          </a>
+          {%- for type in tab_types -%}
+            {%- liquid
+              case type
+                when 'product'
+                  assign tab_fallback = 'search_drawer.tabs.products' | t
+                  assign tab_label = settings.search_tab_products | default: tab_fallback
+                when 'article'
+                  assign tab_fallback = 'search_drawer.tabs.articles' | t
+                  assign tab_label = settings.search_tab_articles | default: tab_fallback
+                else
+                  assign tab_fallback = 'search_drawer.tabs.pages' | t
+                  assign tab_label = settings.search_tab_pages | default: tab_fallback
+              endcase
+            -%}
+            <a
+              href="{{ search_base }}&type={{ type }}"
+              class="pill-tabs__tab"
+              {% if active_type == type %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- tab_label | escape -}}
+            </a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if search.performed -%}
+    {%- paginate search.results by per_page -%}
+      {%- if search.results_count > 0 or active_count > 0 -%}
+        <div class="main-collection__toolbar">
+          {%- if show_filters -%}
+            <button
+              type="button"
+              class="button button--secondary button--small main-collection__filter-button"
+              data-drawer-open="{{ drawer_id }}"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              data-collection-region="filter-button"
+            >
+              {{- 'icon-filter.svg' | inline_asset_content -}}
+              <span>{{ 'filters.title' | t }}</span>
+              {%- if active_count > 0 -%}
+                <span class="main-collection__filter-count">{{ active_count }}</span>
+              {%- endif -%}
+            </button>
+
+            <div class="main-collection__active" data-collection-region="active-filters">
+              {%- if active_count > 0 -%}
+                <ul class="main-collection__chips" role="list" aria-label="{{ 'filters.active' | t }}">
+                  {%- for filter in search.filters -%}
+                    {%- if filter.type == 'price_range' -%}
+                      {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                        {%- liquid
+                          assign price_min = filter.min_value.value | default: 0 | money
+                          assign price_max = filter.max_value.value | default: filter.range_max | money
+                          assign chip_label = filter.label | append: ': ' | append: price_min | append: ' – ' | append: price_max
+                        -%}
+                        <li>
+                          <a href="{{ filter.url_to_remove }}" class="main-collection__chip" data-filter-clear aria-label="{{ 'filters.remove' | t: filter: chip_label }}">
+                            <span>{{ chip_label }}</span>
+                            {{- 'icon-close.svg' | inline_asset_content -}}
+                          </a>
+                        </li>
+                      {%- endif -%}
+                    {%- else -%}
+                      {%- for value in filter.active_values -%}
+                        {%- liquid
+                          if filter.param_name == 'filter.v.availability'
+                            assign chip_label = 'filters.in_stock' | t
+                          else
+                            assign chip_label = value.label | escape
+                          endif
+                        -%}
+                        <li>
+                          <a href="{{ value.url_to_remove }}" class="main-collection__chip" data-filter-clear aria-label="{{ 'filters.remove' | t: filter: chip_label }}">
+                            <span>{{ chip_label }}</span>
+                            {{- 'icon-close.svg' | inline_asset_content -}}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <li class="main-collection__clear-item">
+                    <a href="{{ clear_url }}" class="main-collection__clear" data-filter-clear>
+                      {{- 'filters.clear_all' | t -}}
+                    </a>
+                  </li>
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          <div class="main-collection__toolbar-end">
+            {%- if section.settings.show_count -%}
+              {%- assign shown = paginate.current_offset | plus: search.results.size -%}
+              <p class="main-collection__count" data-collection-region="count">
+                {{- 'search.showing' | t: shown: shown, total: search.results_count -}}
+              </p>
+            {%- endif -%}
+
+            {%- if section.settings.show_sort and search.sort_options.size > 0 -%}
+              <custom-select class="select select--pill main-collection__sort" data-align="end">
+                <span class="select__prefix" aria-hidden="true">{{ 'main_collection.sort_by' | t }}</span>
+                <select name="sort_by" form="{{ form_id }}" aria-label="{{ 'main_collection.sort_label' | t }}" data-collection-sort>
+                  {%- for option in search.sort_options -%}
+                    <option
+                      value="{{ option.value }}"
+                      {% if option.value == sort_by %}
+                        selected
+                      {% endif %}
+                    >
+                      {{- option.name | escape -}}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+              </custom-select>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="main-collection__results" data-collection-region="results">
+        {%- if search.results.size > 0 -%}
+          <ul class="main-collection__grid" role="list">
+            {%- for result in search.results -%}
+              <li class="main-collection__item">
+                {%- if result.object_type == 'product' -%}
+                  {%- render 'product-card', product: result, index: forloop.index -%}
+                {%- else -%}
+                  {%- render 'search-result-card', result: result, index: forloop.index -%}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if infinite -%}
+            {%- if paginate.pages > 1 -%}
+              {%- assign shown = paginate.current_offset | plus: search.results.size -%}
+              <div class="load-more" data-sentinel>
+                <p class="load-more__status">
+                  {{- 'search.showing' | t: shown: shown, total: search.results_count -}}
+                </p>
+                {%- if paginate.next -%}
+                  <span class="load-more__spinner" aria-hidden="true"></span>
+                  <a href="{{ paginate.next.url }}" class="load-more__link" data-next>{{ 'pagination.next' | t }}</a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            {%- render 'pagination', paginate: paginate -%}
+          {%- endif -%}
+        {%- else -%}
+          <div class="main-collection__empty main-search__empty">
+            {%- if active_count > 0 -%}
+              <p>{{ 'main_collection.no_matches' | t }}</p>
+              <a href="{{ clear_url }}" class="button button--secondary button--small" data-filter-clear>{{ 'filters.clear_all' | t }}</a>
+            {%- else -%}
+              <p class="main-search__empty-title">{{ 'search.no_results' | t: terms: escaped_terms }}</p>
+              <p>{{ 'search.no_results_text' | t }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endpaginate -%}
+  {%- else -%}
+    <div class="main-collection__empty main-search__empty">
+      <p class="main-search__empty-title">{{ 'search.start' | t }}</p>
+      <p>{{ 'search.start_text' | t }}</p>
+    </div>
+  {%- endif -%}
+
+  {%- if search.results_count == 0 and active_count == 0 and settings.search_show_popular and popular_terms.size > 0 -%}
+    <div class="main-search__popular">
+      {%- if settings.search_popular_heading != blank -%}
+        <h2 class="main-search__popular-title">{{ settings.search_popular_heading | escape }}</h2>
+      {%- endif -%}
+      <ul class="search-tags main-search__tags" role="list">
+        {%- for term in popular_terms -%}
+          {%- assign term = term | strip -%}
+          {%- if term != blank -%}
+            <li>
+              <a href="{{ routes.search_url }}?q={{ term | url_encode }}&options%5Bprefix%5D=last" class="search-tag">
+                {{- term | escape -}}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  {%- if show_filters -%}
+    {%- render 'filter-drawer',
+      id: drawer_id,
+      form_id: form_id,
+      filters: search.filters,
+      url: routes.search_url,
+      sort_by: sort_by,
+      open_groups: section.settings.open_filter_groups,
+      terms: search.terms,
+      type: active_type
+    -%}
+  {%- elsif section.settings.show_sort and search.performed -%}
+    {%- comment -%} No filters: the sort select still needs a form that keeps the terms. {%- endcomment -%}
+    <form id="{{ form_id }}" action="{{ routes.search_url }}" method="get" hidden data-filter-form>
+      <input type="hidden" name="q" value="{{ search.terms | escape }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      {%- if active_type != blank -%}
+        <input type="hidden" name="type" value="{{ active_type }}">
+      {%- endif -%}
+    </form>
+  {%- endif -%}
+</main-collection>
+
+{% schema %}
+{
+  "name": "t:main_search.name",
+  "tag": "section",
+  "class": "main-search-section",
+  "enabled_on": {
+    "templates": ["search"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:main_search.search_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_form",
+      "label": "t:main_search.show_search_form",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_type_tabs",
+      "label": "t:main_search.show_type_tabs",
+      "info": "t:main_search.show_type_tabs_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:main_collection.toolbar_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "t:main_collection.show_filters",
+      "info": "t:main_collection.show_filters_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "open_filter_groups",
+      "label": "t:main_collection.open_filter_groups",
+      "default": false,
+      "visible_if": "{{ section.settings.show_filters }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:main_search.show_count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "t:main_collection.show_sort",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:collection_list.pagination_header"
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:collection_list.pagination_style",
+      "options": [
+        {
+          "value": "numbers",
+          "label": "t:collection_list.pagination_styles.numbers"
+        },
+        {
+          "value": "infinite_scroll",
+          "label": "t:collection_list.pagination_styles.infinite_scroll"
+        }
+      ],
+      "default": "numbers"
+    },
+    {
+      "type": "range",
+      "id": "results_per_page",
+      "label": "t:main_search.results_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "t:main_search.grid_header"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:main_collection.columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:main_collection.columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:main_collection.columns_mobile_options.one"
+        },
+        {
+          "value": "2",
+          "label": "t:main_collection.columns_mobile_options.two"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "card_gap_x",
+      "label": "t:labels.card_gap_x",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "card_gap_y",
+      "label": "t:labels.card_gap_y",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:main_search.name"
+    }
+  ]
+}
+{% endschema %}

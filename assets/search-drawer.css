@@ -3,64 +3,10 @@
   display: none !important;
 }
 
-/* Search field */
+/* Search field: the shared .search-field (base.css) */
 .search-drawer__field {
-  position: relative;
-  display: flex;
   flex: none;
-  align-items: center;
   margin: 24px var(--drawer-padding) 0;
-  border: var(--input-border-width) solid var(--color-border);
-  border-radius: var(--style-border-radius-inputs);
-  background-color: var(--color-background-secondary);
-}
-.search-drawer__field .search-drawer__input {
-  flex: 1;
-  min-width: 0;
-  height: calc(var(--input-height) - var(--input-border-width) * 2);
-  min-height: 0;
-  padding: 0 16px;
-  border: 0;
-  background: none;
-  color: var(--color-foreground);
-  font: inherit;
-  font-size: var(--text-size-medium);
-  appearance: none;
-}
-.search-drawer__input::placeholder {
-  color: var(--color-foreground-secondary);
-  opacity: 0.8;
-}
-.search-drawer__input::-webkit-search-cancel-button {
-  display: none;
-}
-.search-drawer__input:focus-visible {
-  outline: none;
-}
-.search-drawer__field:has(.search-drawer__input:focus-visible) {
-  outline: var(--focus-width) solid var(--focus-color);
-  outline-offset: var(--focus-offset);
-}
-.search-drawer__clear,
-.search-drawer__submit {
-  flex: none;
-  margin-inline-end: 8px;
-  padding: 8px;
-  border: 0;
-  background: none;
-  color: var(--color-foreground-secondary);
-  font: inherit;
-  font-size: var(--text-size-small);
-  cursor: pointer;
-}
-.search-drawer__submit svg {
-  display: block;
-  width: 24px;
-  height: 24px;
-}
-.search-drawer__clear:hover,
-.search-drawer__submit:hover {
-  color: var(--color-foreground);
 }
 .search-drawer__inner[aria-busy="true"] .search-drawer__field::after {
   content: "";
@@ -94,29 +40,6 @@
   font-size: var(--text-size-large);
   font-weight: var(--font-heading--weight);
   line-height: var(--line-height-heading);
-}
-.search-drawer__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.search-drawer__tag {
-  display: block;
-  padding: 5px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-small);
-  background-color: var(--color-background-secondary);
-  color: var(--color-foreground);
-  font-size: var(--text-size-small);
-  line-height: var(--line-height-body);
-  text-decoration: none;
-  transition: border-color var(--motion-duration) var(--motion-ease);
-}
-.search-drawer__tag:hover {
-  border-color: var(--color-foreground);
 }
 .search-drawer__menus {
   display: grid;
@@ -231,7 +154,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .search-drawer__tag,
   .predictive-search__card-image {
     transition: none;
   }

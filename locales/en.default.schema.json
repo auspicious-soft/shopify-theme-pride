@@ -1129,5 +1129,15 @@
       "one": "1",
       "two": "2"
     }
+  },
+  "main_search": {
+    "name": "Search results",
+    "search_header": "Search",
+    "show_search_form": "Show search field",
+    "show_type_tabs": "Show result type tabs",
+    "show_type_tabs_info": "Tabs and labels follow Theme settings › Search.",
+    "show_count": "Show result count",
+    "results_per_page": "Results per page",
+    "grid_header": "Result grid"
   }
 }

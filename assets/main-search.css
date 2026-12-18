@@ -1,0 +1,165 @@
+/* Search results (sections/main-search.liquid): search field, type tabs, empty state and article / page cards.
+   Toolbar, grid, filters and pagination come from main-collection.css; the field and tags from base.css. */
+
+/* Head: search field + type tabs */
+.main-search__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+.main-search__form {
+  flex: 1 1 420px;
+  max-width: 640px;
+}
+.main-search__tabs {
+  flex: none;
+}
+
+/* Empty state and popular searches */
+.main-search__empty {
+  padding-bottom: 32px;
+}
+.main-search__empty .main-search__empty-title {
+  color: var(--color-foreground);
+  font-family: var(--font-heading--family);
+  font-size: var(--heading-size-small);
+  font-style: var(--font-heading--style);
+  font-weight: var(--font-heading--weight);
+  line-height: var(--line-height-heading);
+}
+.main-search__popular {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding-bottom: 32px;
+  text-align: center;
+}
+.main-search__popular-title {
+  margin: 0;
+  font-family: var(--font-heading--family);
+  font-size: var(--text-size-large);
+  font-weight: var(--font-heading--weight);
+  line-height: var(--line-height-heading);
+}
+.main-search__tags {
+  justify-content: center;
+}
+
+/* Article / page card: the product card's shell (product-card.css) */
+.search-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--card-radius);
+  background-color: var(--color-background-secondary);
+  color: var(--color-foreground);
+}
+.search-card__header {
+  display: grid;
+  gap: 2px;
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--color-background);
+}
+.search-card__type {
+  margin: 0;
+  color: var(--color-foreground-secondary);
+  font-size: var(--text-size-small);
+  line-height: var(--line-height-body);
+}
+.search-card__title {
+  margin: 0;
+  font-size: var(--text-size-medium);
+  line-height: var(--line-height-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+/* The title link covers the whole card. */
+.search-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.search-card__link:focus-visible {
+  outline: none;
+}
+.search-card:has(.search-card__link:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+.search-card__media {
+  position: relative;
+  margin: 16px 10px 0;
+  aspect-ratio: 100 / var(--product-card-ratio, 136);
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  background-color: var(--color-background);
+}
+.search-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale var(--motion-duration) var(--motion-ease);
+}
+.search-card:hover .search-card__image {
+  scale: 1.08;
+}
+/* No image: a text preview fading out at the bottom */
+.search-card__media--text {
+  padding: 20px;
+}
+.search-card__media--text::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(to bottom, transparent, var(--color-background));
+}
+.search-card__excerpt {
+  margin: 0;
+  color: var(--color-foreground-secondary);
+  font-size: var(--text-size-small);
+  line-height: var(--line-height-body);
+}
+.search-card__more {
+  margin-top: auto;
+  padding: 16px;
+  font-size: var(--text-size-small);
+}
+.search-card:hover .search-card__more .link-dash::before {
+  width: 12px;
+  margin-inline-end: 8px;
+}
+
+@media screen and (max-width: 749px) {
+  .main-search__head {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+  }
+  .main-search__form {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .main-search__tabs {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-card__image {
+    transition: none;
+  }
+}

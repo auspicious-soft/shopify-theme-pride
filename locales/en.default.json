@@ -127,10 +127,20 @@
   },
   "search": {
     "title": "Search",
+    "label": "Search",
     "placeholder": "Search articles, pages, or products",
     "submit": "Search",
-    "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "results_heading": "Results for “{{ terms }}”",
+    "showing": "Showing {{ shown }} of {{ total }} results",
+    "all": "All",
+    "tabs_label": "Result types",
+    "no_results": "No results for “{{ terms }}”",
+    "no_results_text": "Check the spelling or try a more general word.",
+    "start": "What are you looking for?",
+    "start_text": "Search for products, articles and pages.",
+    "type_article": "Article",
+    "type_page": "Page",
+    "read_more": "Read more"
   },
   "theme_studio": {
     "eyebrow": "Pride · Theme settings",

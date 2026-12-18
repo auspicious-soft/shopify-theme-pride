@@ -1,0 +1,64 @@
+{%- doc -%}
+  Search result card for an article or page (products use product-card). Same
+  shell as the product card: title header, then the image or a text preview.
+  Styles: assets/main-search.css.
+
+  @param {object} result - An article or page from search.results.
+  @param {number} [index] - Position in the grid; the first cards load eagerly.
+
+  @example
+  {% render 'search-result-card', result: result, index: forloop.index %}
+{%- enddoc -%}
+
+{%- liquid
+  if result.object_type == 'article'
+    assign type_label = 'search.type_article' | t
+    assign image = result.image
+    assign excerpt = result.excerpt_or_content | strip_html | truncatewords: 40
+  else
+    assign type_label = 'search.type_page' | t
+    assign image = nil
+    assign excerpt = result.content | strip_html | truncatewords: 40
+  endif
+
+  assign loading = 'lazy'
+  if index != blank and index <= 4
+    assign loading = 'eager'
+  endif
+-%}
+
+<article class="search-card" data-motion-card>
+  <div class="search-card__header">
+    <p class="search-card__type">
+      {{- type_label -}}
+      {%- if result.object_type == 'article' and result.published_at -%}
+        <span aria-hidden="true"> · </span>
+        {{- result.published_at | time_tag: format: 'date' -}}
+      {%- endif -%}
+    </p>
+    <h3 class="search-card__title">
+      <a href="{{ result.url }}" class="search-card__link">{{ result.title | escape }}</a>
+    </h3>
+  </div>
+
+  <div class="search-card__media{% unless image %} search-card__media--text{% endunless %}">
+    {%- if image -%}
+      {{
+        image
+        | image_url: width: 900
+        | image_tag:
+          class: 'search-card__image',
+          alt: image.alt,
+          loading: loading,
+          widths: '300, 450, 600, 900',
+          sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 100vw'
+      }}
+    {%- else -%}
+      <p class="search-card__excerpt">{{ excerpt | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <span class="search-card__more" aria-hidden="true">
+    <span class="link-dash">{{ 'search.read_more' | t }}</span>
+  </span>
+</article>
