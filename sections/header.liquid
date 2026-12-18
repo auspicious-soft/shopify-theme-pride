@@ -438,6 +438,7 @@
 </site-header>
 
 <script src="{{ 'header.js' | asset_url }}" type="module"></script>
+<script src="{{ 'scroll-slider.js' | asset_url }}" type="module"></script>
 
 {% schema %}
 {
@@ -699,7 +700,7 @@
           "id": "products",
           "label": "t:header.mega_menu.products",
           "info": "t:header.mega_menu.products_info",
-          "limit": 3,
+          "limit": 8,
           "visible_if": "{{ block.settings.promo_type == 'products' }}"
         },
         {

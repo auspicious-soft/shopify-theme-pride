@@ -1,7 +1,7 @@
 {%- doc -%}
   Mega menu panel for one top-level header link (sections/header.liquid): the
   link's title and a short line in an intro panel, its sub-links as columns
-  (a heading with its own sub-links under it) and, beside them, up to three product cards or two image cards
+  (a heading with its own sub-links under it) and, beside them, a slider of product cards or two image cards
   from the Mega menu block. Product cards are the shared snippets/product-card. Styles: header.css (.mega-menu).
 
   @param {object} link - The top-level menu link.
@@ -96,15 +96,10 @@
       {%- endif -%}
     </div>
 
-    {%- if has_cards -%}
-      <ul
-        class="mega-menu__cards mega-menu__cards--{{ promo }}{% if card_ratio == nil %} mega-menu__cards--adapt{% endif %}"
-        role="list"
-        {% if card_ratio %}
-          style="--mega-card-ratio: 100 / {{ card_ratio }};"
-        {% endif %}
-      >
-        {%- if promo == 'products' -%}
+    {%- if has_cards and promo == 'products' -%}
+      {%- comment -%} Products: one card at a time in the shared <scroll-slider> (assets/scroll-slider.js). {%- endcomment -%}
+      <scroll-slider class="mega-menu__slider">
+        <ul class="mega-menu__cards mega-menu__cards--products" role="list" data-track>
           {%- for card_product in settings_block.products -%}
             <li class="mega-menu__product mega-menu__card-item">
               {%- render 'product-card', product: card_product, index: forloop.index -%}
@@ -116,7 +111,30 @@
               </li>
             {%- endfor -%}
           {%- endfor -%}
-        {%- elsif promo == 'images' -%}
+        </ul>
+        <div class="slider-nav" data-motion="none" data-nav hidden>
+          <span class="slider-progress" aria-hidden="true" data-progress>
+            <span class="slider-progress__fill"></span>
+          </span>
+          <div class="slider-arrows">
+            <button type="button" class="slider-arrow slider-arrow--prev" aria-label="{{ 'header.mega_previous' | t }}" data-prev disabled>
+              {{- 'icon-chevron.svg' | inline_asset_content -}}
+            </button>
+            <button type="button" class="slider-arrow slider-arrow--next" aria-label="{{ 'header.mega_next' | t }}" data-next>
+              {{- 'icon-chevron.svg' | inline_asset_content -}}
+            </button>
+          </div>
+        </div>
+      </scroll-slider>
+    {%- elsif has_cards -%}
+      <ul
+        class="mega-menu__cards mega-menu__cards--{{ promo }}{% if card_ratio == nil %} mega-menu__cards--adapt{% endif %}"
+        role="list"
+        {% if card_ratio %}
+          style="--mega-card-ratio: 100 / {{ card_ratio }};"
+        {% endif %}
+      >
+        {%- if promo == 'images' -%}
           {%- for i in (1..2) -%}
             {%- liquid
               assign image_key = 'image_' | append: i

@@ -562,10 +562,42 @@ a.mega-menu__card:hover .mega-menu__card-image {
 .mega-menu__cards > :nth-child(3) {
   --i: 6;
 }
-/* Product cards: the shared product card (product-card.css), a little wider */
+/* Products: one shared product card (product-card.css) at a time in <scroll-slider>, arrows and progress below */
+.mega-menu__slider {
+  display: flex;
+  flex: 0 0 clamp(240px, 22vw, 320px);
+  flex-direction: column;
+  min-width: 0;
+}
 .mega-menu__cards--products {
-  grid-auto-columns: clamp(200px, 17vw, 260px);
+  grid-auto-columns: 100%;
   align-items: start;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.mega-menu__cards--products::-webkit-scrollbar {
+  display: none;
+}
+.mega-menu__cards--products > li {
+  scroll-snap-align: start;
+}
+.mega-menu__slider .slider-nav {
+  gap: 16px;
+  margin-top: 16px;
+}
+.mega-menu__slider .slider-progress {
+  flex: 1;
+}
+.mega-menu__slider .slider-arrow {
+  width: 34px;
+  height: 34px;
+}
+.mega-menu__slider .slider-arrow svg {
+  width: 16px;
+  height: 16px;
 }
 .mega-menu__product {
   display: grid;
@@ -582,9 +614,6 @@ a.mega-menu__card:hover .mega-menu__card-image {
   .mega-menu__intro {
     flex-basis: 210px;
     padding: 22px;
-  }
-  .mega-menu__cards > li:nth-child(n + 3) {
-    display: none;
   }
 }
 
