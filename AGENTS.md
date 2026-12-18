@@ -284,7 +284,8 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   to `assets/pride-motion.js` as JSON) and a pre-paint gate that only applies
   with scripting enabled and no reduced-motion preference, with a CSS
   failsafe. Opt an element out with `data-motion="none"`; opt a custom card
-  in with `data-motion-card`.
+  in with `data-motion-card`, and non-`<p>` text (e.g. a breadcrumb) into the
+  paragraph animation with `data-motion-text`.
 - `assets/pride-motion.js` is the single animation engine. It auto-inits on
   the storefront and exports `MotionRun`/`ScrollEffect` for previews.
 - `templates/page.theme-studio.liquid` (+ `snippets/studio-*`,

@@ -71,7 +71,7 @@
 
     <div class="page-banner__content">
       {%- if section.settings.show_breadcrumb -%}
-        <nav class="page-banner__breadcrumb" aria-label="{{ 'page_banner.breadcrumb' | t }}">
+        <nav class="page-banner__breadcrumb" data-motion-text aria-label="{{ 'page_banner.breadcrumb' | t }}">
           <ol role="list">
             <li>
               <a href="{{ routes.root_url }}">{{ 'page_banner.home' | t }}</a>
