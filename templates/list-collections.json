@@ -44,7 +44,7 @@
           "relaxed-fit-wear",
           "oversized-fit-wear"
         ],
-        "pagination_style": "infinite_scroll",
+        "pagination_style": "numbers",
         "per_page": 6,
         "image_height": "adapt",
         "tall_ratio": 138,
