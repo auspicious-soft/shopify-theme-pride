@@ -55,11 +55,11 @@
         {%- endif -%}
       </div>
     {%- else -%}
-      <nav class="collection-list__pagination" aria-label="{{ 'collection_list.pagination' | t }}" data-pagination>
+      <nav class="pagination" aria-label="{{ 'collection_list.pagination' | t }}" data-pagination>
         <ul role="list">
           {%- if current_page > 1 -%}
             <li>
-              <a href="{{ base_url }}{{ previous_page }}" class="collection-list__page collection-list__page--arrow" aria-label="{{ 'collection_list.previous' | t }}">
+              <a href="{{ base_url }}{{ previous_page }}" class="pagination__page pagination__page--arrow" aria-label="{{ 'collection_list.previous' | t }}">
                 {{- 'icon-chevron.svg' | inline_asset_content -}}
               </a>
             </li>
@@ -78,19 +78,19 @@
               {%- assign gap_shown = false -%}
               <li>
                 {%- if page_number == current_page -%}
-                  <span class="collection-list__page" aria-current="page" aria-label="{{ 'collection_list.page' | t: number: page_number }}" data-current-label="{{ 'collection_list.page_of' | t: number: current_page, total: pages }}">{{ page_number }}</span>
+                  <span class="pagination__page" aria-current="page" aria-label="{{ 'collection_list.page' | t: number: page_number }}" data-current-label="{{ 'collection_list.page_of' | t: number: current_page, total: pages }}">{{ page_number }}</span>
                 {%- else -%}
-                  <a href="{{ base_url }}{{ page_number }}" class="collection-list__page" aria-label="{{ 'collection_list.page' | t: number: page_number }}">{{ page_number }}</a>
+                  <a href="{{ base_url }}{{ page_number }}" class="pagination__page" aria-label="{{ 'collection_list.page' | t: number: page_number }}">{{ page_number }}</a>
                 {%- endif -%}
               </li>
             {%- elsif gap_shown == false -%}
               {%- assign gap_shown = true -%}
-              <li><span class="collection-list__page collection-list__page--gap">&hellip;</span></li>
+              <li><span class="pagination__page pagination__page--gap">&hellip;</span></li>
             {%- endif -%}
           {%- endfor -%}
           {%- if current_page < pages -%}
             <li>
-              <a href="{{ base_url }}{{ next_page }}" class="collection-list__page collection-list__page--arrow collection-list__page--next" aria-label="{{ 'collection_list.next' | t }}">
+              <a href="{{ base_url }}{{ next_page }}" class="pagination__page pagination__page--arrow pagination__page--next" aria-label="{{ 'collection_list.next' | t }}">
                 {{- 'icon-chevron.svg' | inline_asset_content -}}
               </a>
             </li>

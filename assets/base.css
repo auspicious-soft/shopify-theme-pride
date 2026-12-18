@@ -869,6 +869,72 @@ html:has(.drawer[open]) {
   }
 }
 
+/* Pagination (snippets/pagination, collection-list-results): page numbers with arrows; current page in the button color. */
+.pagination {
+  margin-top: 48px;
+}
+.pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pagination__page {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--button-medium-radius, 8px);
+  color: var(--color-foreground);
+  font-size: var(--text-size-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-duration) var(--motion-ease);
+}
+a.pagination__page:hover {
+  border-color: var(--color-button);
+  color: var(--color-button);
+}
+.pagination__page[aria-current="page"] {
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+}
+.pagination__page--arrow {
+  border-color: var(--color-button);
+  color: var(--color-button);
+}
+.pagination__page--arrow svg {
+  width: 20px;
+  height: 20px;
+  rotate: 90deg;
+}
+.pagination__page--next svg {
+  rotate: -90deg;
+}
+[dir="rtl"] .pagination__page--arrow svg {
+  rotate: -90deg;
+}
+[dir="rtl"] .pagination__page--next svg {
+  rotate: 90deg;
+}
+
+@media screen and (max-width: 749px) {
+  .pagination {
+    margin-top: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagination__page {
+    transition: none;
+  }
+}
+
 /* Layout types */
 html.layout-boxed {
   background-color: var(--color-background-secondary);
@@ -1039,12 +1105,6 @@ main > .block-container {
 }
 .text--subtitle {
   font-size: var(--font-size-h4);
-}
-
-/** Collection page */
-.collection-products {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
 }
 
 /** Collections list page */

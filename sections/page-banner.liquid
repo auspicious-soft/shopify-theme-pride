@@ -99,6 +99,25 @@
         {%- if text != blank -%}
           <div class="page-banner__text text-size--{{ section.settings.text_size }}">{{ text }}</div>
         {%- endif -%}
+        {%- if section.settings.sub_collections != blank -%}
+          <ul class="page-banner__links" role="list">
+            {%- for link_collection in section.settings.sub_collections -%}
+              <li>
+                <a href="{{ link_collection.url }}" class="page-banner__link color-{{ section.settings.sub_collection_scheme.id }}">
+                  {%- assign link_image = link_collection.featured_image | default: link_collection.image -%}
+                  {%- if link_image -%}
+                    {{
+                      link_image
+                      | image_url: width: 96
+                      | image_tag: alt: '', class: 'page-banner__link-image', width: 48, height: 48, loading: 'lazy'
+                    }}
+                  {%- endif -%}
+                  <span>{{ link_collection.title | escape }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -256,6 +275,20 @@
       "id": "breadcrumb_label",
       "label": "t:page_banner.breadcrumb_label",
       "info": "t:page_banner.breadcrumb_label_info"
+    },
+    {
+      "type": "collection_list",
+      "id": "sub_collections",
+      "label": "t:page_banner.sub_collections",
+      "info": "t:page_banner.sub_collections_info",
+      "limit": 12
+    },
+    {
+      "type": "color_scheme",
+      "id": "sub_collection_scheme",
+      "label": "t:page_banner.sub_collection_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.sub_collections != blank }}"
     },
     {
       "type": "header",

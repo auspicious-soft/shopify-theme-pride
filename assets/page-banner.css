@@ -128,6 +128,54 @@
   margin: 0;
 }
 
+/* Sub-collection links: image + title buttons under the text, in their own color scheme. */
+.page-banner__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.page-banner--center .page-banner__links {
+  justify-content: center;
+}
+.page-banner--right .page-banner__links {
+  justify-content: flex-end;
+}
+.page-banner__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+  padding: 4px 16px 4px 4px;
+  border-radius: var(--radius-small);
+  background-color: var(--color-background-secondary);
+  color: var(--color-foreground);
+  font-size: var(--text-size-medium);
+  text-decoration: none;
+  transition: background-color var(--motion-duration) var(--motion-ease);
+}
+.page-banner__link:hover {
+  background-color: var(--color-background);
+}
+.page-banner__link:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+.page-banner__link-image {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: calc(var(--radius-small) * 0.75);
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-banner__link {
+    transition: none;
+  }
+}
+
 @media screen and (max-width: 749px) {
   .page-banner__inner {
     min-height: calc(var(--banner-height-mobile) + var(--header-offset, 0px));
@@ -138,6 +186,18 @@
   }
   .page-banner--full .page-banner__content {
     padding-inline: var(--page-margin);
+  }
+  /* Phones: links scroll sideways in one row. */
+  .page-banner__links {
+    flex-wrap: nowrap;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .page-banner__link {
+    flex: none;
+    min-width: 0;
   }
   .page-banner__copy {
     max-width: none;

@@ -1,0 +1,286 @@
+/* Filter drawer (snippets/filter-drawer.liquid): groups that fold open,
+   checkboxes in two columns, color swatches, an in-stock switch and a price
+   range. The shell (.drawer__*) comes from base.css. */
+.filter-drawer__form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.filter-drawer__body {
+  padding-block: 0;
+}
+
+/* Rows: the switch and every group share one divider style. */
+.filter-drawer__switch,
+.filter-drawer__group {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* In stock only */
+.filter-drawer__switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  font-weight: var(--font-heading--weight);
+  cursor: pointer;
+}
+.filter-drawer__switch input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border-radius: 11px;
+  background-color: var(--color-background-secondary);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  cursor: pointer;
+  transition: background-color var(--motion-duration) var(--motion-ease);
+}
+.filter-drawer__switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-foreground-secondary);
+  transition:
+    translate var(--motion-duration) var(--motion-ease),
+    background-color var(--motion-duration) var(--motion-ease);
+}
+.filter-drawer__switch input:checked {
+  background-color: var(--color-button);
+  box-shadow: none;
+}
+.filter-drawer__switch input:checked::after {
+  translate: 18px 0;
+  background-color: var(--color-button-text);
+}
+.filter-drawer__switch input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Groups */
+.filter-drawer__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  font-weight: var(--font-heading--weight);
+  list-style: none;
+  cursor: pointer;
+}
+.filter-drawer__summary::-webkit-details-marker {
+  display: none;
+}
+.filter-drawer__summary svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: rotate var(--motion-duration) var(--motion-ease);
+}
+.filter-drawer__group[open] > .filter-drawer__summary svg {
+  rotate: 180deg;
+}
+.filter-drawer__count {
+  color: var(--color-foreground-secondary);
+  font-weight: normal;
+}
+
+/* Options: two columns of checkboxes or swatches */
+.filter-drawer__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0 0 20px;
+  list-style: none;
+}
+.filter-drawer__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-size-small);
+  cursor: pointer;
+}
+.filter-drawer__option.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.filter-drawer__option input[type="checkbox"]:not(.visually-hidden) {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background-color: var(--color-background-secondary);
+  cursor: inherit;
+}
+.filter-drawer__option input[type="checkbox"]:checked {
+  border-color: var(--color-button);
+  background-color: var(--color-button);
+}
+.filter-drawer__option input[type="checkbox"]:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-bottom: 1.5px solid var(--color-button-text);
+  border-left: 1.5px solid var(--color-button-text);
+  rotate: -45deg;
+}
+.filter-drawer__option input:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+/* Swatches: a color dot, ringed when selected */
+.filter-drawer__swatch {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--color-background-secondary);
+  background-position: center;
+  background-size: cover;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-foreground) 15%, transparent);
+}
+.filter-drawer__option input:checked + .filter-drawer__swatch {
+  box-shadow:
+    0 0 0 2px var(--color-background),
+    0 0 0 3px var(--color-foreground);
+}
+.filter-drawer__option input:focus-visible + .filter-drawer__swatch {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+
+/* Price: two thumbs on one track, plus min / max fields */
+.filter-drawer__price {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+.filter-drawer__range {
+  position: relative;
+  height: 14px;
+}
+.filter-drawer__range::before,
+.filter-drawer__range::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  translate: 0 -50%;
+}
+.filter-drawer__range::before {
+  right: 0;
+  left: 0;
+  background-color: var(--color-border);
+}
+.filter-drawer__range::after {
+  right: calc(100% - var(--range-max, 100%));
+  left: var(--range-min, 0%);
+  background-color: var(--color-button);
+}
+.filter-drawer__range input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+}
+.filter-drawer__range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-button);
+  border-radius: 50%;
+  background-color: var(--color-background);
+  pointer-events: auto;
+  cursor: grab;
+}
+.filter-drawer__range input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-button);
+  border-radius: 50%;
+  background-color: var(--color-background);
+  pointer-events: auto;
+  cursor: grab;
+}
+.filter-drawer__range input::-moz-range-track {
+  background: none;
+}
+.filter-drawer__price-fields {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.filter-drawer__price-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  padding-inline: 14px;
+  border-radius: var(--style-border-radius-inputs);
+  background-color: var(--color-background-secondary);
+  font-size: var(--text-size-small);
+}
+.filter-drawer__price-field:focus-within {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 1px;
+}
+.filter-drawer__price-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  appearance: textfield;
+}
+.filter-drawer__price-field input::-webkit-inner-spin-button,
+.filter-drawer__price-field input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.filter-drawer__price-field input:focus {
+  outline: none;
+}
+.filter-drawer__price-to {
+  font-size: var(--text-size-small);
+}
+
+/* Footer: Clear all + Apply */
+.filter-drawer__footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-drawer__switch input,
+  .filter-drawer__switch input::after,
+  .filter-drawer__summary svg {
+    transition: none;
+  }
+}

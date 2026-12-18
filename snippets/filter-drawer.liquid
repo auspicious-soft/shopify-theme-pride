@@ -1,0 +1,174 @@
+{%- doc -%}
+  Filter drawer for a product listing (collection, later search). Filters come
+  from Shopify (Search & Discovery app): availability shows as an "In stock
+  only" switch, price as a range with min / max fields, swatch filters as
+  color dots and every other filter as checkboxes. A plain GET form, so it
+  works without JavaScript; assets/main-collection.js applies it in place.
+  Shell: Theme settings › Drawers (snippets/drawer-class).
+
+  @param {string} id - The dialog id (openers use data-drawer-open).
+  @param {string} form_id - The form id; the sort select joins it with form="".
+  @param {object} filters - collection.filters or search.filters.
+  @param {string} url - The listing URL the form submits to.
+  @param {string} [sort_by] - Current sort, kept by "Clear all".
+  @param {boolean} [open_groups] - Start every group open (groups with a selected value always open).
+
+  @example
+  {% render 'filter-drawer', id: 'FilterDrawer', form_id: 'CollectionFilters', filters: collection.filters, url: collection.url, sort_by: collection.sort_by, open_groups: false %}
+{%- enddoc -%}
+
+{%- liquid
+  assign clear_url = url
+  if sort_by != blank
+    assign clear_url = url | append: '?sort_by=' | append: sort_by
+  endif
+-%}
+
+<dialog
+  id="{{ id }}"
+  class="{% render 'drawer-class', class: 'filter-drawer' %}"
+  aria-labelledby="{{ id }}-title"
+>
+  <div class="drawer__header">
+    <h2 id="{{ id }}-title" class="drawer__title section-heading heading-size--{{ settings.drawer_heading_size }}">
+      {{- 'filters.title' | t -}}
+    </h2>
+    <button type="button" class="drawer__close" data-drawer-close>
+      {{- 'icon-close.svg' | inline_asset_content -}}
+      <span class="visually-hidden">{{ 'filters.close' | t }}</span>
+    </button>
+  </div>
+
+  <form id="{{ form_id }}" class="filter-drawer__form" action="{{ url }}" method="get" data-filter-form>
+    <div class="drawer__body filter-drawer__body" data-collection-region="filters">
+      {%- for filter in filters -%}
+        {%- case filter.type -%}
+          {%- when 'price_range' -%}
+            {%- liquid
+              assign range_max = filter.range_max | money_without_currency | remove: ','
+              assign min_value = ''
+              assign max_value = ''
+              assign is_open = open_groups
+              if filter.min_value.value != nil
+                assign min_value = filter.min_value.value | money_without_currency | remove: ','
+                assign is_open = true
+              endif
+              if filter.max_value.value != nil
+                assign max_value = filter.max_value.value | money_without_currency | remove: ','
+                assign is_open = true
+              endif
+            -%}
+            <details class="filter-drawer__group" data-filter-param="{{ filter.param_name }}" {% if is_open %}open{% endif %}>
+              <summary class="filter-drawer__summary">
+                <span>{{ filter.label | escape }}</span>
+                {{- 'icon-chevron.svg' | inline_asset_content -}}
+              </summary>
+              <price-range class="filter-drawer__price" style="--range-min: 0%; --range-max: 100%;">
+                <div class="filter-drawer__range" aria-hidden="true">
+                  <input type="range" min="0" max="{{ range_max | ceil }}" step="1" value="{{ min_value | default: 0 }}" tabindex="-1" data-range="min">
+                  <input type="range" min="0" max="{{ range_max | ceil }}" step="1" value="{{ max_value | default: range_max | ceil }}" tabindex="-1" data-range="max">
+                </div>
+                <div class="filter-drawer__price-fields">
+                  <label class="filter-drawer__price-field">
+                    <span class="visually-hidden">{{ 'filters.from' | t }}</span>
+                    <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+                    <input type="number" inputmode="decimal" name="{{ filter.min_value.param_name }}" value="{{ min_value }}" placeholder="0" min="0" max="{{ range_max | ceil }}" data-field="min">
+                  </label>
+                  <span class="filter-drawer__price-to">{{ 'filters.to' | t }}</span>
+                  <label class="filter-drawer__price-field">
+                    <span class="visually-hidden">{{ 'filters.to' | t }}</span>
+                    <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+                    <input type="number" inputmode="decimal" name="{{ filter.max_value.param_name }}" value="{{ max_value }}" placeholder="{{ range_max }}" min="0" max="{{ range_max | ceil }}" data-field="max">
+                  </label>
+                </div>
+              </price-range>
+            </details>
+
+          {%- else -%}
+            {%- if filter.param_name == 'filter.v.availability' -%}
+              {%- comment -%} Availability: one "In stock only" switch for the in-stock value. {%- endcomment -%}
+              {%- for value in filter.values -%}
+                {%- if value.value == '1' -%}
+                  <label class="filter-drawer__switch">
+                    <span>{{ 'filters.in_stock' | t }}</span>
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value }}"
+                      {% if value.active %}
+                        checked
+                      {% endif %}
+                      {% if value.count == 0 and value.active == false %}
+                        disabled
+                      {% endif %}
+                    >
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- liquid
+                assign is_open = open_groups
+                if filter.active_values.size > 0
+                  assign is_open = true
+                endif
+                assign swatches = false
+                if filter.presentation == 'swatch'
+                  assign swatches = true
+                endif
+              -%}
+              <details class="filter-drawer__group" data-filter-param="{{ filter.param_name }}" {% if is_open %}open{% endif %}>
+                <summary class="filter-drawer__summary">
+                  <span>
+                    {{- filter.label | escape -}}
+                    {%- if filter.active_values.size > 0 %} <span class="filter-drawer__count">({{ filter.active_values.size }})</span>{% endif -%}
+                  </span>
+                  {{- 'icon-chevron.svg' | inline_asset_content -}}
+                </summary>
+                <ul class="filter-drawer__options" role="list">
+                  {%- for value in filter.values -%}
+                    <li>
+                      <label class="filter-drawer__option{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                        <input
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          {% if swatches %}
+                            class="visually-hidden"
+                          {% endif %}
+                          {% if value.active %}
+                            checked
+                          {% endif %}
+                          {% if value.count == 0 and value.active == false %}
+                            disabled
+                          {% endif %}
+                        >
+                        {%- if swatches -%}
+                          {%- liquid
+                            assign swatch_style = ''
+                            if value.swatch.image
+                              assign swatch_url = value.swatch.image | image_url: width: 64
+                              assign swatch_style = 'background-image: url(' | append: swatch_url | append: ');'
+                            elsif value.swatch.color
+                              assign swatch_style = 'background-color: ' | append: value.swatch.color | append: ';'
+                            endif
+                          -%}
+                          <span class="filter-drawer__swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+                        {%- endif -%}
+                        <span>{{ value.label | escape }}</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="drawer__footer filter-drawer__footer">
+      <a href="{{ clear_url }}" class="button button--secondary" data-filter-clear>{{ 'filters.clear_all' | t }}</a>
+      <button type="submit" class="button button--primary">{{ 'filters.apply' | t }}</button>
+    </div>
+  </form>
+</dialog>

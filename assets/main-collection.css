@@ -1,0 +1,150 @@
+/* Collection products (sections/main-collection.liquid): toolbar (filters,
+   count, sort), the product grid of shared product cards and pagination.
+   The filter drawer is styled in filter-drawer.css. */
+.main-collection {
+  --collection-gap-x: var(--card-gap-x, 10px);
+  --collection-gap-y: var(--card-gap-y, 30px);
+  scroll-margin-top: 100px;
+}
+
+/* Toolbar */
+.main-collection__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.main-collection__filter-button {
+  gap: 8px;
+}
+.main-collection__filter-button svg {
+  width: 18px;
+  height: 18px;
+}
+.main-collection__filter-count {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: 10px;
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+  font-size: var(--text-size-small);
+  line-height: 1;
+}
+.main-collection__toolbar-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-inline-start: auto;
+}
+.main-collection__count {
+  margin: 0;
+  font-size: var(--text-size-small);
+  color: var(--color-foreground-secondary);
+}
+
+/* Sort: a native select dressed as a pill, with its label inside. */
+.main-collection__sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding-inline: 16px 40px;
+  border-radius: var(--style-border-radius-inputs);
+  background-color: var(--color-background-secondary);
+  color: var(--color-foreground);
+  font-size: var(--text-size-small);
+  cursor: pointer;
+}
+.main-collection__sort-label {
+  color: var(--color-foreground-secondary);
+  white-space: nowrap;
+}
+.main-collection__sort select {
+  appearance: none;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.main-collection__sort select:focus-visible {
+  outline: none;
+}
+.main-collection__sort:has(select:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+.main-collection__sort svg {
+  position: absolute;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+/* Grid */
+.main-collection__results {
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+.main-collection[aria-busy="true"] .main-collection__results {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.main-collection__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--collection-columns, 4), minmax(0, 1fr));
+  gap: var(--collection-gap-y) var(--collection-gap-x);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.main-collection__item {
+  display: grid;
+  min-width: 0;
+}
+
+.main-collection__empty {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding-block: 64px;
+  text-align: center;
+}
+.main-collection__empty p {
+  margin: 0;
+  color: var(--color-foreground-secondary);
+}
+
+@media screen and (max-width: 989px) {
+  .main-collection__grid {
+    grid-template-columns: repeat(min(var(--collection-columns, 4), 3), minmax(0, 1fr));
+  }
+}
+@media screen and (max-width: 749px) {
+  .main-collection {
+    --collection-gap-x: calc(var(--card-gap-x, 10px) * 0.6);
+    --collection-gap-y: calc(var(--card-gap-y, 30px) * 0.6);
+  }
+  .main-collection__grid {
+    grid-template-columns: repeat(var(--collection-columns-mobile, 1), minmax(0, 1fr));
+  }
+  .main-collection__toolbar-end {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-collection__results {
+    transition: none;
+  }
+}

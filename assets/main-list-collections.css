@@ -157,61 +157,6 @@ a.collection-list__card:focus-visible .collection-list__image {
   }
 }
 
-/* Pagination */
-.collection-list__pagination {
-  margin-top: 48px;
-}
-.collection-list__pagination ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.collection-list__page {
-  display: grid;
-  place-items: center;
-  min-width: 40px;
-  height: 40px;
-  padding: 0 8px;
-  border: 1px solid transparent;
-  border-radius: var(--button-medium-radius, 8px);
-  color: var(--color-foreground);
-  font-size: var(--text-size-medium);
-  text-decoration: none;
-  transition:
-    background-color var(--motion-duration) var(--motion-ease),
-    color var(--motion-duration) var(--motion-ease);
-}
-a.collection-list__page:hover {
-  border-color: var(--color-button);
-  color: var(--color-button);
-}
-.collection-list__page[aria-current="page"] {
-  background-color: var(--color-button);
-  color: var(--color-button-text);
-}
-.collection-list__page--arrow {
-  border-color: var(--color-button);
-  color: var(--color-button);
-}
-.collection-list__page--arrow svg {
-  width: 20px;
-  height: 20px;
-  rotate: 90deg;
-}
-.collection-list__page--next svg {
-  rotate: -90deg;
-}
-[dir="rtl"] .collection-list__page--arrow svg {
-  rotate: -90deg;
-}
-[dir="rtl"] .collection-list__page--next svg {
-  rotate: 90deg;
-}
-
 /* Mobile: one column in collection order, no stagger */
 @media screen and (max-width: 749px) {
   .collection-list {
@@ -228,7 +173,6 @@ a.collection-list__page:hover {
   .collection-list__item {
     order: var(--item-order);
   }
-  .collection-list__pagination,
   .collection-list__load-more {
     margin-top: 32px;
   }
@@ -236,7 +180,6 @@ a.collection-list__page:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .collection-list__image,
-  .collection-list__page,
   .collection-list__results {
     transition: none;
   }

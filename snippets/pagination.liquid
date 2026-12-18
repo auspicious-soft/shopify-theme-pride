@@ -1,0 +1,43 @@
+{%- doc -%}
+  Page numbers with previous / next arrows for a Liquid `paginate` object
+  (styles: .pagination in base.css). Shopify's page URLs keep the current
+  filters and sort. Scripts can swap pages by catching clicks on
+  `[data-pagination] a`.
+
+  @param {object} paginate - The paginate object of the surrounding tag.
+
+  @example
+  {% render 'pagination', paginate: paginate %}
+{%- enddoc -%}
+
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="{{ 'pagination.label' | t }}" data-pagination>
+    <ul role="list">
+      {%- if paginate.previous -%}
+        <li>
+          <a href="{{ paginate.previous.url }}" class="pagination__page pagination__page--arrow" aria-label="{{ 'pagination.previous' | t }}">
+            {{- 'icon-chevron.svg' | inline_asset_content -}}
+          </a>
+        </li>
+      {%- endif -%}
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}" class="pagination__page" aria-label="{{ 'pagination.page' | t: number: part.title }}">{{ part.title }}</a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span class="pagination__page" aria-current="page" aria-label="{{ 'pagination.page' | t: number: part.title }}" data-current-label="{{ 'pagination.page_of' | t: number: paginate.current_page, total: paginate.pages }}">{{ part.title }}</span>
+          {%- else -%}
+            <span class="pagination__page pagination__page--gap">{{ part.title }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if paginate.next -%}
+        <li>
+          <a href="{{ paginate.next.url }}" class="pagination__page pagination__page--arrow pagination__page--next" aria-label="{{ 'pagination.next' | t }}">
+            {{- 'icon-chevron.svg' | inline_asset_content -}}
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

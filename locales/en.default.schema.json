@@ -994,7 +994,10 @@
       "bottom_left": "Bottom left",
       "bottom_center": "Bottom center",
       "bottom_right": "Bottom right"
-    }
+    },
+    "sub_collections": "Sub-collection links",
+    "sub_collections_info": "Connect a collection metafield to show different links per collection.",
+    "sub_collection_scheme": "Link color scheme"
   },
   "collection_list": {
     "name": "Collection list",
@@ -1029,5 +1032,22 @@
   },
   "cart_recommendations": {
     "name": "Cart recommendations"
+  },
+  "main_collection": {
+    "name": "Collection products",
+    "toolbar_header": "Toolbar",
+    "show_filters": "Show filters",
+    "show_filters_info": "Set up filters in the Search & Discovery app.",
+    "open_filter_groups": "Open all filter groups",
+    "show_count": "Show product count",
+    "show_sort": "Show sorting",
+    "grid_header": "Product grid",
+    "products_per_page": "Products per page",
+    "columns_desktop": "Columns on desktop",
+    "columns_mobile": "Columns on mobile",
+    "columns_mobile_options": {
+      "one": "1",
+      "two": "2"
+    }
   }
 }
