@@ -119,17 +119,27 @@
             "type": "mega_menu",
             "settings": {
               "menu_item": "Shop",
+              "left_image": "shopify://shop_images/Container_2.png",
+              "left_heading": "",
               "intro_text": "",
+              "button_label": "",
+              "button_link": "",
+              "button_style": "primary",
+              "button_size": "small",
               "promo_type": "products",
               "products": [
                 "summit-shirt",
                 "the-chunky-cable-sweater",
                 "the-classic-bifold-wallet"
               ],
+              "autoplay": true,
+              "autoplay_speed": 3,
               "heading_1": "",
               "link_1": "",
               "heading_2": "",
               "link_2": "",
+              "heading_3": "",
+              "link_3": "",
               "image_ratio": "portrait",
               "image_ratio_custom": 124
             }
