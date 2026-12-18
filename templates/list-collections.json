@@ -45,8 +45,8 @@
           "oversized-fit-wear"
         ],
         "pagination_style": "numbers",
-        "per_page": 6,
-        "image_height": "square",
+        "per_page": 15,
+        "image_height": "adapt",
         "tall_ratio": 138,
         "short_ratio": 82,
         "title_size": "medium",
