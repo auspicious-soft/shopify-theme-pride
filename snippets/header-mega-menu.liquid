@@ -35,6 +35,17 @@
     assign button_label = 'header.view_all' | t
   endif
   assign button_url = settings_block.button_link | default: link.url
+
+  # Count line above the heading: the number of sub-links and the merchant's word, or the translated default.
+  assign show_count = settings_block.show_count
+  if show_count == nil
+    assign show_count = true
+  endif
+  if settings_block.count_label != blank
+    assign count_text = link.links.size | append: ' ' | append: settings_block.count_label | escape
+  else
+    assign count_text = 'header.mega_count' | t: count: link.links.size
+  endif
   assign left_background = false
   assign left_banner = false
   if settings_block.left_image and settings_block.left_image_layout == 'background'
@@ -76,11 +87,10 @@
             | image_tag: alt: settings_block.left_image.alt, class: 'banner-card__image mega-menu__intro-image', loading: 'lazy', sizes: '260px'
           }}
           <div class="banner-card__box">
-            <p class="mega-menu__eyebrow">{{ 'header.mega_count' | t: count: link.links.size }}</p>
-            <p class="banner-card__title mega-menu__title title-size--{{ settings_block.title_size | default: 'medium' }}">{{ left_heading }}</p>
-            {%- if settings_block.intro_text != blank -%}
-              <p class="mega-menu__text">{{ settings_block.intro_text | escape }}</p>
+            {%- if show_count -%}
+              <p class="mega-menu__eyebrow">{{ count_text }}</p>
             {%- endif -%}
+            <p class="banner-card__title mega-menu__title title-size--{{ settings_block.title_size | default: 'medium' }}">{{ left_heading }}</p>
             {%- if show_view_all -%}
               <a href="{{ button_url }}" class="{{ button_class }}">{{ button_label }}</a>
             {%- endif -%}
@@ -102,11 +112,10 @@
         </div>
       {%- endif -%}
       <div class="mega-menu__intro-content">
-        <p class="mega-menu__eyebrow">{{ 'header.mega_count' | t: count: link.links.size }}</p>
-        <p class="mega-menu__title title-size--{{ settings_block.title_size | default: 'medium' }}">{{ left_heading }}</p>
-        {%- if settings_block.intro_text != blank -%}
-          <p class="mega-menu__text">{{ settings_block.intro_text | escape }}</p>
+        {%- if show_count -%}
+          <p class="mega-menu__eyebrow">{{ count_text }}</p>
         {%- endif -%}
+        <p class="mega-menu__title title-size--{{ settings_block.title_size | default: 'medium' }}">{{ left_heading }}</p>
         {%- if show_view_all -%}
           <a href="{{ button_url }}" class="{{ button_class }} mega-menu__intro-button">
             {{- button_label -}}

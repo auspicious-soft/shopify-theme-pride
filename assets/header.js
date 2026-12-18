@@ -76,6 +76,7 @@ class SiteHeader extends HTMLElement {
           if (!menu.open) return;
           for (const other of this.menus) if (other !== menu) other.open = false;
           this.placeDropdown(menu);
+          this.fitMegaMenu(menu);
         },
         { signal },
       );
@@ -123,6 +124,11 @@ class SiteHeader extends HTMLElement {
       );
     }
 
+    // Keep the open mega menu fitted when the window resizes or the page (and a non-sticky header) moves.
+    const refit = () => this.fitMegaMenu(this.menus.find((menu) => menu.open));
+    window.addEventListener("resize", refit, { passive: true, signal });
+    window.addEventListener("scroll", refit, { passive: true, signal });
+
     document.addEventListener(
       "keydown",
       (event) => {
@@ -155,6 +161,15 @@ class SiteHeader extends HTMLElement {
       const menu = editorMenu(event);
       if (menu) menu.open = false;
     }, { signal });
+  }
+
+  /** Caps the mega menu at the space left below the header, so its bottom never runs off the screen. */
+  fitMegaMenu(menu) {
+    const mega = menu?.querySelector(".mega-menu");
+    if (!mega) return;
+    // Measured from the header's bottom edge (the panel itself is still sliding in).
+    const top = Math.max(this.getBoundingClientRect().bottom, 0);
+    mega.style.setProperty("--mega-max", `${Math.max(window.innerHeight - top, 240)}px`);
   }
 
   /** Flips a dropdown (and its fly-outs) to open leftwards when it would leave the viewport. */

@@ -15,6 +15,10 @@ body {
   min-height: 100svh;
 }
 
+/* Open drawers and mega menus lock the page; the gutter keeps the layout from shifting when the scrollbar goes. */
+html {
+  scrollbar-gutter: stable;
+}
 html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
   overflow: hidden;
 }

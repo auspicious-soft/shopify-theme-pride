@@ -190,7 +190,13 @@
               -%}
               {%- if link.links.size > 0 -%}
                 <li class="site-header__menu-item{% if mega_block == nil %} site-header__menu-item--dropdown{% endif %}">
-                  <details class="header-menu" data-header-menu>
+                  <details
+                    class="header-menu"
+                    data-header-menu
+                    {% if mega_block %}
+                      scroll-lock
+                    {% endif %}
+                  >
                     <summary
                       class="site-header__menu-link"
                       data-href="{{ link.url }}"
@@ -738,9 +744,17 @@
           "default": "medium"
         },
         {
+          "type": "checkbox",
+          "id": "show_count",
+          "label": "t:header.mega_menu.show_count",
+          "default": true
+        },
+        {
           "type": "text",
-          "id": "intro_text",
-          "label": "t:labels.text"
+          "id": "count_label",
+          "label": "t:header.mega_menu.count_label",
+          "info": "t:header.mega_menu.count_label_info",
+          "visible_if": "{{ block.settings.show_count }}"
         },
         {
           "type": "header",

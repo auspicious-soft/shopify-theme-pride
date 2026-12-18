@@ -324,13 +324,25 @@
   box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-foreground) calc(var(--drawer-overlay, 40%) * 0.6), transparent);
   clip-path: inset(0 -100vmax -100vmax -100vmax);
   text-align: start;
+  /* Never taller than the screen below the header (--mega-max from header.js); long menus scroll inside. */
+  max-height: var(--mega-max, 80dvh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 .mega-menu__inner {
   grid-column: 2;
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   gap: 48px;
   padding-block: 32px 40px;
+}
+/* The left panel and the cards stay in view while long link columns scroll */
+.mega-menu__intro,
+.mega-menu__slider {
+  position: sticky;
+  top: 32px;
 }
 
 /* Reveal: intro, columns and cards rise in one after another (--i) */
@@ -380,8 +392,7 @@
 }
 .mega-menu__intro--banner .mega-menu__intro-media {
   flex: 1;
-  min-height: 320px;
-  aspect-ratio: auto;
+  aspect-ratio: 3 / 4;
 }
 .mega-menu__intro--banner .banner-card__box {
   gap: 12px;
@@ -390,9 +401,6 @@
 /* The count sits close above the title */
 .mega-menu__intro--banner .mega-menu__eyebrow {
   margin-bottom: -6px;
-}
-.mega-menu__intro--banner .mega-menu__text {
-  font-size: var(--text-size-small);
 }
 
 /* Full background: the image fills the panel, an overlay in the panel scheme's background keeps the text readable */
@@ -424,7 +432,7 @@
 .mega-menu__intro--background .mega-menu__intro-content {
   flex: none;
 }
-.mega-menu__intro--background :is(.mega-menu__eyebrow, .mega-menu__text) {
+.mega-menu__intro--background .mega-menu__eyebrow {
   color: var(--color-foreground);
 }
 .mega-menu__intro-content {
@@ -449,14 +457,6 @@
   margin: 0;
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-heading);
-}
-.mega-menu__text {
-  margin: 0;
-  color: var(--color-foreground-secondary);
-  font-family: var(--font-primary--family);
-  font-weight: normal;
-  font-size: var(--text-size-medium);
-  line-height: var(--line-height-body);
 }
 .mega-menu__intro-button {
   margin-top: auto;
@@ -702,11 +702,30 @@ a.mega-menu__card:hover .mega-menu__card-caption {
     gap: 32px;
   }
   .mega-menu__intro {
-    flex-basis: 220px;
+    flex-basis: 200px;
     padding: 22px;
   }
   .mega-menu__intro--image {
     padding: 8px 8px 20px;
+  }
+  .mega-menu__intro--banner {
+    padding: 8px;
+  }
+  .mega-menu__intro--banner .banner-card__box {
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    padding: 16px 10px;
+  }
+  .mega-menu__intro--banner .button {
+    white-space: normal;
+  }
+  .mega-menu__slider {
+    flex-basis: 200px;
+  }
+  .mega-menu__columns {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 28px 24px;
   }
 }
 
