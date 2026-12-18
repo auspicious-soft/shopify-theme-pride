@@ -173,25 +173,95 @@
       </{{ logo_tag }}>
 
       {%- if has_menu and section.settings.menu_type == 'inline' -%}
-        <nav class="site-header__nav" aria-label="{{ 'header.main_menu' | t }}">
+        <nav class="site-header__nav" aria-label="{{ 'header.main_menu' | t }}" data-menu-trigger="{{ section.settings.menu_trigger }}">
           <ul class="site-header__menu" role="list">
             {%- for link in menu.links -%}
-              <li class="site-header__menu-item">
-                <a
-                  href="{{ link.url }}"
-                  class="site-header__menu-link"
-                  {% if link.current %}
-                    aria-current="page"
-                  {% endif %}
-                >
-                  <span>{{ link.title | escape }}</span>
-                  {%- if link.links.size > 0 -%}
-                    <span class="site-header__chevron" aria-hidden="true">
-                      {{- 'icon-chevron.svg' | inline_asset_content -}}
-                    </span>
-                  {%- endif -%}
-                </a>
-              </li>
+              {%- liquid
+                # A Mega menu block whose "Menu item" matches this link's title turns its dropdown into a mega menu.
+                assign mega_block = nil
+                assign link_key = link.title | downcase | strip
+                for block in section.blocks
+                  assign block_key = block.settings.menu_item | downcase | strip
+                  if block.type == 'mega_menu' and block_key == link_key
+                    assign mega_block = block
+                    break
+                  endif
+                endfor
+              -%}
+              {%- if link.links.size > 0 -%}
+                <li class="site-header__menu-item{% if mega_block == nil %} site-header__menu-item--dropdown{% endif %}">
+                  <details class="header-menu" data-header-menu>
+                    <summary
+                      class="site-header__menu-link"
+                      data-href="{{ link.url }}"
+                      {% if link.child_active or link.active %}
+                        data-active
+                      {% endif %}
+                    >
+                      <span>{{ link.title | escape }}</span>
+                      <span class="site-header__chevron" aria-hidden="true">
+                        {{- 'icon-chevron.svg' | inline_asset_content -}}
+                      </span>
+                    </summary>
+                    {%- if mega_block -%}
+                      {%- render 'header-mega-menu',
+                        link: link,
+                        block: mega_block,
+                        scheme_id: section.settings.menu_color_scheme.id,
+                        show_view_all: section.settings.show_view_all
+                      -%}
+                    {%- else -%}
+                      <div class="header-dropdown color-{{ section.settings.menu_color_scheme.id }}">
+                        <ul class="header-dropdown__list" role="list">
+                          {%- for child in link.links -%}
+                            <li class="header-dropdown__item">
+                              {%- if child.links.size > 0 -%}
+                                <a href="{{ child.url }}" class="header-dropdown__link" aria-haspopup="true"{% if child.current %} aria-current="page"{% endif %}>
+                                  <span>{{ child.title | escape }}</span>
+                                  <span class="header-dropdown__chevron" aria-hidden="true">
+                                    {{- 'icon-chevron.svg' | inline_asset_content -}}
+                                  </span>
+                                </a>
+                                <ul class="header-dropdown__list header-dropdown__list--nested color-{{ section.settings.menu_color_scheme.id }}" role="list">
+                                  {%- for grandchild in child.links -%}
+                                    <li class="header-dropdown__item">
+                                      <a href="{{ grandchild.url }}" class="header-dropdown__link"{% if grandchild.current %} aria-current="page"{% endif %}>
+                                        <span>{{ grandchild.title | escape }}</span>
+                                      </a>
+                                    </li>
+                                  {%- endfor -%}
+                                </ul>
+                              {%- else -%}
+                                <a href="{{ child.url }}" class="header-dropdown__link"{% if child.current %} aria-current="page"{% endif %}>
+                                  <span>{{ child.title | escape }}</span>
+                                </a>
+                              {%- endif -%}
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                        {%- if section.settings.show_view_all -%}
+                          <a href="{{ link.url }}" class="header-dropdown__view-all">
+                            {%- assign link_title = link.title | escape -%}
+                            {{- 'header.view_all_title' | t: title: link_title -}}
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </details>
+                </li>
+              {%- else -%}
+                <li class="site-header__menu-item">
+                  <a
+                    href="{{ link.url }}"
+                    class="site-header__menu-link"
+                    {% if link.current %}
+                      aria-current="page"
+                    {% endif %}
+                  >
+                    <span>{{ link.title | escape }}</span>
+                  </a>
+                </li>
+              {%- endif -%}
             {%- endfor -%}
           </ul>
         </nav>
@@ -422,6 +492,43 @@
       "default": "main-menu"
     },
     {
+      "type": "select",
+      "id": "menu_trigger",
+      "label": "t:header.menu_trigger",
+      "options": [
+        {
+          "value": "hover",
+          "label": "t:header.menu_triggers.hover"
+        },
+        {
+          "value": "click",
+          "label": "t:header.menu_triggers.click"
+        }
+      ],
+      "default": "hover",
+      "visible_if": "{{ section.settings.menu_type == 'inline' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "menu_color_scheme",
+      "label": "t:header.menu_color_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.menu_type == 'inline' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "t:header.show_view_all",
+      "info": "t:header.show_view_all_info",
+      "default": true,
+      "visible_if": "{{ section.settings.menu_type == 'inline' }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:header.mega_menu_info",
+      "visible_if": "{{ section.settings.menu_type == 'inline' }}"
+    },
+    {
       "type": "checkbox",
       "id": "show_localization",
       "label": "t:header.show_localization",
@@ -541,6 +648,105 @@
       "info": "t:header.transparent_color_scheme_info",
       "default": "scheme-2",
       "visible_if": "{{ section.settings.transparent_enabled }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu",
+      "name": "t:header.mega_menu.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "t:header.mega_menu.menu_item",
+          "info": "t:header.mega_menu.menu_item_info"
+        },
+        {
+          "type": "select",
+          "id": "promo_type",
+          "label": "t:header.mega_menu.promo_type",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:header.mega_menu.promo_types.none"
+            },
+            {
+              "value": "collections",
+              "label": "t:header.mega_menu.promo_types.collections"
+            },
+            {
+              "value": "images",
+              "label": "t:header.mega_menu.promo_types.images"
+            }
+          ],
+          "default": "collections"
+        },
+        {
+          "type": "collection_list",
+          "id": "collections",
+          "label": "t:header.mega_menu.collections",
+          "info": "t:header.mega_menu.collections_info",
+          "limit": 3,
+          "visible_if": "{{ block.settings.promo_type == 'collections' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "t:header.mega_menu.image_1",
+          "visible_if": "{{ block.settings.promo_type == 'images' }}"
+        },
+        {
+          "type": "text",
+          "id": "heading_1",
+          "label": "t:header.mega_menu.heading",
+          "visible_if": "{{ block.settings.promo_type == 'images' }}"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "t:header.mega_menu.link",
+          "visible_if": "{{ block.settings.promo_type == 'images' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "t:header.mega_menu.image_2",
+          "visible_if": "{{ block.settings.promo_type == 'images' }}"
+        },
+        {
+          "type": "text",
+          "id": "heading_2",
+          "label": "t:header.mega_menu.heading",
+          "visible_if": "{{ block.settings.promo_type == 'images' }}"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "t:header.mega_menu.link",
+          "visible_if": "{{ block.settings.promo_type == 'images' }}"
+        },
+        {
+          "type": "select",
+          "id": "image_ratio",
+          "label": "t:header.mega_menu.image_ratio",
+          "options": [
+            {
+              "value": "portrait",
+              "label": "t:header.mega_menu.image_ratios.portrait"
+            },
+            {
+              "value": "square",
+              "label": "t:header.mega_menu.image_ratios.square"
+            },
+            {
+              "value": "landscape",
+              "label": "t:header.mega_menu.image_ratios.landscape"
+            }
+          ],
+          "default": "portrait",
+          "visible_if": "{{ block.settings.promo_type != 'none' }}"
+        }
+      ]
     }
   ]
 }

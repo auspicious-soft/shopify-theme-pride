@@ -597,7 +597,7 @@ input[type="submit"] {
   transform: scaleX(0);
   transition: transform var(--motion-duration) var(--motion-ease);
 }
-/* While the fill covers the button, its background is the button color too, so no seam shows at the rounded corners (the fill is clipped inside the border). It switches under the fill: at once when the fill leaves, after it has fully arrived. */
+/* Under a full fill the background is the button color too, so no seam shows at the rounded corners. */
 .button--primary {
   background-color: var(--color-button);
   color: var(--color-button-text);

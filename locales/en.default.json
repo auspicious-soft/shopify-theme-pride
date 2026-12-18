@@ -65,6 +65,8 @@
     "open_menu": "Open menu",
     "close_menu": "Close menu",
     "view_all": "View all",
+    "view_all_title": "View all {{ title }}",
+    "mega_card_placeholder": "Collection title",
     "language_label": "Language"
   },
   "hello_world": {

@@ -103,6 +103,38 @@
       "drawer": "Drawer"
     },
     "navigation": "Navigation",
+    "menu_trigger": "Open menus on",
+    "menu_triggers": {
+      "hover": "Hover",
+      "click": "Click"
+    },
+    "menu_color_scheme": "Menu color scheme",
+    "show_view_all": "Show \"View all\" link",
+    "show_view_all_info": "Links to the top-level page, since its title opens the menu.",
+    "mega_menu_info": "Items with sub-links open a dropdown. Add a Mega menu block to turn one into a mega menu.",
+    "mega_menu": {
+      "name": "Mega menu",
+      "menu_item": "Menu item",
+      "menu_item_info": "Title of a top-level menu link with sub-links, e.g. Women.",
+      "promo_type": "Cards beside the links",
+      "promo_types": {
+        "none": "None",
+        "collections": "Collections",
+        "images": "Images"
+      },
+      "collections": "Collections",
+      "collections_info": "Up to 3, with their image and title.",
+      "image_1": "Image 1",
+      "image_2": "Image 2",
+      "heading": "Heading",
+      "link": "Link",
+      "image_ratio": "Image shape",
+      "image_ratios": {
+        "portrait": "Portrait",
+        "square": "Square",
+        "landscape": "Landscape"
+      }
+    },
     "show_localization": "Show country selector",
     "show_localization_info": "Needs more than one country.",
     "show_search": "Show search link",
