@@ -13,7 +13,7 @@
  *   Escape, an outside click or when focus leaves, and flips a dropdown that
  *   would run off the right edge.
  * - <localization-form>: a <details> dropdown (same open/close handling as
- *   the menus) whose options are submit buttons; marks itself busy on submit.
+ *   the menus) styled as a boarding pass; see the class below.
  *
  * As custom elements they set themselves up again whenever the theme editor
  * re-renders the section.
@@ -263,16 +263,123 @@ class SiteHeader extends HTMLElement {
   }
 }
 
+/**
+ * Boarding-pass localization selector (snippets/header-localization.liquid).
+ * Radios stage a country and language; the ticket stub shows the choice live
+ * and the submit button wakes up once something changed. Adds the country
+ * search and A–Z rail (hidden without JavaScript).
+ */
 class LocalizationForm extends HTMLElement {
   connectedCallback() {
     this.controller = new AbortController();
-    this.addEventListener("submit", () => this.setAttribute("aria-busy", "true"), {
-      signal: this.controller.signal,
-    });
+    const { signal } = this.controller;
+    this.form = this.querySelector("form");
+    this.details = this.querySelector("details");
+    this.list = this.querySelector("[data-country-list]");
+    this.submit = this.querySelector(".header-localization__submit");
+    if (!this.form) return;
+
+    this.initial = this.selection();
+    this.updateTicket(false);
+
+    this.form.addEventListener("change", (event) => {
+      if (event.target.type === "radio") this.updateTicket(true);
+    }, { signal });
+    this.form.addEventListener("submit", () => this.setAttribute("aria-busy", "true"), { signal });
+
+    this.details?.addEventListener("toggle", () => {
+      if (this.details.open) this.revealCurrent();
+    }, { signal });
+
+    this.setupSearch(signal);
   }
 
   disconnectedCallback() {
     this.controller?.abort();
+  }
+
+  selection() {
+    const value = (name) => this.form.querySelector(`input[name="${name}"]:checked`);
+    return { country: value("country_code"), language: value("language_code") };
+  }
+
+  /** Writes the chosen country/language into the ticket; stamps the flag when it changes. */
+  updateTicket(animate) {
+    const { country, language } = this.selection();
+    const changed = country !== this.initial.country || language !== this.initial.language;
+    if (this.submit) this.submit.disabled = !changed;
+    this.toggleAttribute("data-changed", changed);
+
+    const place = this.querySelector("[data-ticket-place]");
+    const currency = this.querySelector("[data-ticket-currency]");
+    const lang = this.querySelector("[data-ticket-language]");
+    const flag = this.querySelector(".header-localization__stamp img");
+    if (place) place.textContent = (country ?? language)?.dataset.label ?? place.textContent;
+    if (currency && country) currency.textContent = country.dataset.currency;
+    if (lang && language) lang.textContent = language.dataset.label;
+
+    if (flag && country && flag.dataset.src !== country.dataset.flag) {
+      flag.dataset.src = country.dataset.flag;
+      flag.removeAttribute("srcset");
+      flag.src = country.dataset.flag;
+    }
+    if (animate) {
+      const stamp = this.querySelector(".header-localization__ticket");
+      stamp?.classList.remove("is-stamped");
+      void stamp?.offsetWidth; // restart the stamp animation
+      stamp?.classList.add("is-stamped");
+    }
+  }
+
+  /** On open: clear the search and scroll the chosen country into the list's view. */
+  revealCurrent() {
+    const filter = this.querySelector("[data-country-filter]");
+    if (filter?.value) {
+      filter.value = "";
+      this.filter("");
+    }
+    const checked = this.list?.querySelector("input:checked")?.closest("label");
+    if (checked) this.list.scrollTop = checked.offsetTop - this.list.clientHeight / 2 + checked.offsetHeight / 2;
+  }
+
+  setupSearch(signal) {
+    const search = this.querySelector("[data-country-search]");
+    const rail = this.querySelector("[data-letter-rail]");
+    const filter = this.querySelector("[data-country-filter]");
+    if (!this.list) return;
+    if (search) search.hidden = false;
+    if (rail) rail.hidden = false;
+
+    filter?.addEventListener("input", () => this.filter(filter.value), { signal });
+    // Enter in the search box must not submit the form.
+    filter?.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") event.preventDefault();
+    }, { signal });
+
+    rail?.addEventListener("click", (event) => {
+      const letter = event.target.closest("[data-jump]")?.dataset.jump;
+      const heading = letter && this.list.querySelector(`.header-localization__letter[data-letter="${CSS.escape(letter)}"]`);
+      if (!heading) return;
+      this.list.scrollTo({ top: heading.offsetTop, behavior: "smooth" });
+      heading.nextElementSibling?.querySelector("input")?.focus({ preventScroll: true });
+    }, { signal });
+  }
+
+  /** Shows only countries matching the query (name, code or currency); hides empty letters. */
+  filter(query) {
+    const term = query.trim().toLowerCase();
+    const visible = new Set();
+    for (const label of this.list.querySelectorAll("[data-country-name]")) {
+      const match = !term || label.dataset.countryName.includes(term);
+      label.hidden = !match;
+      if (match) visible.add(label.dataset.letter);
+    }
+    for (const heading of this.list.querySelectorAll(".header-localization__letter")) {
+      heading.hidden = !visible.has(heading.dataset.letter);
+    }
+    this.querySelector("[data-country-empty]")?.toggleAttribute("hidden", visible.size > 0);
+    this.querySelector("[data-letter-rail]")?.classList.toggle("is-dimmed", Boolean(term));
+    this.list.scrollTop = 0;
   }
 }
 

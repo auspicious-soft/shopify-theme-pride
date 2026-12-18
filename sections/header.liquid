@@ -75,6 +75,7 @@
 -%}
 
 {{ 'header.css' | asset_url | stylesheet_tag }}
+{%- if show_localization -%}{{ 'header-localization.css' | asset_url | stylesheet_tag }}{%- endif -%}
 
 {%- if transparent != blank -%}
   <style>
