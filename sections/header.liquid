@@ -704,6 +704,24 @@
           "visible_if": "{{ block.settings.promo_type == 'products' }}"
         },
         {
+          "type": "checkbox",
+          "id": "autoplay",
+          "label": "t:header.mega_menu.autoplay",
+          "default": true,
+          "visible_if": "{{ block.settings.promo_type != 'none' }}"
+        },
+        {
+          "type": "range",
+          "id": "autoplay_speed",
+          "label": "t:header.mega_menu.autoplay_speed",
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "unit": "s",
+          "default": 3,
+          "visible_if": "{{ block.settings.promo_type != 'none' and block.settings.autoplay }}"
+        },
+        {
           "type": "image_picker",
           "id": "image_1",
           "label": "t:header.mega_menu.image_1",

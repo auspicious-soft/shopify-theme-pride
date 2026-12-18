@@ -66,8 +66,6 @@
     "close_menu": "Close menu",
     "view_all": "View all",
     "view_all_title": "View all {{ title }}",
-    "mega_previous": "Previous",
-    "mega_next": "Next",
     "mega_count": {
       "one": "{{ count }} category",
       "other": "{{ count }} categories"

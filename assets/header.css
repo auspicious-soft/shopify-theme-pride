@@ -565,7 +565,7 @@ a.mega-menu__card:hover .mega-menu__card-image {
 /* Cards slider: one card at a time in <scroll-slider>, arrows and progress below */
 .mega-menu__slider {
   display: flex;
-  flex: 0 0 clamp(240px, 22vw, 320px);
+  flex: 0 0 clamp(240px, 22vw, 240px);
   flex-direction: column;
   min-width: 0;
 }
@@ -584,16 +584,20 @@ a.mega-menu__card:hover .mega-menu__card-image {
 .mega-menu__slider .mega-menu__cards > li {
   scroll-snap-align: start;
 }
-/* Product: image, title below */
+/* Product: a card (secondary background) with the image and the title below */
 .mega-menu__card--caption {
   display: grid;
   gap: 12px;
-  overflow: visible;
+  padding: 8px 8px 16px;
+  border-radius: var(--card-radius);
+  background-color: var(--color-background-secondary);
 }
 .mega-menu__card--caption .mega-menu__card-media {
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius-small);
+  background-color: var(--color-background);
 }
 .mega-menu__card-caption {
+  padding-inline: 8px;
   font-size: var(--text-size-medium);
   text-decoration-line: underline;
   text-decoration-color: transparent;
@@ -604,19 +608,22 @@ a.mega-menu__card:hover .mega-menu__card-caption {
   text-decoration-color: currentcolor;
 }
 .mega-menu__slider .slider-nav {
-  gap: 16px;
   margin-top: 16px;
 }
 .mega-menu__slider .slider-progress {
   flex: 1;
 }
-.mega-menu__slider .slider-arrow {
-  width: 34px;
-  height: 34px;
+.mega-menu__slider [data-track] {
+  cursor: grab;
 }
-.mega-menu__slider .slider-arrow svg {
-  width: 16px;
-  height: 16px;
+.mega-menu__slider [data-track].is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.mega-menu__slider [data-track].is-dragging a {
+  pointer-events: none;
 }
 .mega-menu a:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);

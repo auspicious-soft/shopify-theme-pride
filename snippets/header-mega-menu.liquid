@@ -98,8 +98,14 @@
     </div>
 
     {%- if has_cards -%}
-      {%- comment -%} Cards: one at a time in the shared <scroll-slider> (assets/scroll-slider.js). {%- endcomment -%}
-      <scroll-slider class="mega-menu__slider">
+      {%- comment -%} Cards: one at a time in the shared <scroll-slider> (assets/scroll-slider.js); swipe or drag, progress below. {%- endcomment -%}
+      <scroll-slider
+        class="mega-menu__slider"
+        data-drag
+        {% if settings_block.autoplay %}
+          data-autoplay="{{ settings_block.autoplay_speed | times: 1000 }}"
+        {% endif %}
+      >
         <ul
           class="mega-menu__cards mega-menu__cards--{{ promo }}{% if card_ratio == nil %} mega-menu__cards--adapt{% endif %}"
           role="list"
@@ -188,14 +194,6 @@
           <span class="slider-progress" aria-hidden="true" data-progress>
             <span class="slider-progress__fill"></span>
           </span>
-          <div class="slider-arrows">
-            <button type="button" class="slider-arrow slider-arrow--prev" aria-label="{{ 'header.mega_previous' | t }}" data-prev disabled>
-              {{- 'icon-chevron.svg' | inline_asset_content -}}
-            </button>
-            <button type="button" class="slider-arrow slider-arrow--next" aria-label="{{ 'header.mega_next' | t }}" data-next>
-              {{- 'icon-chevron.svg' | inline_asset_content -}}
-            </button>
-          </div>
         </div>
       </scroll-slider>
     {%- endif -%}

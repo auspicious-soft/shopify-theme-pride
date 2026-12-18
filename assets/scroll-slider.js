@@ -1,4 +1,10 @@
-/** <scroll-slider>: arrows and progress bar for a scroll-snap track. */
+/**
+ * <scroll-slider>: arrows and progress bar for a scroll-snap track. Add
+ * data-drag to let a mouse drag the track (touch and trackpads scroll natively)
+ * and data-autoplay="<ms>" to move one card on every interval, back to the
+ * start after the last. Autoplay waits while the slider is hidden, hovered,
+ * focused or dragged, and is off with reduced motion.
+ */
 
 class ScrollSlider extends HTMLElement {
   connectedCallback() {
@@ -21,13 +27,101 @@ class ScrollSlider extends HTMLElement {
     this.resizeObserver = new ResizeObserver(() => this.schedule());
     this.resizeObserver.observe(this.track);
 
+    if (this.hasAttribute("data-drag")) this.setupDrag(signal);
+    if (this.dataset.autoplay) this.setupAutoplay(signal);
+
     this.update();
   }
 
   disconnectedCallback() {
     this.controller?.abort();
     this.resizeObserver?.disconnect();
+    clearInterval(this.autoplayTimer);
     cancelAnimationFrame(this.frame);
+  }
+
+  setupAutoplay(signal) {
+    const delay = Number(this.dataset.autoplay);
+    if (!delay || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let paused = false;
+    const pause = () => (paused = true);
+    const resume = () => (paused = false);
+    this.addEventListener("pointerenter", pause, { signal });
+    this.addEventListener("pointerleave", resume, { signal });
+    this.addEventListener("focusin", pause, { signal });
+    this.addEventListener("focusout", (event) => {
+      if (!this.contains(event.relatedTarget)) resume();
+    }, { signal });
+
+    this.autoplayTimer = setInterval(() => {
+      const { scrollWidth, clientWidth } = this.track;
+      // Hidden (a closed menu) or nothing to scroll: wait.
+      if (paused || clientWidth === 0 || scrollWidth - clientWidth <= 1 || document.hidden) return;
+      const atEnd = Math.abs(this.track.scrollLeft) >= scrollWidth - clientWidth - 1;
+      if (atEnd) this.track.scrollTo({ left: 0 });
+      else this.step(1);
+    }, delay);
+  }
+
+  /** Mouse drag: scroll with the pointer, snap again on release, and swallow the click that ends a drag. */
+  setupDrag(signal) {
+    const track = this.track;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+    let pointerId = null;
+
+    track.addEventListener("dragstart", (event) => event.preventDefault(), { signal });
+    track.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        if (track.scrollWidth <= track.clientWidth + 1) return;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        startScroll = track.scrollLeft;
+        moved = false;
+      },
+      { signal },
+    );
+    track.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerId !== pointerId) return;
+        const distance = event.clientX - startX;
+        if (!moved && Math.abs(distance) < 5) return;
+        if (!moved) {
+          moved = true;
+          track.setPointerCapture(pointerId);
+          track.classList.add("is-dragging");
+        }
+        track.scrollLeft = startScroll - distance;
+      },
+      { signal },
+    );
+    const end = (event) => {
+      if (event.pointerId !== pointerId) return;
+      pointerId = null;
+      if (!moved) return;
+      track.classList.remove("is-dragging");
+      // Snap to the nearest card once the snap rules are back.
+      const item = track.firstElementChild;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const size = item ? item.getBoundingClientRect().width + gap : 0;
+      if (size) track.scrollTo({ left: Math.round(track.scrollLeft / size) * size });
+    };
+    track.addEventListener("pointerup", end, { signal });
+    track.addEventListener("pointercancel", end, { signal });
+    track.addEventListener(
+      "click",
+      (event) => {
+        if (!moved) return;
+        event.preventDefault();
+        event.stopPropagation();
+        moved = false;
+      },
+      { capture: true, signal },
+    );
   }
 
   get items() {

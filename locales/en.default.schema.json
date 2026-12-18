@@ -130,6 +130,8 @@
       "image_1": "Image 1",
       "image_2": "Image 2",
       "image_3": "Image 3",
+      "autoplay": "Change cards automatically",
+      "autoplay_speed": "Change every",
       "heading": "Heading",
       "link": "Link",
       "image_ratio": "Image shape",
