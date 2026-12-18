@@ -36,44 +36,13 @@
 }
 
 /* Banner */
+/* Shared .banner-card (base.css); this section sets its padding, radius and height. */
 .multi-collection__banner {
-  padding: var(--multi-padding);
-  border-radius: var(--multi-radius);
-  background-color: var(--color-background-secondary);
+  --banner-card-padding: var(--multi-padding);
+  --banner-card-radius: var(--multi-radius);
 }
 .multi-collection__banner-media {
-  position: relative;
   aspect-ratio: 100 / var(--multi-banner-ratio, 149);
-  overflow: hidden;
-  border-radius: calc(var(--multi-radius) - var(--multi-padding) / 2);
-  background-color: var(--color-background);
-}
-.multi-collection__banner-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.multi-collection__banner-image--placeholder {
-  fill: var(--color-foreground-secondary);
-}
-.multi-collection__banner-box {
-  position: absolute;
-  right: var(--multi-padding);
-  bottom: var(--multi-padding);
-  left: var(--multi-padding);
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  padding: 24px 16px;
-  border-radius: calc(var(--multi-radius) - var(--multi-padding) / 2);
-  background-color: var(--color-background-secondary);
-  text-align: center;
-}
-.multi-collection__banner-title {
-  margin: 0;
-  line-height: var(--line-height-heading);
-  color: var(--color-foreground);
 }
 
 @media screen and (min-width: 750px) {

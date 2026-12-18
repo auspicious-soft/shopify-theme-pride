@@ -373,6 +373,24 @@
 .mega-menu__intro:hover .mega-menu__intro-image {
   scale: 1.05;
 }
+/* Banner card: shared .banner-card (base.css); the image fills the panel's height */
+.mega-menu__intro--banner {
+  display: flex;
+  padding: var(--banner-card-padding);
+}
+.mega-menu__intro--banner .mega-menu__intro-media {
+  flex: 1;
+  min-height: 320px;
+  aspect-ratio: auto;
+}
+.mega-menu__intro--banner .banner-card__box {
+  gap: 12px;
+  padding: 20px 14px;
+}
+.mega-menu__intro--banner .mega-menu__text {
+  font-size: var(--text-size-small);
+}
+
 /* Full background: the image fills the panel, an overlay in the panel scheme's background keeps the text readable */
 .mega-menu__intro--background {
   position: relative;

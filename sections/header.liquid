@@ -677,6 +677,10 @@
           "label": "t:header.mega_menu.left_image_layout",
           "options": [
             {
+              "value": "banner",
+              "label": "t:header.mega_menu.left_image_layouts.banner"
+            },
+            {
               "value": "top",
               "label": "t:header.mega_menu.left_image_layouts.top"
             },
@@ -685,7 +689,7 @@
               "label": "t:header.mega_menu.left_image_layouts.background"
             }
           ],
-          "default": "background",
+          "default": "banner",
           "visible_if": "{{ block.settings.left_image != blank }}"
         },
         {

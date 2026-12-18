@@ -120,6 +120,7 @@
       "left_image": "Image",
       "left_image_layout": "Image layout",
       "left_image_layouts": {
+        "banner": "Banner card (box over the image)",
         "top": "Above the text",
         "background": "Full background"
       },

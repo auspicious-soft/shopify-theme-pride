@@ -685,6 +685,49 @@ select {
   white-space: nowrap;
 }
 
+/* Banner card (multi-collection banner, mega menu left panel): a padded card, its image, and a box with the title and button over the bottom of the image. */
+.banner-card {
+  --banner-card-padding: 10px;
+  --banner-card-radius: var(--card-radius);
+  padding: var(--banner-card-padding);
+  border-radius: var(--banner-card-radius);
+  background-color: var(--color-background-secondary);
+}
+.banner-card__media {
+  position: relative;
+  aspect-ratio: var(--banner-card-ratio, 100 / 149);
+  overflow: hidden;
+  border-radius: calc(var(--banner-card-radius) - var(--banner-card-padding) / 2);
+  background-color: var(--color-background);
+}
+.banner-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.banner-card__image--placeholder {
+  fill: var(--color-foreground-secondary);
+}
+.banner-card__box {
+  position: absolute;
+  right: var(--banner-card-padding);
+  bottom: var(--banner-card-padding);
+  left: var(--banner-card-padding);
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  border-radius: calc(var(--banner-card-radius) - var(--banner-card-padding) / 2);
+  background-color: var(--color-background-secondary);
+  text-align: center;
+}
+.banner-card__title {
+  margin: 0;
+  line-height: var(--line-height-heading);
+  color: var(--color-foreground);
+}
+
 /* Link dash: on hover (or the current page) a short line slides in before the text. Put it on the link, or on the text span inside a link. */
 .link-dash {
   display: inline-flex;

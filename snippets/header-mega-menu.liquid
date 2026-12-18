@@ -36,8 +36,11 @@
   endif
   assign button_url = settings_block.button_link | default: link.url
   assign left_background = false
+  assign left_banner = false
   if settings_block.left_image and settings_block.left_image_layout == 'background'
     assign left_background = true
+  elsif settings_block.left_image and settings_block.left_image_layout == 'banner'
+    assign left_banner = true
   endif
   assign button_class = 'button button--' | append: settings_block.button_style
   if settings_block.button_size != 'large'
@@ -63,6 +66,27 @@
 
 <div class="mega-menu color-{{ scheme_id }}" {{ block.shopify_attributes }}>
   <div class="mega-menu__inner">
+    {%- if left_banner -%}
+      {%- comment -%} Banner card: the shared .banner-card (base.css), as in Multi collection. {%- endcomment -%}
+      <div class="mega-menu__intro mega-menu__intro--banner banner-card" style="--i: 0;">
+        <div class="banner-card__media mega-menu__intro-media">
+          {{
+            settings_block.left_image
+            | image_url: width: 600
+            | image_tag: alt: settings_block.left_image.alt, class: 'banner-card__image mega-menu__intro-image', loading: 'lazy', sizes: '260px'
+          }}
+          <div class="banner-card__box">
+            <p class="banner-card__title mega-menu__title">{{ left_heading }}</p>
+            {%- if settings_block.intro_text != blank -%}
+              <p class="mega-menu__text">{{ settings_block.intro_text | escape }}</p>
+            {%- endif -%}
+            {%- if show_view_all -%}
+              <a href="{{ button_url }}" class="{{ button_class }}">{{ button_label }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- else -%}
     <div
       class="mega-menu__intro{% if left_background %} mega-menu__intro--background color-{{ settings_block.left_color_scheme.id }}{% elsif settings_block.left_image %} mega-menu__intro--image{% endif %}"
       style="--i: 0;{% if left_background %} --intro-overlay: {{ settings_block.left_overlay }}%;{% endif %}"
@@ -89,6 +113,7 @@
         {%- endif -%}
       </div>
     </div>
+    {%- endif -%}
 
     <div class="mega-menu__links">
       <ul class="mega-menu__columns" role="list">

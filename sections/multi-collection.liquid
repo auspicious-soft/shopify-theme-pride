@@ -79,27 +79,27 @@
     >
       <div class="multi-collection__layout{% if block.settings.show_banner %} multi-collection__layout--banner{% endif %}">
         {%- if block.settings.show_banner -%}
-          <div class="multi-collection__banner" data-motion-card>
-            <div class="multi-collection__banner-media">
+          <div class="multi-collection__banner banner-card" data-motion-card>
+            <div class="multi-collection__banner-media banner-card__media">
               {%- if banner_image -%}
                 {{
                   banner_image
                   | image_url: width: 1000
                   | image_tag:
                     alt: banner_image.alt,
-                    class: 'multi-collection__banner-image',
+                    class: 'banner-card__image',
                     sizes: '(min-width: 990px) 25vw, 100vw',
                     widths: '400, 600, 800, 1000',
                     loading: 'lazy'
                 }}
               {%- else -%}
-                {{ 'lifestyle-1' | placeholder_svg_tag: 'multi-collection__banner-image multi-collection__banner-image--placeholder' }}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'banner-card__image banner-card__image--placeholder' }}
               {%- endif -%}
 
               {%- if banner_title != blank or block.settings.banner_button_label != blank -%}
-                <div class="multi-collection__banner-box">
+                <div class="banner-card__box">
                   {%- if banner_title != blank -%}
-                    <h3 class="multi-collection__banner-title title-size--{{ section.settings.banner_title_size }}">{{ banner_title | escape }}</h3>
+                    <h3 class="banner-card__title title-size--{{ section.settings.banner_title_size }}">{{ banner_title | escape }}</h3>
                   {%- endif -%}
                   {%- if block.settings.banner_button_label != blank -%}
                     <a
