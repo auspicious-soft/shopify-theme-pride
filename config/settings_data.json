@@ -10,6 +10,7 @@
 {
   "current": {
     "logo": "shopify://shop_images/logo.svg",
+    "logo_inverse": "shopify://shop_images/logo-withe.svg",
     "logo_width": 110,
     "favicon": "shopify://shop_images/fav-icon.svg",
     "type_heading_font": "unbounded_n4",
@@ -116,8 +117,8 @@
           "logo_position": "left",
           "menu_type": "inline",
           "menu": "main-menu",
-          "show_localization": true,
-          "show_language": true,
+          "show_localization": false,
+          "show_language": false,
           "show_search": true,
           "sticky": "always",
           "color_scheme": "scheme-1",
