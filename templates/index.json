@@ -89,8 +89,7 @@
         "look_button_style": "primary",
         "look_button_size": "small",
         "show_markers": true,
-        "color_scheme": "scheme-4",
-        "transparent_header": "default"
+        "color_scheme": "scheme-4"
       }
     },
     "browse_by_category_8Aa6RB": {

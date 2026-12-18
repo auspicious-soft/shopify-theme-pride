@@ -24,27 +24,6 @@
     endif
   endif
 
-  assign transparent = ''
-  assign transparent_scheme = section.settings.transparent_color_scheme
-  assign transparent_logo = nil
-  if section.settings.transparent_enabled
-    assign transparent = 'on'
-    if section.settings.transparent_home
-      assign transparent = 'on home'
-    endif
-
-    if logo
-      assign transparent_logo = settings.logo
-      assign text_brightness = transparent_scheme.settings.foreground | color_brightness
-      if text_brightness >= 128 and settings.logo_inverse
-        assign transparent_logo = settings.logo_inverse
-      endif
-      if transparent_logo == blank or transparent_logo.id == logo.id
-        assign transparent_logo = nil
-      endif
-    endif
-  endif
-
   assign logo_tag = 'div'
   if request.page_type == 'index'
     assign logo_tag = 'h1'
@@ -76,35 +55,15 @@
 
 {{ 'header.css' | asset_url | stylesheet_tag }}
 
-{%- if transparent != blank -%}
-  <style>
-    .site-top {
-      --transparent-color-primary: {{ transparent_scheme.settings.primary }};
-      --transparent-color-secondary: {{ transparent_scheme.settings.secondary }};
-      --transparent-color-accent: {{ transparent_scheme.settings.accent }};
-      --transparent-color-background: {{ transparent_scheme.settings.background }};
-      --transparent-color-background-secondary: {{ transparent_scheme.settings.background_secondary }};
-      --transparent-color-foreground: {{ transparent_scheme.settings.foreground }};
-      --transparent-color-foreground-secondary: {{ transparent_scheme.settings.foreground_secondary }};
-      --transparent-color-border: {{ transparent_scheme.settings.border }};
-      --transparent-color-button: {{ transparent_scheme.settings.button }};
-      --transparent-color-button-text: {{ transparent_scheme.settings.button_text }};
-    }
-  </style>
-{%- endif -%}
-
 <site-header
   class="header-section block-container"
   data-sticky="{{ sticky }}"
-  {% if transparent != blank %}
-    data-transparent="{{ transparent }}"
-  {% endif %}
 >
   <header
     data-scheme="color-{{ scheme.id }}"
     data-sticky-scheme="color-{{ sticky_scheme.id }}"
     style="--header-padding: {{ section.settings.padding_block }}px; --header-padding-mobile: {{ section.settings.padding_block_mobile }}px;"
-    class="site-header full-width color-{{ scheme.id }}{% if sticky_logo %} site-header--sticky-logo{% endif %}{% if transparent_logo %} site-header--transparent-logo{% endif %}{% unless section.settings.show_border %} site-header--no-border{% endunless %} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
+    class="site-header full-width color-{{ scheme.id }}{% if sticky_logo %} site-header--sticky-logo{% endif %}{% unless section.settings.show_border %} site-header--no-border{% endunless %} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
   >
     <div class="site-header__inner">
       {%- if has_menu -%}
@@ -151,19 +110,6 @@
                   height: sticky_logo_height,
                   class: 'site-header__logo-image site-header__logo-image--sticky',
                   loading: 'lazy'
-              }}
-            {%- endif -%}
-            {%- if transparent_logo -%}
-              {%- assign transparent_logo_height = settings.logo_width | divided_by: transparent_logo.aspect_ratio | round -%}
-              {{
-                transparent_logo
-                | image_url: width: logo_src_width
-                | image_tag:
-                  alt: shop.name,
-                  width: settings.logo_width,
-                  height: transparent_logo_height,
-                  class: 'site-header__logo-image site-header__logo-image--transparent',
-                  loading: 'eager'
               }}
             {%- endif -%}
           {%- else -%}
@@ -511,35 +457,6 @@
       "info": "t:header.sticky_inverse_logo_info",
       "default": false,
       "visible_if": "{{ section.settings.sticky != 'none' }}"
-    },
-    {
-      "type": "header",
-      "content": "t:header.transparent"
-    },
-    {
-      "type": "paragraph",
-      "content": "t:header.transparent_info"
-    },
-    {
-      "type": "checkbox",
-      "id": "transparent_enabled",
-      "label": "t:header.transparent_enabled",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "transparent_home",
-      "label": "t:header.transparent_home",
-      "default": true,
-      "visible_if": "{{ section.settings.transparent_enabled }}"
-    },
-    {
-      "type": "color_scheme",
-      "id": "transparent_color_scheme",
-      "label": "t:header.transparent_color_scheme",
-      "info": "t:header.transparent_color_scheme_info",
-      "default": "scheme-2",
-      "visible_if": "{{ section.settings.transparent_enabled }}"
     }
   ]
 }

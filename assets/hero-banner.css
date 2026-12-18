@@ -3,19 +3,17 @@ hero-banner {
   display: grid;
 }
 .hero-banner__stage {
-  --hero-offset: var(--header-offset, 0px);
   position: relative;
   display: grid;
   grid-template-columns: subgrid;
-  min-height: calc(var(--hero-height) + var(--hero-offset));
-  padding-top: var(--hero-offset);
+  min-height: var(--hero-height);
   overflow: hidden;
 }
 
 /* Big logo */
 .hero-banner__logo {
   position: absolute;
-  top: calc(var(--hero-offset) + 14px);
+  top: 14px;
   left: 50%;
   z-index: 0;
   display: flex;
@@ -43,10 +41,10 @@ hero-banner {
 /* Image and hotspots */
 .hero-banner__media {
   position: absolute;
-  top: calc(var(--hero-offset) + 14px);
+  top: 14px;
   left: 50%;
   z-index: 1;
-  height: calc((100% - var(--hero-offset)) * var(--hero-image-height) / 100);
+  height: calc(100% * var(--hero-image-height) / 100);
   translate: -50% 0;
 }
 .hero-banner__figure {
@@ -318,7 +316,7 @@ hero-banner {
     min-height: 0;
   }
   .hero-banner__logo {
-    top: calc(var(--hero-offset) + 8px);
+    top: 8px;
   }
   .hero-banner__media {
     position: relative;

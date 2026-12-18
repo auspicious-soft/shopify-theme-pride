@@ -30,7 +30,6 @@
 <hero-banner
   class="hero-banner block-container color-{{ scheme.id }}{% if settings.animations_enabled %} hero-banner--animated{% endif %}{% if request.design_mode %} hero-banner--editor{% endif %}{% if section.settings.show_markers %} hero-banner--markers{% endif %}{% if section.settings.logo_scroll != 'none' %} hero-banner--logo-{{ section.settings.logo_scroll }}{% endif %}"
   style="--hero-height: {{ section.settings.height }}px; --hero-image-height: {{ section.settings.image_height }}; --hero-logo-width: {{ section.settings.big_logo_width }}%; --hero-logo-size: {{ section.settings.big_logo_size }}vw;"
-  {% render 'header-overlay', setting: section.settings.transparent_header %}
 >
   <div class="hero-banner__stage full-width">
     <div class="hero-banner__logo" aria-hidden="true">
@@ -561,27 +560,6 @@
       "id": "color_scheme",
       "label": "t:labels.color_scheme",
       "default": "scheme-1"
-    },
-    {
-      "type": "select",
-      "id": "transparent_header",
-      "label": "t:transparent_header.label",
-      "info": "t:transparent_header.info",
-      "options": [
-        {
-          "value": "default",
-          "label": "t:transparent_header.options.default"
-        },
-        {
-          "value": "on",
-          "label": "t:transparent_header.options.on"
-        },
-        {
-          "value": "off",
-          "label": "t:transparent_header.options.off"
-        }
-      ],
-      "default": "default"
     }
   ],
   "blocks": [

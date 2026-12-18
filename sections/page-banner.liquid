@@ -41,7 +41,6 @@
 <div
   class="page-banner block-container section-padding page-banner--{{ section.settings.content_position | split: '_' | first }} page-banner--{{ section.settings.content_position | split: '_' | last }}{% if section.settings.full_width %} page-banner--full{% endif %}"
   style="--banner-height: {{ section.settings.height }}px; --banner-height-mobile: {{ section.settings.height_mobile }}px; --banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
-  {% render 'header-overlay', setting: section.settings.transparent_header %}
 >
   <div class="page-banner__inner color-{{ section.settings.color_scheme.id }}{% if section.settings.full_width %} full-width{% endif %}">
     <div class="page-banner__media">
@@ -306,27 +305,6 @@
       "label": "t:labels.color_scheme",
       "info": "t:page_banner.color_scheme_info",
       "default": "scheme-2"
-    },
-    {
-      "type": "select",
-      "id": "transparent_header",
-      "label": "t:transparent_header.label",
-      "info": "t:transparent_header.info",
-      "options": [
-        {
-          "value": "default",
-          "label": "t:transparent_header.options.default"
-        },
-        {
-          "value": "on",
-          "label": "t:transparent_header.options.on"
-        },
-        {
-          "value": "off",
-          "label": "t:transparent_header.options.off"
-        }
-      ],
-      "default": "default"
     },
     {
       "type": "range",

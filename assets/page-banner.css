@@ -2,17 +2,11 @@
    the page margins with a breadcrumb at the top and the heading and text at
    the bottom. The color scheme sets the text color, and its background is
    the overlay laid over the image. */
-/* Transparent header (base.css sets --header-overlay and --header-offset only
-   while it is active): the banner drops its top padding so the image runs
-   under the header, and the content moves down by the header height. */
-.page-banner[data-header-overlay] {
-  padding-top: calc(var(--section-padding-top, 0px) * (1 - var(--header-overlay, 0)));
-}
 .page-banner__inner {
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: calc(var(--banner-height) + var(--header-offset, 0px));
+  min-height: var(--banner-height);
   overflow: hidden;
   border-radius: var(--banner-radius);
   background-color: transparent;
@@ -47,7 +41,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 30px;
-  padding: calc(40px + var(--header-offset, 0px)) 40px 40px;
+  padding: 40px;
 }
 
 /* Full width: edge to edge, square corners, content lined up with the page width. */
@@ -133,15 +127,12 @@
 }
 
 @media screen and (max-width: 749px) {
-  .page-banner[data-header-overlay] {
-    padding-top: calc(var(--section-padding-top, 0px) * 0.6 * (1 - var(--header-overlay, 0)));
-  }
   .page-banner__inner {
-    min-height: calc(var(--banner-height-mobile) + var(--header-offset, 0px));
+    min-height: var(--banner-height-mobile);
   }
   .page-banner__content {
     gap: 24px;
-    padding: calc(20px + var(--header-offset, 0px)) 20px 20px;
+    padding: 20px;
   }
   .page-banner--full .page-banner__content {
     padding-inline: var(--page-margin);

@@ -19,52 +19,6 @@ html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
   overflow: hidden;
 }
 
-.site-top {
-  display: contents;
-}
-body:is(
-  :has(site-header[data-transparent~="on"]):has(main .shopify-section:first-child [data-header-overlay="on"]),
-  :has(site-header[data-transparent~="home"]):has(main .shopify-section:first-child [data-header-overlay="home"])
-) {
-  position: relative;
-
-  & .site-top {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    pointer-events: none;
-  }
-  & .site-top > * {
-    pointer-events: auto;
-  }
-  & main .shopify-section:first-child [data-header-overlay] {
-    --header-offset: var(--site-top-height, 100px);
-    --header-overlay: 1;
-  }
-  & .site-top .site-header:not(.is-stuck) {
-    --color-primary: var(--transparent-color-primary);
-    --color-secondary: var(--transparent-color-secondary);
-    --color-accent: var(--transparent-color-accent);
-    --color-background: var(--transparent-color-background);
-    --color-background-secondary: var(--transparent-color-background-secondary);
-    --color-foreground: var(--transparent-color-foreground);
-    --color-foreground-secondary: var(--transparent-color-foreground-secondary);
-    --color-border: var(--transparent-color-border);
-    --color-button: var(--transparent-color-button);
-    --color-button-text: var(--transparent-color-button-text);
-
-    background-color: transparent;
-    color: var(--color-foreground);
-  }
-  & .site-header--transparent-logo:not(.is-stuck) .site-header__logo-image:not(.site-header__logo-image--transparent) {
-    display: none;
-  }
-  & .site-header--transparent-logo:not(.is-stuck) .site-header__logo-image--transparent {
-    display: block;
-  }
-}
-
 img,
 picture,
 video,

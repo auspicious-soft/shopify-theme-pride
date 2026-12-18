@@ -344,7 +344,6 @@
     border-color min(var(--motion-duration), 400ms) var(--motion-ease);
 }
 .site-header__logo-image--sticky,
-.site-header__logo-image--transparent,
 .site-header--sticky-logo.is-stuck .site-header__logo-image:not(.site-header__logo-image--sticky) {
   display: none;
 }

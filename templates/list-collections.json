@@ -25,7 +25,6 @@
         "height_mobile": 320,
         "overlay_opacity": 50,
         "color_scheme": "scheme-5",
-        "transparent_header": "off",
         "padding_top": 40,
         "padding_bottom": 40
       }
