@@ -39,11 +39,11 @@
 {{ 'page-banner.css' | asset_url | stylesheet_tag }}
 
 <div
-  class="page-banner block-container section-padding page-banner--{{ section.settings.content_position | split: '_' | first }} page-banner--{{ section.settings.content_position | split: '_' | last }}"
+  class="page-banner block-container section-padding page-banner--{{ section.settings.content_position | split: '_' | first }} page-banner--{{ section.settings.content_position | split: '_' | last }}{% if section.settings.full_width %} page-banner--full{% endif %}"
   style="--banner-height: {{ section.settings.height }}px; --banner-height-mobile: {{ section.settings.height_mobile }}px; --banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   {% render 'header-overlay', setting: section.settings.transparent_header %}
 >
-  <div class="page-banner__inner color-{{ section.settings.color_scheme.id }}">
+  <div class="page-banner__inner color-{{ section.settings.color_scheme.id }}{% if section.settings.full_width %} full-width{% endif %}">
     <div class="page-banner__media">
       {%- if image -%}
         {%- liquid
@@ -258,6 +258,12 @@
     {
       "type": "header",
       "content": "t:page_banner.layout_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:page_banner.full_width",
+      "default": false
     },
     {
       "type": "range",

@@ -40,6 +40,7 @@ body:is(
   }
   & main .shopify-section:first-child [data-header-overlay] {
     --header-offset: var(--site-top-height, 100px);
+    --header-overlay: 1;
   }
   & .site-top .site-header:not(.is-stuck) {
     --color-primary: var(--transparent-color-primary);

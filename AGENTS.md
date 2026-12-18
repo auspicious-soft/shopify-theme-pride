@@ -279,6 +279,9 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   and renders that snippet on its root element. The header's settings hold
   the master switch, the homepage default and the transparent color scheme;
   `assets/base.css` combines both sides with `:has()`, without JavaScript.
+  While active, the first section's root gets `--header-offset` (header
+  height) and `--header-overlay: 1`, so it can drop its top padding and push
+  its content below the header.
 - `snippets/motion-settings.liquid` renders nothing unless the master switch
   `animations_enabled` is on. It owns the animated-element selectors (passed
   to `assets/pride-motion.js` as JSON) and a pre-paint gate that only applies
