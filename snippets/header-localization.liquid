@@ -98,7 +98,7 @@
                 {%- endif -%}
                 {%- if show_language -%}
                   <span class="header-localization__chip" data-ticket-language>
-                    {{- current_language.endonym_name | capitalize -}}
+                    {{- current_language.iso_code | upcase -}}
                   </span>
                 {%- endif -%}
               </p>
@@ -117,12 +117,14 @@
                     class="visually-hidden"
                     name="language_code"
                     value="{{ language.iso_code }}"
-                    data-label="{{ language.endonym_name | capitalize | escape }}"
+                    data-label="{{ language.iso_code | upcase }}"
+                    data-name="{{ language.endonym_name | capitalize | escape }}"
                     {% if language.iso_code == current_language.iso_code %}
                       checked
                     {% endif %}
                   >
-                  {{- language.endonym_name | capitalize -}}
+                  <span aria-hidden="true">{{ language.iso_code | upcase }}</span>
+                  <span class="visually-hidden">{{ language.endonym_name | capitalize }}</span>
                 </label>
               {%- endfor -%}
             </div>

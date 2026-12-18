@@ -314,7 +314,7 @@ class LocalizationForm extends HTMLElement {
     const currency = this.querySelector("[data-ticket-currency]");
     const lang = this.querySelector("[data-ticket-language]");
     const flag = this.querySelector(".header-localization__stamp img");
-    if (place) place.textContent = (country ?? language)?.dataset.label ?? place.textContent;
+    if (place) place.textContent = country?.dataset.label ?? language?.dataset.name ?? place.textContent;
     if (currency && country) currency.textContent = country.dataset.currency;
     if (lang && language) lang.textContent = language.dataset.label;
 
