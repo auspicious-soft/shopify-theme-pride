@@ -108,7 +108,7 @@
       "hover": "Hover",
       "click": "Click"
     },
-    "menu_color_scheme": "Menu color scheme",
+    "menu_color_scheme": "Menu and country selector color scheme",
     "show_view_all": "Show \"View all\" link",
     "show_view_all_info": "Links to the top-level page, since its title opens the menu.",
     "mega_menu_info": "Items with sub-links open a dropdown. Add a Mega menu block to turn one into a mega menu.",

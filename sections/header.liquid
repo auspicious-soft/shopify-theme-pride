@@ -526,7 +526,7 @@
       "id": "menu_color_scheme",
       "label": "t:header.menu_color_scheme",
       "default": "scheme-1",
-      "visible_if": "{{ section.settings.menu_type == 'inline' }}"
+      "visible_if": "{{ section.settings.menu_type == 'inline' or section.settings.show_localization or section.settings.show_language }}"
     },
     {
       "type": "checkbox",
