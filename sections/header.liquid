@@ -26,21 +26,21 @@
 
   assign transparent = ''
   assign transparent_scheme = section.settings.transparent_color_scheme
-  assign transparent_logo = nil
+  # inverse_logo is rendered (hidden) whenever one exists, so a first section with its own light header scheme can show it.
+  # transparent_logo: the header's own transparent scheme has light text, so the inverse logo shows by default.
+  assign transparent_logo = false
+  assign inverse_logo = nil
   if section.settings.transparent_enabled
     assign transparent = 'on'
     if section.settings.transparent_home
       assign transparent = 'on home'
     endif
 
-    if logo
-      assign transparent_logo = settings.logo
+    if logo and settings.logo_inverse and settings.logo_inverse.id != logo.id
+      assign inverse_logo = settings.logo_inverse
       assign text_brightness = transparent_scheme.settings.foreground | color_brightness
-      if text_brightness >= 128 and settings.logo_inverse
-        assign transparent_logo = settings.logo_inverse
-      endif
-      if transparent_logo == blank or transparent_logo.id == logo.id
-        assign transparent_logo = nil
+      if text_brightness >= 128
+        assign transparent_logo = true
       endif
     endif
   endif
@@ -104,7 +104,7 @@
     data-scheme="color-{{ scheme.id }}"
     data-sticky-scheme="color-{{ sticky_scheme.id }}"
     style="--header-padding: {{ section.settings.padding_block }}px; --header-padding-mobile: {{ section.settings.padding_block_mobile }}px;"
-    class="site-header full-width color-{{ scheme.id }}{% if sticky_logo %} site-header--sticky-logo{% endif %}{% if transparent_logo %} site-header--transparent-logo{% endif %}{% unless section.settings.show_border %} site-header--no-border{% endunless %} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
+    class="site-header full-width color-{{ scheme.id }}{% if sticky_logo %} site-header--sticky-logo{% endif %}{% if transparent_logo %} site-header--transparent-logo{% endif %}{% if inverse_logo %} site-header--has-inverse{% endif %}{% unless section.settings.show_border %} site-header--no-border{% endunless %} site-header--logo-{{ section.settings.logo_position }} site-header--menu-{{ section.settings.menu_type }}"
   >
     <div class="site-header__inner">
       {%- if has_menu -%}
@@ -153,10 +153,10 @@
                   loading: 'lazy'
               }}
             {%- endif -%}
-            {%- if transparent_logo -%}
-              {%- assign transparent_logo_height = settings.logo_width | divided_by: transparent_logo.aspect_ratio | round -%}
+            {%- if inverse_logo -%}
+              {%- assign transparent_logo_height = settings.logo_width | divided_by: inverse_logo.aspect_ratio | round -%}
               {{
-                transparent_logo
+                inverse_logo
                 | image_url: width: logo_src_width
                 | image_tag:
                   alt: shop.name,

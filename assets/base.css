@@ -63,6 +63,28 @@ body:is(
   & .site-header--transparent-logo:not(.is-stuck) .site-header__logo-image--transparent {
     display: block;
   }
+
+  /* A first section with its own header color scheme (data-header-logo) picks the logo.
+     Light text: the inverse logo, or the logo turned white when none is uploaded. */
+  &:has(main .shopify-section:first-child [data-header-logo="light"]) .site-header:not(.is-stuck) {
+    & .site-header__logo-image:not(.site-header__logo-image--transparent) {
+      filter: brightness(0) invert(1);
+    }
+    &.site-header--has-inverse .site-header__logo-image:not(.site-header__logo-image--transparent) {
+      display: none;
+    }
+    &.site-header--has-inverse .site-header__logo-image--transparent {
+      display: block;
+    }
+  }
+  &:has(main .shopify-section:first-child [data-header-logo="dark"]) .site-header--transparent-logo:not(.is-stuck) {
+    & .site-header__logo-image:not(.site-header__logo-image--transparent, .site-header__logo-image--sticky) {
+      display: block;
+    }
+    & .site-header__logo-image--transparent {
+      display: none;
+    }
+  }
 }
 
 img,

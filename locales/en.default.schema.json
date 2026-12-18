@@ -136,7 +136,10 @@
       "default": "Use header setting",
       "on": "On",
       "off": "Off"
-    }
+    },
+    "custom_scheme": "Use own header color scheme",
+    "color_scheme": "Header color scheme",
+    "color_scheme_info": "Light text also shows the inverse logo, or a white logo."
   },
   "labels": {
     "button_below_mobile": "Show button below on mobile",
