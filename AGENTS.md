@@ -278,7 +278,7 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   default / on / off, labels `t:transparent_header.*`) plus
   `header_custom_scheme` / `header_color_scheme` (its own header colors),
   renders `snippets/header-overlay` on its root element and
-  `snippets/header-overlay-style` before it (Hero and Page banner do). The header's settings hold
+  `snippets/header-overlay-style` before it (Hero banner, Page banner, Banner carousel, Sale countdown do). With `.section-padding`, base.css drops its top padding under the header; the section CSS adds `--header-offset` to its height and content. The header's settings hold
   the master switch, the homepage default and the transparent color scheme;
   `assets/base.css` combines both sides with `:has()`, without JavaScript.
   While active, the first section's root gets `--header-offset` (header

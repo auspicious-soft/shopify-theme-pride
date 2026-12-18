@@ -2,12 +2,8 @@
    the page margins with a breadcrumb at the top and the heading and text at
    the bottom. The color scheme sets the text color, and its background is
    the overlay laid over the image. */
-/* Transparent header (base.css sets --header-overlay and --header-offset only
-   while it is active): the banner drops its top padding so the image runs
-   under the header, and the content moves down by the header height. */
-.page-banner[data-header-overlay] {
-  padding-top: calc(var(--section-padding-top, 0px) * (1 - var(--header-overlay, 0)));
-}
+/* Transparent header: base.css drops the top padding; the banner grows and its
+   content moves down by --header-offset (0 unless the header is over it). */
 .page-banner__inner {
   position: relative;
   isolation: isolate;
@@ -133,9 +129,6 @@
 }
 
 @media screen and (max-width: 749px) {
-  .page-banner[data-header-overlay] {
-    padding-top: calc(var(--section-padding-top, 0px) * 0.6 * (1 - var(--header-overlay, 0)));
-  }
   .page-banner__inner {
     min-height: calc(var(--banner-height-mobile) + var(--header-offset, 0px));
   }

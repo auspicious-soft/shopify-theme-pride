@@ -7,10 +7,12 @@
 
 {{ 'banner-carousel.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'banner-carousel.js' | asset_url }}" type="module"></script>
+{% render 'header-overlay-style', section_id: section.id, setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}
 
 <banner-carousel
   class="banner-carousel block-container section-padding color-{{ scheme.id }}{% if settings.animations_enabled %} banner-carousel--animated{% endif %} banner-carousel--{{ transition }}{% unless transition == 'slide' %} banner-carousel--stacked{% endunless %}{% if section.settings.text_reveal %} banner-carousel--text-reveal{% endif %}"
   data-transition="{{ transition }}"
+  {% render 'header-overlay', setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}
   data-direction="next"
   style="--carousel-duration: {{ section.settings.transition_speed }}ms; --carousel-height: {{ section.settings.height }}px; --carousel-height-mobile: {{ section.settings.height_mobile }}px; --carousel-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   {% if section.settings.autoplay %}
@@ -429,6 +431,46 @@
       "id": "text_reveal",
       "label": "t:banner_carousel.text_reveal",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:transparent_header.header"
+    },
+    {
+      "type": "select",
+      "id": "transparent_header",
+      "label": "t:transparent_header.label",
+      "info": "t:transparent_header.info",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:transparent_header.options.default"
+        },
+        {
+          "value": "on",
+          "label": "t:transparent_header.options.on"
+        },
+        {
+          "value": "off",
+          "label": "t:transparent_header.options.off"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "checkbox",
+      "id": "header_custom_scheme",
+      "label": "t:transparent_header.custom_scheme",
+      "default": false,
+      "visible_if": "{{ section.settings.transparent_header != 'off' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "header_color_scheme",
+      "label": "t:transparent_header.color_scheme",
+      "info": "t:transparent_header.color_scheme_info",
+      "default": "scheme-2",
+      "visible_if": "{{ section.settings.transparent_header != 'off' and section.settings.header_custom_scheme }}"
     },
     {
       "type": "header",

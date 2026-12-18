@@ -10,7 +10,7 @@ sale-countdown {
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: var(--sale-height);
+  min-height: calc(var(--sale-height) + var(--header-offset, 0px));
   overflow: hidden;
   border-radius: var(--sale-radius);
   color: var(--color-foreground);
@@ -47,7 +47,7 @@ sale-countdown {
   flex-direction: column;
   align-items: center;
   max-width: 900px;
-  padding: 48px 24px;
+  padding: calc(48px + var(--header-offset, 0px)) 24px 48px;
   text-align: center;
 }
 .sale-countdown__eyebrow {
@@ -106,7 +106,7 @@ sale-countdown {
 
 @media screen and (max-width: 749px) {
   .sale-countdown__banner {
-    min-height: var(--sale-height-mobile);
+    min-height: calc(var(--sale-height-mobile) + var(--header-offset, 0px));
   }
   .sale-countdown__image--desktop {
     display: none;
@@ -115,7 +115,7 @@ sale-countdown {
     display: block;
   }
   .sale-countdown__content {
-    padding: 40px 16px;
+    padding: calc(40px + var(--header-offset, 0px)) 16px 40px;
   }
   .sale-countdown__timer {
     gap: 10px;

@@ -2,9 +2,11 @@
 banner-carousel {
   display: grid;
 }
+/* Transparent header: base.css drops the top padding; the banner grows and its
+   content moves down by --header-offset (0 unless the header is over it). */
 .banner-carousel__viewport {
   position: relative;
-  height: var(--carousel-height);
+  height: calc(var(--carousel-height) + var(--header-offset, 0px));
   overflow: hidden;
   color: var(--color-foreground);
 }
@@ -24,6 +26,7 @@ banner-carousel {
   flex: 0 0 100%;
   align-items: center;
   height: 100%;
+  padding-top: var(--header-offset, 0px);
 }
 .banner-carousel__media {
   position: absolute;
@@ -91,7 +94,7 @@ banner-carousel {
 /* Counter: current number, progress bar, total */
 .banner-carousel__counter {
   position: absolute;
-  top: 50%;
+  top: calc(50% + var(--header-offset, 0px) / 2);
   left: var(--page-margin);
   z-index: 2;
   display: grid;
@@ -370,7 +373,7 @@ banner-carousel {
 }
 @media screen and (max-width: 749px) {
   .banner-carousel__viewport {
-    height: var(--carousel-height-mobile);
+    height: calc(var(--carousel-height-mobile) + var(--header-offset, 0px));
   }
   .banner-carousel__image--desktop {
     display: none;

@@ -123,17 +123,19 @@
     "padding_block": "Top and bottom padding",
     "padding_block_mobile": "Top and bottom padding on mobile",
     "transparent": "Transparent header & announcement bar",
-    "transparent_info": "Shows over a Hero or Page banner placed first. Turn it on, and pick its colors, per template in that banner.",
+    "transparent_info": "Shows over a Hero banner, Page banner, Banner carousel or Sale countdown placed first. Set it per page in that section.",
     "transparent_enabled": "Enable transparent header and announcement bar",
     "transparent_home": "Enable on homepage",
+    "transparent_home_info": "Homepage banners set to Auto follow this.",
     "transparent_color_scheme": "Color scheme when transparent",
-    "transparent_color_scheme_info": "Text and icon colors over the banner."
+    "transparent_color_scheme_info": "Text and icons over the banner. A banner can pick its own."
   },
   "transparent_header": {
-    "label": "Transparent header and announcement bar",
-    "info": "Turn on in Header settings.",
+    "header": "Transparent header",
+    "label": "Header over this section",
+    "info": "Works when this section is first on the page and the header's transparent switch is on.",
     "options": {
-      "default": "Use header setting",
+      "default": "Auto (homepage only)",
       "on": "On",
       "off": "Off"
     },
@@ -248,7 +250,7 @@
       "default_logo": "Default logo",
       "default_logo_info": "SVG or transparent PNG.",
       "inverse_logo": "Inverse logo",
-      "inverse_logo_info": "Used on dark color schemes.",
+      "inverse_logo_info": "Shown when the header text is light (sticky or transparent header).",
       "logo_width": "Logo width",
       "favicon": "Favicon",
       "favicon_info": "Square PNG, at least 32 × 32px."

@@ -300,14 +300,7 @@
     },
     {
       "type": "header",
-      "content": "t:labels.style_header"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:labels.color_scheme",
-      "info": "t:page_banner.color_scheme_info",
-      "default": "scheme-2"
+      "content": "t:transparent_header.header"
     },
     {
       "type": "select",
@@ -344,6 +337,17 @@
       "info": "t:transparent_header.color_scheme_info",
       "default": "scheme-2",
       "visible_if": "{{ section.settings.transparent_header != 'off' and section.settings.header_custom_scheme }}"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "info": "t:page_banner.color_scheme_info",
+      "default": "scheme-2"
     },
     {
       "type": "range",

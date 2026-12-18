@@ -894,6 +894,17 @@ main > .block-container {
     padding-block: calc(var(--section-padding-top, 0px) * 0.6) calc(var(--section-padding-bottom, 0px) * 0.6);
   }
 }
+/* Under the transparent header (--header-overlay: 1, set above while active) a
+   section drops its top padding so its image runs behind the header; the
+   section's own CSS moves its content down by --header-offset. */
+.section-padding[data-header-overlay] {
+  padding-top: calc(var(--section-padding-top, 0px) * (1 - var(--header-overlay, 0)));
+}
+@media screen and (max-width: 749px) {
+  .section-padding[data-header-overlay] {
+    padding-top: calc(var(--section-padding-top, 0px) * 0.6 * (1 - var(--header-overlay, 0)));
+  }
+}
 
 /** Block container layout utilities */
 
