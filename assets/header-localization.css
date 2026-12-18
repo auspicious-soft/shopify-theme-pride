@@ -365,13 +365,225 @@
   cursor: not-allowed;
 }
 
+/* Postcard layout: stamp, language codes and button on the left; country tiles on the right */
+.header-localization--postcard .header-localization__panel {
+  width: min(600px, calc(100vw - 2 * var(--page-margin, 16px)));
+  padding: 0;
+  overflow: hidden;
+}
+.header-localization__postcard {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+}
+.header-localization__postcard:not(:has(.header-localization__main)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.header-localization__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  border-inline-end: 1px solid var(--color-border);
+  background-color: var(--color-background-secondary);
+}
+.header-localization__main {
+  align-content: start;
+  padding: 18px;
+}
+
+/* Postage stamp: dotted border in the aside color cuts the perforated edge */
+.header-localization__postage {
+  position: relative;
+  display: grid;
+  gap: 4px;
+}
+.header-localization__postage-stamp {
+  display: flex;
+  width: 76px;
+  margin-bottom: 10px;
+  padding: 3px;
+  border: 5px dotted var(--color-background-secondary);
+  background-color: var(--color-background);
+  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--color-foreground) 45%, transparent);
+  rotate: -4deg;
+}
+.header-localization__postage-flag {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.header-localization__postmark {
+  position: absolute;
+  top: -4px;
+  left: 54px;
+  width: 46px;
+  height: 46px;
+  border: 3px double color-mix(in srgb, var(--color-button) 55%, transparent);
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+      0deg,
+      transparent 0 7px,
+      color-mix(in srgb, var(--color-button) 35%, transparent) 7px 8px
+    )
+    center / 70% 60% no-repeat;
+  rotate: 14deg;
+  pointer-events: none;
+}
+.header-localization__postage.is-stamped .header-localization__postage-stamp {
+  animation: header-localization-post calc(var(--motion-duration) * 1.6) var(--motion-ease);
+}
+@keyframes header-localization-post {
+  0% {
+    opacity: 0;
+    translate: 0 -12px;
+    rotate: 8deg;
+  }
+}
+.header-localization__postcard .header-localization__eyebrow {
+  margin: 0;
+}
+.header-localization__postcard .header-localization__place {
+  white-space: normal;
+}
+
+/* Language codes */
+.header-localization__codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.header-localization__code {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 34px;
+  padding-inline: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background-color: var(--color-background);
+  font-family: var(--font-heading--family);
+  font-size: var(--text-size-small);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-duration) var(--motion-ease);
+}
+.header-localization__code:hover {
+  border-color: var(--color-foreground);
+}
+.header-localization__code:has(input:checked) {
+  border-color: var(--color-button);
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+}
+.header-localization__code:has(input:focus-visible),
+.header-localization__tile:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+.header-localization__aside .header-localization__submit {
+  margin-top: auto;
+}
+
+/* Country tiles */
+.header-localization__tiles {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 6px;
+  max-height: min(300px, 45vh);
+  padding: 2px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.header-localization__tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease);
+}
+.header-localization__tile[hidden] {
+  display: none;
+}
+.header-localization__tile:hover {
+  border-color: var(--color-foreground);
+}
+.header-localization__tile:has(input:checked) {
+  border-color: var(--color-button);
+  background-color: var(--color-background-secondary);
+  box-shadow: inset 0 0 0 1px var(--color-button);
+}
+/* Checked tile gets a postmark dot in the corner */
+.header-localization__tile:has(input:checked)::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-button);
+}
+.header-localization__tile-flag {
+  width: 28px;
+  height: 28px;
+}
+.header-localization__tile-name {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--text-size-small);
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.header-localization__tiles .header-localization__empty {
+  grid-column: 1 / -1;
+}
+
+/* Postcard in the menu drawer (opens upwards): one column */
+.header-localization--postcard .header-localization__panel--up {
+  max-height: 75vh;
+  overflow-y: auto;
+}
+.header-localization__panel--up .header-localization__postcard {
+  grid-template-columns: minmax(0, 1fr);
+}
+.header-localization__panel--up .header-localization__aside {
+  border-inline-end: 0;
+  border-block-end: 1px solid var(--color-border);
+}
+.header-localization__panel--up .header-localization__tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 34vh;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .header-localization__flag-ring,
   .header-localization__country,
   .header-localization__rail {
     transition: none;
   }
-  .header-localization__ticket.is-stamped .header-localization__stamp {
+  .header-localization__ticket.is-stamped .header-localization__stamp,
+  .header-localization__postage.is-stamped .header-localization__postage-stamp {
     animation: none;
+  }
+  .header-localization__code,
+  .header-localization__tile {
+    transition: none;
   }
 }

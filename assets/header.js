@@ -313,7 +313,7 @@ class LocalizationForm extends HTMLElement {
     const place = this.querySelector("[data-ticket-place]");
     const currency = this.querySelector("[data-ticket-currency]");
     const lang = this.querySelector("[data-ticket-language]");
-    const flag = this.querySelector(".header-localization__stamp img");
+    const flag = this.querySelector("[data-ticket-flag] img");
     if (place) place.textContent = country?.dataset.label ?? language?.dataset.name ?? place.textContent;
     if (currency && country) currency.textContent = country.dataset.currency;
     if (lang && language) lang.textContent = language.dataset.label;
@@ -324,7 +324,7 @@ class LocalizationForm extends HTMLElement {
       flag.src = country.dataset.flag;
     }
     if (animate) {
-      const stamp = this.querySelector(".header-localization__ticket");
+      const stamp = this.querySelector("[data-ticket]");
       stamp?.classList.remove("is-stamped");
       void stamp?.offsetWidth; // restart the stamp animation
       stamp?.classList.add("is-stamped");

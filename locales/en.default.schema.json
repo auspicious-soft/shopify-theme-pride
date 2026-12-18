@@ -167,6 +167,11 @@
     "show_search": "Show search link",
     "style": "Style",
     "show_language": "Show language selector",
+    "localization_layout": "Country and language layout",
+    "localization_layouts": {
+      "ticket": "Boarding pass",
+      "postcard": "Postcard"
+    },
     "color_scheme": "Color scheme",
     "sticky": "Sticky header",
     "sticky_options": {

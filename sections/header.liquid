@@ -281,6 +281,7 @@
             show_country: show_country,
             show_language: show_language,
             scheme_id: section.settings.menu_color_scheme.id,
+            layout: section.settings.localization_layout,
             class: 'site-header__localization'
           -%}
         {%- endif -%}
@@ -438,6 +439,7 @@
             show_country: show_country,
             show_language: show_language,
             scheme_id: section.settings.menu_color_scheme.id,
+            layout: section.settings.localization_layout,
             open_up: true,
             class: 'menu-drawer__localization'
           -%}
@@ -551,6 +553,16 @@
       "id": "show_language",
       "label": "t:header.show_language",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "localization_layout",
+      "label": "t:header.localization_layout",
+      "options": [
+        { "value": "ticket", "label": "t:header.localization_layouts.ticket" },
+        { "value": "postcard", "label": "t:header.localization_layouts.postcard" }
+      ],
+      "default": "ticket"
     },
     {
       "type": "checkbox",
