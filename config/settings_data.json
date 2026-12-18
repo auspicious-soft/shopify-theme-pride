@@ -129,26 +129,10 @@
               "link_2": "",
               "image_ratio": "portrait"
             }
-          },
-          "mega_menu_bBWbVT": {
-            "type": "mega_menu",
-            "settings": {
-              "menu_item": "Shop",
-              "promo_type": "collections",
-              "collections": [
-                "all"
-              ],
-              "heading_1": "",
-              "link_1": "",
-              "heading_2": "",
-              "link_2": "",
-              "image_ratio": "square"
-            }
           }
         },
         "block_order": [
-          "mega_menu_3MDc3V",
-          "mega_menu_bBWbVT"
+          "mega_menu_3MDc3V"
         ],
         "settings": {
           "logo_position": "left",
