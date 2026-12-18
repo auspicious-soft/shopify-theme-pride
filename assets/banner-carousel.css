@@ -10,9 +10,6 @@ banner-carousel {
   overflow: hidden;
   color: var(--color-foreground);
 }
-.banner-carousel__viewport--boxed {
-  border-radius: var(--banner-radius);
-}
 
 /* Slides sit side by side; the Slide transition moves the track one
    viewport width per slide. The other transitions stack them instead. */

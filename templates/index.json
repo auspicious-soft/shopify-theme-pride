@@ -434,7 +434,6 @@
         "slide_3"
       ],
       "settings": {
-        "full_width": true,
         "height": 700,
         "height_mobile": 600,
         "overlay_opacity": 70,

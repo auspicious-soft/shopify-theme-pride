@@ -21,7 +21,7 @@
   {% endif %}
 >
   <div
-    class="banner-carousel__viewport{% if section.settings.full_width %} full-width{% else %} banner-carousel__viewport--boxed{% endif %}"
+    class="banner-carousel__viewport full-width"
     role="region"
     aria-roledescription="{{ 'banner_carousel.carousel' | t }}"
     aria-label="{{ 'banner_carousel.label' | t }}"
@@ -197,12 +197,6 @@
     {
       "type": "header",
       "content": "t:labels.layout_header"
-    },
-    {
-      "type": "checkbox",
-      "id": "full_width",
-      "label": "t:labels.full_width",
-      "default": true
     },
     {
       "type": "range",
