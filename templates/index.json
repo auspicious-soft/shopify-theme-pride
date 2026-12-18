@@ -9,6 +9,32 @@
  */
 {
   "sections": {
+    "sale_countdown": {
+      "type": "sale-countdown",
+      "settings": {
+        "end_date": "2027-01-08",
+        "end_time": "18:00",
+        "ended_behavior": "hide_timer",
+        "ended_text": "The sale has ended.",
+        "eyebrow": "LIMITED TIME · EXCLUSIVE OFFERS",
+        "heading": "THE PRIDE SALE",
+        "heading_size": "large",
+        "heading_tag": "h2",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all",
+        "button_style": "secondary",
+        "button_size": "medium",
+        "image": "shopify://shop_images/Container.png",
+        "parallax": "strong",
+        "overlay_opacity": 50,
+        "height": 540,
+        "height_mobile": 480,
+        "color_scheme": "scheme-1",
+        "banner_color_scheme": "scheme-5",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "hero": {
       "type": "hero-banner",
       "blocks": {
@@ -90,7 +116,9 @@
         "look_button_size": "small",
         "show_markers": true,
         "color_scheme": "scheme-4",
-        "transparent_header": "default"
+        "transparent_header": "default",
+        "header_custom_scheme": false,
+        "header_color_scheme": ""
       }
     },
     "browse_by_category_8Aa6RB": {
@@ -185,32 +213,6 @@
         "color_scheme": "scheme-1",
         "padding_top": 64,
         "padding_bottom": 64
-      }
-    },
-    "sale_countdown": {
-      "type": "sale-countdown",
-      "settings": {
-        "end_date": "2027-01-08",
-        "end_time": "18:00",
-        "ended_behavior": "hide_timer",
-        "ended_text": "The sale has ended.",
-        "eyebrow": "LIMITED TIME · EXCLUSIVE OFFERS",
-        "heading": "THE PRIDE SALE",
-        "heading_size": "large",
-        "heading_tag": "h2",
-        "button_label": "Shop Now",
-        "button_link": "shopify://collections/all",
-        "button_style": "secondary",
-        "button_size": "medium",
-        "image": "shopify://shop_images/Container.png",
-        "parallax": "strong",
-        "overlay_opacity": 50,
-        "height": 540,
-        "height_mobile": 480,
-        "color_scheme": "scheme-1",
-        "banner_color_scheme": "scheme-5",
-        "padding_top": 0,
-        "padding_bottom": 0
       }
     },
     "multi_collection": {
@@ -615,8 +617,8 @@
   },
   "order": [
     "hero",
-    "browse_by_category_8Aa6RB",
     "sale_countdown",
+    "browse_by_category_8Aa6RB",
     "multi_collection",
     "editorial_grid",
     "banner_carousel",
