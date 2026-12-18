@@ -467,6 +467,15 @@ function inViewport(el) {
 }
 
 /**
+ * True when the CSS failsafe has already revealed an on-screen element (a
+ * slow script load): it is left alone rather than hidden again. Elements the
+ * pre-paint gate still hides animate in, however late the script arrives.
+ */
+function alreadyShown(el) {
+  return inViewport(el) && Number(getComputedStyle(el).opacity) > 0.1;
+}
+
+/**
  * Starts the storefront engine. Content added later (page numbers, infinite
  * scroll) is animated when a script dispatches a bubbling `motion:content`
  * event from it: `el.dispatchEvent(new CustomEvent("motion:content", { bubbles: true }))`.
@@ -513,7 +522,7 @@ function initStorefront(config) {
   );
 
   /** Prepares every matching element inside `root` that has not been handled yet. */
-  const scan = (root, { late = false } = {}) => {
+  const scan = (root, { initial = false } = {}) => {
     const added = [];
     for (const kind of kinds) {
       const effect = config[kind];
@@ -533,7 +542,7 @@ function initStorefront(config) {
           continue;
         }
 
-        if (late && inViewport(el)) continue;
+        if (initial && alreadyShown(el)) continue;
         // Images are watched through their frame: clip-based reveals (split,
         // circular) start fully clipped, and some browsers never report a fully
         // clipped element as visible. The frame also starts a desktop/mobile
@@ -547,9 +556,7 @@ function initStorefront(config) {
     added.forEach((el) => observer.observe(el));
   };
 
-  // If the script arrives after the CSS failsafe has revealed the page,
-  // leave on-screen content alone rather than hiding it again.
-  scan(document, { late: performance.now() > 2300 });
+  scan(document, { initial: true });
 
   document.addEventListener("motion:content", (event) => {
     if (event.target instanceof Element) scan(event.target);
