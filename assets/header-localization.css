@@ -5,9 +5,35 @@
   align-items: center;
   min-height: 44px;
 }
+/* While the new country or language loads: panel stays, a bar slides along its top edge */
 .header-localization[aria-busy="true"] {
-  opacity: 0.6;
+  cursor: progress;
+}
+.header-localization[aria-busy="true"] .header-localization__panel {
   pointer-events: none;
+}
+.header-localization[aria-busy="true"] .header-localization__panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 35%;
+  height: 3px;
+  border-radius: var(--radius-small);
+  background-color: var(--color-button);
+  animation: header-localization-loading 1s ease-in-out infinite;
+}
+@keyframes header-localization-loading {
+  from {
+    left: 0;
+  }
+  50% {
+    left: 65%;
+  }
+  to {
+    left: 0;
+  }
 }
 .header-localization__menu {
   position: relative;
@@ -593,7 +619,8 @@
     transition: none;
   }
   .header-localization__ticket.is-stamped .header-localization__stamp,
-  .header-localization__postage.is-stamped .header-localization__postage-stamp {
+  .header-localization__postage.is-stamped .header-localization__postage-stamp,
+  .header-localization[aria-busy="true"] .header-localization__panel::after {
     animation: none;
   }
   .header-localization__code,
