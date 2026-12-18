@@ -275,8 +275,10 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   and header in `.site-top` (`display: contents` unless transparent).
   Template-level control lives in each JSON template's first section: a
   banner-style section adds the `transparent_header` select (options
-  default / on / off, labels `t:transparent_header.*`)
-  and renders that snippet on its root element. The header's settings hold
+  default / on / off, labels `t:transparent_header.*`) plus
+  `header_custom_scheme` / `header_color_scheme` (its own header colors),
+  renders `snippets/header-overlay` on its root element and
+  `snippets/header-overlay-style` before it (Hero and Page banner do). The header's settings hold
   the master switch, the homepage default and the transparent color scheme;
   `assets/base.css` combines both sides with `:has()`, without JavaScript.
   While active, the first section's root gets `--header-offset` (header
@@ -305,6 +307,6 @@ sections/             announcement-bar, header, footer (static), hero-banner, br
 templates/            index.json, list-collections.json (sections); other *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections + <main> + footer section
 snippets/             css-variables, motion-settings,
-                      badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay, collection-list-card, collection-list-grid and collection-list-results (main-list-collections), instagram-photo (instagram), drawer-class (drawer dialog classes), search-drawer, cart-drawer and quick-view-drawer (layout), cart-drawer-content, product-card-mini (search, cart), studio-* (Theme Studio panels)
+                      badge (shared ring badge; .ring-badge in base.css), image, meta-tags, product-card (shared; product-card.css + .js, quick-view.css + .js), announcement-content, header-localization, header-overlay and header-overlay-style (banner sections), collection-list-card, collection-list-grid and collection-list-results (main-list-collections), instagram-photo (instagram), drawer-class (drawer dialog classes), search-drawer, cart-drawer and quick-view-drawer (layout), cart-drawer-content, product-card-mini (search, cart), studio-* (Theme Studio panels)
 assets/               base.css + one CSS file per section, JavaScript (pride-motion.js, theme-studio.js, announcement-bar.js, header.js, hero-banner.js, sale-countdown.js, multi-collection.js, product-card.js, quick-view.js, editorial-grid.js, banner-carousel.js, scroll-slider.js (shared <scroll-slider>), drawer.js (shared drawers), parallax.js (shared <parallax-media>), search-drawer.js, cart-drawer.js, instagram.css, scroll-showcase.js), static assets
 ```

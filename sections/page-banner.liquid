@@ -34,48 +34,16 @@
     assign loading = 'eager'
     assign priority = 'high'
   endif
-
-  # Own header colors over this banner: light or dark text picks the header logo.
-  assign header_scheme = nil
-  assign header_logo = ''
-  if section.settings.transparent_header != 'off' and section.settings.header_custom_scheme
-    assign header_scheme = section.settings.header_color_scheme
-    assign header_logo = 'dark'
-    assign header_text_brightness = header_scheme.settings.foreground | color_brightness
-    if header_text_brightness >= 128
-      assign header_logo = 'light'
-    endif
-  endif
 -%}
 
 {{ 'page-banner.css' | asset_url | stylesheet_tag }}
 
-{%- if header_scheme -%}
-  {%- comment -%} Applies only while the transparent header is over this banner (first section). {%- endcomment -%}
-  <style>
-    body:has(#shopify-section-{{ section.id }}:first-child [data-header-overlay]) .site-top {
-      --transparent-color-primary: {{ header_scheme.settings.primary }};
-      --transparent-color-secondary: {{ header_scheme.settings.secondary }};
-      --transparent-color-accent: {{ header_scheme.settings.accent }};
-      --transparent-color-background: {{ header_scheme.settings.background }};
-      --transparent-color-background-secondary: {{ header_scheme.settings.background_secondary }};
-      --transparent-color-foreground: {{ header_scheme.settings.foreground }};
-      --transparent-color-foreground-secondary: {{ header_scheme.settings.foreground_secondary }};
-      {%- comment -%} A see-through line in the text color, so it suits any banner image. {%- endcomment -%}
-      --transparent-color-border: {{ header_scheme.settings.foreground | color_modify: 'alpha', 0.3 }};
-      --transparent-color-button: {{ header_scheme.settings.button }};
-      --transparent-color-button-text: {{ header_scheme.settings.button_text }};
-    }
-  </style>
-{%- endif -%}
+{% render 'header-overlay-style', section_id: section.id, setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}
 
 <div
   class="page-banner block-container section-padding page-banner--{{ section.settings.content_position | split: '_' | first }} page-banner--{{ section.settings.content_position | split: '_' | last }}{% if section.settings.full_width %} page-banner--full{% endif %}"
   style="--banner-height: {{ section.settings.height }}px; --banner-height-mobile: {{ section.settings.height_mobile }}px; --banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
-  {% render 'header-overlay', setting: section.settings.transparent_header %}
-  {% if header_logo != blank %}
-    data-header-logo="{{ header_logo }}"
-  {% endif %}
+  {% render 'header-overlay', setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}
 >
   <div class="page-banner__inner color-{{ section.settings.color_scheme.id }}{% if section.settings.full_width %} full-width{% endif %}">
     <div class="page-banner__media">

@@ -26,11 +26,12 @@
 
 {{ 'hero-banner.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'hero-banner.js' | asset_url }}" type="module"></script>
+{% render 'header-overlay-style', section_id: section.id, setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}
 
 <hero-banner
   class="hero-banner block-container color-{{ scheme.id }}{% if settings.animations_enabled %} hero-banner--animated{% endif %}{% if request.design_mode %} hero-banner--editor{% endif %}{% if section.settings.show_markers %} hero-banner--markers{% endif %}{% if section.settings.logo_scroll != 'none' %} hero-banner--logo-{{ section.settings.logo_scroll }}{% endif %}"
   style="--hero-height: {{ section.settings.height }}px; --hero-image-height: {{ section.settings.image_height }}; --hero-logo-width: {{ section.settings.big_logo_width }}%; --hero-logo-size: {{ section.settings.big_logo_size }}vw;"
-  {% render 'header-overlay', setting: section.settings.transparent_header %}
+  {% render 'header-overlay', setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}
 >
   <div class="hero-banner__stage full-width">
     <div class="hero-banner__logo" aria-hidden="true">
@@ -582,6 +583,21 @@
         }
       ],
       "default": "default"
+    },
+    {
+      "type": "checkbox",
+      "id": "header_custom_scheme",
+      "label": "t:transparent_header.custom_scheme",
+      "default": false,
+      "visible_if": "{{ section.settings.transparent_header != 'off' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "header_color_scheme",
+      "label": "t:transparent_header.color_scheme",
+      "info": "t:transparent_header.color_scheme_info",
+      "default": "scheme-2",
+      "visible_if": "{{ section.settings.transparent_header != 'off' and section.settings.header_custom_scheme }}"
     }
   ],
   "blocks": [

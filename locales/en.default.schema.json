@@ -123,7 +123,7 @@
     "padding_block": "Top and bottom padding",
     "padding_block_mobile": "Top and bottom padding on mobile",
     "transparent": "Transparent header & announcement bar",
-    "transparent_info": "Shows over the first section. Turn it on per template in that section's settings.",
+    "transparent_info": "Shows over a Hero or Page banner placed first. Turn it on, and pick its colors, per template in that banner.",
     "transparent_enabled": "Enable transparent header and announcement bar",
     "transparent_home": "Enable on homepage",
     "transparent_color_scheme": "Color scheme when transparent",
@@ -139,7 +139,7 @@
     },
     "custom_scheme": "Use own header color scheme",
     "color_scheme": "Header color scheme",
-    "color_scheme_info": "Light text also shows the inverse logo, or a white logo."
+    "color_scheme_info": "Light text shows the inverse logo from Theme settings › Logo."
   },
   "labels": {
     "button_below_mobile": "Show button below on mobile",

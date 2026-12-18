@@ -1,8 +1,16 @@
 {% doc %}
+  Root-element attributes for a banner-style first section that can sit under
+  the transparent header: data-header-overlay (base.css turns the header
+  transparent over it) and, with its own header color scheme, data-header-logo
+  (light or dark text picks the header logo). Pair it with
+  `header-overlay-style`, which outputs the scheme's colors.
+
   @param {string} setting - The section's transparent_header setting: default, on or off.
+  @param {boolean} [custom_scheme] - The section's header_custom_scheme setting.
+  @param {object} [scheme] - The section's header_color_scheme setting.
 
   @example
-  <section class="banner" {% render 'header-overlay', setting: section.settings.transparent_header %}>
+  <section class="banner" {% render 'header-overlay', setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}>
 {% enddoc %}
 
 {%- liquid
@@ -10,5 +18,14 @@
     echo 'data-header-overlay="on"'
   elsif setting == 'default' and template.name == 'index'
     echo 'data-header-overlay="home"'
+  endif
+
+  if setting != 'off' and custom_scheme and scheme
+    assign text_brightness = scheme.settings.foreground | color_brightness
+    if text_brightness >= 128
+      echo ' data-header-logo="light"'
+    else
+      echo ' data-header-logo="dark"'
+    endif
   endif
 -%}

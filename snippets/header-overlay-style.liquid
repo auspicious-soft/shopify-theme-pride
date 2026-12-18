@@ -1,0 +1,33 @@
+{% doc %}
+  Outputs a banner section's own header color scheme for the transparent
+  header. The rule matches only while that section is first on the page and
+  the header is over it, so other pages keep the header's own scheme. Renders
+  nothing unless the section turns its own scheme on. Pair it with
+  `header-overlay` on the section's root element.
+
+  @param {string} section_id - The section's id (section.id).
+  @param {string} setting - The section's transparent_header setting: default, on or off.
+  @param {boolean} [custom_scheme] - The section's header_custom_scheme setting.
+  @param {object} [scheme] - The section's header_color_scheme setting.
+
+  @example
+  {% render 'header-overlay-style', section_id: section.id, setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}
+{% enddoc %}
+
+{%- if setting != 'off' and custom_scheme and scheme -%}
+  <style>
+    body:has(#shopify-section-{{ section_id }}:first-child [data-header-overlay]) .site-top {
+      --transparent-color-primary: {{ scheme.settings.primary }};
+      --transparent-color-secondary: {{ scheme.settings.secondary }};
+      --transparent-color-accent: {{ scheme.settings.accent }};
+      --transparent-color-background: {{ scheme.settings.background }};
+      --transparent-color-background-secondary: {{ scheme.settings.background_secondary }};
+      --transparent-color-foreground: {{ scheme.settings.foreground }};
+      --transparent-color-foreground-secondary: {{ scheme.settings.foreground_secondary }};
+      {%- comment -%} A see-through line in the text color, so it suits any banner image. {%- endcomment -%}
+      --transparent-color-border: {{ scheme.settings.foreground | color_modify: 'alpha', 0.3 }};
+      --transparent-color-button: {{ scheme.settings.button }};
+      --transparent-color-button-text: {{ scheme.settings.button_text }};
+    }
+  </style>
+{%- endif -%}
