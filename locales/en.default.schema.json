@@ -131,7 +131,16 @@
       "image_2": "Image 2",
       "heading": "Heading",
       "link": "Link",
-      "image_ratio": "Image shape"
+      "image_ratio": "Image shape",
+      "image_ratios": {
+        "portrait": "Portrait (3:4)",
+        "tall": "Tall portrait (2:3)",
+        "square": "Square (1:1)",
+        "landscape": "Landscape (4:3)",
+        "adapt": "Original image",
+        "custom": "Custom"
+      },
+      "image_ratio_custom": "Custom image height"
     },
     "show_localization": "Show country selector",
     "show_localization_info": "Needs more than one country.",
