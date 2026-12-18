@@ -303,12 +303,19 @@ class LocalizationForm extends HTMLElement {
     this.setAttribute("aria-busy", "true");
     const panel = this.querySelector(".header-localization__panel");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const bar = (keyframes, options) =>
-      panel?.animate?.(keyframes, { ...options, fill: "forwards", pseudoElement: "::after" });
-
-    const filling = still
+    // One continuous fill: 90% over 4s (held there while waiting), the last 10% after.
+    const total = 5000;
+    const fill = still
       ? null
-      : bar([{ scale: "0 1" }, { scale: "0.9 1" }], { duration: 4000, easing: "cubic-bezier(0.1, 0.6, 0.3, 1)" });
+      : panel?.animate?.(
+          [
+            { scale: "0 1", easing: "cubic-bezier(0.1, 0.6, 0.3, 1)" },
+            { scale: "0.9 1", offset: 0.8, easing: "linear" },
+            { scale: "1 1" },
+          ],
+          { duration: total, fill: "forwards", pseudoElement: "::after" },
+        );
+    const hold = setTimeout(() => fill?.pause(), total * 0.8);
 
     let url;
     try {
@@ -316,17 +323,19 @@ class LocalizationForm extends HTMLElement {
       if (!response.ok) throw new Error(String(response.status));
       url = response.url;
     } catch {
+      clearTimeout(hold);
       this.form.submit(); // normal page post as a fallback
       return;
     }
 
-    const from = panel ? getComputedStyle(panel, "::after").scale : "0 1";
-    filling?.cancel();
-    const finish = bar([{ scale: from === "none" ? "1 1" : from }, { scale: "1 1" }], {
-      duration: still ? 0 : 300,
-      easing: "ease-out",
-    });
-    await finish?.finished.catch(() => {});
+    // Saved: speed the same animation up so it glides to the end in about 600ms.
+    clearTimeout(hold);
+    if (fill) {
+      const remaining = total - (fill.currentTime ?? 0);
+      fill.updatePlaybackRate(Math.max(1, remaining / 600));
+      fill.play();
+      await fill.finished.catch(() => {});
+    }
     window.location.assign(url);
   }
 
