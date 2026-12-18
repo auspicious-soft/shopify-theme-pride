@@ -7,6 +7,11 @@
  *   keep it working without JavaScript). With a sticky setting it marks the header as stuck once the page
  *   scrolls (swapping the sticky color scheme and logo), and with "On scroll
  *   up" it hides the header while scrolling down and shows it on scroll up.
+ * - Desktop menus: each top-level link with sub-links is a <details> (works
+ *   without JavaScript on click). The script opens them on hover when the
+ *   "Open menus on" setting is Hover, keeps one open at a time, closes on
+ *   Escape, an outside click or when focus leaves, and flips a dropdown that
+ *   would run off the right edge.
  * - <localization-form>: submits the country selector as soon as a country
  *   is picked. Without JavaScript a submit button shows.
  *
@@ -23,6 +28,7 @@ class SiteHeader extends HTMLElement {
       this.setupSticky(signal);
     }
     if (this.dataset.transparent) this.trackHeight();
+    this.setupMenus(signal);
 
     this.drawer = this.querySelector("dialog.menu-drawer");
     if (!this.drawer) return;
@@ -54,9 +60,121 @@ class SiteHeader extends HTMLElement {
     update();
   }
 
+  /* Desktop menus ------------------------------------------------------ */
+
+  setupMenus(signal) {
+    const nav = this.querySelector(".site-header__nav");
+    this.menus = [...this.querySelectorAll("details[data-header-menu]")];
+    if (!nav || this.menus.length === 0) return;
+    const hover = nav.dataset.menuTrigger === "hover";
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    for (const menu of this.menus) {
+      menu.addEventListener(
+        "toggle",
+        () => {
+          if (!menu.open) return;
+          for (const other of this.menus) if (other !== menu) other.open = false;
+          this.placeDropdown(menu);
+        },
+        { signal },
+      );
+
+      const item = menu.closest("li");
+      const summary = menu.querySelector("summary");
+
+      if (hover) {
+        item.addEventListener(
+          "pointerenter",
+          (event) => {
+            if (event.pointerType !== "mouse" || !canHover.matches) return;
+            clearTimeout(menu.closeTimer);
+            menu.openTimer = setTimeout(() => (menu.open = true), 60);
+          },
+          { signal },
+        );
+        item.addEventListener(
+          "pointerleave",
+          (event) => {
+            if (event.pointerType !== "mouse") return;
+            clearTimeout(menu.openTimer);
+            menu.closeTimer = setTimeout(() => (menu.open = false), 200);
+          },
+          { signal },
+        );
+        // With hover, a mouse click on the title goes to its page; the keyboard still toggles.
+        summary.addEventListener(
+          "click",
+          (event) => {
+            if (event.detail === 0 || !canHover.matches || !summary.dataset.href) return;
+            event.preventDefault();
+            window.location.href = summary.dataset.href;
+          },
+          { signal },
+        );
+      }
+
+      menu.addEventListener(
+        "focusout",
+        (event) => {
+          if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+        },
+        { signal },
+      );
+    }
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Escape") return;
+        const open = this.menus.find((menu) => menu.open);
+        if (!open) return;
+        open.open = false;
+        open.querySelector("summary")?.focus();
+      },
+      { signal },
+    );
+    document.addEventListener(
+      "click",
+      (event) => {
+        for (const menu of this.menus) if (menu.open && !menu.contains(event.target)) menu.open = false;
+      },
+      { signal },
+    );
+
+    // Theme editor: selecting a Mega menu block opens its menu.
+    const editorMenu = (event) =>
+      [...this.querySelectorAll("[data-shopify-editor-block]")]
+        .find((el) => el.dataset.shopifyEditorBlock.includes(event.detail?.blockId))
+        ?.closest("details[data-header-menu]");
+    document.addEventListener("shopify:block:select", (event) => {
+      const menu = editorMenu(event);
+      if (menu) menu.open = true;
+    }, { signal });
+    document.addEventListener("shopify:block:deselect", (event) => {
+      const menu = editorMenu(event);
+      if (menu) menu.open = false;
+    }, { signal });
+  }
+
+  /** Flips a dropdown (and its fly-outs) to open leftwards when it would leave the viewport. */
+  placeDropdown(menu) {
+    const dropdown = menu.querySelector(".header-dropdown");
+    if (!dropdown) return;
+    dropdown.classList.remove("is-flipped");
+    const nested = dropdown.querySelector(".header-dropdown__list--nested");
+    const extra = nested ? nested.offsetWidth + 8 : 0;
+    const rect = dropdown.getBoundingClientRect();
+    if (rect.right + extra > document.documentElement.clientWidth - 8) dropdown.classList.add("is-flipped");
+  }
+
   disconnectedCallback() {
     this.controller?.abort();
     this.resizeObserver?.disconnect();
+    for (const menu of this.menus ?? []) {
+      clearTimeout(menu.openTimer);
+      clearTimeout(menu.closeTimer);
+    }
     this.wrapper?.classList.remove("is-hidden");
   }
 
@@ -98,7 +216,9 @@ class SiteHeader extends HTMLElement {
         // Hide only once the page has scrolled well past the header.
         const pastHeader = y > startY() + this.wrapper.offsetHeight * 2;
         const keepVisible =
-          this.drawer?.open || this.contains(document.activeElement);
+          this.drawer?.open ||
+          this.contains(document.activeElement) ||
+          Boolean(this.querySelector("details[data-header-menu][open]"));
         this.wrapper.classList.toggle(
           "is-hidden",
           pastHeader && y > lastY && !keepVisible,
