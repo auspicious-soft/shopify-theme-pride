@@ -265,9 +265,9 @@ class SiteHeader extends HTMLElement {
 
 /**
  * Boarding-pass localization selector (snippets/header-localization.liquid).
- * Radios stage a country and language; the ticket stub shows the choice live
- * and the submit button wakes up once something changed. Adds the country
- * search and A–Z rail (hidden without JavaScript).
+ * Clicking a country or language radio stamps the choice into the ticket and
+ * submits the form straight away. Adds the country search and A–Z rail
+ * (hidden without JavaScript, where a fallback button submits).
  */
 class LocalizationForm extends HTMLElement {
   connectedCallback() {
@@ -276,14 +276,12 @@ class LocalizationForm extends HTMLElement {
     this.form = this.querySelector("form");
     this.details = this.querySelector("details");
     this.list = this.querySelector("[data-country-list]");
-    this.submit = this.querySelector(".header-localization__submit");
     if (!this.form) return;
 
-    this.initial = this.selection();
-    this.updateTicket(false);
-
     this.form.addEventListener("change", (event) => {
-      if (event.target.type === "radio") this.updateTicket(true);
+      if (event.target.type !== "radio") return;
+      this.updateTicket();
+      this.form.requestSubmit();
     }, { signal });
     this.form.addEventListener("submit", () => this.setAttribute("aria-busy", "true"), { signal });
 
@@ -303,12 +301,9 @@ class LocalizationForm extends HTMLElement {
     return { country: value("country_code"), language: value("language_code") };
   }
 
-  /** Writes the chosen country/language into the ticket; stamps the flag when it changes. */
-  updateTicket(animate) {
+  /** Writes the chosen country/language into the ticket and stamps the flag while the page reloads. */
+  updateTicket() {
     const { country, language } = this.selection();
-    const changed = country !== this.initial.country || language !== this.initial.language;
-    if (this.submit) this.submit.disabled = !changed;
-    this.toggleAttribute("data-changed", changed);
 
     const place = this.querySelector("[data-ticket-place]");
     const currency = this.querySelector("[data-ticket-currency]");
@@ -327,12 +322,10 @@ class LocalizationForm extends HTMLElement {
       flag.removeAttribute("srcset");
       flag.src = country.dataset.flag;
     }
-    if (animate) {
-      const stamp = this.querySelector("[data-ticket]");
-      stamp?.classList.remove("is-stamped");
-      void stamp?.offsetWidth; // restart the stamp animation
-      stamp?.classList.add("is-stamped");
-    }
+    const stamp = this.querySelector("[data-ticket]");
+    stamp?.classList.remove("is-stamped");
+    void stamp?.offsetWidth; // restart the stamp animation
+    stamp?.classList.add("is-stamped");
   }
 
   /** On open: clear the search and scroll the chosen country into the list's view. */

@@ -1,15 +1,13 @@
 {%- doc -%}
-  Renders the header's localization selector in one of two layouts.
-  The summary (flag, currency, chevron) opens a .header-dropdown panel. Boarding
-  pass (layout ticket, default):
-  a ticket stub ("Shopping from": flag, country, currency and language,
-  updated live while choosing), language pills, a searchable country list
-  grouped by letter with an A–Z rail, and one button that applies both.
-  Postcard: a postage stamp, the place, currency and language facts and the
-  button beside language codes and a grid of country tiles. Both layouts share the same data-ticket hooks.
-  Options are radio inputs of the localization form, so it works without
-  JavaScript (search and the letter rail need it). assets/header.js opens
-  and closes it like the menus and runs the ticket (<localization-form>).
+  Renders the header's localization selector in one of two layouts. The
+  summary (flag, currency, chevron) opens a .header-dropdown panel.
+  Boarding pass (ticket, default): a ticket stub ("Shopping from": flag,
+  country, currency, language), language pills and a searchable country
+  list grouped by letter with an A–Z rail. Postcard: a postage stamp with
+  the place, currency and language beside language codes and country tiles.
+  Options are radios of the localization form; assets/header.js
+  (<localization-form>) submits on click and opens/closes it like the menus.
+  Without JavaScript a fallback button submits (search and rail need JS).
   Styles: assets/header-localization.css (loaded by the header section).
   The caller checks that more than one country, or at least one language, is available.
 
@@ -113,10 +111,6 @@
                   {%- endif -%}
                 </dl>
               </div>
-
-              <button type="submit" class="button button--primary button--small header-localization__submit">
-                {{- 'header.localization_submit' | t -}}
-              </button>
             </div>
 
             <div class="header-localization__main">
@@ -355,12 +349,14 @@
           </fieldset>
         {%- endif -%}
 
-        <div class="header-localization__footer">
-          <button type="submit" class="button button--primary button--small header-localization__submit">
-            {{- 'header.localization_submit' | t -}}
-          </button>
-        </div>
         {%- endif -%}
+        <noscript>
+          <div class="header-localization__footer">
+            <button type="submit" class="button button--primary button--small header-localization__submit">
+              {{- 'header.localization_submit' | t -}}
+            </button>
+          </div>
+        </noscript>
       {%- endform -%}
     </div>
   </details>

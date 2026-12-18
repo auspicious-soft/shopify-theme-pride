@@ -352,17 +352,13 @@
   outline-offset: calc(var(--focus-width) * -1);
 }
 
-/* Footer */
+/* Footer: fallback submit button, only without JavaScript */
 .header-localization__footer {
   padding-top: 12px;
   border-top: 1px solid var(--color-border);
 }
 .header-localization__submit {
   width: 100%;
-}
-.header-localization__submit:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
 }
 
 /* Postcard layout: stamp, language codes and button on the left; country tiles on the right */
@@ -504,9 +500,6 @@
 .header-localization__tile:has(input:focus-visible) {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
-}
-.header-localization__aside .header-localization__submit {
-  margin-top: auto;
 }
 
 /* Country tiles */
