@@ -242,9 +242,10 @@ const BUILDERS = {
 
   layered: (el, o) => {
     // Alternate the tilt between neighbouring cards for a dealt-deck feel.
-    const siblingIndex = el.parentElement
-      ? Array.prototype.indexOf.call(el.parentElement.children, el)
-      : 0;
+    // A card that is its wrapper’s only child (a link in a <li>) counts by its wrapper.
+    let node = el;
+    while (node.parentElement?.children.length === 1 && node.parentElement.parentElement) node = node.parentElement;
+    const siblingIndex = node.parentElement ? Array.prototype.indexOf.call(node.parentElement.children, node) : 0;
     return [
       {
         target: el,
