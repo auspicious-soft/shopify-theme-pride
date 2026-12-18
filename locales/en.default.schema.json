@@ -121,7 +121,22 @@
     "sticky_inverse_logo_info": "Set it in Theme settings › Logo.",
     "show_border": "Show bottom border",
     "padding_block": "Top and bottom padding",
-    "padding_block_mobile": "Top and bottom padding on mobile"
+    "padding_block_mobile": "Top and bottom padding on mobile",
+    "transparent": "Transparent header & announcement bar",
+    "transparent_info": "Shows over the first section. Turn it on per template in that section's settings.",
+    "transparent_enabled": "Enable transparent header and announcement bar",
+    "transparent_home": "Enable on homepage",
+    "transparent_color_scheme": "Color scheme when transparent",
+    "transparent_color_scheme_info": "Text and icon colors over the banner."
+  },
+  "transparent_header": {
+    "label": "Transparent header and announcement bar",
+    "info": "Turn on in Header settings.",
+    "options": {
+      "default": "Use header setting",
+      "on": "On",
+      "off": "Off"
+    }
   },
   "labels": {
     "button_below_mobile": "Show button below on mobile",

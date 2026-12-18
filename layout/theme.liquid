@@ -42,8 +42,10 @@
   </head>
 
   <body>
-    {% section 'announcement-bar' %}
-    {% section 'header' %}
+    <div class="site-top">
+      {% section 'announcement-bar' %}
+      {% section 'header' %}
+    </div>
 
     <main>
       {{ content_for_layout }}

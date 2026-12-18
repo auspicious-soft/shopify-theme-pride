@@ -125,7 +125,10 @@
           "padding_block": 10,
           "padding_block_mobile": 10,
           "sticky_color_scheme": "scheme-1",
-          "sticky_inverse_logo": false
+          "sticky_inverse_logo": false,
+          "transparent_enabled": true,
+          "transparent_home": true,
+          "transparent_color_scheme": "scheme-4"
         }
       },
       "footer": {

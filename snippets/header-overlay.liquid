@@ -1,0 +1,14 @@
+{% doc %}
+  @param {string} setting - The section's transparent_header setting: default, on or off.
+
+  @example
+  <section class="banner" {% render 'header-overlay', setting: section.settings.transparent_header %}>
+{% enddoc %}
+
+{%- liquid
+  if setting == 'on'
+    echo 'data-header-overlay="on"'
+  elsif setting == 'default' and template.name == 'index'
+    echo 'data-header-overlay="home"'
+  endif
+-%}
