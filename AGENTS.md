@@ -160,7 +160,7 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 - `config/settings_schema.json` defines thirteen categories: Logo & favicon,
   Colors (a `color_scheme_group`), Typography, Container, Corner radius,
   Buttons, Form fields, Product cards, Product badges, Drawers, Search, Cart, Animation.
-- **Header menus:** in the inline desktop menu every top-level link with sub-links is a `<details class="header-menu">`: a `.header-dropdown` (third level flies out) or, when a header `mega_menu` block names that link in `menu_item`, `snippets/header-mega-menu` (link columns plus shared product cards or image cards). The header settings hold the trigger (hover / click), the menu color scheme and the View all switch; `assets/header.js` handles hover, one-open-at-a-time, Escape, outside clicks and editor block selection.
+- **Header menus:** in the inline desktop menu every top-level link with sub-links is a `<details class="header-menu">`: a `.header-dropdown` (third level flies out) or, when a header `mega_menu` block names that link in `menu_item`, `snippets/header-mega-menu` (link columns plus a slider of products (image and title) or image cards). The header settings hold the trigger (hover / click), the menu color scheme and the View all switch; `assets/header.js` handles hover, one-open-at-a-time, Escape, outside clicks and editor block selection.
 - **Search:** `snippets/search-drawer.liquid` (rendered once by the layout)
   reads every option from Theme settings › Search: heading, placeholder,
   popular terms, categories (collection_list), pages (menu), products

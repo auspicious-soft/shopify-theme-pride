@@ -562,14 +562,14 @@ a.mega-menu__card:hover .mega-menu__card-image {
 .mega-menu__cards > :nth-child(3) {
   --i: 6;
 }
-/* Products: one shared product card (product-card.css) at a time in <scroll-slider>, arrows and progress below */
+/* Cards slider: one card at a time in <scroll-slider>, arrows and progress below */
 .mega-menu__slider {
   display: flex;
   flex: 0 0 clamp(240px, 22vw, 320px);
   flex-direction: column;
   min-width: 0;
 }
-.mega-menu__cards--products {
+.mega-menu__slider .mega-menu__cards {
   grid-auto-columns: 100%;
   align-items: start;
   overflow: auto hidden;
@@ -578,11 +578,30 @@ a.mega-menu__card:hover .mega-menu__card-image {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
-.mega-menu__cards--products::-webkit-scrollbar {
+.mega-menu__slider .mega-menu__cards::-webkit-scrollbar {
   display: none;
 }
-.mega-menu__cards--products > li {
+.mega-menu__slider .mega-menu__cards > li {
   scroll-snap-align: start;
+}
+/* Product: image, title below */
+.mega-menu__card--caption {
+  display: grid;
+  gap: 12px;
+  overflow: visible;
+}
+.mega-menu__card--caption .mega-menu__card-media {
+  border-radius: var(--radius-medium);
+}
+.mega-menu__card-caption {
+  font-size: var(--text-size-medium);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--motion-duration) var(--motion-ease);
+}
+a.mega-menu__card:hover .mega-menu__card-caption {
+  text-decoration-color: currentcolor;
 }
 .mega-menu__slider .slider-nav {
   gap: 16px;
@@ -598,10 +617,6 @@ a.mega-menu__card:hover .mega-menu__card-image {
 .mega-menu__slider .slider-arrow svg {
   width: 16px;
   height: 16px;
-}
-.mega-menu__product {
-  display: grid;
-  min-width: 0;
 }
 .mega-menu a:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);

@@ -126,9 +126,10 @@
         "images": "Images"
       },
       "products": "Products",
-      "products_info": "Up to 8, shown as product cards in a slider.",
+      "products_info": "Up to 8, each with its image and title, in a slider.",
       "image_1": "Image 1",
       "image_2": "Image 2",
+      "image_3": "Image 3",
       "heading": "Heading",
       "link": "Link",
       "image_ratio": "Image shape",
