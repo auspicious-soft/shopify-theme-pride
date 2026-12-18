@@ -62,7 +62,7 @@
   endif
 
   assign show_language = false
-  if section.settings.show_language and localization.available_languages.size > 1
+  if section.settings.show_language and localization.available_languages.size > 0
     assign show_language = true
   endif
 
@@ -550,7 +550,6 @@
       "type": "checkbox",
       "id": "show_language",
       "label": "t:header.show_language",
-      "info": "t:header.show_language_info",
       "default": true
     },
     {
