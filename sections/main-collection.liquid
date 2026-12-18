@@ -52,6 +52,51 @@
             <span class="main-collection__filter-count">{{ active_count }}</span>
           {%- endif -%}
         </button>
+
+        <div class="main-collection__active" data-collection-region="active-filters">
+          {%- if active_count > 0 -%}
+            <ul class="main-collection__chips" role="list" aria-label="{{ 'filters.active' | t }}">
+              {%- for filter in collection.filters -%}
+                {%- if filter.type == 'price_range' -%}
+                  {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                    {%- liquid
+                      assign price_min = filter.min_value.value | default: 0 | money
+                      assign price_max = filter.max_value.value | default: filter.range_max | money
+                      assign chip_label = filter.label | append: ': ' | append: price_min | append: ' – ' | append: price_max
+                    -%}
+                    <li>
+                      <a href="{{ filter.url_to_remove }}" class="main-collection__chip" data-filter-clear aria-label="{{ 'filters.remove' | t: filter: chip_label }}">
+                        <span>{{ chip_label }}</span>
+                        {{- 'icon-close.svg' | inline_asset_content -}}
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- else -%}
+                  {%- for value in filter.active_values -%}
+                    {%- liquid
+                      if filter.param_name == 'filter.v.availability'
+                        assign chip_label = 'filters.in_stock' | t
+                      else
+                        assign chip_label = value.label | escape
+                      endif
+                    -%}
+                    <li>
+                      <a href="{{ value.url_to_remove }}" class="main-collection__chip" data-filter-clear aria-label="{{ 'filters.remove' | t: filter: chip_label }}">
+                        <span>{{ chip_label }}</span>
+                        {{- 'icon-close.svg' | inline_asset_content -}}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <li>
+                <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="main-collection__clear" data-filter-clear>
+                  {{- 'filters.clear_all' | t -}}
+                </a>
+              </li>
+            </ul>
+          {%- endif -%}
+        </div>
       {%- endif -%}
 
       <div class="main-collection__toolbar-end">
