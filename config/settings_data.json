@@ -163,6 +163,7 @@
           "show_view_all": true,
           "show_localization": true,
           "show_language": true,
+          "localization_layout": "postcard",
           "show_search": true,
           "sticky": "always",
           "color_scheme": "scheme-1",
