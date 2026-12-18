@@ -1,0 +1,77 @@
+{%- doc -%}
+  Renders one page of the collection list (sections/main-list-collections.liquid):
+  the grid plus page numbers or the infinite-scroll sentinel. Call it inside
+  a `paginate` tag. JavaScript swaps (page numbers) or extends (infinite
+  scroll) this region.
+
+  @param {object} items - This page's collections (the paginated array).
+  @param {object} paginate - The paginate object of the surrounding tag.
+  @param {boolean} [infinite] - Infinite scroll instead of page numbers.
+  @param {number} [eager_count] - Cards (from the top of the list) whose image loads eagerly.
+  @param {string} [title_size] - Title size preset: small, medium or large.
+  @param {number} [description_words] - Words of each description to show. Leave blank to hide descriptions.
+
+  @example
+  {% render 'collection-list-results', items: collections, paginate: paginate, infinite: false, eager_count: 3, title_size: 'medium', description_words: 12 %}
+{%- enddoc -%}
+
+<div class="collection-list__results" data-results>
+  {%- render 'collection-list-grid',
+    items: items,
+    offset: paginate.current_offset,
+    eager_count: eager_count,
+    title_size: title_size,
+    description_words: description_words
+  -%}
+
+  {%- if paginate.pages > 1 -%}
+    {%- if infinite -%}
+      {%- liquid
+        # Count up to the end of this page, not the total of every item.
+        assign shown = paginate.current_offset | plus: paginate.page_size | at_most: paginate.items
+      -%}
+      <div class="collection-list__load-more" data-sentinel>
+        <p class="collection-list__status" data-status>
+          {{- 'collection_list.showing' | t: shown: shown, total: paginate.items -}}
+        </p>
+        {%- if paginate.next -%}
+          <span class="collection-list__spinner" aria-hidden="true"></span>
+          {%- comment -%} Without JavaScript: a plain link to the next page. {%- endcomment -%}
+          <a href="{{ paginate.next.url }}" class="collection-list__next-link" data-next>
+            {{- 'collection_list.next' | t -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <nav class="collection-list__pagination" aria-label="{{ 'collection_list.pagination' | t }}" data-pagination>
+        <ul role="list">
+          {%- if paginate.previous -%}
+            <li>
+              <a href="{{ paginate.previous.url }}" class="collection-list__page collection-list__page--arrow" aria-label="{{ 'collection_list.previous' | t }}">
+                {{- 'icon-chevron.svg' | inline_asset_content -}}
+              </a>
+            </li>
+          {%- endif -%}
+          {%- for part in paginate.parts -%}
+            <li>
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}" class="collection-list__page" aria-label="{{ 'collection_list.page' | t: number: part.title }}">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}
+                <span class="collection-list__page" aria-current="page" aria-label="{{ 'collection_list.page' | t: number: part.title }}" data-current-label="{{ 'collection_list.page_of' | t: number: paginate.current_page, total: paginate.pages }}">{{ part.title }}</span>
+              {%- else -%}
+                <span class="collection-list__page collection-list__page--gap">{{ part.title }}</span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+          {%- if paginate.next -%}
+            <li>
+              <a href="{{ paginate.next.url }}" class="collection-list__page collection-list__page--arrow collection-list__page--next" aria-label="{{ 'collection_list.next' | t }}">
+                {{- 'icon-chevron.svg' | inline_asset_content -}}
+              </a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  {%- endif -%}
+</div>
