@@ -70,6 +70,11 @@ class CollectionList extends HTMLElement {
     return section;
   }
 
+  /** Asks pride-motion.js to animate cards just added (it skips ones already animated). */
+  animateNew() {
+    this.results.dispatchEvent(new CustomEvent("motion:content", { bubbles: true }));
+  }
+
   /* Page numbers ------------------------------------------------------- */
 
   async goTo(href, { push }) {
@@ -80,6 +85,7 @@ class CollectionList extends HTMLElement {
       if (!results) throw new Error("Results not found");
 
       this.results.replaceChildren(...[...results.childNodes].map((node) => document.importNode(node, true)));
+      this.animateNew();
 
       if (push) {
         const url = new URL(href, window.location.href);
@@ -122,6 +128,7 @@ class CollectionList extends HTMLElement {
         if (!target) continue;
         target.append(...[...column.children].map((item) => document.importNode(item, true)));
       }
+      this.animateNew();
 
       const status = this.querySelector("[data-status]");
       const nextStatus = next.querySelector("[data-status]");

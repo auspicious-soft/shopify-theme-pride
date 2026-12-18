@@ -466,6 +466,11 @@ function inViewport(el) {
   return rect.top < window.innerHeight && rect.bottom > 0;
 }
 
+/**
+ * Starts the storefront engine. Content added later (page numbers, infinite
+ * scroll) is animated when a script dispatches a bubbling `motion:content`
+ * event from it: `el.dispatchEvent(new CustomEvent("motion:content", { bubbles: true }))`.
+ */
 function initStorefront(config) {
   if (prefersReducedMotion()) return;
 
@@ -482,45 +487,11 @@ function initStorefront(config) {
   };
   const distance = STYLES[config.style]?.distance ?? 1;
 
-  // If the script arrives after the CSS failsafe has revealed the page,
-  // leave on-screen content alone rather than hiding it again.
-  const late = performance.now() > 2300;
-
   const pending = new Map();
-  const claimed = new Set();
+  // Elements already handled, across every scan.
+  const claimed = new WeakSet();
   // Cards claim their element before inner text and images are considered.
   const kinds = ["card", "section", "image", "heading", "paragraph"];
-
-  for (const kind of kinds) {
-    const effect = config[kind];
-    const selector = config.selectors?.[kind];
-    if (!effect || effect === "none" || !selector) continue;
-
-    let index = 0;
-    for (const el of document.querySelectorAll(selector)) {
-      if (claimed.has(el)) continue;
-      claimed.add(el);
-
-      if (SCROLL_EFFECTS.includes(effect)) {
-        if (reduced) continue;
-        const image = kind === "image";
-        if (image && !clipsOverflow(el.parentElement)) continue;
-        new ScrollEffect(el, effect, { distance, index: index++, image });
-        continue;
-      }
-
-      if (late && inViewport(el)) continue;
-      // Images are watched through their frame: clip-based reveals (split,
-      // circular) start fully clipped, and some browsers never report a fully
-      // clipped element as visible. The frame also starts a desktop/mobile
-      // image pair together, so the one hidden at this width still plays.
-      const watched = kind === "image" ? (el.parentElement ?? el) : el;
-      const run = new MotionRun(el, effect, timing).prepare();
-      pending.set(watched, [...(pending.get(watched) ?? []), run]);
-    }
-  }
-
-  if (!pending.size) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -541,7 +512,48 @@ function initStorefront(config) {
     { rootMargin: "0px 0px -10% 0px", threshold: 0 },
   );
 
-  pending.forEach((_, el) => observer.observe(el));
+  /** Prepares every matching element inside `root` that has not been handled yet. */
+  const scan = (root, { late = false } = {}) => {
+    const added = [];
+    for (const kind of kinds) {
+      const effect = config[kind];
+      const selector = config.selectors?.[kind];
+      if (!effect || effect === "none" || !selector) continue;
+
+      let index = 0;
+      for (const el of root.querySelectorAll(selector)) {
+        if (claimed.has(el)) continue;
+        claimed.add(el);
+
+        if (SCROLL_EFFECTS.includes(effect)) {
+          if (reduced) continue;
+          const image = kind === "image";
+          if (image && !clipsOverflow(el.parentElement)) continue;
+          new ScrollEffect(el, effect, { distance, index: index++, image });
+          continue;
+        }
+
+        if (late && inViewport(el)) continue;
+        // Images are watched through their frame: clip-based reveals (split,
+        // circular) start fully clipped, and some browsers never report a fully
+        // clipped element as visible. The frame also starts a desktop/mobile
+        // image pair together, so the one hidden at this width still plays.
+        const watched = kind === "image" ? (el.parentElement ?? el) : el;
+        const run = new MotionRun(el, effect, timing).prepare();
+        if (!pending.has(watched)) added.push(watched);
+        pending.set(watched, [...(pending.get(watched) ?? []), run]);
+      }
+    }
+    added.forEach((el) => observer.observe(el));
+  };
+
+  // If the script arrives after the CSS failsafe has revealed the page,
+  // leave on-screen content alone rather than hiding it again.
+  scan(document, { late: performance.now() > 2300 });
+
+  document.addEventListener("motion:content", (event) => {
+    if (event.target instanceof Element) scan(event.target);
+  });
 }
 
 const configNode = document.getElementById("pride-motion-config");

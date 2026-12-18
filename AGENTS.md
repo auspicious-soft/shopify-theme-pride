@@ -287,7 +287,9 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   in with `data-motion-card`, and non-`<p>` text (e.g. a breadcrumb) into the
   paragraph animation with `data-motion-text`.
 - `assets/pride-motion.js` is the single animation engine. It auto-inits on
-  the storefront and exports `MotionRun`/`ScrollEffect` for previews.
+  the storefront and exports `MotionRun`/`ScrollEffect` for previews. A
+  script that inserts content (pagination, infinite scroll) dispatches a
+  bubbling `motion:content` event from it so the new elements animate.
 - `templates/page.theme-studio.liquid` (+ `snippets/studio-*`,
   `assets/theme-studio.*`) is the visual Theme Studio. It previews settings
   and never writes them; saving stays in the theme editor.
