@@ -1,7 +1,7 @@
 {%- doc -%}
   Mega menu panel for one top-level header link (sections/header.liquid): the
   link's title and a short line in an intro panel, its sub-links as columns
-  (a heading with its own sub-links under it) and, beside them, up to three collection or product cards or two image cards
+  (a heading with its own sub-links under it) and, beside them, up to three product cards or two image cards
   from the Mega menu block. Product cards are the shared snippets/product-card. Styles: header.css (.mega-menu).
 
   @param {object} link - The top-level menu link.
@@ -17,9 +17,7 @@
   assign settings_block = block.settings
   assign promo = settings_block.promo_type
   assign has_cards = false
-  if promo == 'collections' and settings_block.collections.size > 0
-    assign has_cards = true
-  elsif promo == 'products' and settings_block.products.size > 0
+  if promo == 'products' and settings_block.products.size > 0
     assign has_cards = true
   elsif promo == 'images'
     if settings_block.image_1 or settings_block.image_2 or settings_block.heading_1 != blank or settings_block.heading_2 != blank
@@ -118,40 +116,7 @@
               </li>
             {%- endfor -%}
           {%- endfor -%}
-        {%- elsif promo == 'collections' -%}
-          {%- for card_collection in settings_block.collections -%}
-            <li class="mega-menu__card-item">
-              <a href="{{ card_collection.url }}" class="mega-menu__card">
-                <span class="mega-menu__card-media">
-                  {%- assign card_image = card_collection.featured_image | default: card_collection.image -%}
-                  {%- if card_image -%}
-                    {{ card_image | image_url: width: 600 | image_tag: alt: '', class: 'mega-menu__card-image', loading: 'lazy', sizes: '(min-width: 990px) 280px, 100vw' }}
-                  {%- else -%}
-                    {{ 'collection-1' | placeholder_svg_tag: 'mega-menu__card-image mega-menu__card-image--placeholder' }}
-                  {%- endif -%}
-                </span>
-                <span class="mega-menu__card-label">
-                  <span class="mega-menu__card-title">{{ card_collection.title | escape }}</span>
-                  <span class="mega-menu__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
-                </span>
-              </a>
-            </li>
-          {%- else -%}
-            {%- for i in (1..3) -%}
-              <li class="mega-menu__card-item">
-                <span class="mega-menu__card">
-                  <span class="mega-menu__card-media">
-                    {{ 'collection-1' | placeholder_svg_tag: 'mega-menu__card-image mega-menu__card-image--placeholder' }}
-                  </span>
-                  <span class="mega-menu__card-label">
-                    <span class="mega-menu__card-title">{{ 'header.mega_card_placeholder' | t }}</span>
-                    <span class="mega-menu__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
-                  </span>
-                </span>
-              </li>
-            {%- endfor -%}
-          {%- endfor -%}
-        {%- else -%}
+        {%- elsif promo == 'images' -%}
           {%- for i in (1..2) -%}
             {%- liquid
               assign image_key = 'image_' | append: i

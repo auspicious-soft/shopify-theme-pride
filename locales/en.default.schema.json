@@ -122,14 +122,11 @@
       "promo_type": "Cards beside the links",
       "promo_types": {
         "none": "None",
-        "collections": "Collections",
-        "images": "Images",
-        "products": "Products"
+        "products": "Products",
+        "images": "Images"
       },
       "products": "Products",
       "products_info": "Up to 3, shown as product cards.",
-      "collections": "Collections",
-      "collections_info": "Up to 3, with their image and title.",
       "image_1": "Image 1",
       "image_2": "Image 2",
       "heading": "Heading",

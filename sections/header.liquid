@@ -684,10 +684,6 @@
               "label": "t:header.mega_menu.promo_types.none"
             },
             {
-              "value": "collections",
-              "label": "t:header.mega_menu.promo_types.collections"
-            },
-            {
               "value": "images",
               "label": "t:header.mega_menu.promo_types.images"
             },
@@ -696,7 +692,7 @@
               "label": "t:header.mega_menu.promo_types.products"
             }
           ],
-          "default": "collections"
+          "default": "products"
         },
         {
           "type": "product_list",
@@ -705,14 +701,6 @@
           "info": "t:header.mega_menu.products_info",
           "limit": 3,
           "visible_if": "{{ block.settings.promo_type == 'products' }}"
-        },
-        {
-          "type": "collection_list",
-          "id": "collections",
-          "label": "t:header.mega_menu.collections",
-          "info": "t:header.mega_menu.collections_info",
-          "limit": 3,
-          "visible_if": "{{ block.settings.promo_type == 'collections' }}"
         },
         {
           "type": "image_picker",
@@ -781,7 +769,7 @@
             }
           ],
           "default": "portrait",
-          "visible_if": "{{ block.settings.promo_type == 'collections' or block.settings.promo_type == 'images' }}"
+          "visible_if": "{{ block.settings.promo_type == 'images' }}"
         },
         {
           "type": "range",
@@ -792,7 +780,7 @@
           "step": 2,
           "unit": "%",
           "default": 125,
-          "visible_if": "{{ block.settings.image_ratio == 'custom' and block.settings.promo_type != 'products' }}"
+          "visible_if": "{{ block.settings.image_ratio == 'custom' and block.settings.promo_type == 'images' }}"
         }
       ]
     }

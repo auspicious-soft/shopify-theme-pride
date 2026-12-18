@@ -119,10 +119,7 @@
             "type": "mega_menu",
             "settings": {
               "menu_item": "Shop",
-              "promo_type": "collections",
-              "collections": [
-                "all"
-              ],
+              "promo_type": "products",
               "heading_1": "",
               "link_1": "",
               "heading_2": "",
