@@ -76,7 +76,8 @@
             | image_tag: alt: settings_block.left_image.alt, class: 'banner-card__image mega-menu__intro-image', loading: 'lazy', sizes: '260px'
           }}
           <div class="banner-card__box">
-            <p class="banner-card__title mega-menu__title">{{ left_heading }}</p>
+            <p class="mega-menu__eyebrow">{{ 'header.mega_count' | t: count: link.links.size }}</p>
+            <p class="banner-card__title mega-menu__title title-size--{{ settings_block.title_size | default: 'medium' }}">{{ left_heading }}</p>
             {%- if settings_block.intro_text != blank -%}
               <p class="mega-menu__text">{{ settings_block.intro_text | escape }}</p>
             {%- endif -%}
@@ -102,7 +103,7 @@
       {%- endif -%}
       <div class="mega-menu__intro-content">
         <p class="mega-menu__eyebrow">{{ 'header.mega_count' | t: count: link.links.size }}</p>
-        <p class="mega-menu__title">{{ left_heading }}</p>
+        <p class="mega-menu__title title-size--{{ settings_block.title_size | default: 'medium' }}">{{ left_heading }}</p>
         {%- if settings_block.intro_text != blank -%}
           <p class="mega-menu__text">{{ settings_block.intro_text | escape }}</p>
         {%- endif -%}

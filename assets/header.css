@@ -387,6 +387,10 @@
   gap: 12px;
   padding: 20px 14px;
 }
+/* The count sits close above the title */
+.mega-menu__intro--banner .mega-menu__eyebrow {
+  margin-bottom: -6px;
+}
 .mega-menu__intro--banner .mega-menu__text {
   font-size: var(--text-size-small);
 }
@@ -440,9 +444,9 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+/* Size: title_size (title-size--*, base.css) */
 .mega-menu__title {
   margin: 0;
-  font-size: var(--heading-size-small);
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-heading);
 }
