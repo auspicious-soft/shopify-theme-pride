@@ -113,7 +113,7 @@
           "settings": {
             "collection": "mens",
             "image_source": "custom",
-            "image": "shopify://shop_images/Link_-_products-items.png",
+            "image": "shopify://shop_images/Link_-_products-items_1.png",
             "image_ratio": 148,
             "title": "Menswear",
             "text": "Men’s clothing, shirts, trousers & everyday essentials",
@@ -149,7 +149,7 @@
           "settings": {
             "collection": "autumn",
             "image_source": "custom",
-            "image": "shopify://shop_images/Link_-_items.png",
+            "image": "shopify://shop_images/Link_-_items_1.png",
             "image_ratio": 106,
             "title": "Autumn Collection",
             "text": "Warm layers and timeless styles for the autumn season.",
