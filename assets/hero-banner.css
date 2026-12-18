@@ -270,6 +270,8 @@ hero-banner {
   transform: translate3d(0, calc(var(--p) * -30%), 0);
 }
 .hero-banner--logo-zoom .hero-banner__logo {
+  /* Fully visible for the first 30% of the scroll, then fades out */
+  opacity: calc((1 - var(--p)) / 0.7);
   transform: scale(calc(1 + var(--p) * 0.45));
 }
 .hero-banner--logo-shrink .hero-banner__logo {
