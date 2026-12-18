@@ -21,10 +21,12 @@
         "content_position": "bottom_left",
         "show_breadcrumb": true,
         "breadcrumb_label": "Shop by Collection",
+        "full_width": true,
         "height": 410,
         "height_mobile": 320,
         "overlay_opacity": 50,
         "color_scheme": "scheme-5",
+        "transparent_header": "off",
         "padding_top": 40,
         "padding_bottom": 40
       }
