@@ -15,6 +15,10 @@ sale-countdown {
   border-radius: var(--sale-radius);
   color: var(--color-foreground);
 }
+/* Full width: edge to edge with square corners. */
+.sale-countdown__banner.full-width {
+  --sale-radius: 0;
+}
 .sale-countdown__media {
   position: absolute;
   inset: 0;

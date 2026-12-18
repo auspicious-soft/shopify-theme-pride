@@ -209,7 +209,8 @@
       "subtle": "Subtle",
       "medium": "Medium",
       "strong": "Strong"
-    }
+    },
+    "full_width": "Full width"
   },
   "options": {
     "alignment": {
@@ -779,7 +780,6 @@
   },
   "banner_carousel": {
     "name": "Banner carousel",
-    "full_width": "Full width",
     "height": "Height",
     "height_mobile": "Height on mobile",
     "overlay_opacity": "Overlay opacity",
@@ -978,7 +978,6 @@
     "breadcrumb_label": "Current page label",
     "breadcrumb_label_info": "Last item of the breadcrumb. Leave empty to use the page title.",
     "layout_header": "Layout",
-    "full_width": "Full width",
     "height": "Minimum height",
     "height_mobile": "Minimum height on mobile",
     "overlay_opacity": "Overlay opacity",

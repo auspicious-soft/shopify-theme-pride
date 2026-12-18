@@ -68,7 +68,7 @@
     {% endif %}
     style="--sale-height: {{ section.settings.height }}px; --sale-height-mobile: {{ section.settings.height_mobile }}px; --sale-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   >
-    <div class="sale-countdown__banner color-{{ banner_scheme.id }}">
+    <div class="sale-countdown__banner color-{{ banner_scheme.id }}{% if section.settings.full_width %} full-width{% endif %}">
       {%- if parallax > 0 -%}
         <parallax-media class="sale-countdown__media" data-strength="{{ parallax }}" data-motion="none">
       {%- else -%}
@@ -408,6 +408,12 @@
       "step": 5,
       "unit": "%",
       "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:labels.full_width",
+      "default": false
     },
     {
       "type": "range",
