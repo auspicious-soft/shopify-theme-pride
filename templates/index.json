@@ -64,7 +64,7 @@
         "big_logo_text": "",
         "big_logo_size": 26,
         "big_logo_width": 92,
-        "logo_scroll": "zoom",
+        "logo_scroll": "shrink",
         "image": "shopify://shop_images/Final_Image_1.png",
         "image_height": 76,
         "height": 750,
