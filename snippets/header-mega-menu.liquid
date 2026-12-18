@@ -1,7 +1,7 @@
 {%- doc -%}
   Mega menu panel for one top-level header link (sections/header.liquid): the
-  link's sub-links as columns (a heading with its own sub-links under it) and,
-  beside them, up to three collection or product cards or two image cards
+  link's title and a short line in an intro panel, its sub-links as columns
+  (a heading with its own sub-links under it) and, beside them, up to three collection or product cards or two image cards
   from the Mega menu block. Product cards are the shared snippets/product-card. Styles: header.css (.mega-menu).
 
   @param {object} link - The top-level menu link.
@@ -30,6 +30,10 @@
     assign has_cards = true
   endif
   assign link_title = link.title | escape
+  assign show_intro = settings_block.show_intro
+  if show_intro == nil
+    assign show_intro = true
+  endif
 
   # Card image height in % of its width; blank for the original image shape.
   case settings_block.image_ratio
@@ -49,11 +53,26 @@
 -%}
 
 <div class="mega-menu color-{{ scheme_id }}" {{ block.shopify_attributes }}>
-  <div class="mega-menu__inner{% if has_cards %} mega-menu__inner--cards{% endif %}">
+  <div class="mega-menu__inner">
+    {%- if show_intro -%}
+      <div class="mega-menu__intro" style="--i: 0;">
+        <p class="mega-menu__eyebrow">{{ 'header.mega_count' | t: count: link.links.size }}</p>
+        <p class="mega-menu__title">{{ link_title }}</p>
+        {%- if settings_block.intro_text != blank -%}
+          <p class="mega-menu__text">{{ settings_block.intro_text | escape }}</p>
+        {%- endif -%}
+        {%- if show_view_all -%}
+          <a href="{{ link.url }}" class="button button--primary button--small mega-menu__intro-button">
+            {{- 'header.view_all' | t -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
     <div class="mega-menu__links">
       <ul class="mega-menu__columns" role="list">
         {%- for child in link.links -%}
-          <li class="mega-menu__column">
+          <li class="mega-menu__column" style="--i: {{ forloop.index }};">
             <a href="{{ child.url }}" class="mega-menu__heading"{% if child.current %} aria-current="page"{% endif %}>
               {{- child.title | escape -}}
             </a>
@@ -62,7 +81,7 @@
                 {%- for grandchild in child.links -%}
                   <li>
                     <a href="{{ grandchild.url }}" class="mega-menu__link"{% if grandchild.current %} aria-current="page"{% endif %}>
-                      {{- grandchild.title | escape -}}
+                      <span>{{ grandchild.title | escape }}</span>
                     </a>
                   </li>
                 {%- endfor -%}
@@ -71,10 +90,10 @@
           </li>
         {%- endfor -%}
       </ul>
-      {%- if show_view_all -%}
+      {%- if show_view_all and show_intro == false -%}
         <a href="{{ link.url }}" class="mega-menu__view-all">
           <span>{{ 'header.view_all_title' | t: title: link_title }}</span>
-          <span class="mega-menu__view-all-icon" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+          <span class="mega-menu__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
         </a>
       {%- endif -%}
     </div>
@@ -89,19 +108,19 @@
       >
         {%- if promo == 'products' -%}
           {%- for card_product in settings_block.products -%}
-            <li class="mega-menu__product">
+            <li class="mega-menu__product mega-menu__card-item">
               {%- render 'product-card', product: card_product, index: forloop.index -%}
             </li>
           {%- else -%}
             {%- for i in (1..2) -%}
-              <li class="mega-menu__product">
+              <li class="mega-menu__product mega-menu__card-item">
                 {%- render 'product-card', product: nil, index: i -%}
               </li>
             {%- endfor -%}
           {%- endfor -%}
         {%- elsif promo == 'collections' -%}
           {%- for card_collection in settings_block.collections -%}
-            <li>
+            <li class="mega-menu__card-item">
               <a href="{{ card_collection.url }}" class="mega-menu__card">
                 <span class="mega-menu__card-media">
                   {%- assign card_image = card_collection.featured_image | default: card_collection.image -%}
@@ -111,17 +130,23 @@
                     {{ 'collection-1' | placeholder_svg_tag: 'mega-menu__card-image mega-menu__card-image--placeholder' }}
                   {%- endif -%}
                 </span>
-                <span class="mega-menu__card-title">{{ card_collection.title | escape }}</span>
+                <span class="mega-menu__card-label">
+                  <span class="mega-menu__card-title">{{ card_collection.title | escape }}</span>
+                  <span class="mega-menu__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+                </span>
               </a>
             </li>
           {%- else -%}
             {%- for i in (1..3) -%}
-              <li>
+              <li class="mega-menu__card-item">
                 <span class="mega-menu__card">
                   <span class="mega-menu__card-media">
                     {{ 'collection-1' | placeholder_svg_tag: 'mega-menu__card-image mega-menu__card-image--placeholder' }}
                   </span>
-                  <span class="mega-menu__card-title">{{ 'header.mega_card_placeholder' | t }}</span>
+                  <span class="mega-menu__card-label">
+                    <span class="mega-menu__card-title">{{ 'header.mega_card_placeholder' | t }}</span>
+                    <span class="mega-menu__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+                  </span>
                 </span>
               </li>
             {%- endfor -%}
@@ -141,7 +166,7 @@
               endif
             -%}
             {%- if card_image or card_heading != blank or request.design_mode -%}
-              <li>
+              <li class="mega-menu__card-item">
                 <{{ card_tag }}
                   class="mega-menu__card"
                   {% if card_link != blank %}
@@ -156,7 +181,12 @@
                     {%- endif -%}
                   </span>
                   {%- if card_heading != blank -%}
-                    <span class="mega-menu__card-title">{{ card_heading | escape }}</span>
+                    <span class="mega-menu__card-label">
+                      <span class="mega-menu__card-title">{{ card_heading | escape }}</span>
+                      {%- if card_link != blank -%}
+                        <span class="mega-menu__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+                      {%- endif -%}
+                    </span>
                   {%- endif -%}
                 </{{ card_tag }}>
               </li>

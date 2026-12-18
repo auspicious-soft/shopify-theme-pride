@@ -662,6 +662,19 @@
           "info": "t:header.mega_menu.menu_item_info"
         },
         {
+          "type": "checkbox",
+          "id": "show_intro",
+          "label": "t:header.mega_menu.show_intro",
+          "info": "t:header.mega_menu.show_intro_info",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "intro_text",
+          "label": "t:header.mega_menu.intro_text",
+          "visible_if": "{{ block.settings.show_intro }}"
+        },
+        {
           "type": "select",
           "id": "promo_type",
           "label": "t:header.mega_menu.promo_type",

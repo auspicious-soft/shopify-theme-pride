@@ -67,6 +67,10 @@
     "view_all": "View all",
     "view_all_title": "View all {{ title }}",
     "mega_card_placeholder": "Collection title",
+    "mega_count": {
+      "one": "{{ count }} category",
+      "other": "{{ count }} categories"
+    },
     "language_label": "Language"
   },
   "hello_world": {

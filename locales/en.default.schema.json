@@ -116,6 +116,9 @@
       "name": "Mega menu",
       "menu_item": "Menu item",
       "menu_item_info": "Title of a top-level menu link with sub-links, e.g. Women.",
+      "show_intro": "Show intro panel",
+      "show_intro_info": "The menu's title, a short line and a View all button.",
+      "intro_text": "Intro text",
       "promo_type": "Cards beside the links",
       "promo_types": {
         "none": "None",
