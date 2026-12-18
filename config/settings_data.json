@@ -114,10 +114,33 @@
       },
       "header": {
         "type": "header",
+        "blocks": {
+          "mega_menu_3MDc3V": {
+            "type": "mega_menu",
+            "settings": {
+              "menu_item": "Shop",
+              "promo_type": "collections",
+              "collections": [
+                "all"
+              ],
+              "heading_1": "",
+              "link_1": "",
+              "heading_2": "",
+              "link_2": "",
+              "image_ratio": "portrait"
+            }
+          }
+        },
+        "block_order": [
+          "mega_menu_3MDc3V"
+        ],
         "settings": {
           "logo_position": "left",
           "menu_type": "inline",
           "menu": "main-menu",
+          "menu_trigger": "hover",
+          "menu_color_scheme": "",
+          "show_view_all": true,
           "show_localization": false,
           "show_language": false,
           "show_search": true,
