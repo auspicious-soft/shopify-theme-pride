@@ -24,6 +24,8 @@
   justify-content: space-between;
   gap: 16px;
   padding-block: 18px;
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
   font-weight: var(--font-heading--weight);
   cursor: pointer;
 }
@@ -73,6 +75,8 @@
   justify-content: space-between;
   gap: 16px;
   padding-block: 18px;
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
   font-weight: var(--font-heading--weight);
   list-style: none;
   cursor: pointer;
@@ -91,6 +95,7 @@
 }
 .filter-drawer__count {
   color: var(--color-foreground-secondary);
+  font-family: var(--font-primary--family);
   font-weight: normal;
 }
 
