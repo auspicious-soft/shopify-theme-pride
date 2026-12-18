@@ -124,26 +124,38 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   margin: 0;
-  border: 1px solid var(--color-border);
-  border-radius: 3px;
-  background-color: var(--color-background-secondary);
+  border: 1.5px solid color-mix(in srgb, var(--color-foreground) 30%, transparent);
+  border-radius: min(var(--radius-small), 6px);
+  background-color: var(--color-background);
   cursor: inherit;
+  transition:
+    border-color var(--motion-duration) var(--motion-ease),
+    background-color var(--motion-duration) var(--motion-ease);
+}
+.filter-drawer__option:not(.is-disabled):hover input[type="checkbox"]:not(:checked, .visually-hidden) {
+  border-color: var(--color-foreground);
+}
+.filter-drawer__option input[type="checkbox"]:not(.visually-hidden)::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-button-text);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  scale: 0;
+  transition: scale var(--motion-duration) var(--motion-ease);
 }
 .filter-drawer__option input[type="checkbox"]:checked {
   border-color: var(--color-button);
   background-color: var(--color-button);
 }
 .filter-drawer__option input[type="checkbox"]:checked::after {
-  content: "";
-  width: 9px;
-  height: 5px;
-  margin-top: -2px;
-  border-bottom: 1.5px solid var(--color-button-text);
-  border-left: 1.5px solid var(--color-button-text);
-  rotate: -45deg;
+  scale: 1;
+}
+.filter-drawer__option input[type="checkbox"]:checked ~ span {
+  font-weight: 500;
 }
 .filter-drawer__option input:focus-visible {
   outline: 2px solid var(--color-foreground);
@@ -179,20 +191,21 @@
 }
 .filter-drawer__range {
   position: relative;
-  height: 14px;
+  height: 18px;
 }
 .filter-drawer__range::before,
 .filter-drawer__range::after {
   content: "";
   position: absolute;
   top: 50%;
-  height: 2px;
+  height: 4px;
+  border-radius: 28px;
   translate: 0 -50%;
 }
 .filter-drawer__range::before {
   right: 0;
   left: 0;
-  background-color: var(--color-border);
+  background-color: color-mix(in srgb, var(--color-button) 20%, transparent);
 }
 .filter-drawer__range::after {
   right: calc(100% - var(--range-max, 100%));
@@ -212,20 +225,22 @@
 }
 .filter-drawer__range input::-webkit-slider-thumb {
   appearance: none;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--color-button);
+  width: 18px;
+  height: 18px;
+  border: 0;
   border-radius: 50%;
-  background-color: var(--color-background);
+  background-color: var(--color-button);
+  box-shadow: 0 0 0 3px var(--color-background);
   pointer-events: auto;
   cursor: grab;
 }
 .filter-drawer__range input::-moz-range-thumb {
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--color-button);
+  width: 18px;
+  height: 18px;
+  border: 0;
   border-radius: 50%;
-  background-color: var(--color-background);
+  background-color: var(--color-button);
+  box-shadow: 0 0 0 3px var(--color-background);
   pointer-events: auto;
   cursor: grab;
 }
@@ -285,7 +300,9 @@
 @media (prefers-reduced-motion: reduce) {
   .filter-drawer__switch input,
   .filter-drawer__switch input::after,
-  .filter-drawer__summary svg {
+  .filter-drawer__summary svg,
+  .filter-drawer__option input,
+  .filter-drawer__option input::after {
     transition: none;
   }
 }
