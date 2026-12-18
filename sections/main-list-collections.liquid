@@ -25,30 +25,22 @@
 >
   <p class="collection-list__sr" aria-live="polite" data-announce></p>
 
-  {%- if selected != blank -%}
-    {%- comment -%} Chosen collections, in the picked order. {%- endcomment -%}
-    {%- paginate section.settings.collections by section.settings.per_page -%}
-      {%- render 'collection-list-results',
-        items: section.settings.collections,
-        paginate: paginate,
-        infinite: infinite,
-        eager_count: eager_count,
-        title_size: section.settings.title_size,
-        description_words: description_words
-      -%}
-    {%- endpaginate -%}
-  {%- else -%}
-    {%- paginate collections by section.settings.per_page -%}
-      {%- render 'collection-list-results',
-        items: collections,
-        paginate: paginate,
-        infinite: infinite,
-        eager_count: eager_count,
-        title_size: section.settings.title_size,
-        description_words: description_words
-      -%}
-    {%- endpaginate -%}
-  {%- endif -%}
+  {%- comment -%} paginate reads ?page=; Shopify does not slice a collection list setting, so chosen collections are paged by hand. {%- endcomment -%}
+  {%- paginate collections by section.settings.per_page -%}
+    {%- liquid
+      assign per_page = section.settings.per_page
+      assign current_page = paginate.current_page
+      if selected != blank
+        assign total = selected.size
+        assign pages = total | times: 1.0 | divided_by: per_page | ceil
+        assign current_page = current_page | at_most: pages | at_least: 1
+        assign skip = current_page | minus: 1 | times: per_page
+        render 'collection-list-results', items: selected, skip: skip, current_page: current_page, pages: pages, total: total, page_size: per_page, infinite: infinite, eager_count: eager_count, title_size: section.settings.title_size, description_words: description_words
+      else
+        render 'collection-list-results', items: collections, current_page: current_page, pages: paginate.pages, total: paginate.items, page_size: per_page, infinite: infinite, eager_count: eager_count, title_size: section.settings.title_size, description_words: description_words
+      endif
+    -%}
+  {%- endpaginate -%}
 </collection-list>
 
 {% schema %}

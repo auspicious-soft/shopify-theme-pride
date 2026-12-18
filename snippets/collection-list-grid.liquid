@@ -7,7 +7,9 @@
   continues the pattern; mobile shows one column in list order.
 
   @param {object} [items] - The collections to show (the paginated `collections` or a collection list setting). Leave blank for six placeholder cards.
-  @param {number} [offset] - Number of collections before this page (paginate.current_offset). Defaults to 0.
+  @param {number} [offset] - Number of collections before this page, for card numbering. Defaults to 0.
+  @param {number} [skip] - Items of `items` to skip (when `items` is the full list). Defaults to 0.
+  @param {number} [limit] - Most cards to show. Defaults to 250.
   @param {number} [eager_count] - Cards (counted from the top of the list) whose image loads eagerly. Defaults to 0.
   @param {string} [title_size] - Title size preset: small, medium or large.
   @param {number} [description_words] - Words of each description to show. Leave blank to hide descriptions.
@@ -19,6 +21,8 @@
 {%- liquid
   assign columns = 3
   assign offset = offset | default: 0
+  assign skip = skip | default: 0
+  assign limit = limit | default: 250
   assign eager_count = eager_count | default: 0
   assign show_placeholders = false
   if items == blank or items.size == 0
@@ -49,7 +53,7 @@
             {%- render 'collection-list-card', shape: shape, index: forloop.index, title_size: title_size -%}
           {%- endfor -%}
         {%- else -%}
-          {%- for item in items -%}
+          {%- for item in items limit: limit offset: skip -%}
             {%- liquid
               assign index0 = forloop.index0 | plus: offset
               assign item_column = index0 | modulo: columns
