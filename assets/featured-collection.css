@@ -27,8 +27,8 @@
   display: none;
 }
 .featured-collection__track:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 4px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .featured-collection__item {
   display: grid;

@@ -57,6 +57,11 @@
   background: none;
   color: inherit;
 }
+/* Studio controls keep their own size, not the storefront field height. */
+.studio input,
+.studio select {
+  min-height: 0;
+}
 
 .studio :focus-visible {
   outline: 2px solid var(--st-accent);

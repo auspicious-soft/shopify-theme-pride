@@ -10,13 +10,15 @@
   flex: none;
   align-items: center;
   margin: 24px var(--drawer-padding) 0;
+  border: var(--input-border-width) solid var(--color-border);
   border-radius: var(--style-border-radius-inputs);
   background-color: var(--color-background-secondary);
 }
 .search-drawer__field .search-drawer__input {
   flex: 1;
   min-width: 0;
-  height: 54px;
+  height: calc(var(--input-height) - var(--input-border-width) * 2);
+  min-height: 0;
   padding: 0 16px;
   border: 0;
   background: none;
@@ -36,8 +38,8 @@
   outline: none;
 }
 .search-drawer__field:has(.search-drawer__input:focus-visible) {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .search-drawer__clear,
 .search-drawer__submit {
@@ -152,8 +154,8 @@
   margin-bottom: 16px;
 }
 .predictive-search__panel:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 4px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .predictive-search__cards {
   display: grid;
@@ -205,8 +207,8 @@
   border-radius: inherit;
 }
 .predictive-search__card:has(.predictive-search__card-link:focus-visible) {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .predictive-search__card-link:focus-visible {
   outline: none;

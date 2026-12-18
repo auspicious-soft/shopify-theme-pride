@@ -106,7 +106,12 @@
     --page-width: {{ page_width }};
     --page-margin: {{ settings.gutter_mobile }}px;
     --section-spacing: {{ section_spacing_mobile }}px;
+    /* Form fields and keyboard focus (Theme settings › Form fields) */
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --input-height: {{ settings.input_height }}px;
+    --input-border-width: {{ settings.input_border_width }}px;
+    --focus-width: {{ settings.focus_width }}px;
+    --focus-offset: {{ settings.focus_offset }}px;
     /* Corner radius (Theme settings › Corner radius): small for thumbnails,
        images inside cards and small boxes; medium for cards; large for banners */
     --radius-small: {{ settings.corner_radius_small }}px;
@@ -175,6 +180,7 @@
       --color-border: {{ scheme.settings.border }};
       --color-button: {{ scheme.settings.button }};
       --color-button-text: {{ scheme.settings.button_text }};
+      --focus-color: {{ scheme.settings[settings.focus_color] }};
     }
   {%- endfor %}
 

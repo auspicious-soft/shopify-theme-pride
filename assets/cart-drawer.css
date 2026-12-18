@@ -475,9 +475,9 @@
 }
 .cart-sheet__form .cart-sheet__field {
   width: 100%;
-  min-height: 54px;
-  padding: 15px 16px;
-  border: 0;
+  min-height: var(--input-height);
+  padding: 10px 16px;
+  border: var(--input-border-width) solid var(--color-border);
   border-radius: var(--style-border-radius-inputs);
   background-color: var(--color-background-secondary);
   color: var(--color-foreground);

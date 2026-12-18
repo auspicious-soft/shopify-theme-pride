@@ -67,8 +67,8 @@ product-card {
   outline: none;
 }
 .product-card__link:focus-visible::after {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 3px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .product-card__price {
   display: grid;
@@ -250,8 +250,8 @@ product-card:focus-within .product-card__action {
   border-radius: var(--radius-small);
 }
 .product-card__arrow:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .product-card__arrow {
   display: grid;
@@ -362,8 +362,8 @@ product-card:focus-within .product-card__action {
   outline: none;
 }
 .product-mini:has(.product-mini__link:focus-visible) {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .product-mini__price {
   display: flex;

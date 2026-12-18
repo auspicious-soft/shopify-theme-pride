@@ -157,9 +157,9 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 
 ## Theme settings, tokens and motion
 
-- `config/settings_schema.json` defines twelve categories: Logo & favicon,
+- `config/settings_schema.json` defines thirteen categories: Logo & favicon,
   Colors (a `color_scheme_group`), Typography, Container, Corner radius,
-  Buttons, Product cards, Product badges, Drawers, Search, Cart, Animation.
+  Buttons, Form fields, Product cards, Product badges, Drawers, Search, Cart, Animation.
 - **Search:** `snippets/search-drawer.liquid` (rendered once by the layout)
   reads every option from Theme settings › Search: heading, placeholder,
   popular terms, categories (collection_list), pages (menu), products
@@ -250,7 +250,7 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   theme settings (75% on mobile): `--radius-small` (thumbnails, images
   inside cards, small boxes), `--radius-medium` = `--card-radius` (cards),
   `--radius-large` = `--banner-radius` (banners); form controls use
-  `--style-border-radius-inputs`. Never hardcode a radius. A section with a card grid exposes `card_gap_x` /
+  `--style-border-radius-inputs`. Theme settings › Form fields also sets `--input-height` and `--input-border-width` (fields use the scheme border color) and the keyboard focus ring: every focus style is `outline: var(--focus-width) solid var(--focus-color)` with `outline-offset: var(--focus-offset)` (`--focus-color` is set per color scheme); never hardcode a focus outline. Never hardcode a radius. A section with a card grid exposes `card_gap_x` /
   `card_gap_y` (or `card_gap`) ranges, sets `--card-gap-*` on its root and
   uses 60% of them on mobile.
 - **Section spacing:** every page section has `padding_top` /

@@ -90,8 +90,8 @@
 }
 .main-collection__chip:focus-visible,
 .main-collection__clear:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 @media (prefers-reduced-motion: reduce) {
   .main-collection__chip {

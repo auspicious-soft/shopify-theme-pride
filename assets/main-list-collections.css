@@ -78,8 +78,8 @@ a.collection-list__card:focus-visible .collection-list__image {
   scale: 1.087;
 }
 .collection-list__card:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 3px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .collection-list__info {
   display: grid;

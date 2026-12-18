@@ -29,8 +29,8 @@
   text-decoration: none;
 }
 :is(.site-header, .menu-drawer) :is(a, button, summary):focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .site-header__chevron {
   display: flex;
@@ -207,8 +207,8 @@
   min-height: 24px;
 }
 .header-localization__field:has(select:focus-visible) {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .header-localization__flag {
   flex: none;

@@ -399,16 +399,6 @@
         "label": "t:theme_settings.container.section_spacing",
         "info": "t:theme_settings.container.section_spacing_info",
         "default": 64
-      },
-      {
-        "type": "range",
-        "id": "input_corner_radius",
-        "min": 0,
-        "max": 10,
-        "step": 1,
-        "unit": "px",
-        "label": "t:labels.input_corner_radius",
-        "default": 4
       }
     ]
   },
@@ -588,6 +578,85 @@
         "unit": "px",
         "label": "t:theme_settings.buttons.radius",
         "default": 12
+      }
+    ]
+  },
+  {
+    "name": "t:theme_settings.categories.inputs",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:theme_settings.inputs.fields_header"
+      },
+      {
+        "type": "range",
+        "id": "input_height",
+        "min": 40,
+        "max": 64,
+        "step": 2,
+        "unit": "px",
+        "label": "t:theme_settings.inputs.height",
+        "default": 54
+      },
+      {
+        "type": "range",
+        "id": "input_corner_radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "t:labels.input_corner_radius",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "input_border_width",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.inputs.border_width",
+        "info": "t:theme_settings.inputs.border_width_info",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "t:theme_settings.inputs.focus_header"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:theme_settings.inputs.focus_info"
+      },
+      {
+        "type": "select",
+        "id": "focus_color",
+        "label": "t:theme_settings.inputs.focus_color",
+        "options": [
+          { "value": "foreground", "label": "t:theme_settings.inputs.focus_colors.foreground" },
+          { "value": "button", "label": "t:theme_settings.inputs.focus_colors.button" },
+          { "value": "accent", "label": "t:theme_settings.inputs.focus_colors.accent" }
+        ],
+        "default": "foreground"
+      },
+      {
+        "type": "range",
+        "id": "focus_width",
+        "min": 1,
+        "max": 4,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.inputs.focus_width",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "focus_offset",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "unit": "px",
+        "label": "t:theme_settings.inputs.focus_offset",
+        "default": 2
       }
     ]
   },

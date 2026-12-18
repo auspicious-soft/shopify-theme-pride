@@ -152,8 +152,8 @@
   font-weight: 500;
 }
 .filter-drawer__option input:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 /* Swatches: a color dot, ringed when selected */
@@ -173,8 +173,8 @@
     0 0 0 3px var(--color-foreground);
 }
 .filter-drawer__option input:focus-visible + .filter-drawer__swatch {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 3px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 /* Price: two thumbs on one track, plus min / max fields */
@@ -252,19 +252,21 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  min-height: 40px;
+  min-height: var(--input-height);
   padding-inline: 14px;
+  border: var(--input-border-width) solid var(--color-border);
   border-radius: var(--style-border-radius-inputs);
   background-color: var(--color-background-secondary);
   font-size: var(--text-size-small);
 }
 .filter-drawer__price-field:focus-within {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 .filter-drawer__price-field input {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   padding: 0;
   border: 0;
   background: none;

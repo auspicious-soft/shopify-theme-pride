@@ -138,8 +138,8 @@ a.instagram__handle:hover {
   scale: 1.06;
 }
 .instagram__card:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 3px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 /* Hover overlay: a dark wash with a white Instagram mark and caption. It

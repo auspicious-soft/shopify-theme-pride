@@ -25,8 +25,8 @@
 }
 .quick-view__step:focus-visible,
 .quick-view__details:focus-visible {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 /* Media */
@@ -170,8 +170,8 @@
 }
 .quick-view__radio:focus-visible + .quick-view__pill,
 .quick-view__radio:focus-visible + .quick-view__swatch {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 4px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 /* Quantity + add to cart */
@@ -199,6 +199,7 @@
 }
 .quick-view__quantity-input {
   width: 40px;
+  min-height: 0;
   padding: 0;
   border: 0;
   background: none;

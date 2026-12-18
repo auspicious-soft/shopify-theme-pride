@@ -239,6 +239,7 @@
       "typography": "Typography",
       "container": "Container",
       "buttons": "Buttons",
+      "inputs": "Form fields",
       "animation": "Animation",
       "corners": "Corner radius",
       "badges": "Product badges",
@@ -313,6 +314,22 @@
       "gutter_mobile": "Mobile page gutter",
       "section_spacing": "Section vertical spacing",
       "section_spacing_info": "Mobile uses 60%."
+    },
+    "inputs": {
+      "fields_header": "Fields",
+      "height": "Field height",
+      "border_width": "Border thickness",
+      "border_width_info": "Uses the color scheme's border color.",
+      "focus_header": "Keyboard focus",
+      "focus_info": "The outline around links, buttons and fields when shoppers use the keyboard.",
+      "focus_color": "Outline color",
+      "focus_colors": {
+        "foreground": "Text color",
+        "button": "Button color",
+        "accent": "Accent color"
+      },
+      "focus_width": "Outline thickness",
+      "focus_offset": "Outline gap"
     },
     "buttons": {
       "small": "Small button",
