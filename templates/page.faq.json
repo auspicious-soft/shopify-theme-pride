@@ -90,7 +90,7 @@
         "show_card": true,
         "card_image": "shopify://shop_images/Rectangle_13.png",
         "card_heading": "Still Have Questions?",
-        "card_text": "<p>We’re just a message away.</p>",
+        "card_text": "<p>We're here to help. Feel free to reach out to us.</p>",
         "card_color_scheme": "",
         "button_label": "Let’s Talk",
         "button_link": "shopify://pages/contact",
