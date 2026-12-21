@@ -100,6 +100,13 @@
             "question": "What should I do if I receive a damaged or incorrect item?",
             "answer": "<p>If you receive a damaged or incorrect product, please contact our customer support team with your order details and clear photographs of the item.</p>"
           }
+        },
+        "question_rEh8kp": {
+          "type": "question",
+          "settings": {
+            "question": "What should I do if my order is delayed?",
+            "answer": "<p>You can check your order status using the tracking link. If your shipment hasn't been updated or is significantly delayed, please contact our support team.</p>"
+          }
         }
       },
       "block_order": [
@@ -111,7 +118,8 @@
         "question_KgBVEE",
         "question_iE7Ujg",
         "question_JwMFjE",
-        "question_GTnAe8"
+        "question_GTnAe8",
+        "question_rEh8kp"
       ],
       "settings": {
         "heading": "",
