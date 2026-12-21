@@ -1266,6 +1266,13 @@
       "answer_5": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
     }
   },
+  "recently_viewed": {
+    "name": "Recently viewed",
+    "info": "Hidden until a shopper has opened another product.",
+    "defaults": {
+      "heading": "Recently Viewed"
+    }
+  },
   "related_products": {
     "name": "Related products",
     "info": "Shopify picks the products. Fine-tune them in the Search & Discovery app.",

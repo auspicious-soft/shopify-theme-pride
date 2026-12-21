@@ -1,0 +1,181 @@
+{%- liquid
+  assign has_products = false
+  if search.performed and search.results_count > 0
+    assign has_products = true
+  endif
+-%}
+
+{{ 'featured-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'scroll-slider.js' | asset_url }}" type="module"></script>
+<script src="{{ 'related-products.js' | asset_url }}" type="module"></script>
+
+{% # Empty on page load (sample cards in the theme editor); related-products.js remembers viewed products in the browser and fetches this section from the search page with them. %}
+<recently-viewed
+  class="recently-viewed"
+  data-search-url="{{ routes.search_url }}"
+  data-section-id="{{ section.id }}"
+  data-product-id="{{ product.id }}"
+  data-limit="{{ section.settings.products_to_show }}"
+>
+  {%- if has_products or request.design_mode -%}
+    {%- liquid
+      assign label = 'recently_viewed.label' | t
+      if has_products
+        render 'product-slider', products: search.results, label: label
+      else
+        render 'product-slider', label: label
+      endif
+    -%}
+  {%- endif -%}
+</recently-viewed>
+
+{% schema %}
+{
+  "name": "t:recently_viewed.name",
+  "tag": "section",
+  "class": "recently-viewed-section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:recently_viewed.info"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:recently_viewed.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:featured_collection.products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "t:featured_collection.slider_header"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "t:featured_collection.card_width",
+      "min": 240,
+      "max": 440,
+      "step": 4,
+      "unit": "px",
+      "default": 328
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "t:labels.card_gap",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "t:featured_collection.show_navigation",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:recently_viewed.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,77 @@
+{%- doc -%}
+  Heading and product card slider shared by the related-products and
+  recently-viewed sections. Reads the calling section's settings (heading,
+  cards, navigation, style). Styles: featured-collection.css.
+
+  @param {product[]} [products] - Products to show. Leave empty for sample cards.
+  @param {string} label - Accessible name used when the heading is empty.
+
+  @example
+  {% render 'product-slider', products: recommendations.products, label: 'You may also like' %}
+{%- enddoc -%}
+
+<scroll-slider
+  class="featured-collection block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--fc-card-width: {{ section.settings.card_width }}px; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- if section.settings.heading != blank -%}
+    <div class="section-header">
+      <{{ section.settings.heading_tag }} class="section-heading heading-size--{{ section.settings.heading_size }}" id="ProductSliderHeading-{{ section.id }}">
+        {{- section.settings.heading -}}
+      </{{ section.settings.heading_tag }}>
+    </div>
+  {%- endif -%}
+
+  <ul
+    class="featured-collection__track full-width"
+    role="list"
+    tabindex="0"
+    {% if section.settings.heading != blank %}
+      aria-labelledby="ProductSliderHeading-{{ section.id }}"
+    {% else %}
+      aria-label="{{ label }}"
+    {% endif %}
+    data-track
+  >
+    {%- if products -%}
+      {%- for item in products limit: section.settings.products_to_show -%}
+        <li class="featured-collection__item" data-product-id="{{ item.id }}">
+          {%- render 'product-card', product: item, index: forloop.index -%}
+        </li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..section.settings.products_to_show) -%}
+        <li class="featured-collection__item">
+          {%- render 'product-card', index: i -%}
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+
+  {%- if section.settings.show_navigation -%}
+    <div class="slider-nav" data-motion="none" data-nav hidden>
+      <span class="slider-progress" aria-hidden="true" data-progress>
+        <span class="slider-progress__fill"></span>
+      </span>
+      <div class="slider-arrows">
+        <button
+          type="button"
+          class="slider-arrow slider-arrow--prev"
+          aria-label="{{ 'featured_collection.previous' | t }}"
+          data-prev
+          disabled
+        >
+          {{- 'icon-chevron.svg' | inline_asset_content -}}
+        </button>
+        <button
+          type="button"
+          class="slider-arrow slider-arrow--next"
+          aria-label="{{ 'featured_collection.next' | t }}"
+          data-next
+        >
+          {{- 'icon-chevron.svg' | inline_asset_content -}}
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+</scroll-slider>

@@ -4,6 +4,9 @@
     "not_found": "Page not found.",
     "back_to_shopping": "Back to shopping"
   },
+  "recently_viewed": {
+    "label": "Recently viewed products"
+  },
   "announcement_bar": {
     "label": "Announcements",
     "carousel": "carousel",
