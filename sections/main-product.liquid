@@ -5,8 +5,12 @@
   assign size_guide = section.blocks | where: 'type', 'size_guide' | first
   assign size_guide_id = 'SizeGuide-' | append: section.id
   assign size_names = size_guide.settings.option_names | downcase | split: ','
+  assign show_variants = section.settings.show_variants
+  if product == blank or product.has_only_default_variant
+    assign show_variants = false
+  endif
   assign ask_first = false
-  if section.settings.ask_for_options and product.selected_variant == null
+  if show_variants and section.settings.ask_for_options and product.selected_variant == null
     assign ask_first = true
   endif
   assign simple = false
@@ -186,7 +190,7 @@
         {{ price }}
       {%- endif -%}
 
-      {%- unless product == blank or product.has_only_default_variant -%}
+      {%- if show_variants -%}
         {%- for option in product.options_with_values -%}
           {%- liquid
             assign option_name = option.name | downcase | strip
@@ -316,7 +320,7 @@
             </select>
           </span>
         </noscript>
-      {%- endunless -%}
+      {%- endif -%}
 
       <div class="purchase-bar__buy">
         {%- unless simple -%}
@@ -516,10 +520,18 @@
     },
     {
       "type": "checkbox",
+      "id": "show_variants",
+      "label": "t:main_product.show_variants",
+      "info": "t:main_product.show_variants_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
       "id": "ask_for_options",
       "label": "t:main_product.ask_for_options",
       "info": "t:main_product.ask_for_options_info",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.show_variants }}"
     },
     {
       "type": "checkbox",
