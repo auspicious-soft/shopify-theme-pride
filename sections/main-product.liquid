@@ -134,8 +134,8 @@
           data-marquee-toggle
           hidden
         >
-          <svg class="media-toggle__pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg class="media-toggle__play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+          <span class="media-toggle__pause">{{- 'icon-pause.svg' | inline_asset_content -}}</span>
+          <span class="media-toggle__play">{{- 'icon-play.svg' | inline_asset_content -}}</span>
         </button>
       {%- endif -%}
     </scroll-slider>
@@ -320,7 +320,7 @@
           {%- assign quantity_rule = current.quantity_rule -%}
           <div class="purchase-bar__quantity quantity-stepper">
             <label class="visually-hidden" for="ProductQuantity-{{ section.id }}">{{ 'quick_view.quantity' | t }}</label>
-            <button type="button" class="quantity-stepper__button" aria-label="{{ 'quick_view.decrease' | t }}" data-step="-1">&minus;</button>
+            <button type="button" class="quantity-stepper__button" aria-label="{{ 'quick_view.decrease' | t }}" data-step="-1">{{- 'icon-minus.svg' | inline_asset_content -}}</button>
             <input
               type="number"
               id="ProductQuantity-{{ section.id }}"
@@ -335,7 +335,7 @@
               inputmode="numeric"
               data-quantity
             >
-            <button type="button" class="quantity-stepper__button" aria-label="{{ 'quick_view.increase' | t }}" data-step="1">+</button>
+            <button type="button" class="quantity-stepper__button" aria-label="{{ 'quick_view.increase' | t }}" data-step="1">{{- 'icon-plus.svg' | inline_asset_content -}}</button>
           </div>
         {%- endif -%}
         <button

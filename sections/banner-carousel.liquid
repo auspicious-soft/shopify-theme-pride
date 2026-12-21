@@ -160,8 +160,8 @@
             data-pause
             hidden
           >
-            <svg class="media-toggle__pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <svg class="media-toggle__play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+            <span class="media-toggle__pause">{{- 'icon-pause.svg' | inline_asset_content -}}</span>
+            <span class="media-toggle__play">{{- 'icon-play.svg' | inline_asset_content -}}</span>
           </button>
         {%- endif -%}
 

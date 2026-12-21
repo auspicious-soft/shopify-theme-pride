@@ -98,6 +98,12 @@ svg {
   height: auto;
 }
 
+/* Icons (assets/icon-*.svg): one 24px grid and one line thickness at every size. */
+.icon > * {
+  stroke-width: var(--icon-stroke, 1.5px);
+  vector-effect: non-scaling-stroke;
+}
+
 /* Scrollbars: thin, rounded, colors from the element's color scheme. */
 ::-webkit-scrollbar {
   width: 8px;
@@ -622,6 +628,8 @@ input[type="submit"] {
   background-color: var(--color-background);
 }
 .quantity-stepper__button {
+  display: grid;
+  place-items: center;
   width: 36px;
   height: 100%;
   min-height: 44px;
@@ -629,8 +637,11 @@ input[type="submit"] {
   border: 0;
   background: none;
   color: var(--color-foreground);
-  font-size: var(--text-size-large);
   cursor: pointer;
+}
+.quantity-stepper__button svg {
+  width: 14px;
+  height: 14px;
 }
 .quantity-stepper__input {
   width: 40px;
@@ -686,6 +697,10 @@ input:focus-visible + .swatch {
   background-color: var(--color-background-secondary);
   color: var(--color-accent);
   cursor: pointer;
+}
+.media-toggle svg {
+  width: 16px;
+  height: 16px;
 }
 .media-toggle[hidden],
 .media-toggle__play,

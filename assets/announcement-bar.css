@@ -144,6 +144,12 @@ announcement-bar {
 .announcement-bar__button--prev {
   grid-column: 1;
 }
+.announcement-bar__button--prev svg {
+  rotate: 90deg;
+}
+.announcement-bar__button--next svg {
+  rotate: -90deg;
+}
 .announcement-bar__play-icon,
 .announcement-bar__button--pause.is-paused .announcement-bar__pause-icon {
   display: none;
