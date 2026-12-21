@@ -1,5 +1,15 @@
 {
   "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "heading": "",
+        "text": "<p>We’re here to help with sizing, orders and finding the right piece.</p>",
+        "transparent_header": "off",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
     "contact": {
       "type": "contact",
       "blocks": {
@@ -79,6 +89,7 @@
     }
   },
   "order": [
+    "banner",
     "contact",
     "faq"
   ]

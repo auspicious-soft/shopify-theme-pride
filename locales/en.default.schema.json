@@ -1275,7 +1275,7 @@
     "name": "Contact",
     "layouts": {
       "split": "Card beside form",
-      "banner": "Form over image"
+      "cards": "Form with image and detail cards"
     },
     "form_position": "Form position",
     "positions": {
@@ -1293,7 +1293,6 @@
     "topics_info": "Separated by commas. Blank hides the dropdown.",
     "show_phone": "Show phone field",
     "card_color_scheme": "Card color scheme",
-    "form_color_scheme": "Form color scheme",
     "detail": {
       "name": "Contact detail",
       "icon": "Icon",

@@ -1,9 +1,7 @@
 {%- liquid
-  assign banner = false
-  assign scheme = section.settings.color_scheme
-  if section.settings.layout == 'banner'
-    assign banner = true
-    assign scheme = section.settings.banner_color_scheme
+  assign cards = false
+  if section.settings.layout == 'cards'
+    assign cards = true
   endif
 
   assign image = section.settings.image
@@ -24,20 +22,9 @@
     assign priority = 'high'
   endif
   assign image_sizes = '(min-width: 990px) 33vw, 100vw'
-  if banner
-    assign image_sizes = '100vw'
+  if cards
+    assign image_sizes = '(min-width: 990px) 50vw, 100vw'
   endif
-
-  case section.settings.parallax
-    when 'subtle'
-      assign parallax = 12
-    when 'medium'
-      assign parallax = 20
-    when 'strong'
-      assign parallax = 28
-    else
-      assign parallax = 0
-  endcase
 
   assign form_id = 'ContactForm-' | append: section.id
   assign topics = section.settings.topics | split: ','
@@ -52,12 +39,12 @@
   {%- if image -%}
     {{
       image
-      | image_url: width: 2880
+      | image_url: width: 1600
       | image_tag:
         alt: image.alt,
         class: 'contact__image',
         sizes: image_sizes,
-        widths: '400, 600, 800, 1100, 1500, 2000, 2880',
+        widths: '400, 600, 800, 1100, 1600',
         loading: loading,
         fetchpriority: priority,
         style: focal_style
@@ -109,7 +96,13 @@
             continue
           endif
         -%}
-        <li class="contact__detail" {{ block.shopify_attributes }}>
+        <li
+          class="contact__detail"
+          {% if cards %}
+            data-motion-card
+          {% endif %}
+          {{ block.shopify_attributes }}
+        >
           {%- if block.settings.icon != 'none' -%}
             {%- assign icon_file = 'icon-' | append: block.settings.icon | append: '.svg' -%}
             <span class="contact__icon" aria-hidden="true">{{ icon_file | inline_asset_content }}</span>
@@ -135,146 +128,124 @@
 {%- endcapture -%}
 
 {{ 'contact.css' | asset_url | stylesheet_tag }}
-{%- if banner -%}
-  {%- if parallax > 0 -%}
-    <script src="{{ 'parallax.js' | asset_url }}" type="module"></script>
-  {%- endif -%}
-  {% render 'header-overlay-style', section_id: section.id, setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}
-{%- endif -%}
 
 <div
-  class="contact contact--{{ section.settings.layout }} contact--form-{{ section.settings.form_position }} block-container section-padding color-{{ scheme.id }}"
-  style="--contact-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
-  {% if banner %}
-    {% render 'header-overlay', setting: section.settings.transparent_header, custom_scheme: section.settings.header_custom_scheme, scheme: section.settings.header_color_scheme %}
-  {% endif %}
+  class="contact contact--{{ section.settings.layout }} contact--form-{{ section.settings.form_position }} block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
-  {%- if banner and section.settings.show_image -%}
-    <div class="contact__background full-width">
-      {%- if parallax > 0 -%}
-        <parallax-media class="contact__backdrop" data-strength="{{ parallax }}" data-motion="none">{{ media }}</parallax-media>
-      {%- else -%}
-        <div class="contact__backdrop" data-motion="none">{{ media }}</div>
-      {%- endif -%}
-    </div>
-  {%- endif -%}
-
   <div class="contact__layout">
-    {%- if banner -%}
-      <div class="contact__aside">
-        {{ intro }}
-        {{ details }}
-      </div>
-    {%- else -%}
+    {%- unless cards -%}
       <div class="contact__aside contact__card color-{{ section.settings.card_color_scheme.id }}" data-motion-card>
         {%- if section.settings.show_image -%}
           <div class="contact__media">{{ media }}</div>
         {%- endif -%}
         <div class="contact__card-body">{{ details }}</div>
       </div>
-    {%- endif -%}
+    {%- endunless -%}
 
-    <div
-      class="contact__main{% if banner %} contact__card color-{{ section.settings.form_color_scheme.id }}{% endif %}"
-      {% if banner %}
-        data-motion-card
-      {% endif %}
-    >
-      {%- unless banner -%}
+    <div class="contact__main">
+      {%- if cards and section.settings.show_image -%}
+        <div class="contact__media" data-motion="none">{{ media }}</div>
+      {%- endif -%}
+      <div class="contact__content">
         {{ intro }}
-      {%- endunless -%}
 
-      {%- form 'contact', id: form_id, class: 'contact__form' -%}
-        {%- if form.posted_successfully? -%}
-          <p class="contact__message contact__message--success" role="status">{{ 'contact.success' | t }}</p>
-        {%- elsif form.errors -%}
-          <div class="contact__message" role="alert">
-            <p>{{ 'contact.error' | t }}</p>
-            <ul>
-              {%- for field in form.errors -%}
-                <li>
-                  {%- if field != 'form' -%}
-                    {{ form.errors.translated_fields[field] | capitalize }}
-                  {%- endif %}
-                  {{ form.errors.messages[field] }}
-                </li>
-              {%- endfor -%}
-            </ul>
-          </div>
-        {%- endif -%}
+        {%- form 'contact', id: form_id, class: 'contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="contact__message contact__message--success" role="status">{{ 'contact.success' | t }}</p>
+          {%- elsif form.errors -%}
+            <div class="contact__message" role="alert">
+              <p>{{ 'contact.error' | t }}</p>
+              <ul>
+                {%- for field in form.errors -%}
+                  <li>
+                    {%- if field != 'form' -%}
+                      {{ form.errors.translated_fields[field] | capitalize }}
+                    {%- endif %}
+                    {{ form.errors.messages[field] }}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
 
-        <div class="contact__field">
-          <label for="{{ form_id }}-name">{{ 'contact.name' | t }}</label>
-          <input
-            type="text"
-            id="{{ form_id }}-name"
-            name="contact[name]"
-            value="{{ form.name | default: customer.name | escape }}"
-            autocomplete="name"
-            required
-          >
-        </div>
-        <div class="contact__field">
-          <label for="{{ form_id }}-email">{{ 'contact.email' | t }}</label>
-          <input
-            type="email"
-            id="{{ form_id }}-email"
-            name="contact[email]"
-            value="{{ form.email | default: customer.email | escape }}"
-            autocomplete="email"
-            autocapitalize="off"
-            spellcheck="false"
-            required
-            {% if form.errors contains 'email' %}
-              aria-invalid="true"
-            {% endif %}
-          >
-        </div>
-        {%- if section.settings.show_phone -%}
-          <div class="contact__field{{ single_field }}">
-            <label for="{{ form_id }}-phone">{{ 'contact.phone' | t }}</label>
+          <div class="contact__field">
+            <label for="{{ form_id }}-name">{{ 'contact.name' | t }}</label>
             <input
-              type="tel"
-              id="{{ form_id }}-phone"
-              name="contact[phone]"
-              value="{{ form.phone | default: customer.phone | escape }}"
-              autocomplete="tel"
+              type="text"
+              id="{{ form_id }}-name"
+              name="contact[name]"
+              value="{{ form.name | default: customer.name | escape }}"
+              autocomplete="name"
+              required
             >
           </div>
-        {%- endif -%}
-        {%- if topics.size > 0 -%}
-          <div class="contact__field{{ single_field }}">
-            <label for="{{ form_id }}-topic">{{ 'contact.topic' | t }}</label>
-            <custom-select class="select select--field contact__select">
-              <select id="{{ form_id }}-topic" name="contact[topic]" aria-label="{{ 'contact.topic' | t }}">
-                <option value="">{{ 'contact.choose_topic' | t }}</option>
-                {%- for topic in topics -%}
-                  {%- assign topic_name = topic | strip | escape -%}
-                  {%- if topic_name != blank -%}
-                    <option value="{{ topic_name }}">{{ topic_name }}</option>
-                  {%- endif -%}
-                {%- endfor -%}
-              </select>
-              <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
-            </custom-select>
+          <div class="contact__field">
+            <label for="{{ form_id }}-email">{{ 'contact.email' | t }}</label>
+            <input
+              type="email"
+              id="{{ form_id }}-email"
+              name="contact[email]"
+              value="{{ form.email | default: customer.email | escape }}"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+              {% if form.errors contains 'email' %}
+                aria-invalid="true"
+              {% endif %}
+            >
           </div>
-        {%- endif -%}
-        <div class="contact__field contact__field--wide">
-          <label for="{{ form_id }}-body">{{ 'contact.message' | t }}</label>
-          <textarea id="{{ form_id }}-body" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea>
-        </div>
-        <button
-          type="submit"
-          class="contact__submit button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
-        >
-          {%- if section.settings.button_label != blank -%}
-            {{ section.settings.button_label | escape }}
-          {%- else -%}
-            {{ 'contact.send' | t }}
+          {%- if section.settings.show_phone -%}
+            <div class="contact__field{{ single_field }}">
+              <label for="{{ form_id }}-phone">{{ 'contact.phone' | t }}</label>
+              <input
+                type="tel"
+                id="{{ form_id }}-phone"
+                name="contact[phone]"
+                value="{{ form.phone | default: customer.phone | escape }}"
+                autocomplete="tel"
+              >
+            </div>
           {%- endif -%}
-        </button>
-      {%- endform -%}
+          {%- if topics.size > 0 -%}
+            <div class="contact__field{{ single_field }}">
+              <label for="{{ form_id }}-topic">{{ 'contact.topic' | t }}</label>
+              <custom-select class="select select--field contact__select">
+                <select id="{{ form_id }}-topic" name="contact[topic]" aria-label="{{ 'contact.topic' | t }}">
+                  <option value="">{{ 'contact.choose_topic' | t }}</option>
+                  {%- for topic in topics -%}
+                    {%- assign topic_name = topic | strip | escape -%}
+                    {%- if topic_name != blank -%}
+                      <option value="{{ topic_name }}">{{ topic_name }}</option>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </select>
+                <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+              </custom-select>
+            </div>
+          {%- endif -%}
+          <div class="contact__field contact__field--wide">
+            <label for="{{ form_id }}-body">{{ 'contact.message' | t }}</label>
+            <textarea id="{{ form_id }}-body" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea>
+          </div>
+          <button
+            type="submit"
+            class="contact__submit button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+          >
+            {%- if section.settings.button_label != blank -%}
+              {{ section.settings.button_label | escape }}
+            {%- else -%}
+              {{ 'contact.send' | t }}
+            {%- endif -%}
+          </button>
+        {%- endform -%}
+      </div>
     </div>
+
+    {%- if cards -%}
+      <div class="contact__aside">{{ details }}</div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -295,8 +266,8 @@
           "label": "t:contact.layouts.split"
         },
         {
-          "value": "banner",
-          "label": "t:contact.layouts.banner"
+          "value": "cards",
+          "label": "t:contact.layouts.cards"
         }
       ],
       "default": "split"
@@ -351,7 +322,7 @@
           "label": "t:labels.heading_sizes.xlarge"
         }
       ],
-      "default": "large"
+      "default": "medium"
     },
     {
       "type": "select",
@@ -375,7 +346,7 @@
           "label": "t:labels.heading_tags.h4"
         }
       ],
-      "default": "h1"
+      "default": "h2"
     },
     {
       "type": "richtext",
@@ -425,42 +396,6 @@
       "id": "image",
       "label": "t:contact.image",
       "visible_if": "{{ section.settings.show_image }}"
-    },
-    {
-      "type": "select",
-      "id": "parallax",
-      "label": "t:labels.parallax",
-      "options": [
-        {
-          "value": "off",
-          "label": "t:labels.parallax_options.off"
-        },
-        {
-          "value": "subtle",
-          "label": "t:labels.parallax_options.subtle"
-        },
-        {
-          "value": "medium",
-          "label": "t:labels.parallax_options.medium"
-        },
-        {
-          "value": "strong",
-          "label": "t:labels.parallax_options.strong"
-        }
-      ],
-      "default": "subtle",
-      "visible_if": "{{ section.settings.layout == 'banner' and section.settings.show_image }}"
-    },
-    {
-      "type": "range",
-      "id": "overlay_opacity",
-      "label": "t:sale_countdown.overlay_opacity",
-      "min": 0,
-      "max": 90,
-      "step": 5,
-      "unit": "%",
-      "default": 50,
-      "visible_if": "{{ section.settings.layout == 'banner' and section.settings.show_image }}"
     },
     {
       "type": "header",
@@ -527,77 +462,20 @@
     },
     {
       "type": "header",
-      "content": "t:transparent_header.header",
-      "visible_if": "{{ section.settings.layout == 'banner' }}"
-    },
-    {
-      "type": "select",
-      "id": "transparent_header",
-      "label": "t:transparent_header.label",
-      "options": [
-        {
-          "value": "default",
-          "label": "t:transparent_header.options.default"
-        },
-        {
-          "value": "on",
-          "label": "t:transparent_header.options.on"
-        },
-        {
-          "value": "off",
-          "label": "t:transparent_header.options.off"
-        }
-      ],
-      "default": "default",
-      "info": "t:transparent_header.info",
-      "visible_if": "{{ section.settings.layout == 'banner' }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "header_custom_scheme",
-      "label": "t:transparent_header.custom_scheme",
-      "visible_if": "{{ section.settings.layout == 'banner' and section.settings.transparent_header != 'off' }}",
-      "default": false
-    },
-    {
-      "type": "color_scheme",
-      "id": "header_color_scheme",
-      "label": "t:transparent_header.color_scheme",
-      "default": "scheme-2",
-      "info": "t:transparent_header.color_scheme_info",
-      "visible_if": "{{ section.settings.layout == 'banner' and section.settings.transparent_header != 'off' and section.settings.header_custom_scheme }}"
-    },
-    {
-      "type": "header",
       "content": "t:labels.style_header"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:labels.color_scheme",
-      "default": "scheme-1",
-      "visible_if": "{{ section.settings.layout != 'banner' }}"
+      "default": "scheme-1"
     },
     {
       "type": "color_scheme",
       "id": "card_color_scheme",
       "label": "t:contact.card_color_scheme",
       "default": "scheme-4",
-      "visible_if": "{{ section.settings.layout != 'banner' }}"
-    },
-    {
-      "type": "color_scheme",
-      "id": "banner_color_scheme",
-      "label": "t:labels.color_scheme",
-      "default": "scheme-2",
-      "visible_if": "{{ section.settings.layout == 'banner' }}"
-    },
-    {
-      "type": "color_scheme",
-      "id": "form_color_scheme",
-      "label": "t:contact.form_color_scheme",
-      "default": "scheme-1",
-      "visible_if": "{{ section.settings.layout == 'banner' }}"
+      "visible_if": "{{ section.settings.layout != 'cards' }}"
     },
     {
       "type": "range",
