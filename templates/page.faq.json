@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -78,7 +87,7 @@
         "heading_tag": "h2",
         "text_size": "medium",
         "open_first": true,
-        "show_card": false,
+        "show_card": true,
         "card_image": "shopify://shop_images/Rectangle_13.png",
         "card_heading": "Can’t find your answer?",
         "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
