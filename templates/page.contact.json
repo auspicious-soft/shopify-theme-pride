@@ -1,11 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
       "type": "page-banner",
       "settings": {
         "heading": "",
+        "heading_size": "medium",
+        "heading_tag": "h1",
         "text": "<p>We’re here to help with sizing, orders and finding the right piece.</p>",
+        "text_size": "medium",
+        "content_position": "bottom_left",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collections": [],
+        "sub_collection_scheme": "",
+        "full_width": false,
+        "height": 410,
+        "height_mobile": 320,
+        "overlay_opacity": 50,
         "transparent_header": "off",
+        "header_custom_scheme": false,
+        "header_color_scheme": "",
+        "color_scheme": "",
         "padding_top": 40,
         "padding_bottom": 0
       }
@@ -17,21 +41,24 @@
           "type": "detail",
           "settings": {
             "icon": "email",
-            "heading": "Email"
+            "heading": "Email",
+            "text": ""
           }
         },
         "phone": {
           "type": "detail",
           "settings": {
             "icon": "phone",
-            "heading": "Phone"
+            "heading": "Phone",
+            "text": ""
           }
         },
         "address": {
           "type": "detail",
           "settings": {
             "icon": "location",
-            "heading": "Address"
+            "heading": "Address",
+            "text": ""
           }
         },
         "reply": {
@@ -49,7 +76,26 @@
         "address",
         "reply"
       ],
-      "settings": {}
+      "settings": {
+        "layout": "split",
+        "form_position": "right",
+        "heading": "Get in Touch.",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text": "<p>Questions about sizing, an order or a piece you love? Send us a message and we’ll help.</p>",
+        "text_size": "medium",
+        "details_heading": "Other ways to reach us",
+        "show_image": true,
+        "topics": "Order help, Product question, Returns, Something else",
+        "show_phone": true,
+        "button_label": "Send Message",
+        "button_style": "primary",
+        "button_size": "large",
+        "color_scheme": "",
+        "card_color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
     },
     "faq": {
       "type": "faq",
@@ -82,7 +128,20 @@
         "question_5"
       ],
       "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text_size": "medium",
+        "open_first": true,
         "show_card": false,
+        "card_heading": "Can’t find your answer?",
+        "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
+        "card_color_scheme": "",
+        "button_label": "Let’s Talk",
+        "button_link": "",
+        "button_style": "primary",
+        "button_size": "medium",
+        "color_scheme": "",
         "padding_top": 60,
         "padding_bottom": 60
       }
