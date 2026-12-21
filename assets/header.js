@@ -6,7 +6,7 @@
  *   closed by assets/drawer.js (Invoker Commands and a method="dialog" form
  *   keep it working without JavaScript). With a sticky setting it marks the header as stuck once the page
  *   scrolls (swapping the sticky color scheme and logo), and with "On scroll
- *   up" it hides the header while scrolling down and shows it on scroll up.
+ *   up" it scrolls away with the page and slides in only on scroll up.
  * - Desktop menus: each top-level link with sub-links is a <details> (works
  *   without JavaScript on click). The script opens them on hover when the
  *   "Open menus on" setting is Hover, keeps one open at a time, closes on
@@ -192,14 +192,14 @@ class SiteHeader extends HTMLElement {
       clearTimeout(menu.openTimer);
       clearTimeout(menu.closeTimer);
     }
-    this.wrapper?.classList.remove("is-hidden");
+    this.wrapper?.classList.remove("is-shown");
   }
 
   /**
    * Sticky header (Always or On scroll up). Sets .is-stuck on the header once
    * the page scrolls past its starting position, swapping in the sticky color
-   * scheme (and, through CSS, the sticky logo). With On scroll up it also hides
-   * the header wrapper while scrolling down and shows it when scrolling up.
+   * scheme (and, through CSS, the sticky logo). With On scroll up the header
+   * leaves with the page and .is-shown pins it only while scrolling up.
    */
   setupSticky(signal) {
     this.wrapper = this.closest(".header-wrapper") || this;
@@ -208,6 +208,7 @@ class SiteHeader extends HTMLElement {
     const { scheme, stickyScheme } = this.header?.dataset ?? {};
     let lastY = window.scrollY;
     let ticking = false;
+    let shown = false;
 
     // Where the header starts: the bottom of whatever sits above it (the
     // announcement bar). A sticky element's own offsetTop moves while stuck.
@@ -218,9 +219,26 @@ class SiteHeader extends HTMLElement {
 
     const update = () => {
       ticking = false;
-      const y = Math.max(window.scrollY, 0);
+      // Clamped: the bounce at the page ends is not a scroll up.
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.min(Math.max(window.scrollY, 0), Math.max(maxY, 0));
+      const pastStart = y > startY();
+      let stuck = pastStart;
 
-      const stuck = y > startY();
+      if (scrollUp) {
+        this.wrapper.style.setProperty("--header-height", `${this.wrapper.offsetHeight + 1}px`);
+        const keepVisible =
+          this.drawer?.open ||
+          Boolean(this.querySelector(":focus-visible, details[data-header-menu][open]"));
+        if (!pastStart) shown = false;
+        else if (keepVisible) shown = true;
+        else if (Math.abs(y - lastY) > 3) shown = y < lastY;
+        this.wrapper.classList.toggle("is-shown", shown);
+        // Keeps the sticky colors while it slides out; the first scroll down keeps the normal ones.
+        stuck = pastStart && (shown || this.header?.classList.contains("is-stuck"));
+      }
+      if (Math.abs(y - lastY) > 3 || !pastStart) lastY = y;
+
       if (this.header && stuck !== this.header.classList.contains("is-stuck")) {
         this.header.classList.toggle("is-stuck", stuck);
         if (scheme && stickyScheme && scheme !== stickyScheme) {
@@ -228,20 +246,6 @@ class SiteHeader extends HTMLElement {
           this.header.classList.add(stuck ? stickyScheme : scheme);
         }
       }
-
-      if (scrollUp) {
-        // Hide only once the page has scrolled well past the header.
-        const pastHeader = y > startY() + this.wrapper.offsetHeight * 2;
-        const keepVisible =
-          this.drawer?.open ||
-          this.contains(document.activeElement) ||
-          Boolean(this.querySelector("details[data-header-menu][open]"));
-        this.wrapper.classList.toggle(
-          "is-hidden",
-          pastHeader && y > lastY && !keepVisible,
-        );
-      }
-      lastY = y;
     };
 
     const schedule = () => {
@@ -253,11 +257,7 @@ class SiteHeader extends HTMLElement {
     window.addEventListener("resize", schedule, { passive: true, signal });
 
     // Show the header when keyboard focus moves into it.
-    this.addEventListener(
-      "focusin",
-      () => this.wrapper.classList.remove("is-hidden"),
-      { signal },
-    );
+    this.addEventListener("focusin", schedule, { signal });
 
     update();
   }

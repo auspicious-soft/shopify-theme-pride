@@ -874,11 +874,13 @@ a.mega-menu__card:hover .mega-menu__card-caption {
   top: 0;
   z-index: 10;
 }
+/* On scroll up: sticks just above the screen, so it leaves with the page; .is-shown slides it in. */
 .header-wrapper:has(> site-header[data-sticky="scroll-up"]) {
-  transition: transform min(var(--motion-duration), 400ms) var(--motion-ease);
+  top: calc(var(--header-height, 0px) * -1);
+  transition: top min(var(--motion-duration), 400ms) var(--motion-ease);
 }
-.header-wrapper.is-hidden {
-  transform: translateY(-100%);
+.header-wrapper.is-shown:has(> site-header[data-sticky="scroll-up"]) {
+  top: 0;
 }
 /* Stuck state */
 .header-wrapper:has(> site-header:is([data-sticky="always"], [data-sticky="scroll-up"])) .site-header {
@@ -896,6 +898,9 @@ a.mega-menu__card:hover .mega-menu__card-caption {
   display: block;
 }
 @media (prefers-reduced-motion: reduce) {
+  .header-wrapper:has(> site-header[data-sticky="scroll-up"]) {
+    transition: none;
+  }
   .header-menu[open] > :is(.header-dropdown, .mega-menu) {
     animation: none;
   }
