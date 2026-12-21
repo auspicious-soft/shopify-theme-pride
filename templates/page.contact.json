@@ -141,6 +141,7 @@
         "button_link": "",
         "button_style": "primary",
         "button_size": "medium",
+        "container_width": "narrow",
         "color_scheme": "",
         "padding_top": 60,
         "padding_bottom": 60
