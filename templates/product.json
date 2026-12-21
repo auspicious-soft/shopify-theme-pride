@@ -189,6 +189,13 @@
             "question": "Can I return or exchange my order?",
             "answer": "<p>Yes, eligible products can be returned or exchanged according to our return and exchange policy.</p>"
           }
+        },
+        "question_xQQatF": {
+          "type": "question",
+          "settings": {
+            "question": "What if my selected size is out of stock?",
+            "answer": "<p>You can check back later for availability updates or contact our support team for assistance.</p>"
+          }
         }
       },
       "block_order": [
@@ -196,7 +203,8 @@
         "question_2",
         "question_4",
         "question_5",
-        "question_3"
+        "question_3",
+        "question_xQQatF"
       ],
       "settings": {
         "heading": "Frequently Asked Questions",
