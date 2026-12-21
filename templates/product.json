@@ -98,6 +98,7 @@
         "heading_tag": "h2",
         "text_size": "medium",
         "show_image": true,
+        "image": "shopify://shop_images/Rectangle_19.png",
         "image_position": "right",
         "color_scheme": "",
         "padding_top": 60,
@@ -110,6 +111,7 @@
         "card_1": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/Rectangle_20.png",
             "heading": "Effortless by Nature. Timeless by Design.",
             "text": "<p>Discover everyday essentials and refined wardrobe staples designed for comfort, versatility and effortless style.</p>",
             "button_label": "Explore the Collection",
@@ -119,6 +121,7 @@
         "card_2": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/Rectangle_21.png",
             "heading": "Meet Your New Favorites.",
             "text": "<p>Explore the latest additions, featuring fresh styles, considered details and versatile pieces for the season ahead.</p>",
             "button_label": "Shop New Arrivals",
@@ -136,6 +139,7 @@
         "text_size": "medium",
         "button_style": "primary",
         "button_size": "medium",
+        "image": "shopify://shop_images/Container_3.png",
         "parallax": "subtle",
         "overlay_opacity": 20,
         "pin_on_scroll": true,
@@ -201,6 +205,7 @@
         "text_size": "medium",
         "open_first": true,
         "show_card": true,
+        "card_image": "shopify://shop_images/Rectangle_13.png",
         "card_heading": "Can’t find your answer?",
         "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
         "card_color_scheme": "",
