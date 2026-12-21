@@ -1242,6 +1242,14 @@ html:has(.drawer[open]) {
     --drawer-from: 0 calc(-100% - var(--drawer-inset));
     top: var(--drawer-inset);
   }
+  /* Popup in the middle of the screen: fades in with a small rise. */
+  .drawer--center {
+    --drawer-inset: 24px;
+    --drawer-from: 0 24px;
+    --drawer-from-opacity: 0;
+    inset: 0;
+    margin: auto;
+  }
   .drawer--flush.drawer--right {
     border-radius: var(--drawer-radius) 0 0 var(--drawer-radius);
   }
@@ -1272,11 +1280,13 @@ html:has(.drawer[open]) {
 @keyframes drawer-in {
   from {
     translate: var(--drawer-from);
+    opacity: var(--drawer-from-opacity, 1);
   }
 }
 @keyframes drawer-out {
   to {
     translate: var(--drawer-from);
+    opacity: var(--drawer-from-opacity, 1);
   }
 }
 @keyframes drawer-fade {

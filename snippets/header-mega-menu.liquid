@@ -28,7 +28,6 @@
   if promo != 'none' and request.design_mode
     assign has_cards = true
   endif
-  assign link_title = link.title | escape
   assign left_heading = settings_block.left_heading | default: link.title | escape
   assign button_label = settings_block.button_label | escape
   if settings_block.button_label == blank

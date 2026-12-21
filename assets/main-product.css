@@ -447,7 +447,7 @@ a.purchase-bar__reviews {
   --drawer-width: 1000px;
 }
 @media screen and (min-width: 750px) {
-  .size-guide:is(.drawer--bottom, .drawer--top) {
+  .size-guide:is(.drawer--bottom, .drawer--top, .drawer--center) {
     height: fit-content;
     max-height: min(870px, 100dvh - 2 * var(--drawer-inset));
   }

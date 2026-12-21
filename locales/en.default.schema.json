@@ -527,10 +527,11 @@
       }
     },
     "drawers": {
-      "position": "Slide in from",
+      "position": "Position",
       "position_info": "Phones always slide up from the bottom.",
       "positions": {
         "inherit": "Same as other drawers",
+        "center": "Center of the screen",
         "bottom": "Bottom",
         "right": "Right",
         "left": "Left",
@@ -545,7 +546,7 @@
       "color_scheme_info": "Used by every drawer: menu, search, cart, quick view and filters.",
       "heading_size": "Heading size",
       "menu_header": "Menu",
-      "menu_position": "Slide in from",
+      "menu_position": "Position",
       "menu_width": "Width",
       "quick_view_width": "Width",
       "quick_view_header": "Quick view"

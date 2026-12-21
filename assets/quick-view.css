@@ -2,6 +2,13 @@
 .quick-view-drawer {
   --drawer-width: var(--drawer-quick-view-width, 900px);
 }
+/* Centered: only as tall as the product. */
+@media screen and (min-width: 750px) {
+  .quick-view-drawer.drawer--center {
+    height: fit-content;
+    max-height: min(800px, 100dvh - 2 * var(--drawer-inset));
+  }
+}
 .quick-view-drawer__body {
   container-type: inline-size;
 }

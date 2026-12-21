@@ -940,6 +940,10 @@
         "info": "t:theme_settings.drawers.position_info",
         "options": [
           {
+            "value": "center",
+            "label": "t:theme_settings.drawers.positions.center"
+          },
+          {
             "value": "bottom",
             "label": "t:theme_settings.drawers.positions.bottom"
           },
@@ -956,7 +960,7 @@
             "label": "t:theme_settings.drawers.positions.top"
           }
         ],
-        "default": "bottom"
+        "default": "center"
       },
       {
         "type": "range",
@@ -1018,6 +1022,10 @@
           {
             "value": "inherit",
             "label": "t:theme_settings.drawers.positions.inherit"
+          },
+          {
+            "value": "center",
+            "label": "t:theme_settings.drawers.positions.center"
           },
           {
             "value": "left",
