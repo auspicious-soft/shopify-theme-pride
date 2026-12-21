@@ -1,0 +1,156 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "heading": "",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "text": "<p>We’re here to help with sizing, orders and finding the right piece.</p>",
+        "text_size": "medium",
+        "content_position": "bottom_left",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collections": [],
+        "sub_collection_scheme": "",
+        "full_width": false,
+        "height": 410,
+        "height_mobile": 320,
+        "overlay_opacity": 50,
+        "transparent_header": "off",
+        "header_custom_scheme": false,
+        "header_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "contact": {
+      "type": "contact",
+      "blocks": {
+        "email": {
+          "type": "detail",
+          "settings": {
+            "icon": "email",
+            "heading": "Email",
+            "text": ""
+          }
+        },
+        "phone": {
+          "type": "detail",
+          "settings": {
+            "icon": "phone",
+            "heading": "Phone",
+            "text": ""
+          }
+        },
+        "address": {
+          "type": "detail",
+          "settings": {
+            "icon": "location",
+            "heading": "Address",
+            "text": ""
+          }
+        },
+        "reply": {
+          "type": "detail",
+          "settings": {
+            "icon": "chat",
+            "heading": "Replies",
+            "text": "<p>We read every message and reply as soon as we can.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "email",
+        "phone",
+        "address",
+        "reply"
+      ],
+      "settings": {
+        "layout": "split",
+        "form_position": "right",
+        "heading": "Get in Touch.",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text": "<p>Questions about sizing, an order or a piece you love? Send us a message and we’ll help.</p>",
+        "text_size": "medium",
+        "details_heading": "Other ways to reach us",
+        "show_image": true,
+        "topics": "Order help, Product question, Returns, Something else",
+        "show_phone": true,
+        "button_label": "Send Message",
+        "button_style": "primary",
+        "button_size": "large",
+        "color_scheme": "",
+        "card_color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship and how long does delivery take?",
+            "answer": "<p>Shipping options and delivery estimates for your address are shown at checkout.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange my order?",
+            "answer": "<p>See our refund policy for details on returns and exchanges.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_2",
+        "question_3",
+        "question_5"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text_size": "medium",
+        "open_first": true,
+        "show_card": true,
+        "card_heading": "Can’t find your answer?",
+        "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
+        "card_color_scheme": "",
+        "button_label": "Let’s Talk",
+        "button_link": "",
+        "button_style": "primary",
+        "button_size": "medium",
+        "container_width": "page",
+        "color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "contact",
+    "faq"
+  ]
+}

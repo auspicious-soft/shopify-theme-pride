@@ -1,0 +1,81 @@
+{%- doc -%}
+  Product media slider with thumbnails: on the left from 750px, below on phones.
+  Used by the main-product Simple layout and the quick view. Styles: base.css
+  (.thumb-gallery); behavior: scroll-slider.js, loaded by the layout.
+
+  @param {product} [product] - The product. Leave blank for a placeholder.
+  @param {string} [sizes] - The main image's sizes attribute.
+  @param {boolean} [eager] - Load the first image right away.
+  @param {string} [class] - Extra classes.
+
+  @example
+  {% render 'product-thumb-gallery', product: product, sizes: '50vw', eager: true %}
+{%- enddoc -%}
+
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 50vw, 100vw'
+  assign media_count = product.media.size | default: 0
+-%}
+
+<scroll-slider class="thumb-gallery{% if media_count > 1 %} thumb-gallery--thumbs{% endif %}{% if class != blank %} {{ class }}{% endif %}" data-drag>
+  <div
+    class="thumb-gallery__track"
+    role="group"
+    tabindex="0"
+    aria-label="{{ 'product.gallery' | t }}"
+    data-motion="none"
+    data-track
+  >
+    {%- for media in product.media -%}
+      {%- liquid
+        assign loading = 'lazy'
+        assign priority = 'auto'
+        if eager and forloop.first
+          assign loading = 'eager'
+          assign priority = 'high'
+        endif
+      -%}
+      <div class="thumb-gallery__slide" data-media-id="{{ media.id }}">
+        {%- case media.media_type -%}
+          {%- when 'image' -%}
+            {{
+              media
+              | image_url: width: 1600
+              | image_tag:
+                alt: media.alt,
+                class: 'thumb-gallery__image',
+                sizes: sizes,
+                widths: '400, 640, 900, 1280, 1600',
+                loading: loading,
+                fetchpriority: priority
+            }}
+          {%- when 'external_video' -%}
+            {{ media | external_video_url | external_video_tag: loading: 'lazy' }}
+          {%- when 'video' -%}
+            {{ media | video_tag: controls: true, image_size: '1280x', preload: 'none' }}
+          {%- else -%}
+            {{ media | media_tag }}
+        {%- endcase -%}
+      </div>
+    {%- else -%}
+      <div class="thumb-gallery__slide">
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'thumb-gallery__image thumb-gallery__image--placeholder' }}
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if media_count > 1 -%}
+    <div class="thumb-gallery__thumbs" role="group" aria-label="{{ 'banner_carousel.thumbnails' | t }}" data-motion="none">
+      {%- for media in product.media -%}
+        <button
+          type="button"
+          class="thumb-gallery__thumb media-thumb"
+          aria-label="{{ 'banner_carousel.go_to' | t: index: forloop.index, count: media_count }}"
+          aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+          data-thumb
+        >
+          {{ media.preview_image | image_url: width: 240 | image_tag: alt: '', class: 'thumb-gallery__image', sizes: '80px', widths: '80, 160, 240', loading: 'lazy' }}
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</scroll-slider>

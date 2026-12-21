@@ -19,15 +19,9 @@ class MainProduct extends HTMLElement {
     this.form.addEventListener("submit", (event) => this.onSubmit(event), { signal });
 
     this.addEventListener("click", (event) => {
-      const thumb = event.target.closest("[data-media-thumb]");
-      if (thumb) this.showMedia(thumb.dataset.mediaThumb);
       const step = event.target.closest("[data-step]");
       if (step) this.stepQuantity(Number(step.dataset.step));
     }, { signal });
-    this.thumbs = [...this.querySelectorAll("[data-media-thumb]")];
-    if (this.thumbs.length) {
-      this.track.addEventListener("scroll", () => this.markThumb(), { passive: true, signal });
-    }
 
     // Theme editor: selecting the size guide block previews its drawer.
     this.addEventListener("shopify:block:select", (event) => {
@@ -164,12 +158,6 @@ class MainProduct extends HTMLElement {
     const max = input.max ? Number(input.max) : Infinity;
     const wanted = (Number(input.value) || min) + direction * step;
     input.value = Math.min(Math.max(min + Math.round((wanted - min) / step) * step, min), max);
-  }
-
-  /** Simple layout: marks the thumbnail of the photo in view. */
-  markThumb() {
-    const index = Math.round(Math.abs(this.track.scrollLeft) / this.track.clientWidth);
-    this.thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", String(i === index)));
   }
 
   /** Scrolls the strip, never the page, to a media item. */

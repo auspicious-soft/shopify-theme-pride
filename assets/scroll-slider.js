@@ -4,6 +4,8 @@
  * and data-autoplay="<ms>" to move one card on every interval, back to the
  * start after the last. Autoplay waits while the slider is hidden, hovered,
  * focused or dragged, and is off with reduced motion.
+ * [data-thumb] buttons (one per card, in order) jump to their card, and the one
+ * in view gets aria-current.
  * data-marquee="<px per second>" glides without stopping and loops (equal-width
  * cards, no scroll snap); it waits for drags, swipes, keyboard focus and playing
  * videos, and a [data-marquee-toggle] button pauses it.
@@ -18,6 +20,7 @@ class ScrollSlider extends HTMLElement {
     this.prev = this.querySelector("[data-prev]");
     this.next = this.querySelector("[data-next]");
     this.progress = this.querySelector("[data-progress]");
+    this.thumbs = [...this.querySelectorAll("[data-thumb]")];
     this.focusMode = this.hasAttribute("data-focus");
 
     this.controller = new AbortController();
@@ -26,6 +29,7 @@ class ScrollSlider extends HTMLElement {
     this.prev?.addEventListener("click", () => this.step(-1), { signal });
     this.next?.addEventListener("click", () => this.step(1), { signal });
     this.track.addEventListener("scroll", () => this.schedule(), { passive: true, signal });
+    this.thumbs.forEach((thumb, index) => thumb.addEventListener("click", () => this.goTo(index), { signal }));
 
     this.resizeObserver = new ResizeObserver(() => {
       if (this.originals) this.fillLoop();
@@ -252,6 +256,35 @@ class ScrollSlider extends HTMLElement {
     this.track.scrollBy({ left: isRtl ? -distance : distance });
   }
 
+  /** Scrolls to a card by its position. */
+  goTo(index, behavior = "auto") {
+    const first = this.track.firstElementChild;
+    const item = this.track.children[index];
+    if (!item) return;
+    const isRtl = getComputedStyle(this.track).direction === "rtl";
+    const edge = isRtl ? "right" : "left";
+    const left = item.getBoundingClientRect()[edge] - first.getBoundingClientRect()[edge];
+    this.track.scrollTo({ left, behavior });
+  }
+
+  /** Marks the thumbnail of the card in view and keeps it visible in its strip. */
+  updateThumbs() {
+    const width = this.track.firstElementChild?.getBoundingClientRect().width;
+    if (!this.thumbs.length || !width) return;
+    const gap = parseFloat(getComputedStyle(this.track).columnGap) || 0;
+    const index = Math.round(Math.abs(this.track.scrollLeft) / (width + gap));
+    if (index === this.thumbIndex || !this.thumbs[index]) return;
+    this.thumbIndex = index;
+    this.thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", String(i === index)));
+    const strip = this.thumbs[index].parentElement;
+    const box = strip.getBoundingClientRect();
+    const thumb = this.thumbs[index].getBoundingClientRect();
+    strip.scrollBy({
+      left: thumb.left + thumb.width / 2 - (box.left + box.width / 2),
+      top: thumb.top + thumb.height / 2 - (box.top + box.height / 2),
+    });
+  }
+
   schedule() {
     cancelAnimationFrame(this.frame);
     this.frame = requestAnimationFrame(() => this.update());
@@ -264,6 +297,7 @@ class ScrollSlider extends HTMLElement {
     const position = Math.min(Math.abs(this.track.scrollLeft), max);
 
     if (this.focusMode) this.updateFocus();
+    this.updateThumbs();
 
     if (this.nav) this.nav.hidden = max <= 1;
     if (this.toggle) this.toggle.hidden = max <= 1;

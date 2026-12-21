@@ -1,0 +1,590 @@
+{%- liquid
+  assign cards = false
+  if section.settings.layout == 'cards'
+    assign cards = true
+  endif
+
+  assign image = section.settings.image
+  assign focal_style = ''
+  if image.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+  assign heading = section.settings.heading
+  if heading == blank
+    assign heading = page.title | escape
+  endif
+  assign text = section.settings.text | default: page.content
+
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if section.index <= 2
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+  assign image_sizes = '(min-width: 990px) 33vw, 100vw'
+  if cards
+    assign image_sizes = '(min-width: 990px) 50vw, 100vw'
+  endif
+
+  assign form_id = 'ContactForm-' | append: section.id
+  assign topics = section.settings.topics | split: ','
+  # Phone or topic alone fills its row.
+  assign single_field = ''
+  if topics.size == 0 or section.settings.show_phone == false
+    assign single_field = ' contact__field--wide'
+  endif
+-%}
+
+{%- capture media -%}
+  {%- if image -%}
+    {{
+      image
+      | image_url: width: 1600
+      | image_tag:
+        alt: image.alt,
+        class: 'contact__image',
+        sizes: image_sizes,
+        widths: '400, 600, 800, 1100, 1600',
+        loading: loading,
+        fetchpriority: priority,
+        style: focal_style
+    }}
+  {%- else -%}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'contact__image contact__image--placeholder' }}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture intro -%}
+  {%- if heading != blank or text != blank -%}
+    <div class="contact__intro">
+      {%- if heading != blank -%}
+        <{{ section.settings.heading_tag }} class="section-heading heading-size--{{ section.settings.heading_size }}">
+          {{- heading -}}
+        </{{ section.settings.heading_tag }}>
+      {%- endif -%}
+      {%- if text != blank -%}
+        <div class="contact__text text-size--{{ section.settings.text_size }}">{{ text }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture details -%}
+  {%- if section.settings.details_heading != blank -%}
+    <h2 class="contact__details-heading section-heading">{{ section.settings.details_heading | escape }}</h2>
+  {%- endif -%}
+  {%- if section.blocks.size > 0 -%}
+    <ul class="contact__details" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          # A blank text uses the store's own email, phone or address.
+          assign detail = block.settings.text
+          assign detail_link = ''
+          if detail == blank
+            case block.settings.icon
+              when 'email'
+                assign detail = shop.email | escape
+                assign detail_link = 'mailto:' | append: detail
+              when 'phone'
+                assign detail = shop.phone | escape
+                assign detail_link = 'tel:' | append: detail | remove: ' '
+              when 'location'
+                assign detail = shop.address.summary | escape
+            endcase
+          endif
+          if detail == blank and request.design_mode == false
+            continue
+          endif
+        -%}
+        <li
+          class="contact__detail"
+          {% if cards %}
+            data-motion-card
+          {% endif %}
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.icon != 'none' -%}
+            {%- assign icon_file = 'icon-' | append: block.settings.icon | append: '.svg' -%}
+            <span class="contact__icon" aria-hidden="true">{{ icon_file | inline_asset_content }}</span>
+          {%- endif -%}
+          <div class="contact__detail-body">
+            {%- if block.settings.heading != blank -%}
+              <h3 class="contact__detail-heading">{{ block.settings.heading | escape }}</h3>
+            {%- endif -%}
+            {%- if detail == blank -%}
+              <p>{{ 'contact.detail_empty' | t }}</p>
+            {%- elsif detail_link != '' -%}
+              <p><a href="{{ detail_link }}">{{ detail }}</a></p>
+            {%- elsif block.settings.text != blank -%}
+              {{ detail }}
+            {%- else -%}
+              <p>{{ detail }}</p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+{%- endcapture -%}
+
+{{ 'contact.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="contact contact--{{ section.settings.layout }} contact--form-{{ section.settings.form_position }} block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="contact__layout">
+    {%- unless cards -%}
+      <div class="contact__aside contact__card color-{{ section.settings.card_color_scheme.id }}" data-motion-card>
+        {%- if section.settings.show_image -%}
+          <div class="contact__media">{{ media }}</div>
+        {%- endif -%}
+        <div class="contact__card-body">{{ details }}</div>
+      </div>
+    {%- endunless -%}
+
+    <div class="contact__main">
+      {%- if cards and section.settings.show_image -%}
+        <div class="contact__media" data-motion="none">{{ media }}</div>
+      {%- endif -%}
+      <div class="contact__content">
+        {{ intro }}
+
+        {%- form 'contact', id: form_id, class: 'contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="contact__message contact__message--success" role="status">{{ 'contact.success' | t }}</p>
+          {%- elsif form.errors -%}
+            <div class="contact__message" role="alert">
+              <p>{{ 'contact.error' | t }}</p>
+              <ul>
+                {%- for field in form.errors -%}
+                  <li>
+                    {%- if field != 'form' -%}
+                      {{ form.errors.translated_fields[field] | capitalize }}
+                    {%- endif %}
+                    {{ form.errors.messages[field] }}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="contact__field">
+            <label for="{{ form_id }}-name">{{ 'contact.name' | t }}</label>
+            <input
+              type="text"
+              id="{{ form_id }}-name"
+              name="contact[name]"
+              value="{{ form.name | default: customer.name | escape }}"
+              autocomplete="name"
+              required
+            >
+          </div>
+          <div class="contact__field">
+            <label for="{{ form_id }}-email">{{ 'contact.email' | t }}</label>
+            <input
+              type="email"
+              id="{{ form_id }}-email"
+              name="contact[email]"
+              value="{{ form.email | default: customer.email | escape }}"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+              {% if form.errors contains 'email' %}
+                aria-invalid="true"
+              {% endif %}
+            >
+          </div>
+          {%- if section.settings.show_phone -%}
+            <div class="contact__field{{ single_field }}">
+              <label for="{{ form_id }}-phone">{{ 'contact.phone' | t }}</label>
+              <input
+                type="tel"
+                id="{{ form_id }}-phone"
+                name="contact[phone]"
+                value="{{ form.phone | default: customer.phone | escape }}"
+                autocomplete="tel"
+              >
+            </div>
+          {%- endif -%}
+          {%- if topics.size > 0 -%}
+            <div class="contact__field{{ single_field }}">
+              <label for="{{ form_id }}-topic">{{ 'contact.topic' | t }}</label>
+              <custom-select class="select select--field contact__select">
+                <select id="{{ form_id }}-topic" name="contact[topic]" aria-label="{{ 'contact.topic' | t }}">
+                  <option value="">{{ 'contact.choose_topic' | t }}</option>
+                  {%- for topic in topics -%}
+                    {%- assign topic_name = topic | strip | escape -%}
+                    {%- if topic_name != blank -%}
+                      <option value="{{ topic_name }}">{{ topic_name }}</option>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </select>
+                <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+              </custom-select>
+            </div>
+          {%- endif -%}
+          <div class="contact__field contact__field--wide">
+            <label for="{{ form_id }}-body">{{ 'contact.message' | t }}</label>
+            <textarea id="{{ form_id }}-body" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea>
+          </div>
+          <button
+            type="submit"
+            class="contact__submit button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+          >
+            {%- if section.settings.button_label != blank -%}
+              {{ section.settings.button_label | escape }}
+            {%- else -%}
+              {{ 'contact.send' | t }}
+            {%- endif -%}
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+
+    {%- if cards -%}
+      <div class="contact__aside">{{ details }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:contact.name",
+  "tag": "section",
+  "class": "contact-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout_header",
+      "options": [
+        {
+          "value": "split",
+          "label": "t:contact.layouts.split"
+        },
+        {
+          "value": "cards",
+          "label": "t:contact.layouts.cards"
+        }
+      ],
+      "default": "split"
+    },
+    {
+      "type": "select",
+      "id": "form_position",
+      "label": "t:contact.form_position",
+      "options": [
+        {
+          "value": "right",
+          "label": "t:contact.positions.right"
+        },
+        {
+          "value": "left",
+          "label": "t:contact.positions.left"
+        }
+      ],
+      "default": "right",
+      "info": "t:labels.desktop_only"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "info": "t:contact.heading_info",
+      "default": "t:contact.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "info": "t:contact.text_info",
+      "default": "t:contact.defaults.text"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "id": "details_heading",
+      "label": "t:contact.details_heading",
+      "default": "t:contact.defaults.details_heading"
+    },
+    {
+      "type": "header",
+      "content": "t:contact.image_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:contact.show_image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:contact.image",
+      "visible_if": "{{ section.settings.show_image }}"
+    },
+    {
+      "type": "header",
+      "content": "t:contact.form_header"
+    },
+    {
+      "type": "text",
+      "id": "topics",
+      "label": "t:contact.topics",
+      "info": "t:contact.topics_info",
+      "default": "t:contact.defaults.topics"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "t:contact.show_phone",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "t:contact.defaults.button_label"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:labels.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:labels.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:labels.button_styles.secondary"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:labels.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.button_sizes.large"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:contact.card_color_scheme",
+      "default": "scheme-4",
+      "visible_if": "{{ section.settings.layout != 'cards' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "t:contact.detail.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:contact.detail.icon",
+          "options": [
+            {
+              "value": "email",
+              "label": "t:contact.detail.icons.email"
+            },
+            {
+              "value": "phone",
+              "label": "t:contact.detail.icons.phone"
+            },
+            {
+              "value": "location",
+              "label": "t:contact.detail.icons.location"
+            },
+            {
+              "value": "clock",
+              "label": "t:contact.detail.icons.clock"
+            },
+            {
+              "value": "chat",
+              "label": "t:contact.detail.icons.chat"
+            },
+            {
+              "value": "none",
+              "label": "t:contact.detail.icons.none"
+            }
+          ],
+          "default": "email"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading",
+          "default": "t:contact.defaults.email"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "info": "t:contact.detail.text_info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:contact.name",
+      "blocks": [
+        {
+          "type": "detail",
+          "settings": {
+            "icon": "email",
+            "heading": "t:contact.defaults.email"
+          }
+        },
+        {
+          "type": "detail",
+          "settings": {
+            "icon": "phone",
+            "heading": "t:contact.defaults.phone"
+          }
+        },
+        {
+          "type": "detail",
+          "settings": {
+            "icon": "location",
+            "heading": "t:contact.defaults.location"
+          }
+        },
+        {
+          "type": "detail",
+          "settings": {
+            "icon": "chat",
+            "heading": "t:contact.defaults.reply",
+            "text": "t:contact.defaults.reply_text"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

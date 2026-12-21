@@ -61,97 +61,85 @@
   data-section-id="{{ section.id }}"
   data-product-url="{{ product.url }}"
 >
-  <scroll-slider
-    class="product-gallery"
-    data-drag
-    {% if marquee %}
-      data-marquee="{{ section.settings.marquee_speed }}"
-    {% endif %}
-  >
-    <div
-      class="product-gallery__track"
-      role="group"
-      tabindex="0"
-      aria-label="{{ 'product.gallery' | t }}"
-      data-motion="none"
-      data-track
+  {%- if simple -%}
+    {%- liquid
+      assign eager = false
+      if section.index <= 2
+        assign eager = true
+      endif
+    -%}
+    {% render 'product-thumb-gallery', product: product, eager: eager %}
+  {%- else -%}
+    <scroll-slider
+      class="product-gallery"
+      data-drag
+      {% if marquee %}
+        data-marquee="{{ section.settings.marquee_speed }}"
+      {% endif %}
     >
-      {%- for media in product.media -%}
-        {%- liquid
-          assign loading = 'lazy'
-          assign priority = 'auto'
-          if section.index <= 2 and forloop.index <= 3
-            assign loading = 'eager'
-          endif
-          if simple and forloop.index > 1
-            assign loading = 'lazy'
-          endif
-          assign gallery_sizes = '(min-width: 750px) 640px, 85vw'
-          if simple
-            assign gallery_sizes = '(min-width: 990px) 50vw, 100vw'
-          endif
-          if section.index <= 2 and forloop.first
-            assign priority = 'high'
-          endif
-        -%}
-        <div class="product-gallery__slide" data-media-id="{{ media.id }}">
-          {%- case media.media_type -%}
-            {%- when 'image' -%}
-              {{
-                media
-                | image_url: width: 1600
-                | image_tag:
-                  alt: media.alt,
-                  class: 'product-gallery__image',
-                  sizes: gallery_sizes,
-                  widths: '400, 640, 900, 1280, 1600',
-                  loading: loading,
-                  fetchpriority: priority
-              }}
-            {%- when 'external_video' -%}
-              {{ media | external_video_url | external_video_tag: loading: 'lazy' }}
-            {%- when 'video' -%}
-              {{ media | video_tag: controls: true, image_size: '1280x', preload: 'none' }}
-            {%- else -%}
-              {{ media | media_tag }}
-          {%- endcase -%}
-        </div>
-      {%- else -%}
-        <div class="product-gallery__slide">
-          {{ 'product-apparel-1' | placeholder_svg_tag: 'product-gallery__image product-gallery__image--placeholder' }}
-        </div>
-      {%- endfor -%}
-    </div>
-    {%- if simple and product.media.size > 1 -%}
-      <div class="product-gallery__thumbs" role="group" aria-label="{{ 'banner_carousel.thumbnails' | t }}" data-motion="none">
+      <div
+        class="product-gallery__track"
+        role="group"
+        tabindex="0"
+        aria-label="{{ 'product.gallery' | t }}"
+        data-motion="none"
+        data-track
+      >
         {%- for media in product.media -%}
-          <button
-            type="button"
-            class="product-gallery__thumb media-thumb"
-            aria-label="{{ 'banner_carousel.go_to' | t: index: forloop.index, count: product.media.size }}"
-            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
-            data-media-thumb="{{ media.id }}"
-          >
-            {{ media.preview_image | image_url: width: 240 | image_tag: alt: '', class: 'product-gallery__image', sizes: '80px', widths: '80, 160, 240', loading: 'lazy' }}
-          </button>
+          {%- liquid
+            assign loading = 'lazy'
+            assign priority = 'auto'
+            if section.index <= 2 and forloop.index <= 3
+              assign loading = 'eager'
+            endif
+            if section.index <= 2 and forloop.first
+              assign priority = 'high'
+            endif
+          -%}
+          <div class="product-gallery__slide" data-media-id="{{ media.id }}">
+            {%- case media.media_type -%}
+              {%- when 'image' -%}
+                {{
+                  media
+                  | image_url: width: 1600
+                  | image_tag:
+                    alt: media.alt,
+                    class: 'product-gallery__image',
+                    sizes: '(min-width: 750px) 640px, 85vw',
+                    widths: '400, 640, 900, 1280, 1600',
+                    loading: loading,
+                    fetchpriority: priority
+                }}
+              {%- when 'external_video' -%}
+                {{ media | external_video_url | external_video_tag: loading: 'lazy' }}
+              {%- when 'video' -%}
+                {{ media | video_tag: controls: true, image_size: '1280x', preload: 'none' }}
+              {%- else -%}
+                {{ media | media_tag }}
+            {%- endcase -%}
+          </div>
+        {%- else -%}
+          <div class="product-gallery__slide">
+            {{ 'product-apparel-1' | placeholder_svg_tag: 'product-gallery__image product-gallery__image--placeholder' }}
+          </div>
         {%- endfor -%}
       </div>
-    {%- endif -%}
-    {%- if marquee -%}
-      <button
-        type="button"
-        class="product-gallery__toggle media-toggle"
-        aria-label="{{ 'product.pause_gallery' | t }}"
-        data-label-pause="{{ 'product.pause_gallery' | t }}"
-        data-label-play="{{ 'product.play_gallery' | t }}"
-        data-marquee-toggle
-        hidden
-      >
-        <svg class="media-toggle__pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <svg class="media-toggle__play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
-      </button>
-    {%- endif -%}
-  </scroll-slider>
+      {%- if marquee -%}
+        <button
+          type="button"
+          class="product-gallery__toggle media-toggle"
+          aria-label="{{ 'product.pause_gallery' | t }}"
+          data-label-pause="{{ 'product.pause_gallery' | t }}"
+          data-label-play="{{ 'product.play_gallery' | t }}"
+          data-marquee-toggle
+          hidden
+        >
+          <svg class="media-toggle__pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="media-toggle__play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+        </button>
+      {%- endif -%}
+    </scroll-slider>
+  {%- endif -%}
 
   <div class="{% if simple %}product-info{% else %}purchase-bar{% endif %}" data-purchase-bar data-motion="none">
     {%- form 'product', product, class: 'purchase-bar__form' -%}

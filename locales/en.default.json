@@ -578,5 +578,17 @@
   },
   "promo_cards": {
     "label": "Promotions"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "topic": "Topic",
+    "choose_topic": "Choose a topic",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Thank you. Your message was sent, and we’ll reply soon.",
+    "error": "Your message wasn’t sent. Please check:",
+    "detail_empty": "Add your details in this block."
   }
 }
