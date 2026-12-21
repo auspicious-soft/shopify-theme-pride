@@ -72,6 +72,27 @@
             "question": "Can I cancel or modify my order?",
             "answer": "<p>Please contact our customer support team as soon as possible if you wish to cancel or modify your order. Changes may not be possible once the order has been processed or shipped.</p>"
           }
+        },
+        "question_KgBVEE": {
+          "type": "question",
+          "settings": {
+            "question": "How long will it take to receive my order?",
+            "answer": "<p>Delivery timelines depend on your location and product availability. You can check the estimated delivery date during checkout.</p>"
+          }
+        },
+        "question_iE7Ujg": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Shipping charges are calculated and displayed at checkout. Any applicable free-shipping offers will be mentioned on our website.</p>"
+          }
+        },
+        "question_JwMFjE": {
+          "type": "question",
+          "settings": {
+            "question": "Can I exchange an item if the size doesn't fit?",
+            "answer": "<p>Yes, size exchanges may be available depending on product eligibility and stock availability. Please refer to our exchange policy for details.</p>"
+          }
         }
       },
       "block_order": [
@@ -79,7 +100,10 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5"
+        "question_5",
+        "question_KgBVEE",
+        "question_iE7Ujg",
+        "question_JwMFjE"
       ],
       "settings": {
         "heading": "",
