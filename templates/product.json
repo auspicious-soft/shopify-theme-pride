@@ -169,13 +169,6 @@
             "answer": "<p>You can find the fabric composition and material details in the Product Details section above.</p>"
           }
         },
-        "question_3": {
-          "type": "question",
-          "settings": {
-            "question": "Can I return or exchange my order?",
-            "answer": "<p>See our refund policy for details on returns and exchanges.</p>"
-          }
-        },
         "question_4": {
           "type": "question",
           "settings": {
@@ -183,19 +176,26 @@
             "answer": "<p>Follow the care label on each item to keep it looking its best.</p>"
           }
         },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange my order?",
+            "answer": "<p>See our refund policy for details on returns and exchanges.</p>"
+          }
+        },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "How can I track my order?",
-            "answer": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
+            "question": "Will I receive the exact product shown in the pictures?",
+            "answer": "<p>Yes, we aim to deliver the product as shown in the images. Minor colour variations may occur due to lighting and screen settings.</p>"
           }
         }
       },
       "block_order": [
         "question_1",
         "question_2",
-        "question_3",
         "question_4",
+        "question_3",
         "question_5"
       ],
       "settings": {
