@@ -115,7 +115,11 @@ class MainProduct extends HTMLElement {
     }
 
     const mediaId = id.dataset.mediaId;
-    if (mediaId && mediaId !== this.idInput.dataset.mediaId) this.showMedia(mediaId);
+    if (mediaId && mediaId !== this.idInput.dataset.mediaId) {
+      // The chosen photo stays; the gallery button restarts autoplay.
+      this.track?.closest("scroll-slider").setPlaying?.(false);
+      this.showMedia(mediaId);
+    }
     this.idInput.dataset.mediaId = mediaId;
 
     if (id.value && !this.unanswered && !window.Shopify?.designMode) {

@@ -18,14 +18,21 @@
 
 {{ 'promo-cards.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'scroll-slider.js' | asset_url }}" type="module"></script>
+{%- if section.settings.pin_on_scroll -%}
+  <script src="{{ 'promo-cards.js' | asset_url }}" type="module"></script>
+{%- endif -%}
 {%- if parallax > 0 -%}
   <script src="{{ 'parallax.js' | asset_url }}" type="module"></script>
 {%- endif -%}
 
+{%- if section.settings.pin_on_scroll -%}
+  <promo-scroll class="promo-cards-runway">
+{%- endif -%}
 <scroll-slider
   class="promo-cards block-container section-padding color-{{ section.settings.color_scheme.id }}"
   style="--promo-height: {{ section.settings.height }}px; --promo-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --promo-card-width: {{ section.settings.card_width }}px; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   data-drag
+  data-stage
 >
   <div class="promo-cards__background full-width" aria-hidden="true">
     {%- if parallax > 0 -%}
@@ -116,6 +123,9 @@
     {%- endfor -%}
   </ul>
 </scroll-slider>
+{%- if section.settings.pin_on_scroll -%}
+  </promo-scroll>
+{%- endif -%}
 
 {% schema %}
 {
@@ -288,9 +298,17 @@
       "content": "t:promo_cards.cards_header"
     },
     {
+      "type": "checkbox",
+      "id": "pin_on_scroll",
+      "label": "t:promo_cards.pin_on_scroll",
+      "info": "t:promo_cards.pin_on_scroll_info",
+      "default": true
+    },
+    {
       "type": "range",
       "id": "height",
       "label": "t:promo_cards.height",
+      "visible_if": "{{ section.settings.pin_on_scroll == false }}",
       "info": "t:labels.desktop_only",
       "min": 400,
       "max": 900,

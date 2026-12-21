@@ -2,7 +2,13 @@
 
 /* Gallery */
 .product-gallery {
+  position: relative;
   display: block;
+}
+.product-gallery__toggle {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
 }
 .product-gallery__track {
   display: flex;

@@ -118,6 +118,43 @@
   }
 }
 
+/* Pinned (promo-cards.js): the section fills the screen between the header and the purchase bar. */
+.promo-cards-runway {
+  display: block;
+}
+.promo-cards-runway.is-pinned .promo-cards {
+  --promo-space-top: calc(var(--site-top-height, 0px) + 24px);
+  --promo-space-bottom: calc(var(--purchase-bar-height, 0px) + 48px);
+  position: sticky;
+  top: 0;
+  min-height: 100lvh;
+  padding-top: var(--promo-space-top);
+  padding-bottom: calc(var(--promo-space-bottom) + 100lvh - 100svh);
+}
+.promo-cards-runway.is-pinned .promo-cards__track {
+  overflow: hidden;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+@media screen and (max-width: 749px) {
+  .promo-cards-runway.is-pinned .promo-cards {
+    --promo-space-top: calc(var(--site-top-height, 0px) + 12px);
+    --promo-space-bottom: calc(var(--purchase-bar-height, 0px) + 24px);
+  }
+  .promo-cards-runway.is-pinned .promo-cards__card {
+    max-height: calc(100svh - var(--promo-space-top) - var(--promo-space-bottom));
+  }
+  .promo-cards-runway.is-pinned .promo-cards__content {
+    flex: 1 0 auto;
+    gap: 16px;
+    padding: 16px;
+  }
+  .promo-cards-runway.is-pinned .promo-cards__media {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .promo-cards__track {
     scroll-behavior: auto;

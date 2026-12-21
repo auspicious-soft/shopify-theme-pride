@@ -559,6 +559,8 @@
   "product": {
     "variant_label": "Variant",
     "gallery": "Product media",
+    "pause_gallery": "Pause auto-scroll",
+    "play_gallery": "Play auto-scroll",
     "select_option": "Select {{ option }}",
     "choose_option": "Please select {{ option }}.",
     "sold_out_value": "{{ value }} – Sold out",

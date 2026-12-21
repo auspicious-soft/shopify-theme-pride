@@ -23,7 +23,15 @@
   data-section-id="{{ section.id }}"
   data-product-url="{{ product.url }}"
 >
-  <scroll-slider class="product-gallery" data-drag>
+  <scroll-slider
+    class="product-gallery"
+    data-drag
+    {% if section.settings.autoplay %}
+      data-autoplay="{{ section.settings.autoplay_speed | times: 1000 }}"
+      data-autoplay-hover
+      data-loop
+    {% endif %}
+  >
     <div
       class="product-gallery__track"
       role="group"
@@ -71,6 +79,20 @@
         </div>
       {%- endfor -%}
     </div>
+    {%- if section.settings.autoplay -%}
+      <button
+        type="button"
+        class="product-gallery__toggle media-toggle"
+        aria-label="{{ 'product.pause_gallery' | t }}"
+        data-label-pause="{{ 'product.pause_gallery' | t }}"
+        data-label-play="{{ 'product.play_gallery' | t }}"
+        data-autoplay-toggle
+        hidden
+      >
+        <svg class="media-toggle__pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="media-toggle__play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>
+      </button>
+    {%- endif -%}
   </scroll-slider>
 
   <div class="purchase-bar" data-purchase-bar data-motion="none">
@@ -320,6 +342,23 @@
       "step": 2,
       "unit": "px",
       "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:main_product.autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "t:main_product.autoplay_speed",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 3,
+      "visible_if": "{{ section.settings.autoplay }}"
     },
     {
       "type": "header",
