@@ -777,6 +777,48 @@ a.mega-menu__card:hover .mega-menu__card-caption {
 .site-header__bag {
   gap: 6px;
 }
+/* Account popup (<shopify-account>): the link keeps the header's color, the popup uses the drawer scheme */
+.site-header__account,
+.menu-drawer__account {
+  --account-link-color: var(--color-foreground);
+}
+.account-popup {
+  --shopify-account-color-background: var(--color-background);
+  --shopify-account-color-text: var(--color-foreground);
+  --shopify-account-color-accent: var(--color-button);
+  --shopify-account-color-accent-text: var(--color-button-text);
+  --shopify-account-color-border: var(--color-border);
+  --shopify-account-font-heading: var(--font-heading--family);
+  --shopify-account-font-heading-weight: var(--font-heading--weight);
+  --shopify-account-font-body: var(--font-primary--family);
+  --shopify-account-font-body-weight: var(--font-primary--weight);
+  --shopify-account-radius-base: var(--radius-medium);
+  --shopify-account-radius-input: var(--style-border-radius-inputs);
+  --shopify-account-radius-button: var(--button-medium-radius);
+  --shopify-account-radius-button-small: var(--button-small-radius);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  background: none;
+}
+/* Signed in: holds the avatar's place until Shopify's script loads */
+.account-popup:not(:defined) {
+  min-width: 28px;
+}
+.account-popup__label {
+  color: var(--account-link-color);
+  cursor: pointer;
+}
+.account-popup::part(signed-out-avatar):focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+@media (scripting: none) {
+  .account-popup {
+    display: none;
+  }
+}
+
 /* Cart count */
 .site-header__count {
   display: flex;

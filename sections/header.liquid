@@ -303,9 +303,7 @@
           {%- endif -%}
           {%- if shop.customer_accounts_enabled -%}
             <li class="site-header__account">
-              <a href="{{ routes.account_url }}" class="site-header__utility">
-                {{- 'header.account' | t -}}
-              </a>
+              {% render 'header-account', link_class: 'site-header__utility', menu: section.settings.customer_account_menu %}
             </li>
           {%- endif -%}
           <li>
@@ -429,9 +427,9 @@
 
       <div class="drawer__footer menu-drawer__footer">
         {%- if shop.customer_accounts_enabled -%}
-          <a href="{{ routes.account_url }}" class="menu-drawer__footer-link">
-            {{- 'header.account' | t -}}
-          </a>
+          <div class="menu-drawer__account">
+            {% render 'header-account', link_class: 'menu-drawer__footer-link', menu: section.settings.customer_account_menu %}
+          </div>
         {%- endif -%}
         {%- if show_localization -%}
           {%- render 'header-localization',
@@ -569,6 +567,12 @@
       "id": "show_search",
       "label": "t:header.show_search",
       "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "t:header.customer_account_menu",
+      "default": "customer-account-main-menu"
     },
     {
       "type": "header",

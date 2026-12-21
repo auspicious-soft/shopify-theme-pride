@@ -1,0 +1,25 @@
+{%- doc -%}
+  Account link that opens Shopify's sign-in and account popup (<shopify-account>).
+  Shopify loads and renders the popup; header.css passes it the theme's tokens.
+  Without JavaScript it is a plain link to the account page.
+
+  @param {string} link_class - Class for the visible "Account" text.
+  @param {string} [menu] - Handle of the menu shown in the popup.
+
+  @example
+  {% render 'header-account', link_class: 'site-header__utility', menu: account_menu %}
+{%- enddoc -%}
+
+<shopify-account
+  class="account-popup color-{{ settings.drawer_color_scheme.id }}"
+  menu="{{ menu | default: 'customer-account-main-menu' }}"
+>
+  {%- unless customer -%}
+    <span slot="signed-out-avatar" class="account-popup__label {{ link_class }}">
+      {{- 'header.account' | t -}}
+    </span>
+  {%- endunless -%}
+</shopify-account>
+<noscript>
+  <a href="{{ routes.account_url }}" class="{{ link_class }}">{{ 'header.account' | t }}</a>
+</noscript>

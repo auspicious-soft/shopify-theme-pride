@@ -30,6 +30,13 @@ class SiteHeader extends HTMLElement {
     if (this.dataset.transparent) this.trackHeight();
     this.setupMenus(signal);
 
+    // The account popup opens just below the header, wherever the page is scrolled.
+    const account = this.querySelector(".site-header__account shopify-account");
+    account?.addEventListener("click", () => {
+      const bottom = Math.max(this.getBoundingClientRect().bottom, 0);
+      account.style.setProperty("--shopify-account-dialog-position-top", `${bottom + 10}px`);
+    }, { capture: true, signal });
+
     this.drawer = this.querySelector("dialog.menu-drawer");
     if (!this.drawer) return;
 
