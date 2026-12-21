@@ -31,7 +31,7 @@
         "size_guide"
       ],
       "settings": {
-        "layout": "showcase",
+        "layout": "simple",
         "image_position": "left",
         "gallery_height": 860,
         "gallery_gap": 16,
