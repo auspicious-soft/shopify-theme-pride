@@ -569,6 +569,8 @@
       "one": "{{ count }} Review",
       "other": "{{ count }} Reviews"
     },
+    "size_guide": "Size guide",
+    "size_option_names": "Size,Sizes",
     "size_guide_close": "Close size guide",
     "tabs_label": "Product information",
     "no_description": "Your product’s description shows here.",
