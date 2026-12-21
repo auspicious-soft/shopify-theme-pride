@@ -50,6 +50,12 @@
   width: 16px;
   height: 16px;
 }
+.header-localization__chevron svg {
+  transition: rotate var(--motion-duration) var(--motion-ease);
+}
+.header-localization__toggle[aria-expanded="true"] .header-localization__chevron svg {
+  rotate: 180deg;
+}
 
 /* Popup: the shared .drawer, as tall as its content */
 .localization-drawer {
