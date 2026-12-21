@@ -63,7 +63,7 @@
           "settings": {
             "label": "Specifications",
             "heading": "Specifications",
-            "text": "<p>Each piece is chosen for its materials, fit and finish. Contact us if you’d like more detail about this item.</p>",
+            "text": "<p>Dry clean only. Store on a contoured wooden hanger to maintain shoulder drape. Gently brush with a soft garment comb after wear to remove loose fibers.</p>",
             "page": ""
           }
         },
@@ -72,7 +72,16 @@
           "settings": {
             "label": "Shipping & Returns",
             "heading": "Shipping & Returns",
-            "text": "<p>Shipping options and delivery estimates are shown at checkout. See our refund policy for details on returns and exchanges.</p>",
+            "text": "<p>Enjoy next day carbon-neutral delivery across NL, BE, & DE if ordered before 6 PM. Standard international delivery takes 3-5 working days. Returns are accepted within 14 days of delivery.</p>",
+            "page": ""
+          }
+        },
+        "text_TnCzp9": {
+          "type": "text",
+          "settings": {
+            "label": "Material",
+            "heading": "Material",
+            "text": "<p>This garment is spun and woven in the Biella mill region of northern Italy, tracing back to ethical sheep ranches certified in sustainable farming. Finished using historic slow-weaving looms that respect the natural breath of raw, untreated cashmere fibers.</p>",
             "page": ""
           }
         }
@@ -80,7 +89,8 @@
       "block_order": [
         "description_1",
         "text_2",
-        "text_3"
+        "text_3",
+        "text_TnCzp9"
       ],
       "settings": {
         "heading": "Everything You Need to Know.",
