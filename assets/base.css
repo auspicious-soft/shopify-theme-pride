@@ -1618,7 +1618,10 @@ main > .block-container {
   width: 100%;
 }
 
-/* Narrow content column (the container_width setting). */
+/* Medium and narrow content columns (the container_width setting). */
+.block-container.container--medium {
+  --content-width: min(1200px, calc(100% - var(--page-margin) * 2));
+}
 .block-container.container--narrow {
   --content-width: min(860px, calc(100% - var(--page-margin) * 2));
 }

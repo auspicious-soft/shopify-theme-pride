@@ -1,0 +1,101 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "image": "shopify://shop_images/Frame_215.png",
+        "heading": "Here’s What You Need to Know",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "text": "<p>Everything you need to know about shopping with Pride, all in one place.</p>",
+        "text_size": "medium",
+        "content_position": "bottom_left",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collections": [],
+        "sub_collection_scheme": "",
+        "full_width": false,
+        "height": 410,
+        "height_mobile": 320,
+        "overlay_opacity": 50,
+        "transparent_header": "off",
+        "header_custom_scheme": false,
+        "header_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find the right size?",
+            "answer": "<p>Check our size guide on each product page for measurements and fit details. If you’re between sizes, feel free to contact us for assistance.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship and how long does delivery take?",
+            "answer": "<p>Shipping options and delivery estimates for your address are shown at checkout.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange my order?",
+            "answer": "<p>See our refund policy for details on returns and exchanges.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for my pieces?",
+            "answer": "<p>Follow the care label on each item to keep it looking its best.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text_size": "medium",
+        "open_first": true,
+        "show_card": false,
+        "card_image": "shopify://shop_images/Rectangle_13.png",
+        "card_heading": "Can’t find your answer?",
+        "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
+        "card_color_scheme": "",
+        "button_label": "Let’s Talk",
+        "button_link": "shopify://pages/contact",
+        "button_style": "primary",
+        "button_size": "medium",
+        "container_width": "medium",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "faq"
+  ]
+}

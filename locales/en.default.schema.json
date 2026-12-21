@@ -279,6 +279,7 @@
     "container_width": "Container width",
     "container_widths": {
       "page": "Page width",
+      "medium": "Medium",
       "narrow": "Narrow"
     }
   },
