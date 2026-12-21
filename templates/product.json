@@ -165,8 +165,8 @@
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "Where do you ship and how long does delivery take?",
-            "answer": "<p>Shipping options and delivery estimates for your address are shown at checkout.</p>"
+            "question": "What material is this product made of?",
+            "answer": "<p>You can find the fabric composition and material details in the Product Details section above.</p>"
           }
         },
         "question_3": {
