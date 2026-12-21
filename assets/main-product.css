@@ -19,6 +19,9 @@
   scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
+.product-gallery[data-marquee] .product-gallery__track {
+  scroll-snap-type: none;
+}
 .product-gallery__track::-webkit-scrollbar {
   display: none;
 }

@@ -27,9 +27,7 @@
     class="product-gallery"
     data-drag
     {% if section.settings.autoplay %}
-      data-autoplay="{{ section.settings.autoplay_speed | times: 1000 }}"
-      data-autoplay-hover
-      data-loop
+      data-marquee="{{ section.settings.marquee_speed }}"
     {% endif %}
   >
     <div
@@ -86,7 +84,7 @@
         aria-label="{{ 'product.pause_gallery' | t }}"
         data-label-pause="{{ 'product.pause_gallery' | t }}"
         data-label-play="{{ 'product.play_gallery' | t }}"
-        data-autoplay-toggle
+        data-marquee-toggle
         hidden
       >
         <svg class="media-toggle__pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -351,13 +349,14 @@
     },
     {
       "type": "range",
-      "id": "autoplay_speed",
-      "label": "t:main_product.autoplay_speed",
-      "min": 2,
-      "max": 10,
-      "step": 1,
-      "unit": "s",
-      "default": 3,
+      "id": "marquee_speed",
+      "label": "t:main_product.marquee_speed",
+      "info": "t:main_product.marquee_speed_info",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 60,
       "visible_if": "{{ section.settings.autoplay }}"
     },
     {

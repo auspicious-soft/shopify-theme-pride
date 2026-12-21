@@ -3,9 +3,10 @@
  * data-drag to let a mouse drag the track (touch and trackpads scroll natively)
  * and data-autoplay="<ms>" to move one card on every interval, back to the
  * start after the last. Autoplay waits while the slider is hidden, hovered,
- * focused or dragged, and is off with reduced motion. data-autoplay-hover keeps
- * it going under the mouse, a [data-autoplay-toggle] button pauses it, and
- * data-loop runs on from the last card to the first (equal-width cards only).
+ * focused or dragged, and is off with reduced motion.
+ * data-marquee="<px per second>" glides without stopping and loops (equal-width
+ * cards, no scroll snap); it waits for drags, swipes, keyboard focus and playing
+ * videos, and a [data-marquee-toggle] button pauses it.
  */
 
 class ScrollSlider extends HTMLElement {
@@ -27,13 +28,13 @@ class ScrollSlider extends HTMLElement {
     this.track.addEventListener("scroll", () => this.schedule(), { passive: true, signal });
 
     this.resizeObserver = new ResizeObserver(() => {
-      if (this.loop) this.fillLoop();
+      if (this.originals) this.fillLoop();
       this.schedule();
     });
     this.resizeObserver.observe(this.track);
 
     if (this.hasAttribute("data-drag")) this.setupDrag(signal);
-    if (this.hasAttribute("data-loop")) this.setupLoop(signal);
+    if (this.dataset.marquee) this.setupMarquee(signal);
     if (this.dataset.autoplay) this.setupAutoplay(signal);
 
     this.update();
@@ -43,7 +44,8 @@ class ScrollSlider extends HTMLElement {
     this.controller?.abort();
     this.resizeObserver?.disconnect();
     clearInterval(this.autoplayTimer);
-    clearTimeout(this.settleTimer);
+    this.marqueeObserver?.disconnect();
+    cancelAnimationFrame(this.marqueeFrame);
     for (const clone of this.clones ?? []) clone.remove();
     cancelAnimationFrame(this.frame);
   }
@@ -51,27 +53,12 @@ class ScrollSlider extends HTMLElement {
   setupAutoplay(signal) {
     const delay = Number(this.dataset.autoplay);
     if (!delay || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const runsUnderMouse = this.hasAttribute("data-autoplay-hover");
     let paused = false;
-    let touchedAt = -Infinity;
     const pause = () => (paused = true);
     const resume = () => (paused = false);
-    if (runsUnderMouse) {
-      // A swipe or drag gets a full interval before the next move.
-      const touch = () => (touchedAt = performance.now());
-      for (const type of ["pointerdown", "pointerup", "touchend"]) {
-        this.track.addEventListener(type, touch, { passive: true, signal });
-      }
-    } else {
-      this.addEventListener("pointerenter", pause, { signal });
-      this.addEventListener("pointerleave", resume, { signal });
-    }
-    this.toggle = this.querySelector("[data-autoplay-toggle]");
-    this.toggle?.addEventListener("click", () => this.setPlaying(this.stopped), { signal });
-    this.addEventListener("focusin", (event) => {
-      if (this.toggle?.contains(event.target)) resume();
-      else if (!runsUnderMouse || event.target.matches(":focus-visible")) pause();
-    }, { signal });
+    this.addEventListener("pointerenter", pause, { signal });
+    this.addEventListener("pointerleave", resume, { signal });
+    this.addEventListener("focusin", pause, { signal });
     this.addEventListener("focusout", (event) => {
       if (!this.contains(event.relatedTarget)) resume();
     }, { signal });
@@ -80,30 +67,86 @@ class ScrollSlider extends HTMLElement {
       const { scrollWidth, clientWidth } = this.track;
       // Hidden (a closed menu) or nothing to scroll: wait.
       if (paused || clientWidth === 0 || scrollWidth - clientWidth <= 1 || document.hidden) return;
-      if (this.stopped || this.isBusy() || performance.now() - touchedAt < delay) return;
-      if (this.loop) {
-        this.wrap();
-        const size = this.itemSize;
-        const index = Math.round(Math.abs(this.track.scrollLeft) / size);
-        this.scrollToOffset((index + 1) * size);
-        return;
-      }
       const atEnd = Math.abs(this.track.scrollLeft) >= scrollWidth - clientWidth - 1;
       if (atEnd) this.track.scrollTo({ left: 0 });
       else this.step(1);
     }, delay);
   }
 
-  /** Off-screen, being dragged, or a video is in use. */
-  isBusy() {
-    const { top, bottom } = this.getBoundingClientRect();
-    if (bottom <= 0 || top >= window.innerHeight || this.track.classList.contains("is-dragging")) return true;
+  setupMarquee(signal) {
+    const speed = Number(this.dataset.marquee);
+    if (!speed || this.track.children.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const track = this.track;
+    this.originals = [...track.children];
+    this.clones = [];
+    this.fillLoop();
+
+    let held = false;
+    let focused = false;
+    let touchedAt = -Infinity;
+    // The browser rounds scrollLeft, so the exact position is kept here; null while waiting.
+    let position = null;
+    const touch = () => {
+      touchedAt = performance.now();
+      position = null;
+    };
+    const release = () => {
+      if (held) touch();
+      held = false;
+    };
+    track.addEventListener("pointerdown", () => {
+      held = true;
+      touch();
+    }, { signal });
+    // A touch pan cancels the pointer while the finger is still down, so touch ends on touchend.
+    window.addEventListener("pointerup", release, { signal });
+    window.addEventListener("touchend", release, { passive: true, signal });
+    window.addEventListener("touchcancel", release, { passive: true, signal });
+    track.addEventListener("wheel", (event) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) touch();
+    }, { passive: true, signal });
+    // Swipe momentum: wait until the shopper's own scroll ends.
+    track.addEventListener("scroll", () => {
+      if (position === null) touchedAt = performance.now();
+    }, { passive: true, signal });
+    track.addEventListener("focusin", (event) => (focused = event.target.matches(":focus-visible")), { signal });
+    track.addEventListener("focusout", () => (focused = false), { signal });
+
+    this.toggle = this.querySelector("[data-marquee-toggle]");
+    this.toggle?.addEventListener("click", () => this.setPlaying(this.stopped), { signal });
+
+    let last = 0;
+    const move = (now) => {
+      this.marqueeFrame = requestAnimationFrame(move);
+      const elapsed = Math.min(now - last, 50) / 1000;
+      last = now;
+      if (this.stopped || held || focused || performance.now() - touchedAt < 400 || this.isWatching()) {
+        position = null;
+        return;
+      }
+      position = ((position ?? Math.abs(track.scrollLeft)) + speed * elapsed) % this.loopLength;
+      const isRtl = getComputedStyle(track).direction === "rtl";
+      track.scrollTo({ left: isRtl ? -position : position, behavior: "instant" });
+    };
+    this.marqueeObserver = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(this.marqueeFrame);
+      if (!entry.isIntersecting) return;
+      // Lazy images beside the strip would pop in late.
+      for (const image of track.querySelectorAll("img[loading='lazy']")) image.loading = "eager";
+      this.marqueeFrame = requestAnimationFrame(move);
+    });
+    this.marqueeObserver.observe(this);
+  }
+
+  /** A video in the strip is playing or in use. */
+  isWatching() {
     const active = document.activeElement;
     if (active?.tagName === "IFRAME" && this.track.contains(active)) return true;
     return [...this.track.querySelectorAll("video")].some((video) => !video.paused);
   }
 
-  /** Starts or stops autoplay until the shopper changes it again. */
+  /** Starts or stops the marquee until the shopper changes it again. */
   setPlaying(playing) {
     this.stopped = !playing;
     if (!this.toggle) return;
@@ -111,33 +154,17 @@ class ScrollSlider extends HTMLElement {
     this.toggle.setAttribute("aria-label", this.stopped ? this.toggle.dataset.labelPlay : this.toggle.dataset.labelPause);
   }
 
-  /** Loop: copies of the first cards follow the last one; once there, jump back unseen. */
-  setupLoop(signal) {
-    this.loop = true;
-    this.originals = [...this.track.children];
-    this.clones = [];
-    this.track.addEventListener("scroll", () => {
-      clearTimeout(this.settleTimer);
-      this.settleTimer = setTimeout(() => this.wrap(), 120);
-    }, { passive: true, signal });
-    this.fillLoop();
-  }
-
-  get itemSize() {
-    const gap = parseFloat(getComputedStyle(this.track).columnGap) || 0;
-    return this.track.firstElementChild.getBoundingClientRect().width + gap;
-  }
-
-  /** Keeps just enough copies to fill the visible width, or none when every card fits. */
+  /** Copies of the first cards follow the last one and fill the visible width, so the jump back is unseen. */
   fillLoop() {
-    if (this.originals.length === 0 || this.track.clientWidth === 0) return;
-    const size = this.itemSize;
+    const visible = this.track.clientWidth;
+    if (visible === 0) return;
     const gap = parseFloat(getComputedStyle(this.track).columnGap) || 0;
-    const overflows = this.originals.length * size - gap > this.track.clientWidth + 1;
-    const needed = overflows ? Math.min(Math.ceil((this.track.clientWidth + gap) / size), this.originals.length) : 0;
+    const size = this.originals[0].getBoundingClientRect().width + gap;
+    this.loopLength = this.originals.length * size;
+    const needed = Math.ceil((visible + gap) / size);
     while (this.clones.length > needed) this.clones.pop().remove();
     while (this.clones.length < needed) {
-      const clone = this.originals[this.clones.length].cloneNode(true);
+      const clone = this.originals[this.clones.length % this.originals.length].cloneNode(true);
       clone.removeAttribute("data-media-id");
       clone.inert = true;
       clone.setAttribute("aria-hidden", "true");
@@ -145,18 +172,6 @@ class ScrollSlider extends HTMLElement {
       this.track.append(clone);
       this.clones.push(clone);
     }
-  }
-
-  wrap() {
-    if (!this.clones.length || this.track.classList.contains("is-dragging")) return;
-    const length = this.originals.length * this.itemSize;
-    const position = Math.abs(this.track.scrollLeft);
-    if (position >= length - 2) this.scrollToOffset(Math.max(position - length, 0), "instant");
-  }
-
-  scrollToOffset(offset, behavior = "auto") {
-    const isRtl = getComputedStyle(this.track).direction === "rtl";
-    this.track.scrollTo({ left: isRtl ? -offset : offset, behavior });
   }
 
   /** Mouse drag: scroll with the pointer, snap again on release, and swallow the click that ends a drag. */
@@ -202,6 +217,7 @@ class ScrollSlider extends HTMLElement {
       pointerId = null;
       if (!moved) return;
       track.classList.remove("is-dragging");
+      if (this.originals) return;
       // Snap to the nearest card once the snap rules are back.
       const item = track.firstElementChild;
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;

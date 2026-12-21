@@ -116,7 +116,7 @@ class MainProduct extends HTMLElement {
 
     const mediaId = id.dataset.mediaId;
     if (mediaId && mediaId !== this.idInput.dataset.mediaId) {
-      // The chosen photo stays; the gallery button restarts autoplay.
+      // The chosen photo stays; the gallery button restarts the marquee.
       this.track?.closest("scroll-slider").setPlaying?.(false);
       this.showMedia(mediaId);
     }
