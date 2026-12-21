@@ -133,20 +133,42 @@
   padding-inline: 12px;
   white-space: nowrap;
 }
+/* Hover line: draws in from the start of the text and leaves at its end. */
 .site-header__menu-link > span:first-child,
 .site-header__utility {
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color var(--motion-duration) var(--motion-ease);
+  --line-from: right;
+  --line-to: left;
+  --line-y: 100%;
+  padding-block: 4px;
+  background: linear-gradient(currentcolor, currentcolor) var(--line-from) var(--line-y) / 0 1px no-repeat;
+  transition: background-size calc(var(--motion-duration) * 1.2) var(--motion-ease);
 }
-.site-header__menu-link:hover > span:first-child,
-.site-header__menu-link[aria-current="page"] > span:first-child,
-.site-header__menu-link[data-active] > span:first-child,
+[dir="rtl"] :is(.site-header__menu-link > span:first-child, .site-header__utility) {
+  --line-from: left;
+  --line-to: right;
+}
+.site-header__menu-link:is(:hover, :focus-visible, [aria-current="page"], [data-active]) > span:first-child,
 .header-menu[open] > .site-header__menu-link > span:first-child,
-.site-header__utility:hover {
-  text-decoration-color: currentcolor;
+.site-header__utility:is(:hover, :focus-visible) {
+  background-position: var(--line-to) var(--line-y);
+  background-size: 100% 1px;
+}
+/* The other links step back while one is hovered or its menu is open. */
+.site-header__menu-link {
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+@media (hover: hover) {
+  .site-header__menu:has(.site-header__menu-link:hover, .header-menu[open])
+    .site-header__menu-link:not(:hover, :focus-visible, .header-menu[open] > *) {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header__menu-link,
+  .site-header__menu-link > span:first-child,
+  .site-header__utility {
+    transition: none;
+  }
 }
 
 /* Menus: a top-level link with sub-links is a <details>; its panel is a dropdown or a mega menu. */
@@ -748,6 +770,7 @@ a.mega-menu__card:hover .mega-menu__card-caption {
 .site-header__utility {
   display: flex;
   align-items: center;
+  --line-y: calc(50% + 0.85em);
   height: 44px;
   white-space: nowrap;
 }
