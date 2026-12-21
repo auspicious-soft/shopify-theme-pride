@@ -41,6 +41,7 @@
         "title_size": "small",
         "heading_size": "medium",
         "heading_tag": "h1",
+        "show_variants": true,
         "ask_for_options": true,
         "show_rating": true,
         "reviews_link": "",
