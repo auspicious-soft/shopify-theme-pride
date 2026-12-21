@@ -12,6 +12,7 @@
     "banner": {
       "type": "page-banner",
       "settings": {
+        "image": "shopify://shop_images/Hero_Image_3.png",
         "heading": "",
         "heading_size": "medium",
         "heading_tag": "h1",
@@ -86,6 +87,7 @@
         "text_size": "medium",
         "details_heading": "Other ways to reach us",
         "show_image": true,
+        "image": "shopify://shop_images/ImageWrapper_3_2a7c04d3-9a68-4bd2-bee0-a8344795fefe.jpg",
         "topics": "Order help, Product question, Returns, Something else",
         "show_phone": true,
         "button_label": "Send Message",
@@ -134,6 +136,7 @@
         "text_size": "medium",
         "open_first": true,
         "show_card": true,
+        "card_image": "shopify://shop_images/Rectangle_13.png",
         "card_heading": "Can’t find your answer?",
         "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
         "card_color_scheme": "",
