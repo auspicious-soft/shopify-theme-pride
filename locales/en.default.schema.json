@@ -549,7 +549,9 @@
       "menu_position": "Position",
       "menu_width": "Width",
       "quick_view_width": "Width",
-      "quick_view_header": "Quick view"
+      "quick_view_header": "Quick view",
+      "size_guide_width": "Width",
+      "size_guide_header": "Size guide"
     },
     "search": {
       "content_header": "Search drawer",

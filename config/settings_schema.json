@@ -1072,6 +1072,20 @@
       },
       {
         "type": "header",
+        "content": "t:theme_settings.drawers.size_guide_header"
+      },
+      {
+        "type": "range",
+        "id": "drawer_size_guide_width",
+        "label": "t:theme_settings.drawers.size_guide_width",
+        "min": 400,
+        "max": 1100,
+        "step": 10,
+        "unit": "px",
+        "default": 1000
+      },
+      {
+        "type": "header",
         "content": "t:theme_settings.drawers.overlay_header"
       },
       {

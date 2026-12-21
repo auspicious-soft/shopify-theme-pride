@@ -444,7 +444,7 @@ a.purchase-bar__reviews {
 
 /* Size guide drawer */
 .size-guide {
-  --drawer-width: 1000px;
+  --drawer-width: var(--drawer-size-guide-width, 1000px);
 }
 @media screen and (min-width: 750px) {
   .size-guide:is(.drawer--bottom, .drawer--top, .drawer--center) {

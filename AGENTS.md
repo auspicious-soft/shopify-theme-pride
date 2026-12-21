@@ -186,7 +186,7 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   `snippets/quick-view-drawer.liquid`. Theme settings › Drawers
   sets the position (default center: a popup in the middle of the screen; or bottom, right, left, top), width, title size
   (`heading-size--{{ settings.drawer_heading_size }}`), floating gap, color
-  scheme and overlay for every drawer; phones always get a bottom sheet. The menu has its own side (`drawer_menu_position`, passed to drawer-class as `position`; `inherit` uses the shared side); the menu and quick view have their own widths. A
+  scheme and overlay for every drawer; phones always get a bottom sheet. The menu has its own side (`drawer_menu_position`, passed to drawer-class as `position`; `inherit` uses the shared side); the menu, quick view and size guide have their own widths. A
   drawer's section holds only its own content (title text, lists, buttons),
   never a second color scheme or title size.
 - **Product cards and badges:** `snippets/product-card.liquid` reads the
