@@ -459,37 +459,6 @@ a.purchase-bar__reviews {
   gap: 24px;
   padding-bottom: var(--drawer-padding);
 }
-.size-guide__intro {
-  display: grid;
-  gap: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--color-border);
-}
-.size-guide__copy {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-}
-.size-guide__product {
-  font-size: var(--font-size-h4);
-}
-.size-guide__text {
-  margin-top: 16px;
-}
-.size-guide__media {
-  aspect-ratio: 440 / 250;
-  overflow: hidden;
-  border-radius: var(--radius-medium);
-}
-.size-guide__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.size-guide__image--placeholder {
-  fill: var(--color-foreground-secondary);
-  background-color: var(--color-background-secondary);
-}
 .size-guide__chart {
   overflow-x: auto;
   border-radius: var(--radius-small);
@@ -531,13 +500,6 @@ a.purchase-bar__reviews {
   border-color: var(--color-background);
   background-color: color-mix(in srgb, var(--color-border) 70%, var(--color-background));
 }
-@media screen and (min-width: 750px) {
-  .size-guide__intro:has(.size-guide__media) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 40px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .product-gallery__track {
     scroll-behavior: auto;

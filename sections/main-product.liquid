@@ -4,7 +4,9 @@
   assign product_title = product.title | default: placeholder_title
   assign size_guide = section.blocks | where: 'type', 'size_guide' | first
   assign size_guide_id = 'SizeGuide-' | append: section.id
-  assign size_names = size_guide.settings.option_names | downcase | split: ','
+  assign size_guide_fallback = 'product.size_guide' | t
+  assign size_guide_title = size_guide.settings.title | default: size_guide_fallback
+  assign size_names = 'product.size_option_names' | t | downcase | split: ','
   assign show_variants = section.settings.show_variants
   if product == blank or product.has_only_default_variant
     assign show_variants = false
@@ -278,7 +280,7 @@
                 aria-expanded="false"
                 data-drawer-open="{{ size_guide_id }}"
               >
-                {{- size_guide.settings.link_label | escape -}}
+                {{- size_guide_title | escape -}}
               </button>
             {%- endif -%}
           </div>
@@ -372,7 +374,7 @@
   </div>
 
   {%- if size_guide -%}
-    {% render 'size-guide-drawer', id: size_guide_id, block: size_guide, product_title: product.title %}
+    {% render 'size-guide-drawer', id: size_guide_id, block: size_guide, title: size_guide_title %}
   {%- endif -%}
 
   <template data-strings>
@@ -620,66 +622,9 @@
       "settings": [
         {
           "type": "text",
-          "id": "link_label",
-          "label": "t:main_product.size_guide.link_label",
-          "default": "t:main_product.size_guide.defaults.title"
-        },
-        {
-          "type": "text",
-          "id": "option_names",
-          "label": "t:main_product.size_guide.option_names",
-          "info": "t:main_product.size_guide.option_names_info",
-          "default": "t:main_product.size_guide.defaults.option_names"
-        },
-        {
-          "type": "header",
-          "content": "t:labels.content_header"
-        },
-        {
-          "type": "text",
           "id": "title",
           "label": "t:main_product.size_guide.title",
           "default": "t:main_product.size_guide.defaults.title"
-        },
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "t:labels.heading",
-          "default": "t:main_product.size_guide.defaults.heading"
-        },
-        {
-          "type": "checkbox",
-          "id": "show_product_title",
-          "label": "t:main_product.size_guide.show_product_title",
-          "default": true
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "t:labels.text",
-          "default": "t:main_product.size_guide.defaults.text"
-        },
-        {
-          "type": "checkbox",
-          "id": "show_image",
-          "label": "t:main_product.size_guide.show_image",
-          "default": true
-        },
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "t:main_product.size_guide.image",
-          "visible_if": "{{ block.settings.show_image }}"
-        },
-        {
-          "type": "header",
-          "content": "t:main_product.size_guide.chart_header"
-        },
-        {
-          "type": "text",
-          "id": "chart_heading",
-          "label": "t:labels.heading",
-          "default": "t:main_product.size_guide.defaults.chart_heading"
         },
         {
           "type": "textarea",

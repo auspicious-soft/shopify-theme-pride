@@ -1,23 +1,16 @@
 {%- doc -%}
-  Size guide drawer, filled by the main-product "Size guide" block.
+  Size guide drawer: the title and size table of the main-product "Size guide" block.
 
   @param {string} id - Dialog id, opened with data-drawer-open.
   @param {object} block - The size_guide block.
-  @param {string} [product_title] - Shown under the intro heading.
+  @param {string} title - Drawer title.
 
   @example
-  {% render 'size-guide-drawer', id: size_guide_id, block: size_guide, product_title: product.title %}
+  {% render 'size-guide-drawer', id: size_guide_id, block: size_guide, title: size_guide_title %}
 {%- enddoc -%}
 
 {%- liquid
-  assign guide = block.settings
-  assign guide_title = guide.title | default: guide.link_label
-  assign focal_style = ''
-  if guide.image.presentation.focal_point
-    assign focal_style = 'object-position: ' | append: guide.image.presentation.focal_point
-  endif
-  assign chart_label = guide.chart_heading | default: guide_title
-  assign chart_rows = guide.chart | strip | newline_to_br | strip_newlines | split: '<br />'
+  assign chart_rows = block.settings.chart | strip | newline_to_br | strip_newlines | split: '<br />'
 -%}
 
 <dialog
@@ -30,7 +23,7 @@
 >
   <div class="drawer__header">
     <h2 id="{{ id }}-title" class="drawer__title section-heading heading-size--{{ settings.drawer_heading_size }}">
-      {{- guide_title | escape -}}
+      {{- title | escape -}}
     </h2>
     <button type="button" class="drawer__close" data-drawer-close>
       {{- 'icon-close.svg' | inline_asset_content -}}
@@ -39,46 +32,8 @@
   </div>
 
   <div class="drawer__body size-guide__body">
-    {%- if guide.heading != blank or guide.text != blank or guide.show_image or guide.show_product_title -%}
-      <div class="size-guide__intro">
-        <div class="size-guide__copy">
-          {%- if guide.heading != blank -%}
-            <h3 class="section-heading heading-size--small">{{ guide.heading | escape }}</h3>
-          {%- endif -%}
-          {%- if guide.show_product_title and product_title != blank -%}
-            <p class="size-guide__product section-heading">{{ product_title | escape }}</p>
-          {%- endif -%}
-          {%- if guide.text != blank -%}
-            <div class="size-guide__text">{{ guide.text }}</div>
-          {%- endif -%}
-        </div>
-        {%- if guide.show_image -%}
-          <div class="size-guide__media">
-            {%- if guide.image -%}
-              {{
-                guide.image
-                | image_url: width: 1000
-                | image_tag:
-                  alt: guide.image.alt,
-                  class: 'size-guide__image',
-                  sizes: '(min-width: 750px) 440px, 100vw',
-                  widths: '400, 700, 1000',
-                  loading: 'lazy',
-                  style: focal_style
-              }}
-            {%- else -%}
-              {{ 'lifestyle-1' | placeholder_svg_tag: 'size-guide__image size-guide__image--placeholder' }}
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
-
     {%- if chart_rows.size > 0 -%}
-      {%- if guide.chart_heading != blank -%}
-        <h3 class="section-heading heading-size--small">{{ guide.chart_heading | escape }}</h3>
-      {%- endif -%}
-      <div class="size-guide__chart" role="region" tabindex="0" aria-label="{{ chart_label | escape }}">
+      <div class="size-guide__chart" role="region" tabindex="0" aria-label="{{ title | escape }}">
         <table class="size-guide__table">
           {%- assign header_cells = chart_rows.first | split: '|' -%}
           <thead>
