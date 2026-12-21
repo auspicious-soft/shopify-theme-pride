@@ -167,7 +167,7 @@
           "show_language": true,
           "localization_layout": "postcard",
           "show_search": true,
-          "sticky": "always",
+          "sticky": "scroll-up",
           "color_scheme": "scheme-1",
           "show_border": true,
           "padding_block": 10,
