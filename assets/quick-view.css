@@ -23,7 +23,6 @@
     gap: 32px;
   }
 }
-.quick-view__step:focus-visible,
 .quick-view__details:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
@@ -162,40 +161,6 @@
 .quick-view__buy {
   display: flex;
   gap: 12px;
-}
-.quick-view__quantity {
-  display: flex;
-  flex: none;
-  align-items: center;
-  border-radius: var(--style-border-radius-inputs);
-  background-color: var(--color-background);
-}
-.quick-view__step {
-  width: 36px;
-  height: 100%;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-foreground);
-  font-size: var(--text-size-large);
-  cursor: pointer;
-}
-.quick-view__quantity-input {
-  width: 40px;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: center;
-  appearance: textfield;
-}
-.quick-view__quantity-input::-webkit-inner-spin-button,
-.quick-view__quantity-input::-webkit-outer-spin-button {
-  margin: 0;
-  appearance: none;
 }
 .quick-view__submit {
   flex: 1;

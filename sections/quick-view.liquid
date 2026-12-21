@@ -112,19 +112,19 @@
       {%- endunless -%}
 
       <div class="quick-view__buy">
-        <div class="quick-view__quantity">
+        <div class="quantity-stepper">
           <label class="visually-hidden" for="QuickViewQuantity-{{ product.id }}">{{ 'quick_view.quantity' | t }}</label>
-          <button type="button" class="quick-view__step" aria-label="{{ 'quick_view.decrease' | t }}" data-step="-1">&minus;</button>
+          <button type="button" class="quantity-stepper__button" aria-label="{{ 'quick_view.decrease' | t }}" data-step="-1">&minus;</button>
           <input
             type="number"
             id="QuickViewQuantity-{{ product.id }}"
-            class="quick-view__quantity-input"
+            class="quantity-stepper__input"
             name="quantity"
             value="1"
             min="1"
             inputmode="numeric"
           >
-          <button type="button" class="quick-view__step" aria-label="{{ 'quick_view.increase' | t }}" data-step="1">+</button>
+          <button type="button" class="quantity-stepper__button" aria-label="{{ 'quick_view.increase' | t }}" data-step="1">+</button>
         </div>
         <button
           type="submit"

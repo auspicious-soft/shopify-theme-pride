@@ -9,16 +9,48 @@
   if section.settings.ask_for_options and product.selected_variant == null
     assign ask_first = true
   endif
+  assign simple = false
+  if section.settings.layout == 'simple'
+    assign simple = true
+  endif
+  assign marquee = false
+  if section.settings.autoplay and simple == false
+    assign marquee = true
+  endif
   assign rating = product.metafields.reviews.rating.value
   assign rating_count = product.metafields.reviews.rating_count.value | default: 0
 -%}
+
+{%- capture price -%}
+  <div class="purchase-bar__price" aria-live="polite" data-price>
+    {%- if current -%}
+      {%- if current.compare_at_price > current.price -%}
+        <span class="visually-hidden">{{ 'product_card.sale_price' | t }}</span>
+        <span class="purchase-bar__price-current">{{ current.price | money }}</span>
+        <span class="visually-hidden">{{ 'product_card.regular_price' | t }}</span>
+        <s class="purchase-bar__price-compare">{{ current.compare_at_price | money }}</s>
+      {%- else -%}
+        <span class="purchase-bar__price-current">{{ current.price | money }}</span>
+      {%- endif -%}
+      {%- if current.unit_price_measurement -%}
+        <span class="purchase-bar__unit">
+          {{- current.unit_price | money }}/
+          {%- if current.unit_price_measurement.reference_value != 1 -%}
+            {{- current.unit_price_measurement.reference_value -}}
+          {%- endif -%}
+          {{- current.unit_price_measurement.reference_unit -}}
+        </span>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endcapture -%}
 
 {{ 'main-product.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'scroll-slider.js' | asset_url }}" type="module"></script>
 <script src="{{ 'main-product.js' | asset_url }}" type="module"></script>
 
 <main-product
-  class="main-product section-padding color-{{ section.settings.color_scheme.id }}"
+  class="main-product{% if simple %} main-product--simple main-product--image-{{ section.settings.image_position }}{% endif %} section-padding color-{{ section.settings.color_scheme.id }}"
   style="--gallery-height: {{ section.settings.gallery_height }}px; --gallery-gap: {{ section.settings.gallery_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   data-section-id="{{ section.id }}"
   data-product-url="{{ product.url }}"
@@ -26,7 +58,7 @@
   <scroll-slider
     class="product-gallery"
     data-drag
-    {% if section.settings.autoplay %}
+    {% if marquee %}
       data-marquee="{{ section.settings.marquee_speed }}"
     {% endif %}
   >
@@ -45,6 +77,13 @@
           if section.index <= 2 and forloop.index <= 3
             assign loading = 'eager'
           endif
+          if simple and forloop.index > 1
+            assign loading = 'lazy'
+          endif
+          assign gallery_sizes = '(min-width: 750px) 640px, 85vw'
+          if simple
+            assign gallery_sizes = '(min-width: 990px) 50vw, 100vw'
+          endif
           if section.index <= 2 and forloop.first
             assign priority = 'high'
           endif
@@ -58,7 +97,7 @@
                 | image_tag:
                   alt: media.alt,
                   class: 'product-gallery__image',
-                  sizes: '(min-width: 750px) 640px, 85vw',
+                  sizes: gallery_sizes,
                   widths: '400, 640, 900, 1280, 1600',
                   loading: loading,
                   fetchpriority: priority
@@ -77,7 +116,22 @@
         </div>
       {%- endfor -%}
     </div>
-    {%- if section.settings.autoplay -%}
+    {%- if simple and product.media.size > 1 -%}
+      <div class="product-gallery__thumbs" role="group" aria-label="{{ 'banner_carousel.thumbnails' | t }}" data-motion="none">
+        {%- for media in product.media -%}
+          <button
+            type="button"
+            class="product-gallery__thumb media-thumb"
+            aria-label="{{ 'banner_carousel.go_to' | t: index: forloop.index, count: product.media.size }}"
+            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-media-thumb="{{ media.id }}"
+          >
+            {{ media.preview_image | image_url: width: 240 | image_tag: alt: '', class: 'product-gallery__image', sizes: '80px', widths: '80, 160, 240', loading: 'lazy' }}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if marquee -%}
       <button
         type="button"
         class="product-gallery__toggle media-toggle"
@@ -93,7 +147,7 @@
     {%- endif -%}
   </scroll-slider>
 
-  <div class="purchase-bar" data-purchase-bar data-motion="none">
+  <div class="{% if simple %}product-info{% else %}purchase-bar{% endif %}" data-purchase-bar data-motion="none">
     {%- form 'product', product, class: 'purchase-bar__form' -%}
       <input
         type="hidden"
@@ -108,7 +162,7 @@
           {%- if section.settings.show_vendor and product.vendor != blank -%}
             <p class="purchase-bar__vendor">{{ product.vendor | escape }}</p>
           {%- endif -%}
-          <{{ section.settings.heading_tag }} class="purchase-bar__title section-heading title-size--{{ section.settings.title_size }}">
+          <{{ section.settings.heading_tag }} class="purchase-bar__title section-heading {% if simple %}heading-size--{{ section.settings.heading_size }}{% else %}title-size--{{ section.settings.title_size }}{% endif %}">
             {{- product_title | escape -}}
           </{{ section.settings.heading_tag }}>
         </div>
@@ -128,6 +182,10 @@
         {%- endif -%}
       </div>
 
+      {%- if simple -%}
+        {{ price }}
+      {%- endif -%}
+
       {%- unless product == blank or product.has_only_default_variant -%}
         {%- for option in product.options_with_values -%}
           {%- liquid
@@ -141,12 +199,14 @@
             endfor
             assign has_swatches = false
             assign default_id = ''
+            assign selected_name = ''
             for value in option.values
               if value.swatch
                 assign has_swatches = true
               endif
               if value.selected
                 assign default_id = value.id
+                assign selected_name = value | escape
               endif
             endfor
             assign show_prompt = false
@@ -155,6 +215,12 @@
             endif
           -%}
           <div class="purchase-bar__group" data-option>
+            {%- if simple -%}
+              <span class="purchase-bar__label" aria-hidden="true">
+                {{ option.name | escape }}
+                {%- if has_swatches %}: <span data-option-value>{{ selected_name }}</span>{%- endif -%}
+              </span>
+            {%- endif -%}
             {%- if has_swatches -%}
               <fieldset class="purchase-bar__swatches" data-picker>
                 <legend class="visually-hidden">{{ option.name | escape }}</legend>
@@ -165,6 +231,7 @@
                       name="Option-{{ section.id }}-{{ option.position }}"
                       value="{{ value.id }}"
                       autocomplete="off"
+                      data-name="{{ value | escape }}"
                       data-product-url="{{ value.product_url }}"
                       {% if value.selected %}
                         checked
@@ -252,27 +319,31 @@
       {%- endunless -%}
 
       <div class="purchase-bar__buy">
-        <div class="purchase-bar__price" aria-live="polite" data-price>
-          {%- if current -%}
-            {%- if current.compare_at_price > current.price -%}
-              <span class="visually-hidden">{{ 'product_card.sale_price' | t }}</span>
-              <span class="purchase-bar__price-current">{{ current.price | money }}</span>
-              <span class="visually-hidden">{{ 'product_card.regular_price' | t }}</span>
-              <s class="purchase-bar__price-compare">{{ current.compare_at_price | money }}</s>
-            {%- else -%}
-              <span class="purchase-bar__price-current">{{ current.price | money }}</span>
-            {%- endif -%}
-            {%- if current.unit_price_measurement -%}
-              <span class="purchase-bar__unit">
-                {{- current.unit_price | money }}/
-                {%- if current.unit_price_measurement.reference_value != 1 -%}
-                  {{- current.unit_price_measurement.reference_value -}}
-                {%- endif -%}
-                {{- current.unit_price_measurement.reference_unit -}}
-              </span>
-            {%- endif -%}
-          {%- endif -%}
-        </div>
+        {%- unless simple -%}
+          {{ price }}
+        {%- endunless -%}
+        {%- if simple and section.settings.show_quantity -%}
+          {%- assign quantity_rule = current.quantity_rule -%}
+          <div class="purchase-bar__quantity quantity-stepper">
+            <label class="visually-hidden" for="ProductQuantity-{{ section.id }}">{{ 'quick_view.quantity' | t }}</label>
+            <button type="button" class="quantity-stepper__button" aria-label="{{ 'quick_view.decrease' | t }}" data-step="-1">&minus;</button>
+            <input
+              type="number"
+              id="ProductQuantity-{{ section.id }}"
+              class="quantity-stepper__input"
+              name="quantity"
+              value="{{ quantity_rule.min | default: 1 }}"
+              min="{{ quantity_rule.min | default: 1 }}"
+              step="{{ quantity_rule.increment | default: 1 }}"
+              {% if quantity_rule.max %}
+                max="{{ quantity_rule.max }}"
+              {% endif %}
+              inputmode="numeric"
+              data-quantity
+            >
+            <button type="button" class="quantity-stepper__button" aria-label="{{ 'quick_view.increase' | t }}" data-step="1">+</button>
+          </div>
+        {%- endif -%}
         <button
           type="submit"
           name="add"
@@ -293,7 +364,19 @@
       </div>
 
       <p class="purchase-bar__error" role="alert" data-error hidden></p>
+      {%- if simple and section.settings.show_checkout_button and product != blank -%}
+        <div
+          class="purchase-bar__checkout"
+          {% if request.design_mode %}
+            data-editor
+          {% endif %}
+        >{{ form | payment_button }}</div>
+      {%- endif -%}
     {%- endform -%}
+
+    {%- if simple and section.settings.show_description and product.description != blank -%}
+      <div class="product-info__description">{{ product.description }}</div>
+    {%- endif -%}
   </div>
 
   {%- if size_guide -%}
@@ -317,8 +400,31 @@
   },
   "settings": [
     {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout_header",
+      "info": "t:main_product.layout_info",
+      "options": [
+        { "value": "showcase", "label": "t:main_product.layouts.showcase" },
+        { "value": "simple", "label": "t:main_product.layouts.simple" }
+      ],
+      "default": "showcase"
+    },
+    {
       "type": "header",
       "content": "t:main_product.gallery_header"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:scroll_showcase.image_position",
+      "info": "t:labels.desktop_only",
+      "options": [
+        { "value": "left", "label": "t:scroll_showcase.image_positions.left" },
+        { "value": "right", "label": "t:scroll_showcase.image_positions.right" }
+      ],
+      "default": "left",
+      "visible_if": "{{ section.settings.layout == 'simple' }}"
     },
     {
       "type": "range",
@@ -339,13 +445,15 @@
       "max": 40,
       "step": 2,
       "unit": "px",
-      "default": 16
+      "default": 16,
+      "visible_if": "{{ section.settings.layout != 'simple' }}"
     },
     {
       "type": "checkbox",
       "id": "autoplay",
       "label": "t:main_product.autoplay",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.layout != 'simple' }}"
     },
     {
       "type": "range",
@@ -357,7 +465,7 @@
       "step": 10,
       "unit": "px",
       "default": 60,
-      "visible_if": "{{ section.settings.autoplay }}"
+      "visible_if": "{{ section.settings.autoplay and section.settings.layout != 'simple' }}"
     },
     {
       "type": "header",
@@ -378,7 +486,21 @@
         { "value": "medium", "label": "t:labels.title_sizes.medium" },
         { "value": "large", "label": "t:labels.title_sizes.large" }
       ],
-      "default": "small"
+      "default": "small",
+      "visible_if": "{{ section.settings.layout != 'simple' }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.title_size",
+      "options": [
+        { "value": "small", "label": "t:labels.heading_sizes.small" },
+        { "value": "medium", "label": "t:labels.heading_sizes.medium" },
+        { "value": "large", "label": "t:labels.heading_sizes.large" },
+        { "value": "xlarge", "label": "t:labels.heading_sizes.xlarge" }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.layout == 'simple' }}"
     },
     {
       "type": "select",
@@ -411,6 +533,28 @@
       "id": "reviews_link",
       "label": "t:main_product.reviews_link",
       "visible_if": "{{ section.settings.show_rating }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "t:main_product.show_quantity",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'simple' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_checkout_button",
+      "label": "t:main_product.show_checkout_button",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'simple' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:main_product.show_description",
+      "info": "t:main_product.show_description_info",
+      "default": false,
+      "visible_if": "{{ section.settings.layout == 'simple' }}"
     },
     {
       "type": "header",

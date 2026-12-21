@@ -241,7 +241,7 @@ class QuickViewProduct extends HTMLElement {
   }
 
   stepQuantity(change) {
-    const input = this.querySelector(".quick-view__quantity-input");
+    const input = this.querySelector(".quantity-stepper__input");
     input.value = Math.max(1, (Number(input.value) || 1) + change);
   }
 

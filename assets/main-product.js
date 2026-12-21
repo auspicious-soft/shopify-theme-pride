@@ -18,6 +18,17 @@ class MainProduct extends HTMLElement {
     }, { signal });
     this.form.addEventListener("submit", (event) => this.onSubmit(event), { signal });
 
+    this.addEventListener("click", (event) => {
+      const thumb = event.target.closest("[data-media-thumb]");
+      if (thumb) this.showMedia(thumb.dataset.mediaThumb);
+      const step = event.target.closest("[data-step]");
+      if (step) this.stepQuantity(Number(step.dataset.step));
+    }, { signal });
+    this.thumbs = [...this.querySelectorAll("[data-media-thumb]")];
+    if (this.thumbs.length) {
+      this.track.addEventListener("scroll", () => this.markThumb(), { passive: true, signal });
+    }
+
     // Theme editor: selecting the size guide block previews its drawer.
     this.addEventListener("shopify:block:select", (event) => {
       if (event.target.matches("[data-size-guide]")) window.themeDrawer?.open(event.target);
@@ -26,11 +37,13 @@ class MainProduct extends HTMLElement {
       if (event.target.matches("[data-size-guide]")) window.themeDrawer?.close(event.target);
     }, { signal });
 
-    // The footer reserves this height (main-product.css).
-    this.resizeObserver = new ResizeObserver(() => {
-      document.documentElement.style.setProperty("--purchase-bar-height", `${this.bar.offsetHeight}px`);
-    });
-    this.resizeObserver.observe(this.bar);
+    // The footer and the promo cards leave room for the floating bar; the simple layout has none.
+    if (this.bar.matches(".purchase-bar")) {
+      this.resizeObserver = new ResizeObserver(() => {
+        document.documentElement.style.setProperty("--purchase-bar-height", `${this.bar.offsetHeight}px`);
+      });
+      this.resizeObserver.observe(this.bar);
+    }
 
     if (new URL(window.location.href).searchParams.has("variant")) this.showMedia(this.idInput.dataset.mediaId, "instant");
   }
@@ -64,6 +77,8 @@ class MainProduct extends HTMLElement {
       return;
     }
     this.showError("");
+    const name = target.closest("[data-option]").querySelector("[data-option-value]");
+    if (name) name.textContent = target.dataset.name;
     this.pending = this.loadVariant();
   }
 
@@ -103,6 +118,7 @@ class MainProduct extends HTMLElement {
     this.price.innerHTML = fresh.querySelector("[data-price]").innerHTML;
     this.button.textContent = button.textContent.trim();
     this.button.disabled = button.disabled;
+    this.updateQuantityRules(fresh.querySelector("[data-quantity]"));
 
     // Availability depends on the other options, so labels and swatches refresh in place.
     for (const option of this.form.querySelectorAll("[data-option] option:not([value=''])")) {
@@ -127,6 +143,33 @@ class MainProduct extends HTMLElement {
       url.searchParams.set("variant", id.value);
       window.history.replaceState(window.history.state, "", url);
     }
+  }
+
+  /** Quantity rules can differ per variant. */
+  updateQuantityRules(fresh) {
+    const input = this.querySelector("[data-quantity]");
+    if (!input || !fresh) return;
+    for (const name of ["min", "max", "step"]) {
+      if (fresh.hasAttribute(name)) input.setAttribute(name, fresh.getAttribute(name));
+      else input.removeAttribute(name);
+    }
+    this.stepQuantity(0);
+  }
+
+  /** Changes the quantity within the variant's minimum, maximum and increment. */
+  stepQuantity(direction) {
+    const input = this.querySelector("[data-quantity]");
+    const min = Number(input.min) || 1;
+    const step = Number(input.step) || 1;
+    const max = input.max ? Number(input.max) : Infinity;
+    const wanted = (Number(input.value) || min) + direction * step;
+    input.value = Math.min(Math.max(min + Math.round((wanted - min) / step) * step, min), max);
+  }
+
+  /** Simple layout: marks the thumbnail of the photo in view. */
+  markThumb() {
+    const index = Math.round(Math.abs(this.track.scrollLeft) / this.track.clientWidth);
+    this.thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", String(i === index)));
   }
 
   /** Scrolls the strip, never the page, to a media item. */

@@ -141,17 +141,12 @@
     --promo-space-top: calc(var(--site-top-height, 0px) + 12px);
     --promo-space-bottom: calc(var(--purchase-bar-height, 0px) + 24px);
   }
-  .promo-cards-runway.is-pinned .promo-cards__card {
-    max-height: calc(100svh - var(--promo-space-top) - var(--promo-space-bottom));
-  }
   .promo-cards-runway.is-pinned .promo-cards__content {
-    flex: 1 0 auto;
     gap: 16px;
     padding: 16px;
   }
   .promo-cards-runway.is-pinned .promo-cards__media {
-    flex: 0 1 auto;
-    min-height: 0;
+    max-height: var(--promo-media-height);
   }
 }
 

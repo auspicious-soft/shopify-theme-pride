@@ -1,5 +1,9 @@
 /* Main product: media strip, floating purchase bar and size guide. */
 
+.main-product {
+  display: block;
+}
+
 /* Gallery */
 .product-gallery {
   position: relative;
@@ -294,6 +298,175 @@ a.purchase-bar__reviews {
   .purchase-bar__submit {
     flex: none;
     width: 250px;
+  }
+}
+
+/* Simple layout: gallery with thumbnails beside the product info. */
+.main-product--simple {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-inline: max(var(--page-margin), (100% - var(--page-width)) / 2 + var(--page-margin));
+}
+.main-product--simple .product-gallery {
+  min-width: 0;
+  margin-top: 16px;
+}
+.main-product--simple .product-gallery__track {
+  justify-content: flex-start;
+  gap: 0;
+  border-radius: var(--radius-medium);
+  scroll-snap-type: x mandatory;
+}
+.main-product--simple .product-gallery__slide {
+  width: 100%;
+}
+.product-gallery__thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 4px;
+  margin-inline: -4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.product-gallery__thumb {
+  width: 64px;
+  aspect-ratio: 4 / 5;
+}
+.product-gallery__thumb > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-info {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  min-width: 0;
+  margin-bottom: 32px;
+}
+.product-info .purchase-bar__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.product-info .purchase-bar__form::before {
+  content: none;
+}
+.product-info .purchase-bar__product {
+  display: grid;
+  order: 0;
+  justify-content: stretch;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.product-info .purchase-bar__title {
+  display: block;
+}
+.product-info .purchase-bar__rating {
+  display: flex;
+  align-items: center;
+}
+.product-info .purchase-bar__price {
+  display: flex;
+  flex-wrap: wrap;
+  order: 0;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+}
+.product-info .purchase-bar__price-current {
+  font-size: var(--font-size-h4);
+}
+.product-info .purchase-bar__price-compare {
+  font-size: var(--text-size-medium);
+}
+/* Label and size guide link on one line, the picker below */
+.product-info .purchase-bar__group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+.purchase-bar__label {
+  font-size: var(--text-size-medium);
+  font-weight: 500;
+}
+.product-info [data-picker] {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+.product-info .purchase-bar__guide {
+  grid-row: 1;
+  grid-column: 2;
+}
+.product-info .purchase-bar__swatches {
+  --swatch-size: 28px;
+  gap: 12px;
+  max-width: none;
+}
+.product-info .purchase-bar__select {
+  --select-background: var(--color-background-secondary);
+  width: 100%;
+}
+.product-info .purchase-bar__buy {
+  display: flex;
+  gap: 12px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+.product-info .quantity-stepper {
+  background-color: var(--color-background-secondary);
+}
+.product-info .purchase-bar__submit {
+  flex: 1 1 auto;
+  width: auto;
+}
+.purchase-bar__checkout {
+  --shopify-accelerated-checkout-button-border-radius: var(--button-large-radius);
+}
+.purchase-bar__checkout .shopify-payment-button__button {
+  border-radius: var(--button-large-radius);
+}
+/* No express checkout until every option is chosen and in stock. */
+.product-info:has(option[value=""]:checked, .purchase-bar__submit[disabled]) .purchase-bar__checkout:not([data-editor]) {
+  display: none;
+}
+.product-info__description {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}
+.product-info__description > * + * {
+  margin-top: 12px;
+}
+.product-info__description :is(ul, ol) {
+  padding-inline-start: 18px;
+}
+@media screen and (min-width: 990px) {
+  .main-product--simple {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 56px;
+  }
+  .main-product--simple .product-gallery,
+  .product-info {
+    margin-block: 24px 40px;
+  }
+  .main-product--image-right .product-gallery {
+    order: 1;
+  }
+  /* The info stays in view beside the photos. */
+  .product-info {
+    position: sticky;
+    top: calc(var(--site-top-height, 0px) + 24px);
+    align-self: start;
   }
 }
 

@@ -515,6 +515,46 @@ input[type="submit"] {
   outline-offset: var(--focus-offset);
 }
 
+/* Quantity stepper: minus and plus buttons around the number (quick view, product page). */
+.quantity-stepper {
+  display: flex;
+  flex: none;
+  align-items: center;
+  border-radius: var(--style-border-radius-inputs);
+  background-color: var(--color-background);
+}
+.quantity-stepper__button {
+  width: 36px;
+  height: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-foreground);
+  font-size: var(--text-size-large);
+  cursor: pointer;
+}
+.quantity-stepper__input {
+  width: 40px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  appearance: textfield;
+}
+.quantity-stepper__input::-webkit-inner-spin-button,
+.quantity-stepper__input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+.quantity-stepper__button:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
 /* Swatch dot (snippets/swatch.liquid), right after its radio input; size from --swatch-size. */
 .swatch {
   display: block;
