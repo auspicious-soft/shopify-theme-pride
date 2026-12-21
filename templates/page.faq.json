@@ -41,8 +41,8 @@
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "How do I find the right size?",
-            "answer": "<p>Check our size guide on each product page for measurements and fit details. If you’re between sizes, feel free to contact us for assistance.</p>"
+            "question": "How can I place an order?",
+            "answer": "<p>Browse our collection, select your favourite products, add them to your cart, and proceed to checkout. Enter your shipping details, choose a payment method, and confirm your order.</p>"
           }
         },
         "question_2": {
