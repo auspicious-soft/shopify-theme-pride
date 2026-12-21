@@ -308,37 +308,9 @@ a.purchase-bar__reviews {
   gap: 24px;
   padding-inline: max(var(--page-margin), (100% - var(--page-width)) / 2 + var(--page-margin));
 }
-.main-product--simple .product-gallery {
-  min-width: 0;
+.main-product--simple .thumb-gallery {
+  --thumb-gallery-height: min(var(--gallery-height), 100svh);
   margin-top: 16px;
-}
-.main-product--simple .product-gallery__track {
-  justify-content: flex-start;
-  gap: 0;
-  border-radius: var(--radius-medium);
-  scroll-snap-type: x mandatory;
-}
-.main-product--simple .product-gallery__slide {
-  width: 100%;
-}
-.product-gallery__thumbs {
-  display: flex;
-  gap: 8px;
-  margin-top: 8px;
-  padding: 4px;
-  margin-inline: -4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.product-gallery__thumb {
-  width: 64px;
-  aspect-ratio: 4 / 5;
-}
-.product-gallery__thumb > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .product-info {
   display: grid;
@@ -455,11 +427,11 @@ a.purchase-bar__reviews {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 56px;
   }
-  .main-product--simple .product-gallery,
+  .main-product--simple .thumb-gallery,
   .product-info {
     margin-block: 24px 40px;
   }
-  .main-product--image-right .product-gallery {
+  .main-product--image-right .thumb-gallery {
     order: 1;
   }
   /* The info stays in view beside the photos. */

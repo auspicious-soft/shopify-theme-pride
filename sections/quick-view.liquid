@@ -12,62 +12,33 @@
   if current.compare_at_price > current.price
     assign on_sale = true
   endif
-  assign image = current.featured_image | default: product.featured_image
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
 -%}
 
 <quick-view-product
   class="quick-view"
   data-cart-add-url="{{ routes.cart_add_url }}"
   data-money-format="{{ shop.money_format | escape }}"
-  data-title-id="QuickViewTitle-{{ product.id }}"
+  data-media-id="{{ current.featured_media.id }}"
 >
-  <div class="quick-view__media">
-    <div class="quick-view__image-wrap">
-      {%- if image -%}
-        {{
-          image
-          | image_url: width: 1200
-          | image_tag:
-            alt: image.alt,
-            class: 'quick-view__image',
-            sizes: '(min-width: 750px) 45vw, 100vw',
-            widths: '500, 800, 1000, 1200'
-        }}
-      {%- else -%}
-        {{ 'product-apparel-1' | placeholder_svg_tag: 'quick-view__image quick-view__image--placeholder' }}
-      {%- endif -%}
-    </div>
-
-    {%- if product.images.size > 1 -%}
-      <ul class="quick-view__thumbs" role="list" data-motion="none">
-        {%- for thumb in product.images limit: 8 -%}
-          {%- capture srcset -%}
-            {{ thumb | image_url: width: 500 }} 500w, {{ thumb | image_url: width: 800 }} 800w, {{ thumb | image_url: width: 1200 }} 1200w
-          {%- endcapture -%}
-          <li>
-            <button
-              type="button"
-              class="quick-view__thumb media-thumb"
-              aria-label="{{ 'product_card.show_image' | t: index: forloop.index, count: product.images.size }}"
-              aria-pressed="{% if thumb.id == image.id %}true{% else %}false{% endif %}"
-              data-image-id="{{ thumb.id }}"
-              data-src="{{ thumb | image_url: width: 1200 }}"
-              data-srcset="{{ srcset | strip }}"
-              data-alt="{{ thumb.alt | escape }}"
-            >
-              {{ thumb | image_url: width: 120, height: 120, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
-            </button>
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
-  </div>
+  {% render 'product-thumb-gallery', product: product, sizes: '(min-width: 750px) 420px, 100vw', eager: true, class: 'quick-view__media' %}
 
   <div class="quick-view__info">
-    {%- if product.vendor != blank -%}
-      <p class="quick-view__vendor">{{ product.vendor | escape }}</p>
-    {%- endif -%}
-    <h3 class="quick-view__title" id="QuickViewTitle-{{ product.id }}">{{ product.title | escape }}</h3>
+    <div class="quick-view__heading">
+      {%- if product.vendor != blank -%}
+        <p class="quick-view__vendor">{{ product.vendor | escape }}</p>
+      {%- endif -%}
+      <h3 class="section-heading heading-size--small">{{ product.title | escape }}</h3>
+      {%- if rating and rating_count > 0 -%}
+        <p class="quick-view__rating">
+          <span role="img" aria-label="{{ 'product.rating_label' | t: rating: rating.rating, max: rating.scale_max }}">
+            {{- rating.rating }}/{{ rating.scale_max | round -}}
+          </span>
+          <span class="quick-view__reviews">{{ 'product.reviews' | t: count: rating_count }}</span>
+        </p>
+      {%- endif -%}
+    </div>
 
     <div class="quick-view__price" aria-live="polite">
       <span class="quick-view__price-current" data-price>{{ current.price | money }}</span>
@@ -81,32 +52,64 @@
 
       {%- unless product.has_only_default_variant -%}
         {%- for option in product.options_with_values -%}
-          {%- assign option_index = forloop.index -%}
+          {%- liquid
+            assign has_swatches = false
+            for value in option.values
+              if value.swatch
+                assign has_swatches = true
+              endif
+            endfor
+          -%}
           <fieldset class="quick-view__option" data-option-index="{{ forloop.index0 }}">
             <legend class="quick-view__option-label">
-              {{ option.name | escape }}:
-              <span class="quick-view__option-selected" data-option-selected>{{ option.selected_value | escape }}</span>
+              {{ option.name | escape }}
+              {%- if has_swatches %}: <span data-option-selected>{{ option.selected_value | escape }}</span>{%- endif -%}
             </legend>
-            <div class="quick-view__values">
-              {%- for value in option.values -%}
-                <label class="quick-view__value{% if value.swatch %} quick-view__value--swatch{% endif %}">
-                  <input
-                    type="radio"
-                    class="quick-view__radio"
-                    name="QuickViewOption-{{ product.id }}-{{ option_index }}"
-                    value="{{ value | escape }}"
-                    {% if value.selected %}
-                      checked
-                    {% endif %}
-                  >
-                  {%- if value.swatch -%}
+            {%- if has_swatches -%}
+              <div class="quick-view__swatches">
+                {%- for value in option.values -%}
+                  <label class="quick-view__value">
+                    <input
+                      type="radio"
+                      class="quick-view__radio"
+                      name="QuickViewOption-{{ product.id }}-{{ option.position }}"
+                      value="{{ value | escape }}"
+                      autocomplete="off"
+                      data-option-value
+                      {% if value.selected %}
+                        checked
+                      {% endif %}
+                      {% unless value.available %}
+                        data-unavailable
+                      {% endunless %}
+                    >
                     {% render 'swatch', value: value %}
-                  {%- else -%}
-                    <span class="quick-view__pill">{{ value | escape }}</span>
-                  {%- endif -%}
-                </label>
-              {%- endfor -%}
-            </div>
+                  </label>
+                {%- endfor -%}
+              </div>
+            {%- else -%}
+              {%- assign option_label = option.name | escape -%}
+              <custom-select class="select select--pill quick-view__select">
+                <select aria-label="{{ option_label }}" autocomplete="off">
+                  {%- for value in option.values -%}
+                    {%- assign value_label = value | escape -%}
+                    {%- assign sold_out_label = 'product.sold_out_value' | t: value: value_label -%}
+                    <option
+                      value="{{ value_label }}"
+                      data-label="{{ value_label }}"
+                      data-sold-out-label="{{ sold_out_label }}"
+                      data-option-value
+                      {% if value.selected %}
+                        selected
+                      {% endif %}
+                    >
+                      {%- if value.available %}{{ value_label }}{% else %}{{ sold_out_label }}{% endif -%}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+              </custom-select>
+            {%- endif -%}
           </fieldset>
         {%- endfor -%}
       {%- endunless -%}

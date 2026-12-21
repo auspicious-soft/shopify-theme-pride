@@ -111,6 +111,8 @@ async function openQuickView(trigger) {
     body.replaceChildren(...doc.querySelectorAll('link[rel="stylesheet"]'), content);
     body.scrollTop = 0;
     window.themeDrawer.open(drawer, trigger);
+    // Needs the open drawer: a hidden slider can't scroll.
+    content.showMedia(content.dataset.mediaId, "instant");
   } catch (error) {
     if (error.name !== "AbortError") window.location.href = trigger.dataset.quickView;
   } finally {
@@ -164,17 +166,15 @@ class QuickViewProduct extends HTMLElement {
     this.form = this.querySelector("[data-quick-view-form]");
     this.submit = this.querySelector("[data-add-button]");
     this.error = this.querySelector("[data-error]");
-    this.image = this.querySelector(".quick-view__image");
+    this.track = this.querySelector("[data-track]");
 
     this.controller = new AbortController();
     const { signal } = this.controller;
 
     this.addEventListener("change", (event) => {
-      if (event.target.matches(".quick-view__radio")) this.onOptionChange();
+      if (event.target.closest("[data-option-index]")) this.onOptionChange();
     }, { signal });
     this.addEventListener("click", (event) => {
-      const thumb = event.target.closest(".quick-view__thumb");
-      if (thumb) this.showImage(thumb);
       const step = event.target.closest("[data-step]");
       if (step) this.stepQuantity(Number(step.dataset.step));
     }, { signal });
@@ -187,7 +187,7 @@ class QuickViewProduct extends HTMLElement {
 
   selectedOptions() {
     return [...this.querySelectorAll("[data-option-index]")].map(
-      (fieldset) => fieldset.querySelector(".quick-view__radio:checked")?.value,
+      (fieldset) => fieldset.querySelector("select, .quick-view__radio:checked")?.value,
     );
   }
 
@@ -202,6 +202,24 @@ class QuickViewProduct extends HTMLElement {
       selected.every((value, index) => item.options[index] === value),
     );
     this.updateVariant(variant);
+    this.updateAvailability(selected);
+  }
+
+  /** Marks the values that are sold out with the other choices. */
+  updateAvailability(selected) {
+    for (const fieldset of this.querySelectorAll("[data-option-index]")) {
+      const position = Number(fieldset.dataset.optionIndex);
+      for (const value of fieldset.querySelectorAll("[data-option-value]")) {
+        const available = this.variants.some(
+          (item) =>
+            item.available &&
+            item.options.every((option, index) => option === (index === position ? value.value : selected[index])),
+        );
+        if (value.matches("option")) value.textContent = available ? value.dataset.label : value.dataset.soldOutLabel;
+        else value.toggleAttribute("data-unavailable", !available);
+      }
+      fieldset.querySelector("custom-select")?.sync?.();
+    }
   }
 
   updateVariant(variant) {
@@ -225,19 +243,13 @@ class QuickViewProduct extends HTMLElement {
     this.submit.disabled = !variant.available;
     this.submit.textContent = variant.available ? this.strings.add : this.strings.sold_out;
 
-    const imageId = variant.featured_image?.id;
-    const thumb = imageId && this.querySelector(`.quick-view__thumb[data-image-id="${imageId}"]`);
-    if (thumb) this.showImage(thumb);
+    if (variant.featured_media) this.showMedia(variant.featured_media.id);
   }
 
-  showImage(thumb) {
-    if (!this.image) return;
-    this.image.srcset = thumb.dataset.srcset ?? "";
-    this.image.src = thumb.dataset.src ?? this.image.src;
-    this.image.alt = thumb.dataset.alt ?? "";
-    for (const button of this.querySelectorAll(".quick-view__thumb")) {
-      button.setAttribute("aria-pressed", String(button === thumb));
-    }
+  showMedia(id, behavior) {
+    const slides = [...(this.track?.children ?? [])];
+    const index = slides.findIndex((slide) => slide.dataset.mediaId === String(id));
+    if (index !== -1) this.track.closest("scroll-slider").goTo?.(index, behavior);
   }
 
   stepQuantity(change) {
