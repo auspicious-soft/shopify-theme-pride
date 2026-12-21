@@ -57,7 +57,7 @@
   {%- for block in section.blocks -%}
     {%- liquid
       assign collection = block.settings.collection
-      assign banner_image = block.settings.banner_image | default: collection.featured_image
+      assign banner_image = block.settings.banner_image
       assign banner_title = block.settings.banner_title | default: collection.title
       assign banner_link = block.settings.banner_link | default: collection.url | default: routes.collections_url
       assign products_to_show = section.settings.products_to_show
@@ -400,7 +400,6 @@
           "type": "image_picker",
           "id": "banner_image",
           "label": "t:multi_collection.collection.banner_image",
-          "info": "t:multi_collection.collection.banner_image_info",
           "visible_if": "{{ block.settings.show_banner }}"
         },
         {

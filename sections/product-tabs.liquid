@@ -1,5 +1,5 @@
 {%- liquid
-  assign image = section.settings.image | default: product.media[1].preview_image | default: product.featured_image
+  assign image = section.settings.image
   # Empty tabs are skipped on the storefront and kept in the theme editor.
   assign visible = ','
   assign tab_count = 0
@@ -238,7 +238,6 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:product_tabs.image",
-      "info": "t:product_tabs.image_info",
       "visible_if": "{{ section.settings.show_image }}"
     },
     {

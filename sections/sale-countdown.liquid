@@ -92,7 +92,13 @@
               loading: 'lazy'
           }}
         {%- else -%}
-          {{ 'lifestyle-2' | placeholder_svg_tag: 'sale-countdown__image sale-countdown__image--placeholder' }}
+          {%- liquid
+            assign placeholder_class = 'sale-countdown__image sale-countdown__image--placeholder'
+            if section.settings.image_mobile
+              assign placeholder_class = placeholder_class | append: ' sale-countdown__image--desktop'
+            endif
+          -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: placeholder_class }}
         {%- endif -%}
         {%- if section.settings.image_mobile -%}
           {{

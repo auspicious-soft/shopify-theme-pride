@@ -688,9 +688,16 @@
           "content": "t:header.mega_menu.left_header"
         },
         {
+          "type": "checkbox",
+          "id": "show_left_image",
+          "label": "t:header.mega_menu.show_left_image",
+          "default": true
+        },
+        {
           "type": "image_picker",
           "id": "left_image",
-          "label": "t:header.mega_menu.left_image"
+          "label": "t:header.mega_menu.left_image",
+          "visible_if": "{{ block.settings.show_left_image }}"
         },
         {
           "type": "select",
@@ -711,7 +718,7 @@
             }
           ],
           "default": "banner",
-          "visible_if": "{{ block.settings.left_image != blank }}"
+          "visible_if": "{{ block.settings.show_left_image }}"
         },
         {
           "type": "range",
@@ -723,7 +730,7 @@
           "step": 5,
           "unit": "%",
           "default": 150,
-          "visible_if": "{{ block.settings.left_image != blank }}"
+          "visible_if": "{{ block.settings.show_left_image }}"
         },
         {
           "type": "color_scheme",
@@ -731,7 +738,7 @@
           "label": "t:header.mega_menu.left_color_scheme",
           "info": "t:header.mega_menu.left_color_scheme_info",
           "default": "scheme-2",
-          "visible_if": "{{ block.settings.left_image != blank and block.settings.left_image_layout == 'background' }}"
+          "visible_if": "{{ block.settings.show_left_image and block.settings.left_image_layout == 'background' }}"
         },
         {
           "type": "range",
@@ -742,7 +749,7 @@
           "step": 5,
           "unit": "%",
           "default": 50,
-          "visible_if": "{{ block.settings.left_image != blank and block.settings.left_image_layout == 'background' }}"
+          "visible_if": "{{ block.settings.show_left_image and block.settings.left_image_layout == 'background' }}"
         },
         {
           "type": "text",

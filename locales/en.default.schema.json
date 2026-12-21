@@ -117,6 +117,7 @@
       "menu_item": "Menu item",
       "menu_item_info": "Title of a top-level menu link with sub-links, e.g. Women.",
       "left_header": "Left panel",
+      "show_left_image": "Show image",
       "left_image": "Image",
       "left_image_layout": "Image layout",
       "left_image_height": "Image height",
@@ -781,7 +782,6 @@
       "banner_header": "Banner",
       "show_banner": "Show banner",
       "banner_image": "Banner image",
-      "banner_image_info": "Empty uses the collection image.",
       "banner_title": "Banner title",
       "banner_title_info": "Empty uses the collection title.",
       "banner_button_label": "Banner button label",
@@ -1171,6 +1171,7 @@
       "option_names_info": "Option names, separated by commas.",
       "title": "Popup title",
       "show_product_title": "Show product title",
+      "show_image": "Show image",
       "image": "Image",
       "chart_header": "Size chart",
       "chart": "Chart",
@@ -1190,7 +1191,6 @@
     "image_header": "Image",
     "show_image": "Show image",
     "image": "Image",
-    "image_info": "Blank uses a product image.",
     "tab_label": "Tab label",
     "description": {
       "name": "Product description"

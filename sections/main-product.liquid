@@ -660,9 +660,16 @@
           "default": "t:main_product.size_guide.defaults.text"
         },
         {
+          "type": "checkbox",
+          "id": "show_image",
+          "label": "t:main_product.size_guide.show_image",
+          "default": true
+        },
+        {
           "type": "image_picker",
           "id": "image",
-          "label": "t:main_product.size_guide.image"
+          "label": "t:main_product.size_guide.image",
+          "visible_if": "{{ block.settings.show_image }}"
         },
         {
           "type": "header",

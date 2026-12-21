@@ -73,7 +73,13 @@
                   style: focal_style
               }}
             {%- else -%}
-              {{ placeholder | placeholder_svg_tag: 'banner-carousel__image banner-carousel__image--placeholder' }}
+              {%- liquid
+                assign placeholder_class = 'banner-carousel__image banner-carousel__image--placeholder'
+                if block.settings.image_mobile
+                  assign placeholder_class = placeholder_class | append: ' banner-carousel__image--desktop'
+                endif
+              -%}
+              {{ placeholder | placeholder_svg_tag: placeholder_class }}
             {%- endif -%}
             {%- if block.settings.image_mobile -%}
               {{

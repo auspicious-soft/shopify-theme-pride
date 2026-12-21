@@ -514,6 +514,10 @@ a.purchase-bar__reviews {
   height: 100%;
   object-fit: cover;
 }
+.size-guide__image--placeholder {
+  fill: var(--color-foreground-secondary);
+  background-color: var(--color-background-secondary);
+}
 .size-guide__chart {
   overflow-x: auto;
   border-radius: var(--radius-small);
