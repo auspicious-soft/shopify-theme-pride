@@ -100,18 +100,7 @@
                     {% endif %}
                   >
                   {%- if value.swatch -%}
-                    {%- liquid
-                      assign swatch_style = ''
-                      if value.swatch.color
-                        assign swatch_style = '--swatch-color: ' | append: value.swatch.color | append: ';'
-                      endif
-                      if value.swatch.image
-                        assign swatch_url = value.swatch.image | image_url: width: 60
-                        assign swatch_style = swatch_style | append: ' --swatch-image: url(' | append: swatch_url | append: ');'
-                      endif
-                    -%}
-                    <span class="quick-view__swatch" style="{{ swatch_style }}" title="{{ value | escape }}"></span>
-                    <span class="visually-hidden">{{ value | escape }}</span>
+                    {% render 'swatch', value: value %}
                   {%- else -%}
                     <span class="quick-view__pill">{{ value | escape }}</span>
                   {%- endif -%}

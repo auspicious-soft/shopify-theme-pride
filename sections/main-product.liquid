@@ -1,0 +1,516 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign placeholder_title = 'product_card.placeholder_title' | t
+  assign product_title = product.title | default: placeholder_title
+  assign size_guide = section.blocks | where: 'type', 'size_guide' | first
+  assign size_guide_id = 'SizeGuide-' | append: section.id
+  assign size_names = size_guide.settings.option_names | downcase | split: ','
+  assign ask_first = false
+  if section.settings.ask_for_options and product.selected_variant == null
+    assign ask_first = true
+  endif
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+-%}
+
+{{ 'main-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'scroll-slider.js' | asset_url }}" type="module"></script>
+<script src="{{ 'main-product.js' | asset_url }}" type="module"></script>
+
+<main-product
+  class="main-product section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--gallery-height: {{ section.settings.gallery_height }}px; --gallery-gap: {{ section.settings.gallery_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  data-section-id="{{ section.id }}"
+  data-product-url="{{ product.url }}"
+>
+  <scroll-slider class="product-gallery" data-drag>
+    <div
+      class="product-gallery__track"
+      role="group"
+      tabindex="0"
+      aria-label="{{ 'product.gallery' | t }}"
+      data-motion="none"
+      data-track
+    >
+      {%- for media in product.media -%}
+        {%- liquid
+          assign loading = 'lazy'
+          assign priority = 'auto'
+          if section.index <= 2 and forloop.index <= 3
+            assign loading = 'eager'
+          endif
+          if section.index <= 2 and forloop.first
+            assign priority = 'high'
+          endif
+        -%}
+        <div class="product-gallery__slide" data-media-id="{{ media.id }}">
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              {{
+                media
+                | image_url: width: 1600
+                | image_tag:
+                  alt: media.alt,
+                  class: 'product-gallery__image',
+                  sizes: '(min-width: 750px) 640px, 85vw',
+                  widths: '400, 640, 900, 1280, 1600',
+                  loading: loading,
+                  fetchpriority: priority
+              }}
+            {%- when 'external_video' -%}
+              {{ media | external_video_url | external_video_tag: loading: 'lazy' }}
+            {%- when 'video' -%}
+              {{ media | video_tag: controls: true, image_size: '1280x', preload: 'none' }}
+            {%- else -%}
+              {{ media | media_tag }}
+          {%- endcase -%}
+        </div>
+      {%- else -%}
+        <div class="product-gallery__slide">
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'product-gallery__image product-gallery__image--placeholder' }}
+        </div>
+      {%- endfor -%}
+    </div>
+  </scroll-slider>
+
+  <div class="purchase-bar" data-purchase-bar data-motion="none">
+    {%- form 'product', product, class: 'purchase-bar__form' -%}
+      <input
+        type="hidden"
+        name="id"
+        value="{{ current.id }}"
+        data-variant-id
+        data-media-id="{{ current.featured_media.id }}"
+      >
+
+      <div class="purchase-bar__product">
+        <div class="purchase-bar__heading">
+          {%- if section.settings.show_vendor and product.vendor != blank -%}
+            <p class="purchase-bar__vendor">{{ product.vendor | escape }}</p>
+          {%- endif -%}
+          <{{ section.settings.heading_tag }} class="purchase-bar__title section-heading title-size--{{ section.settings.title_size }}">
+            {{- product_title | escape -}}
+          </{{ section.settings.heading_tag }}>
+        </div>
+        {%- if section.settings.show_rating and rating and rating_count > 0 -%}
+          <div class="purchase-bar__rating">
+            <span role="img" aria-label="{{ 'product.rating_label' | t: rating: rating.rating, max: rating.scale_max }}">
+              {{- rating.rating }}/{{ rating.scale_max | round -}}
+            </span>
+            {%- if section.settings.reviews_link != blank -%}
+              <a href="{{ section.settings.reviews_link }}" class="purchase-bar__reviews">
+                {{- 'product.reviews' | t: count: rating_count -}}
+              </a>
+            {%- else -%}
+              <span class="purchase-bar__reviews">{{ 'product.reviews' | t: count: rating_count }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- unless product == blank or product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          {%- liquid
+            assign option_name = option.name | downcase | strip
+            assign is_size = false
+            for name in size_names
+              assign size_name = name | strip
+              if size_name == option_name
+                assign is_size = true
+              endif
+            endfor
+            assign has_swatches = false
+            assign default_id = ''
+            for value in option.values
+              if value.swatch
+                assign has_swatches = true
+              endif
+              if value.selected
+                assign default_id = value.id
+              endif
+            endfor
+            assign show_prompt = false
+            if ask_first and option.values.size > 1
+              assign show_prompt = true
+            endif
+          -%}
+          <div class="purchase-bar__group" data-option>
+            {%- if has_swatches -%}
+              <fieldset class="purchase-bar__swatches" data-picker>
+                <legend class="visually-hidden">{{ option.name | escape }}</legend>
+                {%- for value in option.values -%}
+                  <label class="purchase-bar__swatch">
+                    <input
+                      type="radio"
+                      name="Option-{{ section.id }}-{{ option.position }}"
+                      value="{{ value.id }}"
+                      autocomplete="off"
+                      data-product-url="{{ value.product_url }}"
+                      {% if value.selected %}
+                        checked
+                      {% endif %}
+                      {% unless value.available %}
+                        data-unavailable
+                      {% endunless %}
+                    >
+                    {% render 'swatch', value: value %}
+                  </label>
+                {%- endfor -%}
+              </fieldset>
+            {%- else -%}
+              {%- assign option_label = option.name | escape -%}
+              <custom-select class="select select--pill purchase-bar__select" data-picker>
+                <select
+                  aria-label="{{ option_label }}"
+                  autocomplete="off"
+                  data-default="{{ default_id }}"
+                  data-prompt="{{ 'product.choose_option' | t: option: option_label }}"
+                >
+                  {%- if show_prompt -%}
+                    <option value="" selected disabled hidden>
+                      {{- 'product.select_option' | t: option: option_label -}}
+                    </option>
+                  {%- endif -%}
+                  {%- for value in option.values -%}
+                    {%- assign value_label = value | escape -%}
+                    <option
+                      value="{{ value.id }}"
+                      data-product-url="{{ value.product_url }}"
+                      {% if value.selected and show_prompt == false %}
+                        selected
+                      {% endif %}
+                    >
+                      {%- if value.available -%}
+                        {{ value_label }}
+                      {%- else -%}
+                        {{ 'product.sold_out_value' | t: value: value_label }}
+                      {%- endif -%}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <span class="select__arrow" aria-hidden="true">{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
+              </custom-select>
+            {%- endif -%}
+            {%- if size_guide and is_size -%}
+              <button
+                type="button"
+                class="purchase-bar__guide"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                data-drawer-open="{{ size_guide_id }}"
+              >
+                {{- size_guide.settings.link_label | escape -}}
+              </button>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+
+        <noscript>
+          <style>
+            [data-picker] {
+              display: none;
+            }
+          </style>
+          <span class="select select--pill purchase-bar__select">
+            <select name="id" aria-label="{{ 'product.variant_label' | t }}">
+              {%- for variant in product.variants -%}
+                <option
+                  value="{{ variant.id }}"
+                  {% if variant.id == current.id %}
+                    selected
+                  {% endif %}
+                  {% unless variant.available %}
+                    disabled
+                  {% endunless %}
+                >
+                  {{- variant.title | escape -}}
+                </option>
+              {%- endfor -%}
+            </select>
+          </span>
+        </noscript>
+      {%- endunless -%}
+
+      <div class="purchase-bar__buy">
+        <div class="purchase-bar__price" aria-live="polite" data-price>
+          {%- if current -%}
+            {%- if current.compare_at_price > current.price -%}
+              <span class="visually-hidden">{{ 'product_card.sale_price' | t }}</span>
+              <span class="purchase-bar__price-current">{{ current.price | money }}</span>
+              <span class="visually-hidden">{{ 'product_card.regular_price' | t }}</span>
+              <s class="purchase-bar__price-compare">{{ current.compare_at_price | money }}</s>
+            {%- else -%}
+              <span class="purchase-bar__price-current">{{ current.price | money }}</span>
+            {%- endif -%}
+            {%- if current.unit_price_measurement -%}
+              <span class="purchase-bar__unit">
+                {{- current.unit_price | money }}/
+                {%- if current.unit_price_measurement.reference_value != 1 -%}
+                  {{- current.unit_price_measurement.reference_value -}}
+                {%- endif -%}
+                {{- current.unit_price_measurement.reference_unit -}}
+              </span>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+        <button
+          type="submit"
+          name="add"
+          class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }} purchase-bar__submit"
+          data-add-button
+          {% unless current.available %}
+            disabled
+          {% endunless %}
+        >
+          {%- if current == null -%}
+            {{ 'quick_view.unavailable' | t }}
+          {%- elsif current.available -%}
+            {{ 'product_card.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'product_card.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      </div>
+
+      <p class="purchase-bar__error" role="alert" data-error hidden></p>
+    {%- endform -%}
+  </div>
+
+  {%- if size_guide -%}
+    {% render 'size-guide-drawer', id: size_guide_id, block: size_guide, product_title: product.title %}
+  {%- endif -%}
+
+  <template data-strings>
+    <span data-key="error">{{ 'quick_view.error' | t }}</span>
+    <span data-key="load_error">{{ 'product.load_error' | t }}</span>
+    <span data-key="added">{{ 'product_card.added' | t }}</span>
+  </template>
+</main-product>
+
+{% schema %}
+{
+  "name": "t:main_product.name",
+  "tag": "section",
+  "class": "main-product-section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:main_product.gallery_header"
+    },
+    {
+      "type": "range",
+      "id": "gallery_height",
+      "label": "t:main_product.gallery_height",
+      "info": "t:labels.desktop_only",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 860
+    },
+    {
+      "type": "range",
+      "id": "gallery_gap",
+      "label": "t:main_product.gallery_gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "t:main_product.bar_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:main_product.show_vendor",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        { "value": "small", "label": "t:labels.title_sizes.small" },
+        { "value": "medium", "label": "t:labels.title_sizes.medium" },
+        { "value": "large", "label": "t:labels.title_sizes.large" }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        { "value": "h1", "label": "t:labels.heading_tags.h1" },
+        { "value": "h2", "label": "t:labels.heading_tags.h2" },
+        { "value": "h3", "label": "t:labels.heading_tags.h3" },
+        { "value": "h4", "label": "t:labels.heading_tags.h4" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "checkbox",
+      "id": "ask_for_options",
+      "label": "t:main_product.ask_for_options",
+      "info": "t:main_product.ask_for_options_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "t:main_product.show_rating",
+      "info": "t:main_product.show_rating_info",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "reviews_link",
+      "label": "t:main_product.reviews_link",
+      "visible_if": "{{ section.settings.show_rating }}"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:labels.button_style",
+      "options": [
+        { "value": "primary", "label": "t:labels.button_styles.primary" },
+        { "value": "secondary", "label": "t:labels.button_styles.secondary" }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:labels.button_size",
+      "options": [
+        { "value": "small", "label": "t:labels.button_sizes.small" },
+        { "value": "medium", "label": "t:labels.button_sizes.medium" },
+        { "value": "large", "label": "t:labels.button_sizes.large" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "size_guide",
+      "name": "t:main_product.size_guide.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:main_product.size_guide.link_label",
+          "default": "t:main_product.size_guide.defaults.title"
+        },
+        {
+          "type": "text",
+          "id": "option_names",
+          "label": "t:main_product.size_guide.option_names",
+          "info": "t:main_product.size_guide.option_names_info",
+          "default": "t:main_product.size_guide.defaults.option_names"
+        },
+        {
+          "type": "header",
+          "content": "t:labels.content_header"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:main_product.size_guide.title",
+          "default": "t:main_product.size_guide.defaults.title"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading",
+          "default": "t:main_product.size_guide.defaults.heading"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_product_title",
+          "label": "t:main_product.size_guide.show_product_title",
+          "default": true
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "t:main_product.size_guide.defaults.text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:main_product.size_guide.image"
+        },
+        {
+          "type": "header",
+          "content": "t:main_product.size_guide.chart_header"
+        },
+        {
+          "type": "text",
+          "id": "chart_heading",
+          "label": "t:labels.heading",
+          "default": "t:main_product.size_guide.defaults.chart_heading"
+        },
+        {
+          "type": "textarea",
+          "id": "chart",
+          "label": "t:main_product.size_guide.chart",
+          "info": "t:main_product.size_guide.chart_info",
+          "default": "t:main_product.size_guide.defaults.chart"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:main_product.name",
+      "blocks": [
+        {
+          "type": "size_guide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

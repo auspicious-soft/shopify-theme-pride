@@ -58,6 +58,9 @@ async function addToCart(url, formData) {
   return data;
 }
 
+// Shared with other scripts (main-product.js), like window.themeDrawer.
+window.themeCart = { add: addToCart, announce };
+
 /* ---------- Card "Add to cart" ---------- */
 
 document.addEventListener("submit", async (event) => {

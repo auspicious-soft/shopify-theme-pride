@@ -153,23 +153,7 @@
   background-color: var(--color-button);
   color: var(--color-button-text);
 }
-.quick-view__swatch {
-  display: block;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--swatch-image, none) center / cover, var(--swatch-color, var(--color-border));
-  box-shadow:
-    0 0 0 2px var(--color-background-secondary),
-    0 0 0 3px transparent;
-}
-.quick-view__radio:checked + .quick-view__swatch {
-  box-shadow:
-    0 0 0 2px var(--color-background-secondary),
-    0 0 0 3px var(--color-foreground);
-}
-.quick-view__radio:focus-visible + .quick-view__pill,
-.quick-view__radio:focus-visible + .quick-view__swatch {
+.quick-view__radio:focus-visible + .quick-view__pill {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }

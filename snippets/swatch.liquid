@@ -1,0 +1,21 @@
+{%- doc -%}
+  Color or image swatch dot (.swatch in base.css). Place it right after its radio input.
+
+  @param {object} value - Product option value with a swatch.
+
+  @example
+  {% render 'swatch', value: value %}
+{%- enddoc -%}
+
+{%- liquid
+  assign swatch_style = ''
+  if value.swatch.color
+    assign swatch_style = '--swatch-color: ' | append: value.swatch.color | append: ';'
+  endif
+  if value.swatch.image
+    assign swatch_url = value.swatch.image | image_url: width: 60
+    assign swatch_style = swatch_style | append: ' --swatch-image: url(' | append: swatch_url | append: ');'
+  endif
+-%}
+<span class="swatch" style="{{ swatch_style }}" title="{{ value | escape }}"></span>
+<span class="visually-hidden">{{ value | escape }}</span>

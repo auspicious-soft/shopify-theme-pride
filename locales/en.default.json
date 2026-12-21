@@ -557,6 +557,17 @@
     "sort_label": "Sort by"
   },
   "product": {
-    "variant_label": "Variant"
+    "variant_label": "Variant",
+    "gallery": "Product media",
+    "select_option": "Select {{ option }}",
+    "choose_option": "Please select {{ option }}.",
+    "sold_out_value": "{{ value }} – Sold out",
+    "rating_label": "Rated {{ rating }} out of {{ max }}",
+    "reviews": {
+      "one": "{{ count }} Review",
+      "other": "{{ count }} Reviews"
+    },
+    "size_guide_close": "Close size guide",
+    "load_error": "Couldn’t load this option. Please try again."
   }
 }

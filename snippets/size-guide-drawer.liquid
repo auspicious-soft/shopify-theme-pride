@@ -1,0 +1,107 @@
+{%- doc -%}
+  Size guide drawer, filled by the main-product "Size guide" block.
+
+  @param {string} id - Dialog id, opened with data-drawer-open.
+  @param {object} block - The size_guide block.
+  @param {string} [product_title] - Shown under the intro heading.
+
+  @example
+  {% render 'size-guide-drawer', id: size_guide_id, block: size_guide, product_title: product.title %}
+{%- enddoc -%}
+
+{%- liquid
+  assign guide = block.settings
+  assign guide_title = guide.title | default: guide.link_label
+  assign focal_style = ''
+  if guide.image.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: guide.image.presentation.focal_point
+  endif
+  assign chart_label = guide.chart_heading | default: guide_title
+  assign chart_rows = guide.chart | strip | newline_to_br | strip_newlines | split: '<br />'
+-%}
+
+<dialog
+  id="{{ id }}"
+  class="{% render 'drawer-class', class: 'size-guide' %}"
+  aria-labelledby="{{ id }}-title"
+  data-motion="none"
+  data-size-guide
+  {{ block.shopify_attributes }}
+>
+  <div class="drawer__header">
+    <h2 id="{{ id }}-title" class="drawer__title section-heading heading-size--{{ settings.drawer_heading_size }}">
+      {{- guide_title | escape -}}
+    </h2>
+    <button type="button" class="drawer__close" data-drawer-close>
+      {{- 'icon-close.svg' | inline_asset_content -}}
+      <span class="visually-hidden">{{ 'product.size_guide_close' | t }}</span>
+    </button>
+  </div>
+
+  <div class="drawer__body size-guide__body">
+    {%- if guide.heading != blank or guide.text != blank or guide.image or guide.show_product_title -%}
+      <div class="size-guide__intro">
+        <div class="size-guide__copy">
+          {%- if guide.heading != blank -%}
+            <h3 class="section-heading heading-size--small">{{ guide.heading | escape }}</h3>
+          {%- endif -%}
+          {%- if guide.show_product_title and product_title != blank -%}
+            <p class="size-guide__product section-heading">{{ product_title | escape }}</p>
+          {%- endif -%}
+          {%- if guide.text != blank -%}
+            <div class="size-guide__text">{{ guide.text }}</div>
+          {%- endif -%}
+        </div>
+        {%- if guide.image -%}
+          <div class="size-guide__media">
+            {{
+              guide.image
+              | image_url: width: 1000
+              | image_tag:
+                alt: guide.image.alt,
+                class: 'size-guide__image',
+                sizes: '(min-width: 750px) 440px, 100vw',
+                widths: '400, 700, 1000',
+                loading: 'lazy',
+                style: focal_style
+            }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if chart_rows.size > 0 -%}
+      {%- if guide.chart_heading != blank -%}
+        <h3 class="section-heading heading-size--small">{{ guide.chart_heading | escape }}</h3>
+      {%- endif -%}
+      <div class="size-guide__chart" role="region" tabindex="0" aria-label="{{ chart_label | escape }}">
+        <table class="size-guide__table">
+          {%- assign header_cells = chart_rows.first | split: '|' -%}
+          <thead>
+            <tr>
+              {%- for cell in header_cells -%}
+                <th scope="col">{{ cell | strip | escape }}</th>
+              {%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- for row in chart_rows offset: 1 -%}
+              {%- if row != blank -%}
+                {%- assign cells = row | split: '|' -%}
+                <tr>
+                  {%- for cell in cells -%}
+                    {%- if forloop.first -%}
+                      <th scope="row">{{ cell | strip | escape }}</th>
+                    {%- else -%}
+                      <td>{{ cell | strip | escape }}</td>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>

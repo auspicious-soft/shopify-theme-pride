@@ -1139,5 +1139,38 @@
     "show_count": "Show result count",
     "results_per_page": "Results per page",
     "grid_header": "Result grid"
+  },
+  "main_product": {
+    "name": "Product",
+    "gallery_header": "Gallery",
+    "gallery_height": "Image height",
+    "gallery_gap": "Image spacing",
+    "bar_header": "Purchase bar",
+    "show_vendor": "Show vendor",
+    "ask_for_options": "Ask shoppers to choose options",
+    "ask_for_options_info": "Dropdowns start on “Select…”.",
+    "show_rating": "Show rating",
+    "show_rating_info": "Needs a product reviews app.",
+    "reviews_link": "Reviews link",
+    "size_guide": {
+      "name": "Size guide",
+      "link_label": "Link label",
+      "option_names": "Show next to option",
+      "option_names_info": "Option names, separated by commas.",
+      "title": "Popup title",
+      "show_product_title": "Show product title",
+      "image": "Image",
+      "chart_header": "Size chart",
+      "chart": "Chart",
+      "chart_info": "One row per line, cells separated by |.",
+      "defaults": {
+        "title": "Size Guide",
+        "option_names": "Size",
+        "heading": "Find Your Fit:",
+        "text": "<p>Use the measurements below to find your ideal size. If you’re between sizes, we recommend sizing up for a more relaxed feel.</p>",
+        "chart_heading": "Use our size guide to find your fit.",
+        "chart": "Size | XS | S | M | L | XL\nBust (in) | 32.5 – 33.5 | 34.0 – 35.0 | 36.0 – 37.5 | 38.0 – 40.0 | 41.0 – 43.0\nWaist (in) | 24.5 – 25.5 | 26.0 – 27.0 | 28.0 – 29.5 | 30.0 – 32.0 | 33.0 – 35.0\nHip (in) | 34.5 – 35.5 | 36.0 – 37.0 | 38.0 – 39.5 | 40.0 – 42.0 | 43.0 – 45.0\nSleeve Length (in) | 22.5 | 23.0 | 23.5 | 24.0 | 24.5\nLength (in) | 24.0 | 24.5 | 25.0 | 25.5 | 26.0"
+      }
+    }
   }
 }

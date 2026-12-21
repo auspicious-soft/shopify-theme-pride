@@ -515,6 +515,27 @@ input[type="submit"] {
   outline-offset: var(--focus-offset);
 }
 
+/* Swatch dot (snippets/swatch.liquid), right after its radio input; size from --swatch-size. */
+.swatch {
+  display: block;
+  width: var(--swatch-size, 24px);
+  height: var(--swatch-size, 24px);
+  border-radius: 50%;
+  background: var(--swatch-image, none) center / cover, var(--swatch-color, var(--color-border));
+  box-shadow:
+    0 0 0 2px var(--color-background-secondary),
+    0 0 0 3px transparent;
+}
+input:checked + .swatch {
+  box-shadow:
+    0 0 0 2px var(--color-background-secondary),
+    0 0 0 3px var(--color-foreground);
+}
+input:focus-visible + .swatch {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
 /* Media toggle: round play/pause button. */
 .media-toggle {
   display: grid;
@@ -931,6 +952,9 @@ select {
   border-radius: calc(var(--radius-small) * 0.6);
   cursor: pointer;
   user-select: none;
+}
+.select__option[hidden] {
+  display: none;
 }
 .select__option.is-active {
   background-color: var(--color-background-secondary);

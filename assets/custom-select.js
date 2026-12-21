@@ -128,6 +128,7 @@ class CustomSelect extends HTMLElement {
         item.textContent = option.textContent.trim();
         if (option.lang) item.lang = option.lang;
         if (option.disabled) item.setAttribute("aria-disabled", "true");
+        item.hidden = option.hidden;
         return item;
       }),
     );
