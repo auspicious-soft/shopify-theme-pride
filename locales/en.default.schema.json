@@ -1268,5 +1268,54 @@
     "defaults": {
       "heading": "You May Also Like"
     }
+  },
+  "contact": {
+    "name": "Contact",
+    "layouts": {
+      "split": "Card beside form",
+      "banner": "Form over image"
+    },
+    "form_position": "Form position",
+    "positions": {
+      "left": "Left",
+      "right": "Right"
+    },
+    "heading_info": "Blank uses the page title.",
+    "text_info": "Blank uses the page content.",
+    "details_heading": "Contact details heading",
+    "image_header": "Image",
+    "show_image": "Show image",
+    "image": "Image",
+    "form_header": "Form",
+    "topics": "Topics",
+    "topics_info": "Separated by commas. Blank hides the dropdown.",
+    "show_phone": "Show phone field",
+    "card_color_scheme": "Card color scheme",
+    "form_color_scheme": "Form color scheme",
+    "detail": {
+      "name": "Contact detail",
+      "icon": "Icon",
+      "icons": {
+        "email": "Email",
+        "phone": "Phone",
+        "location": "Location",
+        "clock": "Clock",
+        "chat": "Chat",
+        "none": "None"
+      },
+      "text_info": "Blank uses your store’s email, phone or address, by icon."
+    },
+    "defaults": {
+      "heading": "Get in Touch.",
+      "text": "<p>Questions about sizing, an order or a piece you love? Send us a message and we’ll help.</p>",
+      "details_heading": "Other ways to reach us",
+      "topics": "Order help, Product question, Returns, Something else",
+      "button_label": "Send Message",
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Address",
+      "reply": "Replies",
+      "reply_text": "<p>We read every message and reply as soon as we can.</p>"
+    }
   }
 }

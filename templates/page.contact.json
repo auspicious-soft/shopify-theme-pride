@@ -1,0 +1,85 @@
+{
+  "sections": {
+    "contact": {
+      "type": "contact",
+      "blocks": {
+        "email": {
+          "type": "detail",
+          "settings": {
+            "icon": "email",
+            "heading": "Email"
+          }
+        },
+        "phone": {
+          "type": "detail",
+          "settings": {
+            "icon": "phone",
+            "heading": "Phone"
+          }
+        },
+        "address": {
+          "type": "detail",
+          "settings": {
+            "icon": "location",
+            "heading": "Address"
+          }
+        },
+        "reply": {
+          "type": "detail",
+          "settings": {
+            "icon": "chat",
+            "heading": "Replies",
+            "text": "<p>We read every message and reply as soon as we can.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "email",
+        "phone",
+        "address",
+        "reply"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship and how long does delivery take?",
+            "answer": "<p>Shipping options and delivery estimates for your address are shown at checkout.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange my order?",
+            "answer": "<p>See our refund policy for details on returns and exchanges.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_2",
+        "question_3",
+        "question_5"
+      ],
+      "settings": {
+        "show_card": false,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "contact",
+    "faq"
+  ]
+}
