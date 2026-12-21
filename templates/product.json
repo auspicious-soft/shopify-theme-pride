@@ -1,34 +1,84 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
       "blocks": {
         "size_guide": {
-          "type": "size_guide"
+          "type": "size_guide",
+          "settings": {
+            "link_label": "Size Guide",
+            "option_names": "Size",
+            "title": "Size Guide",
+            "heading": "Find Your Fit:",
+            "show_product_title": true,
+            "text": "<p>Use the measurements below to find your ideal size. If you’re between sizes, we recommend sizing up for a more relaxed feel.</p>",
+            "chart_heading": "Use our size guide to find your fit.",
+            "chart": "Size | XS | S | M | L | XL\nBust (in) | 32.5 – 33.5 | 34.0 – 35.0 | 36.0 – 37.5 | 38.0 – 40.0 | 41.0 – 43.0\nWaist (in) | 24.5 – 25.5 | 26.0 – 27.0 | 28.0 – 29.5 | 30.0 – 32.0 | 33.0 – 35.0\nHip (in) | 34.5 – 35.5 | 36.0 – 37.0 | 38.0 – 39.5 | 40.0 – 42.0 | 43.0 – 45.0\nSleeve Length (in) | 22.5 | 23.0 | 23.5 | 24.0 | 24.5\nLength (in) | 24.0 | 24.5 | 25.0 | 25.5 | 26.0"
+          }
         }
       },
       "block_order": [
         "size_guide"
       ],
-      "settings": {}
+      "settings": {
+        "layout": "simple",
+        "image_position": "left",
+        "gallery_height": 860,
+        "gallery_gap": 16,
+        "autoplay": true,
+        "marquee_speed": 50,
+        "show_vendor": true,
+        "title_size": "small",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "ask_for_options": true,
+        "show_rating": true,
+        "reviews_link": "",
+        "show_quantity": true,
+        "show_checkout_button": true,
+        "show_description": false,
+        "button_style": "primary",
+        "button_size": "large",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     },
     "tabs": {
       "type": "product-tabs",
       "blocks": {
         "description_1": {
           "type": "description",
-          "settings": {}
+          "settings": {
+            "label": "Product Details",
+            "heading": "Product Details"
+          }
         },
         "text_2": {
           "type": "text",
-          "settings": {}
+          "settings": {
+            "label": "Specifications",
+            "heading": "Specifications",
+            "text": "<p>Each piece is chosen for its materials, fit and finish. Contact us if you’d like more detail about this item.</p>",
+            "page": ""
+          }
         },
         "text_3": {
           "type": "text",
           "settings": {
             "label": "Shipping & Returns",
             "heading": "Shipping & Returns",
-            "text": "<p>Shipping options and delivery estimates are shown at checkout. See our refund policy for details on returns and exchanges.</p>"
+            "text": "<p>Shipping options and delivery estimates are shown at checkout. See our refund policy for details on returns and exchanges.</p>",
+            "page": ""
           }
         }
       },
@@ -37,7 +87,17 @@
         "text_2",
         "text_3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Everything You Need to Know.",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text_size": "medium",
+        "show_image": true,
+        "image_position": "right",
+        "color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
     },
     "promo": {
       "type": "promo-cards",
@@ -47,7 +107,8 @@
           "settings": {
             "heading": "Effortless by Nature. Timeless by Design.",
             "text": "<p>Discover everyday essentials and refined wardrobe staples designed for comfort, versatility and effortless style.</p>",
-            "button_label": "Explore the Collection"
+            "button_label": "Explore the Collection",
+            "button_link": ""
           }
         },
         "card_2": {
@@ -55,7 +116,8 @@
           "settings": {
             "heading": "Meet Your New Favorites.",
             "text": "<p>Explore the latest additions, featuring fresh styles, considered details and versatile pieces for the season ahead.</p>",
-            "button_label": "Shop New Arrivals"
+            "button_label": "Shop New Arrivals",
+            "button_link": ""
           }
         }
       },
@@ -63,7 +125,23 @@
         "card_1",
         "card_2"
       ],
-      "settings": {}
+      "settings": {
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text_size": "medium",
+        "button_style": "primary",
+        "button_size": "medium",
+        "parallax": "subtle",
+        "overlay_opacity": 20,
+        "pin_on_scroll": true,
+        "height": 600,
+        "card_width": 1070,
+        "card_gap": 24,
+        "card_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
     },
     "faq": {
       "type": "faq",
@@ -111,11 +189,39 @@
         "question_4",
         "question_5"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text_size": "medium",
+        "open_first": true,
+        "show_card": true,
+        "card_heading": "Can’t find your answer?",
+        "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
+        "card_color_scheme": "",
+        "button_label": "Let’s Talk",
+        "button_link": "",
+        "button_style": "primary",
+        "button_size": "medium",
+        "color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 0
+      }
     },
     "related": {
       "type": "related-products",
-      "settings": {}
+      "settings": {
+        "heading": "You May Also Like",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "products_to_show": 8,
+        "card_width": 328,
+        "card_gap": 16,
+        "show_navigation": true,
+        "color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
     }
   },
   "order": [
