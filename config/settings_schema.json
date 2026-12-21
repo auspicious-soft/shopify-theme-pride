@@ -1100,6 +1100,20 @@
       },
       {
         "type": "header",
+        "content": "t:theme_settings.drawers.localization_header"
+      },
+      {
+        "type": "range",
+        "id": "drawer_localization_width",
+        "label": "t:theme_settings.drawers.localization_width",
+        "min": 400,
+        "max": 900,
+        "step": 10,
+        "unit": "px",
+        "default": 700
+      },
+      {
+        "type": "header",
         "content": "t:theme_settings.drawers.overlay_header"
       },
       {

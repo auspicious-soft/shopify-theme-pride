@@ -12,8 +12,8 @@
  *   "Open menus on" setting is Hover, keeps one open at a time, closes on
  *   Escape, an outside click or when focus leaves, and flips a dropdown that
  *   would run off the right edge.
- * - <localization-form>: a <details> dropdown (same open/close handling as
- *   the menus) styled as a boarding pass; see the class below.
+ * - <localization-form>: the country and language popup, a shared .drawer;
+ *   see the class below.
  *
  * As custom elements they set themselves up again whenever the theme editor
  * re-renders the section.
@@ -32,6 +32,7 @@ class SiteHeader extends HTMLElement {
 
     // Shopify's account popup closes 180ms after its close event; the class plays the drawer's exit.
     for (const account of this.querySelectorAll("shopify-account")) {
+      this.styleAccount(account);
       account.addEventListener("open", () => account.classList.remove("is-closing"), { signal });
       account.addEventListener("close", () => {
         account.classList.add("is-closing");
@@ -53,6 +54,15 @@ class SiteHeader extends HTMLElement {
       },
       { signal },
     );
+  }
+
+  /** Loads the drawer heading and close button styles into the account popup's shadow root. */
+  async styleAccount(account) {
+    await customElements.whenDefined("shopify-account");
+    if (!account.shadowRoot || !account.dataset.styles || account.shadowRoot.querySelector("[data-theme-styles]")) return;
+    const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href: account.dataset.styles });
+    link.dataset.themeStyles = "";
+    account.shadowRoot.append(link);
   }
 
   // Publishes the announcement bar + header height so a section under the
@@ -93,8 +103,7 @@ class SiteHeader extends HTMLElement {
       const item = menu.closest("li");
       const summary = menu.querySelector("summary");
 
-      // Hover opens only the main menus; the localization dropdown opens on click.
-      if (hover && nav.contains(menu)) {
+      if (hover) {
         item.addEventListener(
           "pointerenter",
           (event) => {
@@ -145,7 +154,6 @@ class SiteHeader extends HTMLElement {
         if (event.key !== "Escape") return;
         const open = this.menus.find((menu) => menu.open);
         if (!open) return;
-        event.preventDefault(); // keeps the menu drawer open when its localization dropdown closes
         open.open = false;
         open.querySelector("summary")?.focus();
       },
@@ -273,18 +281,18 @@ class SiteHeader extends HTMLElement {
 }
 
 /**
- * Boarding-pass localization selector (snippets/header-localization.liquid).
- * Clicking a country or language radio stamps the choice into the ticket and
- * applies it at once: the form posts in the background while a bar fills
- * the panel top, the bar completes, then the page moves to the new locale. Adds the country search and A–Z rail
- * (hidden without JavaScript, where a fallback button submits).
+ * Country and language popup (snippets/localization-drawer.liquid). A click on
+ * a country or language applies it at once: the form posts in the background
+ * while a bar fills the popup's top edge, then the page moves to the new
+ * locale. Adds the country search and A–Z rail (hidden without JavaScript,
+ * where a fallback button submits).
  */
 class LocalizationForm extends HTMLElement {
   connectedCallback() {
     this.controller = new AbortController();
     const { signal } = this.controller;
     this.form = this.querySelector("form");
-    this.details = this.querySelector("details");
+    this.drawer = this.closest("dialog");
     this.list = this.querySelector("[data-country-list]");
     if (!this.form) return;
 
@@ -294,9 +302,7 @@ class LocalizationForm extends HTMLElement {
       this.apply();
     }, { signal });
 
-    this.details?.addEventListener("toggle", () => {
-      if (this.details.open) this.revealCurrent();
-    }, { signal });
+    this.drawer?.addEventListener("drawer:open", () => this.revealCurrent(), { signal });
 
     this.setupSearch(signal);
   }
@@ -310,13 +316,12 @@ class LocalizationForm extends HTMLElement {
     if (this.busy) return;
     this.busy = true;
     this.setAttribute("aria-busy", "true");
-    const panel = this.querySelector(".header-localization__panel");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // One continuous fill: 90% over 4s (held there while waiting), the last 10% after.
     const total = 5000;
     const fill = still
       ? null
-      : panel?.animate?.(
+      : this.drawer?.animate?.(
           [
             { scale: "0 1", easing: "cubic-bezier(0.1, 0.6, 0.3, 1)" },
             { scale: "0.9 1", offset: 0.8, easing: "linear" },

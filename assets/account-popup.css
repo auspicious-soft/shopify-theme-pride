@@ -1,0 +1,62 @@
+/* Loaded inside <shopify-account> (assets/header.js): its heading row and close button follow .drawer__header and .drawer__close (base.css). */
+.dialog .account {
+  --popup-padding: 40px;
+}
+@media screen and (max-width: 750px) {
+  .dialog .account {
+    --popup-padding: 20px;
+  }
+}
+.dialog .account .account__header {
+  gap: 16px;
+  align-items: center;
+  margin-inline: var(--popup-padding);
+  padding: calc(var(--popup-padding) * 0.75) 0 20px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+.dialog .account .account__header-content {
+  padding: 0;
+}
+.dialog .account .account__heading {
+  min-height: 0;
+  font-style: var(--font-heading--style);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+.dialog .account .account__content {
+  margin-top: 0;
+  padding: 24px var(--popup-padding) var(--popup-padding);
+}
+.dialog .account .account__close {
+  width: 40px;
+  height: 40px;
+  margin-inline-end: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  color: var(--color-foreground);
+  transition: background-color var(--motion-duration) var(--motion-ease);
+}
+.dialog .account .account__close:hover {
+  background: var(--color-background-secondary);
+}
+.dialog .account .account__close:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+.dialog .account .account__close svg {
+  width: 24px;
+  height: 24px;
+}
+/* The theme's own cross (icon-close.svg) */
+@supports (d: path("M0 0")) {
+  .dialog .account .account__close path {
+    d: path("m6 6 12 12M18 6 6 18");
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+}

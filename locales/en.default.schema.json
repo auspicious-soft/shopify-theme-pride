@@ -108,7 +108,7 @@
       "hover": "Hover",
       "click": "Click"
     },
-    "menu_color_scheme": "Menu and country selector color scheme",
+    "menu_color_scheme": "Menu color scheme",
     "customer_account_menu": "Account popup menu",
     "show_view_all": "Show \"View all\" link",
     "show_view_all_info": "Links to the top-level page, since its title opens the menu.",
@@ -544,7 +544,7 @@
       "overlay_header": "Page overlay",
       "overlay_opacity": "Overlay opacity",
       "overlay_blur": "Blur the page behind",
-      "color_scheme_info": "Used by every drawer: menu, search, cart, quick view, filters and account sign-in.",
+      "color_scheme_info": "Used by every drawer: menu, search, cart, quick view, filters, account sign-in, country and language.",
       "heading_size": "Heading size",
       "menu_header": "Menu",
       "menu_position": "Position",
@@ -554,7 +554,9 @@
       "size_guide_width": "Width",
       "size_guide_header": "Size guide",
       "account_width": "Width",
-      "account_header": "Account sign-in"
+      "account_header": "Account sign-in",
+      "localization_width": "Width",
+      "localization_header": "Country and language"
     },
     "search": {
       "content_header": "Search drawer",

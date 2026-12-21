@@ -54,6 +54,8 @@
     "main_menu": "Main menu",
     "country_label": "Country/region",
     "localization_label": "Country/region and language",
+    "localization_title": "Country & language",
+    "localization_close": "Close country and language",
     "localization_from": "Shopping from",
     "localization_currency": "Currency",
     "localization_search": "Search country or currency",

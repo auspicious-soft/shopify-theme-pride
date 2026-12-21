@@ -277,11 +277,9 @@
       <div class="site-header__actions">
         {%- if show_localization -%}
           {%- render 'header-localization',
-            id: 'HeaderLocalization',
+            drawer_id: 'LocalizationDrawer',
             show_country: show_country,
             show_language: show_language,
-            scheme_id: section.settings.menu_color_scheme.id,
-            layout: section.settings.localization_layout,
             class: 'site-header__localization'
           -%}
         {%- endif -%}
@@ -433,17 +431,23 @@
         {%- endif -%}
         {%- if show_localization -%}
           {%- render 'header-localization',
-            id: 'DrawerLocalization',
+            drawer_id: 'LocalizationDrawer',
             show_country: show_country,
             show_language: show_language,
-            scheme_id: section.settings.menu_color_scheme.id,
-            layout: section.settings.localization_layout,
-            open_up: true,
             class: 'menu-drawer__localization'
           -%}
         {%- endif -%}
       </div>
     </dialog>
+  {%- endif -%}
+
+  {%- if show_localization -%}
+    {% render 'localization-drawer',
+      id: 'LocalizationDrawer',
+      show_country: show_country,
+      show_language: show_language,
+      layout: section.settings.localization_layout
+    %}
   {%- endif -%}
 </site-header>
 
@@ -524,7 +528,7 @@
       "id": "menu_color_scheme",
       "label": "t:header.menu_color_scheme",
       "default": "scheme-1",
-      "visible_if": "{{ section.settings.menu_type == 'inline' or section.settings.show_localization or section.settings.show_language }}"
+      "visible_if": "{{ section.settings.menu_type == 'inline' }}"
     },
     {
       "type": "checkbox",

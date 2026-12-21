@@ -1,32 +1,8 @@
-/* Localization selector (snippets/header-localization.liquid): a boarding pass in the .header-dropdown shell. */
+/* Country and language button (snippets/header-localization.liquid) and its popup (snippets/localization-drawer.liquid) */
 .header-localization {
-  position: relative;
   display: flex;
   align-items: center;
   min-height: 44px;
-}
-/* While the new country or language loads: panel stays, a bar fills along its top edge */
-.header-localization[aria-busy="true"] {
-  cursor: progress;
-}
-.header-localization[aria-busy="true"] .header-localization__panel {
-  overflow: hidden; /* keeps the bar inside the rounded corners */
-  pointer-events: none;
-}
-.header-localization[aria-busy="true"] .header-localization__panel::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  width: 100%;
-  height: 3px;
-  background-color: var(--color-button);
-  transform-origin: left;
-  scale: 0 1; /* assets/header.js fills it, then completes it once the change is saved */
-}
-.header-localization__menu {
-  position: relative;
 }
 
 /* Trigger: flag, currency, chevron */
@@ -35,7 +11,13 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   white-space: nowrap;
+  cursor: pointer;
 }
 .header-localization__toggle:focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
@@ -49,7 +31,7 @@
   transition: border-color var(--motion-duration) var(--motion-ease), rotate var(--motion-duration) var(--motion-ease);
 }
 .header-localization__toggle:hover .header-localization__flag-ring,
-.header-localization__menu[open] .header-localization__flag-ring {
+.header-localization__toggle[aria-expanded="true"] .header-localization__flag-ring {
   border-color: currentcolor;
   rotate: 45deg;
 }
@@ -69,21 +51,45 @@
   height: 16px;
 }
 
-/* Panel */
-.header-localization .header-localization__panel {
-  top: calc(100% + var(--header-padding, 10px));
-  right: 0;
-  left: auto;
-  width: min(380px, calc(100vw - 2 * var(--page-margin, 16px)));
-  padding: 10px;
+/* Popup: the shared .drawer, as tall as its content */
+.localization-drawer {
+  --drawer-width: var(--drawer-localization-width, 700px);
 }
-.header-localization .header-localization__panel--up {
-  top: auto;
-  bottom: calc(100% + 4px);
+@media screen and (max-width: 749px) {
+  .localization-drawer {
+    height: auto;
+    max-height: 88dvh;
+  }
 }
-.header-localization__panel--up::before {
-  top: 100%;
-  bottom: auto;
+@media screen and (min-width: 750px) {
+  .localization-drawer:is(.drawer--center, .drawer--bottom, .drawer--top) {
+    height: fit-content;
+    max-height: min(800px, 100dvh - 2 * var(--drawer-inset));
+  }
+}
+.localization-drawer__body {
+  display: block;
+  container-type: inline-size;
+  padding-bottom: var(--drawer-padding);
+}
+/* While the new country or language loads, a bar fills along the popup's top edge */
+.localization-drawer__body[aria-busy="true"] {
+  cursor: progress;
+}
+.localization-drawer__body[aria-busy="true"] > form {
+  pointer-events: none;
+}
+.localization-drawer:has([aria-busy="true"])::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-button);
+  transform-origin: left;
+  scale: 0 1; /* assets/header.js fills it, then completes it once the change is saved */
 }
 .header-localization__form {
   display: grid;
@@ -109,10 +115,10 @@
   background-color: var(--color-background);
 }
 .header-localization__ticket::before {
-  left: -17px;
+  left: -7px;
 }
 .header-localization__ticket::after {
-  right: -17px;
+  right: -7px;
 }
 .header-localization__eyebrow {
   margin: 0 0 6px;
@@ -195,7 +201,7 @@
   border: 0;
 }
 .header-localization__heading {
-  padding: 0 2px;
+  padding: 0 2px 8px;
   color: var(--color-foreground-secondary);
   font-size: var(--text-size-small);
   letter-spacing: 0.08em; /* same as .mega-menu__eyebrow */
@@ -247,7 +253,7 @@
   width: 100%;
   height: 100%;
 }
-.header-localization .header-localization__search-input {
+.localization-drawer .header-localization__search-input {
   flex: 1;
   min-width: 0;
   height: 40px;
@@ -262,7 +268,7 @@
 .header-localization__search-input::-webkit-search-cancel-button {
   display: none;
 }
-.header-localization .header-localization__search-input:focus-visible {
+.localization-drawer .header-localization__search-input:focus-visible {
   outline: none;
 }
 
@@ -274,7 +280,7 @@
 }
 .header-localization__countries {
   position: relative;
-  max-height: min(240px, 36vh);
+  max-height: min(360px, 40dvh);
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -336,7 +342,7 @@
 .header-localization__rail {
   display: flex;
   flex-direction: column;
-  max-height: min(240px, 36vh);
+  max-height: min(360px, 40dvh);
   overflow-y: auto;
   scrollbar-width: none;
   transition: opacity var(--motion-duration) var(--motion-ease);
@@ -377,30 +383,26 @@
   width: 100%;
 }
 
-/* Postcard layout: stamp, language codes and button on the left; country tiles on the right */
-.header-localization--postcard .header-localization__panel {
-  width: min(600px, calc(100vw - 2 * var(--page-margin, 16px)));
-  padding: 0;
-  overflow: hidden;
-}
+/* Postcard layout: stamp card on the left; language codes and country tiles on the right */
 .header-localization__postcard {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 24px;
 }
 .header-localization__aside {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 18px;
-  border-inline-end: 1px solid var(--color-border);
+  padding: 20px;
+  border-radius: var(--radius-medium);
   background-color: var(--color-background-secondary);
 }
 .header-localization__main {
   display: grid;
   align-content: start;
-  gap: 18px;
+  gap: 24px;
   min-width: 0;
-  padding: 18px;
+}
+@container (min-width: 480px) {
+  .header-localization__postcard {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
 }
 
 /* Facts: currency and language spelled out under the place */
@@ -522,10 +524,10 @@
 .header-localization__tiles {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   align-content: start;
   gap: 6px;
-  max-height: min(300px, 45vh);
+  max-height: min(420px, 50dvh);
   padding: 2px;
   overflow: hidden auto;
   overscroll-behavior: contain;
@@ -583,24 +585,6 @@
 }
 .header-localization__tiles .header-localization__empty {
   grid-column: 1 / -1;
-}
-
-/* Postcard in the menu drawer (opens upwards): one column */
-/* Drawer copy (opens upwards): never taller than the screen */
-.header-localization .header-localization__panel--up {
-  max-height: 75vh;
-  overflow-y: auto;
-}
-.header-localization__panel--up .header-localization__postcard {
-  grid-template-columns: minmax(0, 1fr);
-}
-.header-localization__panel--up .header-localization__aside {
-  border-inline-end: 0;
-  border-block-end: 1px solid var(--color-border);
-}
-.header-localization__panel--up .header-localization__tiles {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-height: 34vh;
 }
 
 @media (prefers-reduced-motion: reduce) {
