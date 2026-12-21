@@ -75,12 +75,22 @@
             "text": "<p>Shipping options and delivery estimates are shown at checkout. See our refund policy for details on returns and exchanges.</p>",
             "page": ""
           }
+        },
+        "text_TnCzp9": {
+          "type": "text",
+          "settings": {
+            "label": "Specifications",
+            "heading": "Specifications",
+            "text": "<p>Each piece is chosen for its materials, fit and finish. Contact us if you’d like more detail about this item.</p>",
+            "page": ""
+          }
         }
       },
       "block_order": [
         "description_1",
         "text_2",
-        "text_3"
+        "text_3",
+        "text_TnCzp9"
       ],
       "settings": {
         "heading": "Everything You Need to Know.",
