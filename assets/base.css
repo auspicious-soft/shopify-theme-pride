@@ -1495,6 +1495,11 @@ main > .block-container {
   width: 100%;
 }
 
+/* Narrow content column (the container_width setting). */
+.block-container.container--narrow {
+  --content-width: min(860px, calc(100% - var(--page-margin) * 2));
+}
+
 /* Child elements, by default, are constrained to the central column of the grid. */
 .block-container > * {
   grid-column: 2;

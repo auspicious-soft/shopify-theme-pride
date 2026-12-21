@@ -274,7 +274,12 @@
       "medium": "Medium",
       "strong": "Strong"
     },
-    "full_width": "Full width"
+    "full_width": "Full width",
+    "container_width": "Container width",
+    "container_widths": {
+      "page": "Page width",
+      "narrow": "Narrow"
+    }
   },
   "options": {
     "alignment": {

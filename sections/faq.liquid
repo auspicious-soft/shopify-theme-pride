@@ -9,7 +9,7 @@
 {{ 'faq.css' | asset_url | stylesheet_tag }}
 
 <div
-  class="faq block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  class="faq block-container container--{{ section.settings.container_width }} section-padding color-{{ section.settings.color_scheme.id }}"
   style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- if section.settings.heading != blank -%}
@@ -275,6 +275,22 @@
     {
       "type": "header",
       "content": "t:labels.style_header"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "t:labels.container_width",
+      "options": [
+        {
+          "value": "page",
+          "label": "t:labels.container_widths.page"
+        },
+        {
+          "value": "narrow",
+          "label": "t:labels.container_widths.narrow"
+        }
+      ],
+      "default": "page"
     },
     {
       "type": "color_scheme",

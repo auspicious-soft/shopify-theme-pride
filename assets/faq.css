@@ -157,6 +157,23 @@
   }
 }
 @media screen and (min-width: 990px) {
+  /* Narrow container: the card sits below the questions, image beside its text. */
+  .faq.container--narrow .faq__layout--card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .faq.container--narrow .faq__card {
+    position: static;
+    display: grid;
+    order: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 10px;
+  }
+  .faq.container--narrow .faq__card-body {
+    padding-top: 0;
+  }
   .faq__layout--card {
     grid-template-columns: minmax(0, 443fr) minmax(0, 877fr);
     gap: 40px;

@@ -258,6 +258,9 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
   `padding_bottom` ranges (labels `t:labels.padding_*`, info
   `t:labels.padding_info`), sets `--section-padding-top/bottom` on its root
   and adds `.section-padding` (base.css; mobile uses 60%).
+- **Narrow container:** a `container_width` select (page / narrow, labels
+  `t:labels.container_width*`) adds `container--<value>` next to
+  `block-container`; base.css narrows the content column (FAQ uses it).
 - **Image loading:** the first section images load eagerly only when
   `section.index <= 2`; everything else is `loading: lazy`.
 - `snippets/css-variables.liquid` turns every setting into a `:root` custom
