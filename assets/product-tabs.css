@@ -1,0 +1,106 @@
+/* Product tabs: heading, tabs and text beside an image. */
+.product-tabs__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+.product-tabs__content {
+  min-width: 0;
+}
+.product-tabs__list {
+  margin-bottom: 24px;
+}
+.product-tabs__panel:focus-visible {
+  outline-offset: 8px;
+}
+.product-tabs__title {
+  margin-bottom: 16px;
+  font-size: var(--font-size-h4);
+}
+
+/* Text from the product description, a page or the block */
+.product-tabs__text {
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}
+.product-tabs__text > * + * {
+  margin-block: 16px 0;
+}
+.product-tabs__text :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 24px;
+  font-size: inherit;
+  line-height: var(--line-height-body);
+}
+.product-tabs__text > :first-child {
+  margin-top: 0;
+}
+.product-tabs__text :is(ul, ol) {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 18px;
+}
+.product-tabs__text ul {
+  padding-inline-start: 13px;
+  list-style: none;
+}
+.product-tabs__text ul > li {
+  position: relative;
+}
+.product-tabs__text ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -13px;
+  top: calc(var(--line-height-body) * 0.5em - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+.product-tabs__text table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.product-tabs__text :is(th, td) {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: start;
+}
+
+/* Image */
+.product-tabs__media {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  border-radius: var(--banner-radius);
+  background-color: var(--color-background-secondary);
+}
+/* Out of flow, so the text alone sets the height */
+.product-tabs__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-tabs__image--placeholder {
+  fill: var(--color-foreground-secondary);
+}
+
+@media screen and (min-width: 990px) {
+  .product-tabs__layout:has(.product-tabs__media) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+  .product-tabs__layout--left .product-tabs__media {
+    order: -1;
+  }
+  /* As tall as the text, up to a limit; then it stays in view beside long text. */
+  .product-tabs__media {
+    position: sticky;
+    top: 100px;
+    height: 100%;
+    min-height: 445px;
+    max-height: 640px;
+  }
+}

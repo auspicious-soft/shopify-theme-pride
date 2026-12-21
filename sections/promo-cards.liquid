@@ -1,0 +1,419 @@
+{%- liquid
+  assign background = section.settings.image
+  assign focal_style = ''
+  if background.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: background.presentation.focal_point
+  endif
+  case section.settings.parallax
+    when 'subtle'
+      assign parallax = 12
+    when 'medium'
+      assign parallax = 20
+    when 'strong'
+      assign parallax = 28
+    else
+      assign parallax = 0
+  endcase
+-%}
+
+{{ 'promo-cards.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'scroll-slider.js' | asset_url }}" type="module"></script>
+{%- if parallax > 0 -%}
+  <script src="{{ 'parallax.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+<scroll-slider
+  class="promo-cards block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--promo-height: {{ section.settings.height }}px; --promo-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; --promo-card-width: {{ section.settings.card_width }}px; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  data-drag
+>
+  <div class="promo-cards__background full-width" aria-hidden="true">
+    {%- if parallax > 0 -%}
+      <parallax-media class="promo-cards__backdrop" data-strength="{{ parallax }}" data-motion="none">
+    {%- else -%}
+      <div class="promo-cards__backdrop" data-motion="none">
+    {%- endif -%}
+      {%- if background -%}
+        {{
+          background
+          | image_url: width: 2880
+          | image_tag:
+            alt: '',
+            class: 'promo-cards__image',
+            sizes: '100vw',
+            widths: '750, 1100, 1500, 2000, 2880',
+            loading: 'lazy',
+            style: focal_style
+        }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'promo-cards__image promo-cards__image--placeholder' }}
+      {%- endif -%}
+    {%- if parallax > 0 -%}
+      </parallax-media>
+    {%- else -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <ul
+    class="promo-cards__track full-width"
+    role="list"
+    tabindex="0"
+    aria-label="{{ 'promo_cards.label' | t }}"
+    data-track
+  >
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign image = block.settings.image
+        assign card_focal_style = ''
+        if image.presentation.focal_point
+          assign card_focal_style = 'object-position: ' | append: image.presentation.focal_point
+        endif
+      -%}
+      <li
+        class="promo-cards__card color-{{ section.settings.card_color_scheme.id }}"
+        data-motion-card
+        {{ block.shopify_attributes }}
+      >
+        <div class="promo-cards__content">
+          <div class="promo-cards__copy">
+            {%- if block.settings.heading != blank -%}
+              <{{ section.settings.heading_tag }} class="section-heading heading-size--{{ section.settings.heading_size }}">
+                {{- block.settings.heading -}}
+              </{{ section.settings.heading_tag }}>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="promo-cards__text text-size--{{ section.settings.text_size }}">{{ block.settings.text }}</div>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.button_label != blank -%}
+            <a
+              href="{{ block.settings.button_link | default: routes.all_products_collection_url }}"
+              class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+            >
+              {{- block.settings.button_label | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+        <div class="promo-cards__media">
+          {%- if image -%}
+            {{
+              image
+              | image_url: width: 1200
+              | image_tag:
+                alt: image.alt,
+                class: 'promo-cards__image',
+                sizes: '(min-width: 750px) 456px, 85vw',
+                widths: '400, 600, 900, 1200',
+                loading: 'lazy',
+                style: card_focal_style
+            }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'promo-cards__image promo-cards__image--placeholder' }}
+          {%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</scroll-slider>
+
+{% schema %}
+{
+  "name": "t:promo_cards.name",
+  "tag": "section",
+  "class": "promo-cards-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:labels.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:labels.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:labels.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:labels.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:labels.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:promo_cards.background_header"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:promo_cards.background_image"
+    },
+    {
+      "type": "select",
+      "id": "parallax",
+      "label": "t:labels.parallax",
+      "options": [
+        {
+          "value": "off",
+          "label": "t:labels.parallax_options.off"
+        },
+        {
+          "value": "subtle",
+          "label": "t:labels.parallax_options.subtle"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.parallax_options.medium"
+        },
+        {
+          "value": "strong",
+          "label": "t:labels.parallax_options.strong"
+        }
+      ],
+      "default": "subtle"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:sale_countdown.overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "t:promo_cards.cards_header"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:promo_cards.height",
+      "info": "t:labels.desktop_only",
+      "min": 400,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "t:promo_cards.card_width",
+      "info": "t:labels.desktop_only",
+      "min": 600,
+      "max": 1300,
+      "step": 10,
+      "unit": "px",
+      "default": 1070
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "t:labels.card_gap",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:promo_cards.card_color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "t:promo_cards.card.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:promo_cards.card.image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:labels.heading",
+          "default": "t:promo_cards.defaults.heading_1"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "t:promo_cards.defaults.text_1"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:labels.button_label",
+          "default": "t:promo_cards.defaults.button_1"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:labels.button_link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:promo_cards.name",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "heading": "t:promo_cards.defaults.heading_1",
+            "text": "t:promo_cards.defaults.text_1",
+            "button_label": "t:promo_cards.defaults.button_1"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "heading": "t:promo_cards.defaults.heading_2",
+            "text": "t:promo_cards.defaults.text_2",
+            "button_label": "t:promo_cards.defaults.button_2"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

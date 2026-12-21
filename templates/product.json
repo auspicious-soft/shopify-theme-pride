@@ -11,9 +11,118 @@
         "size_guide"
       ],
       "settings": {}
+    },
+    "tabs": {
+      "type": "product-tabs",
+      "blocks": {
+        "description_1": {
+          "type": "description",
+          "settings": {}
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {}
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "label": "Shipping & Returns",
+            "heading": "Shipping & Returns",
+            "text": "<p>Shipping options and delivery estimates are shown at checkout. See our refund policy for details on returns and exchanges.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "description_1",
+        "text_2",
+        "text_3"
+      ],
+      "settings": {}
+    },
+    "promo": {
+      "type": "promo-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "heading": "Effortless by Nature. Timeless by Design.",
+            "text": "<p>Discover everyday essentials and refined wardrobe staples designed for comfort, versatility and effortless style.</p>",
+            "button_label": "Explore the Collection"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "heading": "Meet Your New Favorites.",
+            "text": "<p>Explore the latest additions, featuring fresh styles, considered details and versatile pieces for the season ahead.</p>",
+            "button_label": "Shop New Arrivals"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find the right size?",
+            "answer": "<p>Check our size guide on each product page for measurements and fit details. If you’re between sizes, feel free to contact us for assistance.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship and how long does delivery take?",
+            "answer": "<p>Shipping options and delivery estimates for your address are shown at checkout.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange my order?",
+            "answer": "<p>See our refund policy for details on returns and exchanges.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How should I care for my pieces?",
+            "answer": "<p>Follow the care label on each item to keep it looking its best.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {}
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {}
     }
   },
   "order": [
-    "main"
+    "main",
+    "tabs",
+    "promo",
+    "faq",
+    "related"
   ]
 }

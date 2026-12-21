@@ -1,0 +1,369 @@
+{%- liquid
+  assign card_image = section.settings.card_image
+  assign focal_style = ''
+  if card_image.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: card_image.presentation.focal_point
+  endif
+-%}
+
+{{ 'faq.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="faq block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- if section.settings.heading != blank -%}
+    <div class="section-header">
+      <{{ section.settings.heading_tag }} class="section-heading heading-size--{{ section.settings.heading_size }}">
+        {{- section.settings.heading -}}
+      </{{ section.settings.heading_tag }}>
+    </div>
+  {%- endif -%}
+
+  <div class="faq__layout{% if section.settings.show_card %} faq__layout--card{% endif %}">
+    {%- if section.settings.show_card -%}
+      <div class="faq__card color-{{ section.settings.card_color_scheme.id }}" data-motion-card>
+        <div class="faq__card-media">
+          {%- if card_image -%}
+            {{
+              card_image
+              | image_url: width: 1000
+              | image_tag:
+                alt: card_image.alt,
+                class: 'faq__card-image',
+                sizes: '(min-width: 990px) 33vw, 100vw',
+                widths: '400, 600, 800, 1000',
+                loading: 'lazy',
+                style: focal_style
+            }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'faq__card-image faq__card-image--placeholder' }}
+          {%- endif -%}
+        </div>
+        <div class="faq__card-body">
+          {%- if section.settings.card_heading != blank -%}
+            <h3 class="faq__card-title section-heading">{{ section.settings.card_heading | escape }}</h3>
+          {%- endif -%}
+          {%- if section.settings.card_text != blank -%}
+            <div class="faq__card-text">{{ section.settings.card_text }}</div>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+            <a
+              href="{{ section.settings.button_link }}"
+              class="faq__card-button button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}"
+            >
+              {{- section.settings.button_label | escape -}}
+            </a>
+          {%- elsif section.settings.button_label != blank and request.design_mode -%}
+            <span class="faq__card-button button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}">
+              {{- section.settings.button_label | escape -}}
+            </span>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        <details
+          class="faq__item"
+          name="Faq-{{ section.id }}"
+          data-motion-card
+          {% if forloop.first and section.settings.open_first %}
+            open
+          {% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <summary class="faq__question">
+            <span>{{ block.settings.question | escape }}</span>
+          </summary>
+          <div class="faq__answer text-size--{{ section.settings.text_size }}">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:faq.name",
+  "tag": "section",
+  "class": "faq-section",
+  "max_blocks": 30,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:faq.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:faq.open_first",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:faq.card_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card",
+      "label": "t:faq.show_card",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "card_image",
+      "label": "t:faq.card_image",
+      "visible_if": "{{ section.settings.show_card }}"
+    },
+    {
+      "type": "text",
+      "id": "card_heading",
+      "label": "t:labels.heading",
+      "default": "t:faq.defaults.card_heading",
+      "visible_if": "{{ section.settings.show_card }}"
+    },
+    {
+      "type": "richtext",
+      "id": "card_text",
+      "label": "t:labels.text",
+      "default": "t:faq.defaults.card_text",
+      "visible_if": "{{ section.settings.show_card }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:faq.card_color_scheme",
+      "default": "scheme-4",
+      "visible_if": "{{ section.settings.show_card }}"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "t:faq.defaults.button_label",
+      "visible_if": "{{ section.settings.show_card }}"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link",
+      "info": "t:faq.button_link_info",
+      "visible_if": "{{ section.settings.show_card }}"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:labels.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:labels.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:labels.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:labels.button_styles.link"
+        }
+      ],
+      "default": "primary",
+      "visible_if": "{{ section.settings.show_card }}"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:labels.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.button_sizes.large"
+        }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.show_card }}"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:faq.question.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:faq.question.question",
+          "default": "t:faq.defaults.question_1"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:faq.question.answer",
+          "default": "t:faq.defaults.answer_1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:faq.name",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "t:faq.defaults.question_1",
+            "answer": "t:faq.defaults.answer_1"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "t:faq.defaults.question_2",
+            "answer": "t:faq.defaults.answer_2"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "t:faq.defaults.question_3",
+            "answer": "t:faq.defaults.answer_3"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "t:faq.defaults.question_4",
+            "answer": "t:faq.defaults.answer_4"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "t:faq.defaults.question_5",
+            "answer": "t:faq.defaults.answer_5"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

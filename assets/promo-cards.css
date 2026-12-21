@@ -1,0 +1,125 @@
+/* Promo cards: wide cards that swipe over a full-width background image. */
+.promo-cards {
+  --promo-inset: calc((100% - var(--content-width)) / 2);
+  isolation: isolate;
+  align-content: center;
+  min-height: var(--promo-height);
+}
+.promo-cards__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.promo-cards__background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-background);
+  opacity: var(--promo-overlay);
+}
+.promo-cards__backdrop {
+  position: absolute;
+  inset: 0;
+}
+.promo-cards__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.promo-cards__image--placeholder {
+  fill: var(--color-foreground-secondary);
+  background-color: var(--color-background-secondary);
+}
+
+/* Track: spans the screen, starts at the content column */
+.promo-cards__track {
+  display: flex;
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 0 var(--promo-inset);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-padding-inline: var(--promo-inset);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+.promo-cards__track::-webkit-scrollbar {
+  display: none;
+}
+.promo-cards__track.is-dragging {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+.promo-cards__track:focus-visible {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+/* Card */
+.promo-cards__card {
+  display: flex;
+  flex: 0 0 min(var(--promo-card-width), var(--content-width));
+  flex-direction: column-reverse;
+  overflow: hidden;
+  border: 1px solid var(--color-background);
+  border-radius: var(--banner-radius);
+  scroll-snap-align: start;
+}
+.promo-cards__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+  padding: 24px 20px;
+}
+.promo-cards__copy {
+  display: grid;
+  gap: 16px;
+}
+.promo-cards__text > * {
+  margin: 0;
+}
+.promo-cards__media {
+  aspect-ratio: 455 / 357;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 749px) {
+  .promo-cards {
+    min-height: 0;
+  }
+  .promo-cards__card {
+    flex-basis: 85vw;
+  }
+}
+@media screen and (min-width: 750px) {
+  .promo-cards__card {
+    flex-direction: row;
+    min-height: 357px;
+  }
+  .promo-cards__content {
+    padding: 40px;
+  }
+  .promo-cards__media {
+    position: relative;
+    flex: 0 0 42.7%;
+    aspect-ratio: auto;
+  }
+  .promo-cards__media > * {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-cards__track {
+    scroll-behavior: auto;
+  }
+}

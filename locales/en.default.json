@@ -568,6 +568,11 @@
       "other": "{{ count }} Reviews"
     },
     "size_guide_close": "Close size guide",
+    "tabs_label": "Product information",
+    "no_description": "Your product’s description shows here.",
     "load_error": "Couldn’t load this option. Please try again."
+  },
+  "promo_cards": {
+    "label": "Promotions"
   }
 }

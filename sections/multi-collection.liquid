@@ -7,9 +7,9 @@
 -%}
 
 {{ 'multi-collection.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'multi-collection.js' | asset_url }}" type="module"></script>
+<script src="{{ 'tab-group.js' | asset_url }}" type="module"></script>
 
-<multi-collection
+<tab-group
   class="multi-collection block-container section-padding color-{{ scheme.id }}{% if section.settings.sticky_banner %} multi-collection--sticky{% endif %}"
   style="--card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px; --multi-banner-ratio: {{ section.settings.banner_ratio }}; --multi-sticky-top: {{ section.settings.sticky_offset }}px;"
 >
@@ -138,7 +138,7 @@
       </div>
     </div>
   {%- endfor -%}
-</multi-collection>
+</tab-group>
 
 {% schema %}
 {

@@ -1172,5 +1172,87 @@
         "chart": "Size | XS | S | M | L | XL\nBust (in) | 32.5 – 33.5 | 34.0 – 35.0 | 36.0 – 37.5 | 38.0 – 40.0 | 41.0 – 43.0\nWaist (in) | 24.5 – 25.5 | 26.0 – 27.0 | 28.0 – 29.5 | 30.0 – 32.0 | 33.0 – 35.0\nHip (in) | 34.5 – 35.5 | 36.0 – 37.0 | 38.0 – 39.5 | 40.0 – 42.0 | 43.0 – 45.0\nSleeve Length (in) | 22.5 | 23.0 | 23.5 | 24.0 | 24.5\nLength (in) | 24.0 | 24.5 | 25.0 | 25.5 | 26.0"
       }
     }
+  },
+  "product_tabs": {
+    "name": "Product tabs",
+    "image_header": "Image",
+    "show_image": "Show image",
+    "image": "Image",
+    "image_info": "Blank uses a product image.",
+    "tab_label": "Tab label",
+    "description": {
+      "name": "Product description"
+    },
+    "text": {
+      "name": "Text tab",
+      "page": "Page",
+      "page_info": "Shown instead of the text."
+    },
+    "defaults": {
+      "heading": "Everything You Need to Know.",
+      "description": "Product Details",
+      "specifications": "Specifications",
+      "specifications_text": "<p>Each piece is chosen for its materials, fit and finish. Contact us if you’d like more detail about this item.</p>",
+      "shipping": "Shipping & Returns",
+      "shipping_text": "<p>Shipping options and delivery estimates are shown at checkout. See our refund policy for details on returns and exchanges.</p>"
+    }
+  },
+  "promo_cards": {
+    "name": "Promo cards",
+    "background_header": "Background",
+    "background_image": "Background image",
+    "cards_header": "Cards",
+    "height": "Section height",
+    "card_width": "Card width",
+    "card_color_scheme": "Card color scheme",
+    "card": {
+      "name": "Card",
+      "image": "Image"
+    },
+    "defaults": {
+      "heading_1": "Effortless by Nature. Timeless by Design.",
+      "text_1": "<p>Discover everyday essentials and refined wardrobe staples designed for comfort, versatility and effortless style.</p>",
+      "button_1": "Explore the Collection",
+      "heading_2": "Meet Your New Favorites.",
+      "text_2": "<p>Explore the latest additions, featuring fresh styles, considered details and versatile pieces for the season ahead.</p>",
+      "button_2": "Shop New Arrivals"
+    }
+  },
+  "faq": {
+    "name": "FAQ",
+    "open_first": "Open first question",
+    "card_header": "Contact card",
+    "show_card": "Show card",
+    "card_image": "Image",
+    "card_color_scheme": "Card color scheme",
+    "button_link_info": "The button needs a link to show.",
+    "question": {
+      "name": "Question",
+      "question": "Question",
+      "answer": "Answer"
+    },
+    "defaults": {
+      "heading": "Frequently Asked Questions",
+      "card_heading": "Can’t find your answer?",
+      "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
+      "button_label": "Let’s Talk",
+      "question_1": "How do I find the right size?",
+      "answer_1": "<p>Check our size guide on each product page for measurements and fit details. If you’re between sizes, feel free to contact us for assistance.</p>",
+      "question_2": "Where do you ship and how long does delivery take?",
+      "answer_2": "<p>Shipping options and delivery estimates for your address are shown at checkout.</p>",
+      "question_3": "Can I return or exchange my order?",
+      "answer_3": "<p>See our refund policy for details on returns and exchanges.</p>",
+      "question_4": "How should I care for my pieces?",
+      "answer_4": "<p>Follow the care label on each item to keep it looking its best.</p>",
+      "question_5": "How can I track my order?",
+      "answer_5": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
+    }
+  },
+  "related_products": {
+    "name": "Related products",
+    "info": "Shopify picks the products. Fine-tune them in the Search & Discovery app.",
+    "defaults": {
+      "heading": "You May Also Like"
+    }
   }
 }
