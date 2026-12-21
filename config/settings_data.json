@@ -36,6 +36,7 @@
     "drawer_heading_size": "medium",
     "drawer_color_scheme": "scheme-1",
     "drawer_menu_position": "inherit",
+    "drawer_size_guide_width": 700,
     "drawer_overlay_opacity": 50,
     "cart_show_free_shipping": true,
     "animation_heading": "kinetic",
@@ -119,6 +120,7 @@
             "type": "mega_menu",
             "settings": {
               "menu_item": "Shop",
+              "show_left_image": true,
               "left_image": "shopify://shop_images/Container_2.png",
               "left_image_layout": "banner",
               "left_image_height": 170,
