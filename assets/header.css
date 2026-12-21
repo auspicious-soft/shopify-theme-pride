@@ -793,6 +793,8 @@ a.mega-menu__card:hover .mega-menu__card-caption {
   --shopify-account-font-body: var(--font-primary--family);
   --shopify-account-font-body-weight: var(--font-primary--weight);
   --shopify-account-radius-base: var(--radius-medium);
+  --shopify-account-radius-dialog: var(--radius-large);
+  --shopify-account-dialog-position-top: var(--drawer-inset, 0px);
   --shopify-account-radius-input: var(--style-border-radius-inputs);
   --shopify-account-radius-button: var(--button-medium-radius);
   --shopify-account-radius-button-small: var(--button-small-radius);
@@ -807,11 +809,104 @@ a.mega-menu__card:hover .mega-menu__card-caption {
 }
 .account-popup__label {
   color: var(--account-link-color);
+  /* The component resets the font, so the header's is set again */
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: var(--font-heading--weight);
+  font-size: var(--text-size-small);
+  line-height: var(--line-height-body);
   cursor: pointer;
 }
 .account-popup::part(signed-out-avatar):focus-visible {
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
+}
+/* The popup itself follows the shared .drawer (base.css): side, width, gap, overlay and motion */
+.account-popup::part(dialog) {
+  --font-size-md: var(--account-title-size); /* the component uses this size for its title only */
+  box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--color-foreground) 40%, transparent);
+}
+.account-popup::part(dialog)::backdrop {
+  background-color: color-mix(in srgb, var(--color-foreground, #000) var(--drawer-overlay, 40%), transparent);
+  backdrop-filter: blur(var(--drawer-blur, 0px));
+}
+@media screen and (max-width: 750px) {
+  .account-popup {
+    --drawer-from: 0 100%;
+  }
+}
+@media screen and (min-width: 751px) {
+  .account-popup::part(dialog) {
+    inset: auto;
+    width: min(var(--drawer-account-width, 440px), 100vw - 2 * var(--drawer-inset));
+    max-width: none;
+    max-height: calc(100dvh - 2 * var(--drawer-inset));
+    border-radius: var(--radius-large);
+  }
+  .account-popup--center {
+    --drawer-inset: 24px;
+    --drawer-from: 0 24px;
+    --drawer-from-opacity: 0;
+  }
+  .account-popup--center::part(dialog) {
+    inset: 0;
+    height: fit-content;
+    margin: auto;
+  }
+  .account-popup--right {
+    --drawer-from: calc(100% + var(--drawer-inset)) 0;
+  }
+  .account-popup--left {
+    --drawer-from: calc(-100% - var(--drawer-inset)) 0;
+  }
+  .account-popup--right::part(dialog) {
+    top: var(--drawer-inset);
+    right: var(--drawer-inset);
+    height: calc(100dvh - 2 * var(--drawer-inset));
+  }
+  .account-popup--left::part(dialog) {
+    top: var(--drawer-inset);
+    left: var(--drawer-inset);
+    height: calc(100dvh - 2 * var(--drawer-inset));
+  }
+  .account-popup--bottom {
+    --drawer-from: 0 calc(100% + var(--drawer-inset));
+  }
+  .account-popup--top {
+    --drawer-from: 0 calc(-100% - var(--drawer-inset));
+  }
+  .account-popup--bottom::part(dialog) {
+    right: 0;
+    bottom: var(--drawer-inset);
+    left: 0;
+    margin-inline: auto;
+  }
+  .account-popup--top::part(dialog) {
+    top: var(--drawer-inset);
+    right: 0;
+    left: 0;
+    margin-inline: auto;
+  }
+  .account-popup--flush.account-popup--right::part(dialog) {
+    border-radius: var(--radius-large) 0 0 var(--radius-large);
+  }
+  .account-popup--flush.account-popup--left::part(dialog) {
+    border-radius: 0 var(--radius-large) var(--radius-large) 0;
+  }
+  .account-popup--flush.account-popup--bottom::part(dialog) {
+    border-radius: var(--radius-large) var(--radius-large) 0 0;
+  }
+  .account-popup--flush.account-popup--top::part(dialog) {
+    border-radius: 0 0 var(--radius-large) var(--radius-large);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .account-popup::part(dialog) {
+    animation: drawer-in min(var(--motion-duration), 450ms) var(--motion-ease);
+  }
+  .account-popup.is-closing::part(dialog) {
+    animation: drawer-out 180ms ease-in forwards;
+  }
 }
 @media (scripting: none) {
   .account-popup {

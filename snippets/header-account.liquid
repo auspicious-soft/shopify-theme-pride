@@ -1,6 +1,7 @@
 {%- doc -%}
   Account link that opens Shopify's sign-in and account popup (<shopify-account>).
-  Shopify loads and renders the popup; header.css passes it the theme's tokens.
+  Shopify loads and renders the popup; header.css gives it the look, side, width
+  and overlay of Theme settings › Drawers.
   Without JavaScript it is a plain link to the account page.
 
   @param {string} link_class - Class for the visible "Account" text.
@@ -11,7 +12,8 @@
 {%- enddoc -%}
 
 <shopify-account
-  class="account-popup color-{{ settings.drawer_color_scheme.id }}"
+  class="account-popup account-popup--{{ settings.drawer_position }}{% unless settings.drawer_floating %} account-popup--flush{% endunless %} color-{{ settings.drawer_color_scheme.id }}"
+  style="--account-title-size: var(--heading-size-{{ settings.drawer_heading_size }});"
   menu="{{ menu | default: 'customer-account-main-menu' }}"
 >
   {%- unless customer -%}

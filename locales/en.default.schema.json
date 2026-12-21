@@ -544,7 +544,7 @@
       "overlay_header": "Page overlay",
       "overlay_opacity": "Overlay opacity",
       "overlay_blur": "Blur the page behind",
-      "color_scheme_info": "Used by every drawer: menu, search, cart, quick view and filters.",
+      "color_scheme_info": "Used by every drawer: menu, search, cart, quick view, filters and account sign-in.",
       "heading_size": "Heading size",
       "menu_header": "Menu",
       "menu_position": "Position",
@@ -552,7 +552,9 @@
       "quick_view_width": "Width",
       "quick_view_header": "Quick view",
       "size_guide_width": "Width",
-      "size_guide_header": "Size guide"
+      "size_guide_header": "Size guide",
+      "account_width": "Width",
+      "account_header": "Account sign-in"
     },
     "search": {
       "content_header": "Search drawer",
