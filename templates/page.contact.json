@@ -77,7 +77,7 @@
         "reply"
       ],
       "settings": {
-        "layout": "cards",
+        "layout": "split",
         "form_position": "right",
         "heading": "Get in Touch.",
         "heading_size": "medium",
