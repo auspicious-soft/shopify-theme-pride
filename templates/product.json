@@ -21,6 +21,7 @@
             "heading": "Find Your Fit:",
             "show_product_title": true,
             "text": "<p>Use the measurements below to find your ideal size. If you’re between sizes, we recommend sizing up for a more relaxed feel.</p>",
+            "show_image": true,
             "chart_heading": "Use our size guide to find your fit.",
             "chart": "Size | XS | S | M | L | XL\nBust (in) | 32.5 – 33.5 | 34.0 – 35.0 | 36.0 – 37.5 | 38.0 – 40.0 | 41.0 – 43.0\nWaist (in) | 24.5 – 25.5 | 26.0 – 27.0 | 28.0 – 29.5 | 30.0 – 32.0 | 33.0 – 35.0\nHip (in) | 34.5 – 35.5 | 36.0 – 37.0 | 38.0 – 39.5 | 40.0 – 42.0 | 43.0 – 45.0\nSleeve Length (in) | 22.5 | 23.0 | 23.5 | 24.0 | 24.5\nLength (in) | 24.0 | 24.5 | 25.0 | 25.5 | 26.0"
           }
@@ -30,7 +31,7 @@
         "size_guide"
       ],
       "settings": {
-        "layout": "simple",
+        "layout": "showcase",
         "image_position": "left",
         "gallery_height": 860,
         "gallery_gap": 16,
