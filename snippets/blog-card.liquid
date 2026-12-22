@@ -1,6 +1,6 @@
 {%- doc -%}
-  Article card for the blog grid: image with an issue number, meta line, title,
-  excerpt and a read-more cue. The whole card is one link. Reads the calling
+  Article card for the blog grid: padded card with the image and issue number,
+  then the tag, title, excerpt and a date / reading time line. The whole card is one link. Reads the calling
   section's card settings. Styles: assets/main-blog.css.
 
   @param {object} article - The article to show.
@@ -46,18 +46,8 @@
   </div>
 
   <div class="blog-card__body">
-    {%- if s.show_date or s.show_read_time or article.tags.size > 0 -%}
-      <p class="blog-card__meta">
-        {%- if article.tags.size > 0 -%}
-          <span class="blog-card__tag">{{ article.tags.first | escape }}</span>
-        {%- endif -%}
-        {%- if s.show_date -%}
-          <span>{{ article.published_at | time_tag: format: 'date' }}</span>
-        {%- endif -%}
-        {%- if s.show_read_time -%}
-          <span>{{ minutes }} {{ s.read_time_label | escape }}</span>
-        {%- endif -%}
-      </p>
+    {%- if article.tags.size > 0 -%}
+      <p class="blog-card__tag">{{ article.tags.first | escape }}</p>
     {%- endif -%}
 
     <h3 class="blog-card__title title-size--{{ s.title_size }}">
@@ -68,11 +58,18 @@
       <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
     {%- endif -%}
 
-    <div class="blog-card__foot">
-      {%- if s.show_author and article.author != blank -%}
-        <span class="blog-card__author">{{ article.author | escape }}</span>
-      {%- endif -%}
-      <span class="blog-card__more" aria-hidden="true"><span class="link-dash">{{ 'search.read_more' | t }}</span></span>
-    </div>
+    {%- if s.show_date or s.show_read_time or s.show_author and article.author != blank -%}
+      <p class="blog-card__meta blog-card__meta--foot">
+        {%- if s.show_author and article.author != blank -%}
+          <span class="blog-card__author">{{ article.author | escape }}</span>
+        {%- endif -%}
+        {%- if s.show_date -%}
+          <span class="blog-card__date">{{ article.published_at | time_tag: format: 'date' }}</span>
+        {%- endif -%}
+        {%- if s.show_read_time -%}
+          <span>{{ minutes }} {{ s.read_time_label | escape }}</span>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
   </div>
 </article>
