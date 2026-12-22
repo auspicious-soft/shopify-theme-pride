@@ -1335,6 +1335,36 @@
       "title_3": "Personal Expression",
       "text_3": "<p>Your style is yours alone. We believe in making space for individuality, not fitting into expectations.</p>"
     }
+  },
+  "main_404": {
+    "name": "404 page",
+    "eyebrow": "Small text above heading",
+    "show_search": "Show search",
+    "menu": "Quick links menu",
+    "links_heading": "Quick links heading",
+    "button_2_label": "Second button label",
+    "button_2_link": "Second button link",
+    "button_2_style": "Second button style",
+    "tag_header": "Clothing tag",
+    "image": "Background image",
+    "tag_label": "Tag label",
+    "spec_1": "Tag line 1",
+    "spec_2": "Tag line 2",
+    "spec_3": "Tag line 3",
+    "swing_tag": "Swing the tag",
+    "tag_color_scheme": "Tag color scheme",
+    "defaults": {
+      "eyebrow": "Error 404",
+      "heading": "This page has wandered off the rail",
+      "text": "<p>The link may be broken or the page may have moved. Search the store or pick up where you left off.</p>",
+      "links_heading": "Popular right now",
+      "button_label": "Continue shopping",
+      "button_2_label": "Back to home",
+      "tag_label": "Style no.",
+      "spec_1": "Colour — Lost",
+      "spec_2": "Size — Not found",
+      "spec_3": "Fit — Out of stock"
+    }
   },
   "rich_text": {
     "name": "Rich text",

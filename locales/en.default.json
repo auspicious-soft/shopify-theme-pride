@@ -1,8 +1,6 @@
 {
   "404": {
-    "title": "404",
-    "not_found": "Page not found.",
-    "back_to_shopping": "Back to shopping"
+    "search_placeholder": "Search for products"
   },
   "logo_carousel": {
     "label": "Logos",

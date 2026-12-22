@@ -1,0 +1,207 @@
+/* 404 page: message, search, quick links and buttons beside a hanging clothing tag. */
+.not-found__layout {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+@media screen and (min-width: 990px) {
+  .not-found__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 64px;
+  }
+}
+
+/* Content */
+.not-found__content {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  max-width: 580px;
+}
+.not-found__eyebrow {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--text-size-small);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.not-found__heading {
+  margin: 0;
+  white-space: normal;
+}
+.not-found__text {
+  color: var(--color-foreground-secondary);
+  line-height: var(--line-height-body);
+}
+.not-found__text > * {
+  margin: 0;
+}
+.not-found__text > * + * {
+  margin-top: 10px;
+}
+.not-found__search {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 8px;
+}
+.not-found__links {
+  display: grid;
+  gap: 10px;
+}
+.not-found__links-title {
+  margin: 0;
+  color: var(--color-foreground-secondary);
+  font-size: var(--text-size-small);
+}
+.not-found__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Media panel: optional image with the tag hanging from its top edge */
+.not-found__media {
+  --tag-string: clamp(56px, 10vw, 120px);
+  --tag-hole-y: 26px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 560px;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-secondary);
+}
+.not-found__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.not-found__hanger {
+  position: relative;
+  align-self: flex-start;
+  padding-top: var(--tag-string);
+  transform-origin: 50% 0;
+}
+/* Thread from the panel's top edge down into the tag hole */
+.not-found__hanger::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: calc(var(--tag-string) + var(--tag-hole-y));
+  background-color: var(--color-foreground);
+  transform: translateX(-50%);
+}
+
+/* Tag: cut top corners, punched hole, specs and a barcode */
+.not-found__tag {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: clamp(230px, 24vw, 300px);
+  padding: calc(var(--tag-hole-y) + 30px) 28px 28px;
+  border-radius: 0 0 var(--radius-medium) var(--radius-medium);
+  text-align: center;
+  clip-path: polygon(22% 0, 78% 0, 100% 14%, 100% 100%, 0 100%, 0 14%);
+  -webkit-mask: radial-gradient(circle at 50% var(--tag-hole-y), transparent 8px, #000 8.5px);
+  mask: radial-gradient(circle at 50% var(--tag-hole-y), transparent 8px, #000 8.5px);
+}
+.not-found__tag-label {
+  color: var(--color-foreground-secondary);
+  font-size: var(--text-size-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.not-found__code {
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: var(--font-heading--weight);
+  font-size: calc(var(--heading-size-xlarge) * 1.6);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.not-found__specs {
+  display: grid;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px dashed var(--color-border);
+  list-style: none;
+  font-size: var(--text-size-small);
+}
+.not-found__specs li {
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+.not-found__specs:empty {
+  display: none;
+}
+.not-found__barcode {
+  width: 70%;
+  height: 34px;
+  margin-top: 14px;
+  background: linear-gradient(
+      90deg,
+      currentColor 0 2px,
+      transparent 2px 4px,
+      currentColor 4px 5px,
+      transparent 5px 8px,
+      currentColor 8px 11px,
+      transparent 11px 12px,
+      currentColor 12px 13px,
+      transparent 13px 16px,
+      currentColor 16px 17px,
+      transparent 17px 18px,
+      currentColor 18px 20px,
+      transparent 20px 23px
+    )
+    0 0 / 23px 100% repeat-x;
+  opacity: 0.85;
+}
+
+/* Gentle swing; off for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .not-found--swing .not-found__hanger {
+    animation: not-found-swing 4.5s var(--motion-ease) infinite alternate;
+  }
+}
+@keyframes not-found-swing {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .not-found__media {
+    order: -1;
+    min-height: 0;
+    padding-bottom: 40px;
+  }
+  .not-found__content {
+    max-width: none;
+  }
+}
+@media screen and (max-width: 749px) {
+  .not-found__media {
+    --tag-string: 44px;
+    --tag-hole-y: 22px;
+  }
+  .not-found__tag {
+    width: min(240px, 72vw);
+    padding: calc(var(--tag-hole-y) + 24px) 22px 22px;
+  }
+  .not-found__code {
+    font-size: calc(var(--heading-size-xlarge) * 1.3);
+  }
+  .not-found__buttons .button {
+    flex: 1 1 auto;
+  }
+}
