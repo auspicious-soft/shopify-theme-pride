@@ -1425,7 +1425,7 @@
       "square": "Square",
       "landscape": "Landscape"
     },
-    "show_number": "Show issue number",
+    "show_number": "Show number on story cards",
     "show_excerpt": "Show excerpt",
     "show_date": "Show date",
     "show_author": "Show author",

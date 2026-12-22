@@ -27,34 +27,6 @@
 >
   <p class="visually-hidden" aria-live="polite" data-announce></p>
 
-  {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
-    <nav class="main-blog__tags" aria-label="{{ section.settings.tags_label | default: blog.title | escape }}">
-      <div class="pill-tabs">
-        <a
-          href="{{ blog.url }}"
-          class="pill-tabs__tab"
-          {% if current_tags == blank %}
-            aria-current="page"
-          {% endif %}
-        >
-          {{- all_label | escape -}}
-        </a>
-        {%- for tag in blog.all_tags -%}
-          {%- assign tag_handle = tag | handleize -%}
-          <a
-            href="{{ blog.url }}/tagged/{{ tag_handle }}"
-            class="pill-tabs__tab"
-            {% if current_tags contains tag %}
-              aria-current="page"
-            {% endif %}
-          >
-            {{- tag | escape -}}
-          </a>
-        {%- endfor -%}
-      </div>
-    </nav>
-  {%- endif -%}
-
   {%- paginate blog.articles by section.settings.per_page -%}
     <div class="main-blog__results" data-results>
       {%- liquid
@@ -121,6 +93,34 @@
             </div>
           </div>
         </article>
+      {%- endif -%}
+
+      {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
+        <nav class="main-blog__tags" aria-label="{{ section.settings.tags_label | default: blog.title | escape }}">
+          <div class="pill-tabs">
+            <a
+              href="{{ blog.url }}"
+              class="pill-tabs__tab"
+              {% if current_tags == blank %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- all_label | escape -}}
+            </a>
+            {%- for tag in blog.all_tags -%}
+              {%- assign tag_handle = tag | handleize -%}
+              <a
+                href="{{ blog.url }}/tagged/{{ tag_handle }}"
+                class="pill-tabs__tab"
+                {% if current_tags contains tag %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- tag | escape -}}
+              </a>
+            {%- endfor -%}
+          </div>
+        </nav>
       {%- endif -%}
 
       <ul class="main-blog__grid" role="list" data-column="grid">

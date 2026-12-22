@@ -10,7 +10,7 @@
 }
 
 .main-blog__tags {
-  margin-bottom: 40px;
+  min-width: 0;
 }
 .main-blog__results {
   display: grid;
@@ -232,9 +232,6 @@
   }
 }
 @media screen and (max-width: 749px) {
-  .main-blog__tags {
-    margin-bottom: 28px;
-  }
   .main-blog__results {
     gap: calc(var(--card-gap-y) * 0.6);
   }
