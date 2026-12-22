@@ -97,6 +97,7 @@
         "card_gap": 30,
         "title_size": "medium",
         "marker": "icon",
+        "show_number": false,
         "media_size": 40,
         "color_scheme": "",
         "card_color_scheme": "scheme-3",
