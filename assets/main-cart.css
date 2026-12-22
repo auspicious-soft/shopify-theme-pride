@@ -13,10 +13,12 @@
 }
 
 /* Header: title with count, continue link */
-.main-cart__heading {
+.main-cart__title {
   display: flex;
   align-items: center;
   gap: 14px;
+}
+.main-cart__heading {
   margin: 0;
 }
 .main-cart__heading:focus {

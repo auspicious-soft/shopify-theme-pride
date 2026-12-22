@@ -74,13 +74,16 @@
     data-codes="{{ cart.discount_codes | map: 'code' | join: ',' | escape }}"
   >
     <div class="section-header main-cart__header">
-      <{{ section.settings.heading_tag }} class="main-cart__heading section-heading heading-size--{{ section.settings.heading_size }}" tabindex="-1" data-cart-focus>
-        {{- heading | escape -}}
+      {%- comment -%} The count sits beside the heading, not in it: the heading animation wraps the heading's content. {%- endcomment -%}
+      <div class="main-cart__title">
+        <{{ section.settings.heading_tag }} class="main-cart__heading section-heading heading-size--{{ section.settings.heading_size }}" tabindex="-1" data-cart-focus>
+          {{- heading | escape -}}
+        </{{ section.settings.heading_tag }}>
         {%- if settings.cart_show_count and count > 0 -%}
           <span class="cart-drawer__count main-cart__count" aria-hidden="true">{{ count_text }}</span>
-          <span class="visually-hidden">({{ 'cart_drawer.count_label' | t: count: count }})</span>
+          <span class="visually-hidden">{{ 'cart_drawer.count_label' | t: count: count }}</span>
         {%- endif -%}
-      </{{ section.settings.heading_tag }}>
+      </div>
       {%- if section.settings.show_continue and count > 0 -%}
         <a href="{{ continue_link }}" class="main-cart__continue link-dash">
           <span>{{ 'main_cart.continue' | t }}</span>
