@@ -19,7 +19,7 @@
 
 {% # <collection-list> (main-list-collections.js) swaps pages or appends them through the Section Rendering API. %}
 <collection-list
-  class="main-blog block-container section-padding color-{{ section.settings.color_scheme.id }} main-blog--{{ section.settings.image_ratio }}"
+  class="main-blog block-container section-padding color-{{ section.settings.color_scheme.id }} main-blog--{{ section.settings.image_ratio }} main-blog--{{ section.settings.layout }}"
   style="--blog-columns: {{ section.settings.columns }}; --card-gap-x: {{ section.settings.card_gap_x }}px; --card-gap-y: {{ section.settings.card_gap_y }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
   data-section-id="{{ section.id }}"
   data-mode="{% if infinite %}infinite{% else %}numbers{% endif %}"
@@ -280,6 +280,16 @@
     },
     {
       "type": "select",
+      "id": "layout",
+      "label": "t:main_blog.layout",
+      "options": [
+        { "value": "grid", "label": "t:main_blog.layouts.grid" },
+        { "value": "list", "label": "t:main_blog.layouts.list" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
       "id": "columns",
       "label": "t:main_blog.columns",
       "options": [
@@ -287,7 +297,8 @@
         { "value": "3", "label": "3" },
         { "value": "4", "label": "4" }
       ],
-      "default": "3"
+      "default": "3",
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
     },
     {
       "type": "select",

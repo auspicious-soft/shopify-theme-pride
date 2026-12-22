@@ -1426,6 +1426,11 @@
     "featured_article": "Featured story (newest when empty)",
     "featured_label": "Featured label",
     "cards_header": "Cards",
+    "layout": "Layout",
+    "layouts": {
+      "grid": "Grid",
+      "list": "List"
+    },
     "columns": "Columns on desktop",
     "image_ratio": "Image shape",
     "image_ratios": {

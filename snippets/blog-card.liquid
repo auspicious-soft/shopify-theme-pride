@@ -1,5 +1,5 @@
 {%- doc -%}
-  Article card for the blog grid: padded card with the image and issue number,
+  Article card for the blog grid and list (the list shows the big index instead of the badge): padded card with the image and issue number,
   then the tag, title, excerpt and a date / reading time line. The whole card is one link. Reads the calling
   section's card settings. Styles: assets/main-blog.css.
 
@@ -44,6 +44,10 @@
       <span class="blog-card__number" aria-hidden="true">Nº {{ number_label }}</span>
     {%- endif -%}
   </div>
+
+  {%- if s.show_number -%}
+    <span class="blog-card__index" aria-hidden="true">{{ number_label }}</span>
+  {%- endif -%}
 
   <div class="blog-card__body">
     {%- if article.tags.size > 0 -%}
