@@ -1368,6 +1368,46 @@
       "spec_3": "Fit — Out of stock"
     }
   },
+  "main_password": {
+    "name": "Password page",
+    "eyebrow": "Small text above heading",
+    "use_password_message": "Use the password page message from Preferences",
+    "countdown_header": "Countdown",
+    "show_countdown": "Show countdown",
+    "launch_date": "Launch date (YYYY-MM-DD)",
+    "launch_time": "Launch time (HH:MM, store time)",
+    "countdown_label": "Countdown label",
+    "launched_text": "Text after launch",
+    "newsletter_header": "Email signup",
+    "show_newsletter": "Show email signup",
+    "newsletter_heading": "Signup heading",
+    "password_header": "Password",
+    "password_button_label": "Password button label",
+    "drawer_heading": "Password popup heading",
+    "drawer_text": "Password popup text",
+    "admin_text": "Store owner link",
+    "media_header": "Media",
+    "image": "Image",
+    "media_position": "Image position",
+    "show_ribbon": "Show scrolling ribbon",
+    "ribbon_text": "Ribbon text",
+    "media_color_scheme": "Image panel color scheme",
+    "ribbon_color_scheme": "Ribbon color scheme",
+    "defaults": {
+      "eyebrow": "Opening soon",
+      "heading": "Something new is about to drop",
+      "text": "<p>We are putting the final stitches on a new collection. Join the list to be first through the doors.</p>",
+      "countdown_label": "Doors open in",
+      "launched_text": "We are open. Enter the store with your password.",
+      "newsletter_heading": "Get early access",
+      "button_label": "Notify me",
+      "password_button_label": "Enter with password",
+      "drawer_heading": "Enter the store",
+      "drawer_text": "Have a password? Enter it below to preview the store.",
+      "admin_text": "Store owner? Log in here",
+      "ribbon_text": "Opening soon"
+    }
+  },
   "rich_text": {
     "name": "Rich text",
     "defaults": {
