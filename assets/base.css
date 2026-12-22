@@ -1647,20 +1647,6 @@ main > .block-container {
   grid-column: 1 / -1;
 }
 
-/** Image snippet */
-.image {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  height: auto;
-}
-
-.image > img {
-  width: 100%;
-  height: auto;
-}
-
 /** Gift card template */
 .template-gift-card main {
   text-align: center;

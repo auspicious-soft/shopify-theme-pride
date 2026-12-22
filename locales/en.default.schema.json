@@ -1120,6 +1120,23 @@
   "cart_recommendations": {
     "name": "Cart recommendations"
   },
+  "main_cart": {
+    "name": "Cart",
+    "heading_info": "Empty uses “Cart”.",
+    "show_continue": "Show continue shopping link",
+    "continue_link": "Continue shopping link",
+    "items_header": "Items",
+    "show_vendor": "Show vendor",
+    "summary_header": "Order summary",
+    "summary_style": "Summary style",
+    "summary_styles": {
+      "ticket": "Ticket",
+      "card": "Card"
+    },
+    "sticky_summary": "Keep summary in view while scrolling",
+    "show_dynamic_checkout": "Show express checkout buttons",
+    "summary_color_scheme": "Summary color scheme"
+  },
   "main_collection": {
     "name": "Collection products",
     "toolbar_header": "Toolbar",

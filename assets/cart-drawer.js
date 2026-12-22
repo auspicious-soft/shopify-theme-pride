@@ -1,4 +1,8 @@
-/** Cart drawer (snippets/cart-drawer.liquid): quantities, removal, note, shipping estimate, discounts, recommendations. */
+/**
+ * Cart drawer (snippets/cart-drawer.liquid) and cart page (sections/main-cart.liquid, <cart-page>):
+ * quantities, removal, note, shipping estimate, discounts, recommendations. Content lives in
+ * [data-cart-content]; data-section names the section that re-renders it (default cart-drawer).
+ */
 
 const SECTION = "cart-drawer";
 const parse = (html) => new DOMParser().parseFromString(html, "text/html");
@@ -6,6 +10,7 @@ const parse = (html) => new DOMParser().parseFromString(html, "text/html");
 class CartDrawer extends HTMLElement {
   connectedCallback() {
     this.dialog = this.closest("dialog");
+    this.section = this.dataset.section || SECTION;
     this.controller = new AbortController();
     const { signal } = this.controller;
     this.timers = new Map();
@@ -16,6 +21,9 @@ class CartDrawer extends HTMLElement {
     document.addEventListener("cart:updated", (event) => this.onCartUpdated(event), { signal });
     this.dialog?.addEventListener("drawer:open", () => this.loadRecommendations(), { signal });
     this.dialog?.addEventListener("drawer:close", () => this.closeSheet(false), { signal });
+    // Cart page: extras are <details>; the shipping form fills its country when first opened.
+    this.addEventListener("toggle", (event) => { if (event.target.open) this.prepareShipping(event.target); }, { capture: true, signal });
+    if (!this.dialog) this.loadRecommendations();
 
     // Escape closes an open sheet before the drawer. Runs ahead of drawer.js (document capture).
     window.addEventListener(
@@ -35,7 +43,7 @@ class CartDrawer extends HTMLElement {
   }
 
   get content() {
-    return this.querySelector("#CartDrawerContent");
+    return this.querySelector("[data-cart-content]");
   }
 
   get openSheet() {
@@ -104,8 +112,8 @@ class CartDrawer extends HTMLElement {
 
   /** Cart changes made elsewhere (quick add, quick view). */
   async onCartUpdated(event) {
-    if (event.detail?.source === SECTION) return;
-    const html = event.detail?.sections?.[SECTION];
+    if (event.detail?.source === this.section) return;
+    const html = event.detail?.sections?.[this.section];
     if (html) this.render(html);
     else await this.refresh();
 
@@ -127,12 +135,12 @@ class CartDrawer extends HTMLElement {
       const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...body, sections: [SECTION, "header"], sections_url: window.location.pathname }),
+        body: JSON.stringify({ ...body, sections: [this.section, "header"], sections_url: window.location.pathname }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.status) throw new Error(data.description || data.message || "");
-      this.render(data.sections?.[SECTION]);
-      document.dispatchEvent(new CustomEvent("cart:updated", { detail: { ...data, source: SECTION } }));
+      this.render(data.sections?.[this.section]);
+      document.dispatchEvent(new CustomEvent("cart:updated", { detail: { ...data, source: this.section } }));
       return data;
     } finally {
       this.content?.removeAttribute("aria-busy");
@@ -144,7 +152,7 @@ class CartDrawer extends HTMLElement {
   }
 
   async refresh() {
-    const url = `${this.dataset.cartUrl}?section_id=${SECTION}`;
+    const url = `${this.dataset.cartUrl}?section_id=${encodeURIComponent(this.section)}`;
     const response = await fetch(url).catch(() => null);
     if (response?.ok) this.render(await response.text());
   }
@@ -280,7 +288,7 @@ class CartDrawer extends HTMLElement {
   /* ---------- Rendering ---------- */
 
   render(html) {
-    const fresh = html && parse(html).getElementById("CartDrawerContent");
+    const fresh = html && parse(html).querySelector("[data-cart-content]");
     const current = this.content;
     if (!fresh || !current) return;
 
@@ -295,15 +303,25 @@ class CartDrawer extends HTMLElement {
       }
     }
 
+    // Keep elements that scripts set up once, such as the dynamic checkout buttons.
+    for (const kept of current.querySelectorAll("[data-cart-keep]")) {
+      fresh.querySelector(`[data-cart-keep="${kept.dataset.cartKeep}"]`)?.replaceWith(kept);
+    }
+
     const sheet = this.openSheet?.dataset.sheet;
+    const openDetails = [...current.querySelectorAll("details[open][id]")].map((details) => details.id);
     const hadFocus = current.contains(document.activeElement);
     const focusedId = hadFocus ? document.activeElement.id : "";
     current.replaceWith(fresh);
 
+    for (const id of openDetails) {
+      const details = document.getElementById(id);
+      if (details) details.open = true;
+    }
     if (sheet) this.showSheet(sheet, false, false);
-    if (hadFocus) ((focusedId && document.getElementById(focusedId)) || this.querySelector(".drawer__close"))?.focus({ preventScroll: true });
+    if (hadFocus) ((focusedId && document.getElementById(focusedId)) || this.querySelector(".drawer__close, [data-cart-focus]"))?.focus({ preventScroll: true });
 
-    if (this.dialog?.open) this.loadRecommendations();
+    if (!this.dialog || this.dialog.open) this.loadRecommendations();
   }
 
   async loadRecommendations() {
@@ -332,17 +350,21 @@ class CartDrawer extends HTMLElement {
     sheet.classList.toggle("is-instant", !animate);
     sheet.hidden = false;
     this.querySelector(`[data-sheet-open="${name}"]`)?.setAttribute("aria-expanded", "true");
-    const country = sheet.querySelector("[data-shipping-country]");
-    if (country && !country.dataset.ready) {
-      country.dataset.ready = "true";
-      const match = [...country.options].find((option) => option.value === country.dataset.default);
-      if (match) country.value = match.value;
-      // Setting .value fires no event: refresh the custom dropdown button.
-      country.closest("custom-select")?.sync?.();
-      this.fillProvinces(country);
-    }
+    this.prepareShipping(sheet);
     // preventScroll: focusing mid-slide would scroll the whole drawer and make it jump.
     if (focus) sheet.querySelector("textarea, input, select")?.focus({ preventScroll: true });
+  }
+
+  /** Selects the visitor's country in a shipping form the first time it shows. */
+  prepareShipping(container) {
+    const country = container.querySelector("[data-shipping-country]");
+    if (!country || country.dataset.ready) return;
+    country.dataset.ready = "true";
+    const match = [...country.options].find((option) => option.value === country.dataset.default);
+    if (match) country.value = match.value;
+    // Setting .value fires no event: refresh the custom dropdown button.
+    country.closest("custom-select")?.sync?.();
+    this.fillProvinces(country);
   }
 
   closeSheet(returnFocus = true) {
@@ -365,3 +387,7 @@ class CartDrawer extends HTMLElement {
 }
 
 if (!customElements.get("cart-drawer")) customElements.define("cart-drawer", CartDrawer);
+
+/** Cart page: the same behavior without a dialog (sections/main-cart.liquid). */
+class CartPage extends CartDrawer {}
+if (!customElements.get("cart-page")) customElements.define("cart-page", CartPage);

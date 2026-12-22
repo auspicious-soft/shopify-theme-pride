@@ -527,6 +527,11 @@
     "updated": "Cart updated",
     "error": "Something went wrong. Please try again."
   },
+  "main_cart": {
+    "continue": "Continue shopping",
+    "summary": "Order summary",
+    "items": "Items ({{ count }})"
+  },
   "pagination": {
     "label": "Pagination",
     "previous": "Previous page",
