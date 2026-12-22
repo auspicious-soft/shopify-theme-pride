@@ -530,7 +530,12 @@
   "main_cart": {
     "continue": "Continue shopping",
     "summary": "Order summary",
-    "items": "Items ({{ count }})"
+    "items": "Items ({{ count }})",
+    "each": "Price each",
+    "you_save": "You save {{ amount }}",
+    "in_stock": "In stock",
+    "low_stock": "Only {{ count }} left",
+    "backorder": "Ships when back in stock"
   },
   "pagination": {
     "label": "Pagination",

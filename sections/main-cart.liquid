@@ -203,6 +203,43 @@
                   <p class="cart-item__error" role="alert" data-line-error hidden></p>
                 </div>
 
+                {%- if section.settings.show_details -%}
+                  {%- liquid
+                    assign variant = item.variant
+                    assign unit_price = item.final_price | money
+                    assign saving = item.original_line_price | minus: item.final_line_price
+                    assign stock = 'in'
+                    if variant.inventory_management == 'shopify'
+                      if variant.inventory_quantity <= 0 and variant.inventory_policy == 'continue'
+                        assign stock = 'backorder'
+                      elsif variant.inventory_quantity <= section.settings.low_stock_threshold
+                        assign stock = 'low'
+                      endif
+                    endif
+                  -%}
+                  <div class="main-cart__details">
+                    <p class="main-cart__detail">
+                      <span class="main-cart__detail-label">{{ 'main_cart.each' | t }}</span>
+                      <span class="main-cart__detail-value">{{ unit_price }}</span>
+                    </p>
+                    {%- if saving > 0 -%}
+                      {%- assign saving_amount = saving | money -%}
+                      <p class="main-cart__saving">{{ 'main_cart.you_save' | t: amount: saving_amount }}</p>
+                    {%- endif -%}
+                    <p class="main-cart__stock main-cart__stock--{{ stock }}">
+                      <span class="main-cart__stock-dot" aria-hidden="true"></span>
+                      {%- case stock -%}
+                        {%- when 'low' -%}
+                          {{ 'main_cart.low_stock' | t: count: variant.inventory_quantity }}
+                        {%- when 'backorder' -%}
+                          {{ 'main_cart.backorder' | t }}
+                        {%- else -%}
+                          {{ 'main_cart.in_stock' | t }}
+                      {%- endcase -%}
+                    </p>
+                  </div>
+                {%- endif -%}
+
                 <div class="cart-item__quantity">
                   <button
                     type="button"
@@ -501,6 +538,22 @@
       "id": "show_vendor",
       "label": "t:main_cart.show_vendor",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_details",
+      "label": "t:main_cart.show_details",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "low_stock_threshold",
+      "label": "t:main_cart.low_stock_threshold",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 5,
+      "visible_if": "{{ section.settings.show_details }}"
     },
     {
       "type": "header",

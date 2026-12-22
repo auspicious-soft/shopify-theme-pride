@@ -1135,7 +1135,9 @@
     },
     "sticky_summary": "Keep summary in view while scrolling",
     "show_dynamic_checkout": "Show express checkout buttons",
-    "summary_color_scheme": "Summary color scheme"
+    "summary_color_scheme": "Summary color scheme",
+    "show_details": "Show price each, savings and stock",
+    "low_stock_threshold": "Low stock below"
   },
   "main_collection": {
     "name": "Collection products",
