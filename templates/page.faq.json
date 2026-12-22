@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -32,36 +41,71 @@
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "How do I find the right size?",
-            "answer": "<p>Check our size guide on each product page for measurements and fit details. If you’re between sizes, feel free to contact us for assistance.</p>"
+            "question": "How can I place an order?",
+            "answer": "<p>Browse our collection, select your favourite products, add them to your cart, and proceed to checkout. Enter your shipping details, choose a payment method, and confirm your order.</p>"
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "Where do you ship and how long does delivery take?",
-            "answer": "<p>Shipping options and delivery estimates for your address are shown at checkout.</p>"
+            "question": "Do I need to create an account to place an order?",
+            "answer": "<p>No, you can place an order as a guest. However, creating an account makes it easier to track orders and manage your purchases.</p>"
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Can I return or exchange my order?",
-            "answer": "<p>See our refund policy for details on returns and exchanges.</p>"
+            "question": "How can I find the right size?",
+            "answer": "<p>You can refer to the size guide available on the product page. It includes measurements to help you choose the perfect fit.</p>"
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
-            "question": "How should I care for my pieces?",
-            "answer": "<p>Follow the care label on each item to keep it looking its best.</p>"
+            "question": "What payment methods do you accept?",
+            "answer": "<p>We accept various payment methods, including UPI, credit cards, debit cards, net banking, and other available options displayed at checkout.</p>"
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "How can I track my order?",
-            "answer": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
+            "question": "Can I cancel or modify my order?",
+            "answer": "<p>Please contact our customer support team as soon as possible if you wish to cancel or modify your order. Changes may not be possible once the order has been processed or shipped.</p>"
+          }
+        },
+        "question_KgBVEE": {
+          "type": "question",
+          "settings": {
+            "question": "How long will it take to receive my order?",
+            "answer": "<p>Delivery timelines depend on your location and product availability. You can check the estimated delivery date during checkout.</p>"
+          }
+        },
+        "question_iE7Ujg": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Shipping charges are calculated and displayed at checkout. Any applicable free-shipping offers will be mentioned on our website.</p>"
+          }
+        },
+        "question_JwMFjE": {
+          "type": "question",
+          "settings": {
+            "question": "Can I exchange an item if the size doesn't fit?",
+            "answer": "<p>Yes, size exchanges may be available depending on product eligibility and stock availability. Please refer to our exchange policy for details.</p>"
+          }
+        },
+        "question_GTnAe8": {
+          "type": "question",
+          "settings": {
+            "question": "What should I do if I receive a damaged or incorrect item?",
+            "answer": "<p>If you receive a damaged or incorrect product, please contact our customer support team with your order details and clear photographs of the item.</p>"
+          }
+        },
+        "question_rEh8kp": {
+          "type": "question",
+          "settings": {
+            "question": "What should I do if my order is delayed?",
+            "answer": "<p>You can check your order status using the tracking link. If your shipment hasn't been updated or is significantly delayed, please contact our support team.</p>"
           }
         }
       },
@@ -70,7 +114,12 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5"
+        "question_5",
+        "question_KgBVEE",
+        "question_iE7Ujg",
+        "question_JwMFjE",
+        "question_GTnAe8",
+        "question_rEh8kp"
       ],
       "settings": {
         "heading": "",
@@ -78,10 +127,10 @@
         "heading_tag": "h2",
         "text_size": "medium",
         "open_first": true,
-        "show_card": false,
+        "show_card": true,
         "card_image": "shopify://shop_images/Rectangle_13.png",
-        "card_heading": "Can’t find your answer?",
-        "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
+        "card_heading": "Still Have Questions?",
+        "card_text": "<p>We're here to help. Feel free to reach out to us.</p>",
         "card_color_scheme": "",
         "button_label": "Let’s Talk",
         "button_link": "shopify://pages/contact",

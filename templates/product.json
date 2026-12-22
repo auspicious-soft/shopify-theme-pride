@@ -165,15 +165,8 @@
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "Where do you ship and how long does delivery take?",
-            "answer": "<p>Shipping options and delivery estimates for your address are shown at checkout.</p>"
-          }
-        },
-        "question_3": {
-          "type": "question",
-          "settings": {
-            "question": "Can I return or exchange my order?",
-            "answer": "<p>See our refund policy for details on returns and exchanges.</p>"
+            "question": "What material is this product made of?",
+            "answer": "<p>You can find the fabric composition and material details in the Product Details section above.</p>"
           }
         },
         "question_4": {
@@ -186,17 +179,32 @@
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "How can I track my order?",
-            "answer": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
+            "question": "Will I receive the exact product shown in the pictures?",
+            "answer": "<p>Yes, we aim to deliver the product as shown in the images. Minor colour variations may occur due to lighting and screen settings.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange my order?",
+            "answer": "<p>Yes, eligible products can be returned or exchanged according to our return and exchange policy.</p>"
+          }
+        },
+        "question_xQQatF": {
+          "type": "question",
+          "settings": {
+            "question": "What if my selected size is out of stock?",
+            "answer": "<p>You can check back later for availability updates or contact our support team for assistance.</p>"
           }
         }
       },
       "block_order": [
         "question_1",
         "question_2",
-        "question_3",
         "question_4",
-        "question_5"
+        "question_5",
+        "question_3",
+        "question_xQQatF"
       ],
       "settings": {
         "heading": "Frequently Asked Questions",
@@ -206,8 +214,8 @@
         "open_first": true,
         "show_card": true,
         "card_image": "shopify://shop_images/Rectangle_13.png",
-        "card_heading": "Can’t find your answer?",
-        "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
+        "card_heading": "Still Have Questions?",
+        "card_text": "<p>Need help with sizing, product details, or finding the perfect fit? We're just a message away.</p>",
         "card_color_scheme": "",
         "button_label": "Let’s Talk",
         "button_link": "shopify://pages/contact",

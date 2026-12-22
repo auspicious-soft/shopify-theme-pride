@@ -105,15 +105,15 @@
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "Where do you ship and how long does delivery take?",
-            "answer": "<p>Shipping options and delivery estimates for your address are shown at checkout.</p>"
+            "question": "How can I contact your customer support team?",
+            "answer": "<p>You can reach us through our contact form or email us at our official support email address. Our team will be happy to assist you.</p>"
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Can I return or exchange my order?",
-            "answer": "<p>See our refund policy for details on returns and exchanges.</p>"
+            "question": "How long does it take to receive a response?",
+            "answer": "<p>We aim to respond to all customer enquiries as quickly as possible, usually within 24–48 business hours.</p>"
           }
         },
         "question_5": {
@@ -122,12 +122,44 @@
             "question": "How can I track my order?",
             "answer": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
           }
+        },
+        "question_Teii9J": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>If you wish to modify or cancel your order, please contact us as soon as possible. Changes may not be possible once your order has been processed or shipped.</p>"
+          }
+        },
+        "question_MfrdGN": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer international shipping?",
+            "answer": "<p>Please contact our support team to confirm international shipping availability and delivery options.</p>"
+          }
+        },
+        "question_rADmyM": {
+          "type": "question",
+          "settings": {
+            "question": "What if I haven't received my order confirmation email?",
+            "answer": "<p>Please check your spam or junk folder first. If you still cannot find it, contact us with your registered email address.</p>"
+          }
+        },
+        "question_4R7TUV": {
+          "type": "question",
+          "settings": {
+            "question": "How can I get help with sizing or product details?",
+            "answer": "<p>Check our size guide on each product page for measurements and fit details. If you’re between sizes, feel free to contact us for assistance.</p>"
+          }
         }
       },
       "block_order": [
         "question_2",
         "question_3",
-        "question_5"
+        "question_5",
+        "question_Teii9J",
+        "question_MfrdGN",
+        "question_rADmyM",
+        "question_4R7TUV"
       ],
       "settings": {
         "heading": "Frequently Asked Questions",
@@ -138,7 +170,7 @@
         "show_card": true,
         "card_image": "shopify://shop_images/Rectangle_13.png",
         "card_heading": "Can’t find your answer?",
-        "card_text": "<p>Need help with sizing, an order, or finding the perfect piece? We’re just a message away.</p>",
+        "card_text": "<p>Have a question or need assistance with your order? We're here to help! Send us a message.</p>",
         "card_color_scheme": "",
         "button_label": "Let’s Talk",
         "button_link": "",
