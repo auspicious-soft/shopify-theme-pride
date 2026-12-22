@@ -188,7 +188,7 @@
     "padding_block": "Top and bottom padding",
     "padding_block_mobile": "Top and bottom padding on mobile",
     "transparent": "Transparent header & announcement bar",
-    "transparent_info": "Shows over a Hero banner, Page banner, Banner carousel or Sale countdown placed first. Set it per page in that section.",
+    "transparent_info": "Shows over a Hotspot banner, Page banner, Banner carousel or Sale countdown placed first. Set it per page in that section.",
     "transparent_enabled": "Enable transparent header and announcement bar",
     "transparent_home": "Enable on homepage",
     "transparent_home_info": "Homepage banners set to Auto follow this.",
@@ -656,7 +656,7 @@
       }
     }
   },
-  "hero_banner": {
+  "hotspot_banner": {
     "name": "Hotspot banner",
     "big_logo_header": "Big logo",
     "big_logo": "Logo image",

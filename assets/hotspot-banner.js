@@ -7,7 +7,7 @@ function isTouch(event) {
   return event.detail > 0 && NO_HOVER.matches;
 }
 
-class HeroBanner extends HTMLElement {
+class HotspotBanner extends HTMLElement {
   connectedCallback() {
     this.controller = new AbortController();
     const { signal } = this.controller;
@@ -34,15 +34,15 @@ class HeroBanner extends HTMLElement {
     this.addEventListener("focusin", activate, { signal });
     this.addEventListener("shopify:block:select", activate, { signal });
 
-    const first = this.querySelector(".hero-banner__thumb.is-active");
+    const first = this.querySelector(".hotspot-banner__thumb.is-active");
     if (first) this.select(first.dataset.lookIndex);
 
-    if (/hero-banner--logo-/.test(this.className) && !REDUCED_MOTION.matches) this.trackLogo(signal);
+    if (/hotspot-banner--logo-/.test(this.className) && !REDUCED_MOTION.matches) this.trackLogo(signal);
   }
 
   /** Logo scroll effect: --logo-progress goes 0 → 1 as the banner scrolls away; CSS picks the effect. */
   trackLogo(signal) {
-    const stage = this.querySelector(".hero-banner__stage");
+    const stage = this.querySelector(".hotspot-banner__stage");
     if (!stage) return;
     let queued = false;
     const update = () => {
@@ -79,6 +79,6 @@ class HeroBanner extends HTMLElement {
   }
 }
 
-if (!customElements.get("hero-banner")) {
-  customElements.define("hero-banner", HeroBanner);
+if (!customElements.get("hotspot-banner")) {
+  customElements.define("hotspot-banner", HotspotBanner);
 }

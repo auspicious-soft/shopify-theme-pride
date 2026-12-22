@@ -10,7 +10,7 @@
 {
   "sections": {
     "hero": {
-      "type": "hero-banner",
+      "type": "hotspot-banner",
       "blocks": {
         "hotspot_1": {
           "type": "hotspot",

@@ -1,39 +1,39 @@
-/* Hero banner */
-hero-banner {
+/* Hotspot banner */
+hotspot-banner {
   display: grid;
 }
-.hero-banner__stage {
-  --hero-offset: var(--header-offset, 0px);
+.hotspot-banner__stage {
+  --hotspot-offset: var(--header-offset, 0px);
   position: relative;
   display: grid;
   grid-template-columns: subgrid;
-  min-height: calc(var(--hero-height) + var(--hero-offset));
-  padding-top: var(--hero-offset);
+  min-height: calc(var(--hotspot-height) + var(--hotspot-offset));
+  padding-top: var(--hotspot-offset);
   overflow: hidden;
 }
 
 /* Big logo */
-.hero-banner__logo {
+.hotspot-banner__logo {
   position: absolute;
-  top: calc(var(--hero-offset) + 14px);
+  top: calc(var(--hotspot-offset) + 14px);
   left: 50%;
   z-index: 0;
   display: flex;
   justify-content: center;
-  width: var(--hero-logo-width);
+  width: var(--hotspot-logo-width);
   translate: -50% 0;
   pointer-events: none;
   user-select: none;
 }
-.hero-banner__logo-image {
+.hotspot-banner__logo-image {
   width: 100%;
   height: auto;
 }
-.hero-banner__logo-text {
+.hotspot-banner__logo-text {
   font-family: var(--font-heading--family);
   font-style: var(--font-heading--style);
   font-weight: var(--font-heading--weight);
-  font-size: var(--hero-logo-size);
+  font-size: var(--hotspot-logo-size);
   line-height: 0.9;
   letter-spacing: var(--letter-spacing-heading);
   white-space: nowrap;
@@ -41,30 +41,30 @@ hero-banner {
 }
 
 /* Image and hotspots */
-.hero-banner__media {
+.hotspot-banner__media {
   position: absolute;
-  top: calc(var(--hero-offset) + 14px);
+  top: calc(var(--hotspot-offset) + 14px);
   left: 50%;
   z-index: 1;
-  height: calc((100% - var(--hero-offset)) * var(--hero-image-height) / 100);
+  height: calc((100% - var(--hotspot-offset)) * var(--hotspot-image-height) / 100);
   translate: -50% 0;
 }
-.hero-banner__figure {
+.hotspot-banner__figure {
   position: relative;
   height: 100%;
-  aspect-ratio: var(--hero-image-ratio);
+  aspect-ratio: var(--hotspot-image-ratio);
 }
-.hero-banner__image {
+.hotspot-banner__image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.hero-banner__image--placeholder {
+.hotspot-banner__image--placeholder {
   fill: var(--color-foreground-secondary);
   background-color: var(--color-background-secondary);
 }
-.hero-banner__spot {
+.hotspot-banner__spot {
   position: absolute;
   top: var(--spot-y);
   left: var(--spot-x);
@@ -72,11 +72,11 @@ hero-banner {
   height: var(--spot-h);
   cursor: pointer;
 }
-.hero-banner--editor .hero-banner__spot {
+.hotspot-banner--editor .hotspot-banner__spot {
   outline: 1px dashed var(--color-foreground);
   outline-offset: -1px;
 }
-.hero-banner__marker {
+.hotspot-banner__marker {
   --marker-color: var(--color-background);
   display: none;
   position: absolute;
@@ -92,8 +92,8 @@ hero-banner {
     background-color var(--motion-duration) var(--motion-ease),
     box-shadow var(--motion-duration) var(--motion-ease);
 }
-.hero-banner__marker::before,
-.hero-banner__marker::after {
+.hotspot-banner__marker::before,
+.hotspot-banner__marker::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -102,22 +102,22 @@ hero-banner {
   opacity: 0;
   pointer-events: none;
 }
-.hero-banner--markers .hero-banner__marker {
+.hotspot-banner--markers .hotspot-banner__marker {
   display: block;
 }
-.hero-banner__spot.is-active .hero-banner__marker {
+.hotspot-banner__spot.is-active .hotspot-banner__marker {
   --marker-color: var(--color-button);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-banner--animated .hero-banner__marker::before,
-  .hero-banner--animated .hero-banner__marker::after {
-    animation: hero-marker-ripple calc(var(--motion-duration) * 2.7) var(--motion-ease) infinite;
+  .hotspot-banner--animated .hotspot-banner__marker::before,
+  .hotspot-banner--animated .hotspot-banner__marker::after {
+    animation: hotspot-marker-ripple calc(var(--motion-duration) * 2.7) var(--motion-ease) infinite;
   }
-  .hero-banner--animated .hero-banner__marker::after {
+  .hotspot-banner--animated .hotspot-banner__marker::after {
     animation-delay: calc(var(--motion-duration) * 1.35);
   }
 }
-@keyframes hero-marker-ripple {
+@keyframes hotspot-marker-ripple {
   from {
     opacity: 0.6;
     scale: 1;
@@ -129,7 +129,7 @@ hero-banner {
 }
 
 /* Content */
-.hero-banner__content {
+.hotspot-banner__content {
   position: relative;
   z-index: 2;
   grid-column: 2;
@@ -141,41 +141,41 @@ hero-banner {
   padding-block: 40px;
   pointer-events: none;
 }
-.hero-banner__content > * {
+.hotspot-banner__content > * {
   pointer-events: auto;
 }
-.hero-banner__intro {
+.hotspot-banner__intro {
   display: flex;
   flex-direction: column;
   gap: 8px;
   max-width: 410px;
 }
-.hero-banner__row {
+.hotspot-banner__row {
   display: flex;
   align-items: center;
   gap: 24px;
 }
-.hero-banner__body {
+.hotspot-banner__body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
   max-width: 282px;
 }
-.hero-banner__text {
+.hotspot-banner__text {
   margin: 0;
   line-height: var(--line-height-body);
   color: var(--color-secondary);
 }
 
 /* Shop the look */
-.hero-banner__look {
+.hotspot-banner__look {
   display: flex;
   flex-direction: column;
   gap: 20px;
   width: 325px;
 }
-.hero-banner__look-heading {
+.hotspot-banner__look-heading {
   margin: 0 0 -10px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--color-border);
@@ -184,19 +184,19 @@ hero-banner {
   font-size: var(--text-size-medium);
   line-height: var(--line-height-body);
 }
-.hero-banner__thumbs {
+.hotspot-banner__thumbs {
   display: flex;
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.hero-banner__thumbs > li {
+.hotspot-banner__thumbs > li {
   flex: 1 1 0;
   min-width: 0;
 }
 /* Shared .media-thumb (base.css); this section sets size and tile color. */
-.hero-banner__thumb {
+.hotspot-banner__thumb {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -204,36 +204,36 @@ hero-banner {
   height: 65px;
   background-color: var(--color-background-secondary);
 }
-.hero-banner__thumb-image {
+.hotspot-banner__thumb-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.hero-banner__card {
+.hotspot-banner__card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
-.hero-banner__card[hidden] {
+.hotspot-banner__card[hidden] {
   display: none;
 }
-.hero-banner__card-info {
+.hotspot-banner__card-info {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
-.hero-banner__card-title,
-.hero-banner__card-price {
+.hotspot-banner__card-title,
+.hotspot-banner__card-price {
   margin: 0;
   font-family: var(--font-heading--family);
   line-height: var(--line-height-body);
 }
-.hero-banner__card-title {
+.hotspot-banner__card-title {
   font-size: var(--text-size-medium);
 }
-.hero-banner__card-price {
+.hotspot-banner__card-price {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -242,7 +242,7 @@ hero-banner {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.hero-banner__dot {
+.hotspot-banner__dot {
   flex: none;
   width: 8px;
   height: 8px;
@@ -251,32 +251,32 @@ hero-banner {
 }
 
 
-/* Logo scroll effects: --logo-progress (0 → 1) comes from hero-banner.js */
-.hero-banner[class*="hero-banner--logo-"] .hero-banner__logo {
+/* Logo scroll effects: --logo-progress (0 → 1) comes from hotspot-banner.js */
+.hotspot-banner[class*="hotspot-banner--logo-"] .hotspot-banner__logo {
   --p: var(--logo-progress, 0);
   transform-origin: center top;
   will-change: transform, opacity;
 }
-.hero-banner--logo-fade .hero-banner__logo {
+.hotspot-banner--logo-fade .hotspot-banner__logo {
   opacity: calc(1 - var(--p) * 1.4);
   transform: translate3d(0, calc(var(--p) * -30%), 0);
 }
-.hero-banner--logo-zoom .hero-banner__logo {
+.hotspot-banner--logo-zoom .hotspot-banner__logo {
   /* Fully visible for the first 30% of the scroll, then fades out */
   opacity: calc((1 - var(--p)) / 0.7);
   transform: scale(calc(1 + var(--p) * 0.45));
 }
-.hero-banner--logo-shrink .hero-banner__logo {
+.hotspot-banner--logo-shrink .hotspot-banner__logo {
   transform-origin: center;
   transform: scale(calc(1 - var(--p) * 0.55));
 }
 
 /* Desktop: logo stays in flow; content gets its own row. */
 @media screen and (min-width: 750px) {
-  .hero-banner__stage {
+  .hotspot-banner__stage {
     grid-template-rows: auto 1fr;
   }
-  .hero-banner__logo {
+  .hotspot-banner__logo {
     position: relative;
     top: auto;
     left: auto;
@@ -286,61 +286,61 @@ hero-banner {
     margin-top: 14px;
     translate: none;
   }
-  .hero-banner__content {
+  .hotspot-banner__content {
     grid-row: 2;
   }
 }
 
 /* Tablet */
 @media screen and (max-width: 989px) {
-  .hero-banner__content {
+  .hotspot-banner__content {
     gap: 24px;
   }
-  .hero-banner__intro {
+  .hotspot-banner__intro {
     max-width: 320px;
   }
-  .hero-banner__look {
+  .hotspot-banner__look {
     width: 280px;
   }
 }
 
 /* Mobile */
 @media screen and (max-width: 749px) {
-  .hero-banner__stage {
+  .hotspot-banner__stage {
     min-height: 0;
   }
-  .hero-banner__logo {
-    top: calc(var(--hero-offset) + 8px);
+  .hotspot-banner__logo {
+    top: calc(var(--hotspot-offset) + 8px);
   }
-  .hero-banner__media {
+  .hotspot-banner__media {
     position: relative;
     top: auto;
     left: auto;
     grid-column: 1 / -1;
     height: auto;
-    margin-top: calc(var(--hero-logo-size) * 0.35);
+    margin-top: calc(var(--hotspot-logo-size) * 0.35);
     translate: none;
   }
-  .hero-banner__figure {
+  .hotspot-banner__figure {
     width: min(100%, 480px);
     height: auto;
     margin-inline: auto;
   }
-  .hero-banner__content {
+  .hotspot-banner__content {
     flex-direction: column;
     align-items: stretch;
     gap: 32px;
     padding-block: 24px 40px;
   }
-  .hero-banner__intro {
+  .hotspot-banner__intro {
     max-width: none;
   }
-  .hero-banner__badge {
+  .hotspot-banner__badge {
     scale: 0.8;
     margin: -11px;
   }
   /* Shop the look sits above the heading and text on mobile */
-  .hero-banner__look {
+  .hotspot-banner__look {
     order: -1;
     width: 100%;
   }
