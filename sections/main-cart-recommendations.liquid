@@ -1,0 +1,64 @@
+{%- comment -%} "You may also like" on the cart page: theme product cards; fetched by assets/cart-drawer.js (<cart-page>). {%- endcomment -%}
+{%- liquid
+  assign in_cart = cart.items | map: 'product_id' | join: ','
+  assign in_cart = ',' | append: in_cart | append: ','
+  assign heading = settings.cart_recommendations_heading
+  if heading == blank
+    assign heading = 'cart_drawer.recommendations' | t
+  endif
+-%}
+
+{%- capture cards -%}
+  {%- for product in recommendations.products -%}
+    {%- assign key = ',' | append: product.id | append: ',' -%}
+    {%- unless in_cart contains key -%}
+      <li class="main-cart-recs__item">
+        {%- render 'product-card', product: product, index: forloop.index -%}
+      </li>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="main-cart-recs__inner" data-recommendations>
+  {%- if cards != blank -%}
+    <scroll-slider class="main-cart-recs" data-drag>
+      <div class="section-header main-cart-recs__header">
+        <h2 class="section-heading heading-size--small" id="MainCartRecsHeading">{{ heading | escape }}</h2>
+      </div>
+      <ul class="main-cart-recs__track" role="list" tabindex="0" aria-labelledby="MainCartRecsHeading" data-track>
+        {{- cards -}}
+      </ul>
+      <div class="slider-nav" data-motion="none" data-nav hidden>
+        <span class="slider-progress" aria-hidden="true" data-progress>
+          <span class="slider-progress__fill"></span>
+        </span>
+        <div class="slider-arrows">
+          <button
+            type="button"
+            class="slider-arrow slider-arrow--prev"
+            aria-label="{{ 'cart_drawer.previous' | t }}"
+            data-prev
+            disabled
+          >
+            {{- 'icon-chevron.svg' | inline_asset_content -}}
+          </button>
+          <button
+            type="button"
+            class="slider-arrow slider-arrow--next"
+            aria-label="{{ 'cart_drawer.next' | t }}"
+            data-next
+          >
+            {{- 'icon-chevron.svg' | inline_asset_content -}}
+          </button>
+        </div>
+      </div>
+    </scroll-slider>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:main_cart.recommendations_name",
+  "settings": []
+}
+{% endschema %}

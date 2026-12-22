@@ -16,7 +16,7 @@
 .main-cart__heading {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   margin: 0;
 }
 .main-cart__heading:focus {
@@ -30,9 +30,11 @@
   font-size: var(--text-size-medium);
   text-decoration: none;
 }
+/* Free shipping bar: a card the width of the items column */
 .main-cart__shipping-bar {
-  max-width: 640px;
-  margin-bottom: 32px;
+  padding: 16px 20px 20px;
+  border-radius: var(--card-radius);
+  background-color: var(--color-background-secondary);
 }
 
 /* Layout: items beside the summary */
@@ -53,6 +55,11 @@
 }
 
 /* Line items: wider cards than the drawer */
+.main-cart__main {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
 .main-cart__form {
   min-width: 0;
 }
@@ -319,16 +326,48 @@
   border-top: 0;
 }
 
-/* Recommendations: the drawer slider at page width */
+/* Recommendations: theme product cards in the shared slider (sections/main-cart-recommendations.liquid) */
 .main-cart__recommendations {
-  margin-top: 64px;
+  display: block;
+  margin-top: 80px;
 }
-.main-cart__recommendations .cart-recommendations__title {
-  font-size: var(--heading-size-small);
+.main-cart__recommendations:empty,
+.main-cart__recommendations:has(.main-cart-recs__inner:empty) {
+  display: none;
 }
-.main-cart__recommendations .cart-recommendations__track {
-  grid-auto-columns: min(340px, 85%);
-  gap: 12px;
+.main-cart-recs {
+  display: block;
+}
+.main-cart-recs__track {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+.main-cart-recs__track::-webkit-scrollbar {
+  display: none;
+}
+.main-cart-recs__track:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+.main-cart-recs__item {
+  display: grid;
+  flex: 0 0 calc((100% - 72px) / 4);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media screen and (max-width: 989px) {
+  .main-cart-recs__item {
+    flex-basis: calc((100% - 24px) / 2.3);
+  }
 }
 
 /* Empty cart */
@@ -377,6 +416,13 @@
     min-height: 104px;
   }
   .main-cart__recommendations {
-    margin-top: 40px;
+    margin-top: 48px;
+  }
+  .main-cart-recs__track {
+    gap: 14px;
+    scroll-behavior: auto;
+  }
+  .main-cart-recs__item {
+    flex-basis: 72%;
   }
 }

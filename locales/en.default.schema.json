@@ -1137,7 +1137,8 @@
     "show_dynamic_checkout": "Show express checkout buttons",
     "summary_color_scheme": "Summary color scheme",
     "show_details": "Show price each, savings and stock",
-    "low_stock_threshold": "Low stock below"
+    "low_stock_threshold": "Low stock below",
+    "recommendations_name": "Cart recommendations"
   },
   "main_collection": {
     "name": "Collection products",

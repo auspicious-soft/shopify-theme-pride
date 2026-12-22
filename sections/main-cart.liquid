@@ -109,179 +109,181 @@
         <a href="{{ empty_link }}" class="button button--primary button--{{ settings.cart_button_size }}">{{ empty_button | escape }}</a>
       </div>
     {%- else -%}
-      {%- if show_free_shipping -%}
-        <div class="cart-drawer__shipping-bar main-cart__shipping-bar">
-          <p class="cart-drawer__shipping-message">
-            {%- if remaining > 0 -%}
-              {%- capture amount -%}<strong>{{ remaining | money }}</strong>{%- endcapture -%}
-              {%- assign message = settings.cart_free_shipping_message | escape -%}
-              {{- message | replace: '[amount]', amount -}}
-            {%- else -%}
-              {{- settings.cart_free_shipping_success | escape -}}
-            {%- endif -%}
-          </p>
-          <div
-            class="cart-drawer__progress"
-            role="progressbar"
-            aria-label="{{ 'cart_drawer.free_shipping_progress' | t }}"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="{{ progress }}"
-            style="--progress: {{ progress }}%;"
-          ></div>
-        </div>
-      {%- endif -%}
-
       <div class="main-cart__layout">
-        <form id="{{ form_id }}" action="{{ routes.cart_url }}" method="post" class="main-cart__form" novalidate>
-          <ul class="main-cart__items" role="list">
-            {%- for item in cart.items -%}
-              {%- liquid
-                assign line = forloop.index
-                assign item_title = item.product.title | default: item.title
-                assign loading = 'lazy'
-                if forloop.index <= 3
-                  assign loading = 'eager'
-                endif
-              -%}
-              <li class="cart-item main-cart__item" data-line="{{ line }}" data-motion-card>
-                <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
-                  {%- if item.image -%}
-                    {{
-                      item.image
-                      | image_url: width: 480
-                      | image_tag: alt: '', class: 'cart-item__image', sizes: '(min-width: 750px) 140px, 96px', widths: '160, 240, 320, 480', loading: loading
-                    }}
-                  {%- else -%}
-                    {{ 'product-apparel-1' | placeholder_svg_tag: 'cart-item__image cart-item__image--placeholder' }}
-                  {%- endif -%}
-                </a>
-
-                <div class="cart-item__info">
-                  {%- if section.settings.show_vendor and item.vendor != blank -%}
-                    <p class="cart-item__meta main-cart__vendor">{{ item.vendor | escape }}</p>
-                  {%- endif -%}
-                  <h3 class="cart-item__title">
-                    <a href="{{ item.url }}" class="cart-item__link">{{ item_title | escape }}</a>
-                  </h3>
-                  {%- unless item.product.has_only_default_variant -%}
-                    <p class="cart-item__meta">{{ item.variant.title | escape }}</p>
-                  {%- endunless -%}
-                  {%- if item.selling_plan_allocation -%}
-                    <p class="cart-item__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
-                  {%- endif -%}
-                  {%- for property in item.properties -%}
-                    {%- assign first_char = property.first | slice: 0 -%}
-                    {%- if property.last != blank and first_char != '_' -%}
-                      <p class="cart-item__meta">{{ property.first | escape }}: {{ property.last | escape }}</p>
-                    {%- endif -%}
-                  {%- endfor -%}
-                  {%- for allocation in item.line_level_discount_allocations -%}
-                    <p class="cart-item__meta cart-item__discount">
-                      {{- allocation.discount_application.title | escape }} (-{{ allocation.amount | money -}})
-                    </p>
-                  {%- endfor -%}
-                  <div class="cart-item__price">
-                    {%- if item.original_line_price > item.final_line_price -%}
-                      <span class="visually-hidden">{{ 'cart_drawer.sale_price' | t }}</span>
-                      <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
-                      <span class="visually-hidden">{{ 'cart_drawer.regular_price' | t }}</span>
-                      <s class="cart-item__price-compare">{{ item.original_line_price | money }}</s>
-                    {%- else -%}
-                      <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
-                    {%- endif -%}
-                  </div>
-
-                  <a
-                    href="{{ item.url_to_remove }}"
-                    class="cart-item__remove"
-                    data-cart-remove="{{ line }}"
-                    aria-label="{{ 'cart_drawer.remove_label' | t: title: item_title | escape }}"
-                  >
-                    {{- 'cart_drawer.remove' | t -}}
-                  </a>
-                  <p class="cart-item__error" role="alert" data-line-error hidden></p>
-                </div>
-
-                {%- if section.settings.show_details -%}
-                  {%- liquid
-                    assign variant = item.variant
-                    assign unit_price = item.final_price | money
-                    assign saving = item.original_line_price | minus: item.final_line_price
-                    assign stock = 'in'
-                    if variant.inventory_management == 'shopify'
-                      if variant.inventory_quantity <= 0 and variant.inventory_policy == 'continue'
-                        assign stock = 'backorder'
-                      elsif variant.inventory_quantity <= section.settings.low_stock_threshold
-                        assign stock = 'low'
-                      endif
-                    endif
-                  -%}
-                  <div class="main-cart__details">
-                    <p class="main-cart__detail">
-                      <span class="main-cart__detail-label">{{ 'main_cart.each' | t }}</span>
-                      <span class="main-cart__detail-value">{{ unit_price }}</span>
-                    </p>
-                    {%- if saving > 0 -%}
-                      {%- assign saving_amount = saving | money -%}
-                      <p class="main-cart__saving">{{ 'main_cart.you_save' | t: amount: saving_amount }}</p>
-                    {%- endif -%}
-                    <p class="main-cart__stock main-cart__stock--{{ stock }}">
-                      <span class="main-cart__stock-dot" aria-hidden="true"></span>
-                      {%- case stock -%}
-                        {%- when 'low' -%}
-                          {{ 'main_cart.low_stock' | t: count: variant.inventory_quantity }}
-                        {%- when 'backorder' -%}
-                          {{ 'main_cart.backorder' | t }}
-                        {%- else -%}
-                          {{ 'main_cart.in_stock' | t }}
-                      {%- endcase -%}
-                    </p>
-                  </div>
+        <div class="main-cart__main">
+          {%- if show_free_shipping -%}
+            <div class="cart-drawer__shipping-bar main-cart__shipping-bar">
+              <p class="cart-drawer__shipping-message">
+                {%- if remaining > 0 -%}
+                  {%- capture amount -%}<strong>{{ remaining | money }}</strong>{%- endcapture -%}
+                  {%- assign message = settings.cart_free_shipping_message | escape -%}
+                  {{- message | replace: '[amount]', amount -}}
+                {%- else -%}
+                  {{- settings.cart_free_shipping_success | escape -}}
                 {%- endif -%}
+              </p>
+              <div
+                class="cart-drawer__progress"
+                role="progressbar"
+                aria-label="{{ 'cart_drawer.free_shipping_progress' | t }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="{{ progress }}"
+                style="--progress: {{ progress }}%;"
+              ></div>
+            </div>
+          {%- endif -%}
 
-                <div class="cart-item__quantity">
-                  <button
-                    type="button"
-                    id="MainCartQtyUp-{{ line }}"
-                    class="cart-item__step cart-item__step--up"
-                    data-step="1"
-                    aria-label="{{ 'cart_drawer.increase' | t: title: item_title | escape }}"
-                  >
-                    {{- 'icon-plus.svg' | inline_asset_content -}}
-                  </button>
-                  <label for="MainCartQty-{{ line }}" class="visually-hidden">{{ 'cart_drawer.quantity' | t }}</label>
-                  <input
-                    id="MainCartQty-{{ line }}"
-                    class="cart-item__input"
-                    type="number"
-                    name="updates[]"
-                    value="{{ item.quantity }}"
-                    min="0"
-                    {% if item.variant.quantity_rule.max %}
-                      max="{{ item.variant.quantity_rule.max }}"
-                    {% endif %}
-                    step="{{ item.variant.quantity_rule.increment | default: 1 }}"
-                    inputmode="numeric"
-                    data-quantity="{{ item.quantity }}"
-                  >
-                  <button
-                    type="button"
-                    id="MainCartQtyDown-{{ line }}"
-                    class="cart-item__step cart-item__step--down"
-                    data-step="-1"
-                    aria-label="{{ 'cart_drawer.decrease' | t: title: item_title | escape }}"
-                  >
-                    {{- 'icon-minus.svg' | inline_asset_content -}}
-                  </button>
-                </div>
-              </li>
-            {%- endfor -%}
-          </ul>
-          <noscript>
-            <button type="submit" class="button button--secondary button--small main-cart__update">{{ 'cart.update' | t }}</button>
-          </noscript>
-        </form>
+          <form id="{{ form_id }}" action="{{ routes.cart_url }}" method="post" class="main-cart__form" novalidate>
+            <ul class="main-cart__items" role="list">
+              {%- for item in cart.items -%}
+                {%- liquid
+                  assign line = forloop.index
+                  assign item_title = item.product.title | default: item.title
+                  assign loading = 'lazy'
+                  if forloop.index <= 3
+                    assign loading = 'eager'
+                  endif
+                -%}
+                <li class="cart-item main-cart__item" data-line="{{ line }}" data-motion-card>
+                  <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
+                    {%- if item.image -%}
+                      {{
+                        item.image
+                        | image_url: width: 480
+                        | image_tag: alt: '', class: 'cart-item__image', sizes: '(min-width: 750px) 140px, 96px', widths: '160, 240, 320, 480', loading: loading
+                      }}
+                    {%- else -%}
+                      {{ 'product-apparel-1' | placeholder_svg_tag: 'cart-item__image cart-item__image--placeholder' }}
+                    {%- endif -%}
+                  </a>
+
+                  <div class="cart-item__info">
+                    {%- if section.settings.show_vendor and item.vendor != blank -%}
+                      <p class="cart-item__meta main-cart__vendor">{{ item.vendor | escape }}</p>
+                    {%- endif -%}
+                    <h3 class="cart-item__title">
+                      <a href="{{ item.url }}" class="cart-item__link">{{ item_title | escape }}</a>
+                    </h3>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <p class="cart-item__meta">{{ item.variant.title | escape }}</p>
+                    {%- endunless -%}
+                    {%- if item.selling_plan_allocation -%}
+                      <p class="cart-item__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                    {%- endif -%}
+                    {%- for property in item.properties -%}
+                      {%- assign first_char = property.first | slice: 0 -%}
+                      {%- if property.last != blank and first_char != '_' -%}
+                        <p class="cart-item__meta">{{ property.first | escape }}: {{ property.last | escape }}</p>
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- for allocation in item.line_level_discount_allocations -%}
+                      <p class="cart-item__meta cart-item__discount">
+                        {{- allocation.discount_application.title | escape }} (-{{ allocation.amount | money -}})
+                      </p>
+                    {%- endfor -%}
+                    <div class="cart-item__price">
+                      {%- if item.original_line_price > item.final_line_price -%}
+                        <span class="visually-hidden">{{ 'cart_drawer.sale_price' | t }}</span>
+                        <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
+                        <span class="visually-hidden">{{ 'cart_drawer.regular_price' | t }}</span>
+                        <s class="cart-item__price-compare">{{ item.original_line_price | money }}</s>
+                      {%- else -%}
+                        <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
+                      {%- endif -%}
+                    </div>
+
+                    <a
+                      href="{{ item.url_to_remove }}"
+                      class="cart-item__remove"
+                      data-cart-remove="{{ line }}"
+                      aria-label="{{ 'cart_drawer.remove_label' | t: title: item_title | escape }}"
+                    >
+                      {{- 'cart_drawer.remove' | t -}}
+                    </a>
+                    <p class="cart-item__error" role="alert" data-line-error hidden></p>
+                  </div>
+
+                  {%- if section.settings.show_details -%}
+                    {%- liquid
+                      assign variant = item.variant
+                      assign unit_price = item.final_price | money
+                      assign saving = item.original_line_price | minus: item.final_line_price
+                      assign stock = 'in'
+                      if variant.inventory_management == 'shopify'
+                        if variant.inventory_quantity <= 0 and variant.inventory_policy == 'continue'
+                          assign stock = 'backorder'
+                        elsif variant.inventory_quantity <= section.settings.low_stock_threshold
+                          assign stock = 'low'
+                        endif
+                      endif
+                    -%}
+                    <div class="main-cart__details">
+                      <p class="main-cart__detail">
+                        <span class="main-cart__detail-label">{{ 'main_cart.each' | t }}</span>
+                        <span class="main-cart__detail-value">{{ unit_price }}</span>
+                      </p>
+                      {%- if saving > 0 -%}
+                        {%- assign saving_amount = saving | money -%}
+                        <p class="main-cart__saving">{{ 'main_cart.you_save' | t: amount: saving_amount }}</p>
+                      {%- endif -%}
+                      <p class="main-cart__stock main-cart__stock--{{ stock }}">
+                        <span class="main-cart__stock-dot" aria-hidden="true"></span>
+                        {%- case stock -%}
+                          {%- when 'low' -%}
+                            {{ 'main_cart.low_stock' | t: count: variant.inventory_quantity }}
+                          {%- when 'backorder' -%}
+                            {{ 'main_cart.backorder' | t }}
+                          {%- else -%}
+                            {{ 'main_cart.in_stock' | t }}
+                        {%- endcase -%}
+                      </p>
+                    </div>
+                  {%- endif -%}
+
+                  <div class="cart-item__quantity">
+                    <button
+                      type="button"
+                      id="MainCartQtyUp-{{ line }}"
+                      class="cart-item__step cart-item__step--up"
+                      data-step="1"
+                      aria-label="{{ 'cart_drawer.increase' | t: title: item_title | escape }}"
+                    >
+                      {{- 'icon-plus.svg' | inline_asset_content -}}
+                    </button>
+                    <label for="MainCartQty-{{ line }}" class="visually-hidden">{{ 'cart_drawer.quantity' | t }}</label>
+                    <input
+                      id="MainCartQty-{{ line }}"
+                      class="cart-item__input"
+                      type="number"
+                      name="updates[]"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      {% if item.variant.quantity_rule.max %}
+                        max="{{ item.variant.quantity_rule.max }}"
+                      {% endif %}
+                      step="{{ item.variant.quantity_rule.increment | default: 1 }}"
+                      inputmode="numeric"
+                      data-quantity="{{ item.quantity }}"
+                    >
+                    <button
+                      type="button"
+                      id="MainCartQtyDown-{{ line }}"
+                      class="cart-item__step cart-item__step--down"
+                      data-step="-1"
+                      aria-label="{{ 'cart_drawer.decrease' | t: title: item_title | escape }}"
+                    >
+                      {{- 'icon-minus.svg' | inline_asset_content -}}
+                    </button>
+                  </div>
+                </li>
+              {%- endfor -%}
+            </ul>
+            <noscript>
+              <button type="submit" class="button button--secondary button--small main-cart__update">{{ 'cart.update' | t }}</button>
+            </noscript>
+          </form>
+        </div>
 
         <aside class="main-cart__summary color-{{ section.settings.summary_color_scheme.id }}" aria-labelledby="MainCartSummary-{{ section.id }}">
           <h2 id="MainCartSummary-{{ section.id }}" class="main-cart__summary-title heading-size--small">{{ summary_heading | escape }}</h2>
@@ -463,8 +465,8 @@
 
       {%- if settings.cart_show_recommendations -%}
         <cart-recommendations
-          class="cart-recommendations main-cart__recommendations"
-          data-url="{{ routes.product_recommendations_url }}?product_id={{ cart.items.first.product_id }}&limit={{ settings.cart_recommendations_limit }}&intent={{ settings.cart_recommendations_intent }}&section_id=cart-recommendations"
+          class="main-cart__recommendations"
+          data-url="{{ routes.product_recommendations_url }}?product_id={{ cart.items.first.product_id }}&limit={{ settings.cart_recommendations_limit }}&intent={{ settings.cart_recommendations_intent }}&section_id=main-cart-recommendations"
           data-key="{{ cart_ids }}"
         ></cart-recommendations>
       {%- endif -%}
