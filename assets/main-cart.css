@@ -137,14 +137,19 @@
     animation: none;
   }
 }
-@media screen and (min-width: 750px) {
+/* Shown only when the items column has room for it (not on phones or beside the summary on small laptops). */
+.main-cart__form {
+  container-type: inline-size;
+}
+.main-cart__details {
+  display: none;
+}
+@container (min-width: 640px) {
+  .main-cart__details {
+    display: grid;
+  }
   .main-cart__item:has(.main-cart__details) {
     grid-template-columns: 120px minmax(0, 1fr) minmax(170px, 220px) auto;
-  }
-}
-@media screen and (max-width: 749px) {
-  .main-cart__details {
-    display: none;
   }
 }
 .main-cart__vendor {
