@@ -82,8 +82,10 @@
 .not-found__hanger {
   position: relative;
   align-self: flex-start;
+  width: clamp(230px, 24vw, 300px);
   padding-top: var(--tag-string);
   transform-origin: 50% 0;
+  container-type: inline-size; /* the 404 scales with the tag */
 }
 /* Thread from the panel's top edge down into the tag hole */
 .not-found__hanger::before {
@@ -103,7 +105,6 @@
   display: grid;
   justify-items: center;
   gap: 6px;
-  width: clamp(230px, 24vw, 300px);
   padding: calc(var(--tag-hole-y) + 30px) 28px 28px;
   border-radius: 0 0 var(--radius-medium) var(--radius-medium);
   text-align: center;
@@ -121,8 +122,9 @@
   font-family: var(--font-heading--family);
   font-style: var(--font-heading--style);
   font-weight: var(--font-heading--weight);
-  font-size: calc(var(--heading-size-xlarge) * 1.6);
+  font-size: min(calc(var(--heading-size-xlarge) * 1.6), 34cqi);
   line-height: 1;
+  white-space: nowrap;
   letter-spacing: -0.02em;
 }
 .not-found__specs {
@@ -185,6 +187,9 @@
     min-height: 0;
     padding-bottom: 40px;
   }
+  .not-found__hanger {
+    width: 300px;
+  }
   .not-found__content {
     max-width: none;
   }
@@ -194,12 +199,11 @@
     --tag-string: 44px;
     --tag-hole-y: 22px;
   }
-  .not-found__tag {
+  .not-found__hanger {
     width: min(240px, 72vw);
-    padding: calc(var(--tag-hole-y) + 24px) 22px 22px;
   }
-  .not-found__code {
-    font-size: calc(var(--heading-size-xlarge) * 1.3);
+  .not-found__tag {
+    padding: calc(var(--tag-hole-y) + 24px) 22px 22px;
   }
   .not-found__buttons .button {
     flex: 1 1 auto;
