@@ -48,7 +48,7 @@
         "button_label": "Read the story",
         "button_style": "primary",
         "button_size": "medium",
-        "layout": "list",
+        "layout": "grid",
         "columns": "3",
         "image_ratio": "portrait",
         "title_size": "medium",
