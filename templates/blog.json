@@ -39,6 +39,7 @@
       "settings": {
         "show_tags": true,
         "all_label": "All stories",
+        "tags_case": "uppercase",
         "tags_label": "Filter stories by tag",
         "show_featured": true,
         "featured_label": "Featured story",
