@@ -96,7 +96,7 @@
         "columns": 3,
         "card_gap": 30,
         "title_size": "medium",
-        "marker": "image",
+        "marker": "icon",
         "media_size": 40,
         "color_scheme": "",
         "card_color_scheme": "scheme-3",

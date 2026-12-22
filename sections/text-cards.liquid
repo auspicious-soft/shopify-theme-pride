@@ -29,11 +29,6 @@
               {%- if forloop.index < 10 %}0{% endif %}{{ forloop.index -}}
             </span>
           {%- when 'icon' -%}
-            {%- if block.settings.icon != 'none' -%}
-              {%- assign icon_file = 'icon-' | append: block.settings.icon | append: '.svg' -%}
-              <span class="text-cards__icon" aria-hidden="true">{{- icon_file | inline_asset_content -}}</span>
-            {%- endif -%}
-          {%- when 'image' -%}
             {%- if block.settings.image -%}
               {{
                 block.settings.image
@@ -45,8 +40,9 @@
                   sizes: '160px',
                   loading: 'lazy'
               }}
-            {%- elsif request.design_mode -%}
-              {{ 'image' | placeholder_svg_tag: 'text-cards__image text-cards__image--placeholder' }}
+            {%- elsif block.settings.icon != 'none' -%}
+              {%- assign icon_file = 'icon-' | append: block.settings.icon | append: '.svg' -%}
+              <span class="text-cards__icon" aria-hidden="true">{{- icon_file | inline_asset_content -}}</span>
             {%- endif -%}
         {%- endcase -%}
         <div class="text-cards__body">
@@ -204,10 +200,6 @@
           "label": "t:text_cards.markers.icon"
         },
         {
-          "value": "image",
-          "label": "t:text_cards.markers.image"
-        },
-        {
           "value": "none",
           "label": "t:text_cards.markers.none"
         }
@@ -223,7 +215,7 @@
       "step": 4,
       "unit": "px",
       "default": 40,
-      "visible_if": "{{ section.settings.marker == 'icon' or section.settings.marker == 'image' }}"
+      "visible_if": "{{ section.settings.marker == 'icon' }}"
     },
     {
       "type": "header",

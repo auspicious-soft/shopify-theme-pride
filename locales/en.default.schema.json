@@ -1286,8 +1286,7 @@
     "marker": "Above the title",
     "markers": {
       "number": "Number",
-      "icon": "Icon",
-      "image": "Image",
+      "icon": "Icon or image",
       "none": "None"
     },
     "media_size": "Icon and image size",
@@ -1310,9 +1309,9 @@
       "name": "Card",
       "marker_header": "Above the title",
       "icon": "Icon",
-      "icon_info": "Shows when the section uses icons.",
+      "icon_info": "Shows when the card has no image.",
       "image": "Image",
-      "image_info": "Shows when the section uses images.",
+      "image_info": "Shows in place of the icon.",
       "title": "Title"
     },
     "defaults": {
