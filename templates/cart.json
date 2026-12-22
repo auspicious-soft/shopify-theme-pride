@@ -24,7 +24,7 @@
         "low_stock_threshold": 5,
         "summary_heading": "",
         "summary_style": "ticket",
-        "sticky_summary": true,
+        "sticky_summary": false,
         "show_dynamic_checkout": true,
         "color_scheme": "",
         "summary_color_scheme": "",
