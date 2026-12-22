@@ -1413,6 +1413,13 @@
     "tags_header": "Tags",
     "show_tags": "Show tag filter",
     "all_label": "All stories label",
+    "tags_case": "Filter text case",
+    "tags_cases": {
+      "none": "As entered",
+      "uppercase": "UPPERCASE",
+      "lowercase": "lowercase",
+      "capitalize": "Capitalized"
+    },
     "tags_label": "Tag filter name for screen readers",
     "featured_header": "Featured story",
     "show_featured": "Feature the newest story",

@@ -12,6 +12,16 @@
 .main-blog__tags {
   min-width: 0;
 }
+.main-blog__tags--uppercase .pill-tabs__tab {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.main-blog__tags--lowercase .pill-tabs__tab {
+  text-transform: lowercase;
+}
+.main-blog__tags--capitalize .pill-tabs__tab {
+  text-transform: capitalize;
+}
 .main-blog__results {
   display: grid;
   gap: var(--card-gap-y);
