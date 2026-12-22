@@ -1,0 +1,24 @@
+/* Rich text: a large statement heading with text and a button. */
+.rich-text__content {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  max-width: 1100px; /* keeps long statements readable */
+}
+.rich-text--center .rich-text__content {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+.rich-text__heading {
+  white-space: normal;
+}
+.rich-text__text {
+  line-height: var(--line-height-body);
+}
+.rich-text__text > * {
+  margin: 0;
+}
+.rich-text__text > * + * {
+  margin-top: 10px;
+}

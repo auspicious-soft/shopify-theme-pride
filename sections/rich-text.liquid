@@ -1,0 +1,227 @@
+{{ 'rich-text.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="rich-text rich-text--{{ section.settings.alignment }} block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="rich-text__content">
+    {%- if section.settings.heading != blank -%}
+      <{{ section.settings.heading_tag }} class="section-heading heading-size--{{ section.settings.heading_size }} rich-text__heading">
+      {{- section.settings.heading -}}
+    </{{ section.settings.heading_tag }}>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="rich-text__text text-size--{{ section.settings.text_size }}">{{ section.settings.text }}</div>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      {%- if section.settings.button_link != blank -%}
+        <a href="{{ section.settings.button_link }}" class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- elsif request.design_mode -%}
+        <span class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}">
+          {{- section.settings.button_label | escape -}}
+        </span>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:rich_text.name",
+  "tag": "section",
+  "class": "rich-text-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:rich_text.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "t:rich_text.defaults.text"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:labels.alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.alignment.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.alignment.center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:labels.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:labels.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:labels.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:labels.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:labels.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:rich_text.name"
+    }
+  ]
+}
+{% endschema %}

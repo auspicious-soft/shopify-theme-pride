@@ -1,0 +1,262 @@
+{{ 'text-cards.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="text-cards block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--text-cards-columns: {{ section.settings.columns }}; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- if section.settings.heading != blank -%}
+    <div class="section-header">
+      <{{ section.settings.heading_tag }} class="section-heading heading-size--{{ section.settings.heading_size }}" id="TextCardsHeading-{{ section.id }}">
+      {{- section.settings.heading -}}
+    </{{ section.settings.heading_tag }}>
+    </div>
+  {%- endif -%}
+
+  <ol
+    class="text-cards__grid"
+    role="list"
+    {% if section.settings.heading != blank %}
+      aria-labelledby="TextCardsHeading-{{ section.id }}"
+    {% endif %}
+  >
+    {%- for block in section.blocks -%}
+      <li class="text-cards__card color-{{ section.settings.card_color_scheme.id }}" data-motion-card {{ block.shopify_attributes }}>
+        {%- if section.settings.show_numbers -%}
+          <span class="text-cards__number title-size--{{ section.settings.title_size }}" aria-hidden="true">
+            {%- if forloop.index < 10 %}0{% endif %}{{ forloop.index -}}
+          </span>
+        {%- endif -%}
+        <div class="text-cards__body">
+          {%- if block.settings.title != blank -%}
+            <h3 class="text-cards__title section-heading title-size--{{ section.settings.title_size }}">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <div class="text-cards__text text-size--{{ section.settings.text_size }}">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ol>
+</div>
+
+{% schema %}
+{
+  "name": "t:text_cards.name",
+  "tag": "section",
+  "class": "text-cards-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:text_cards.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:text_cards.cards_header"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:text_cards.columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "t:labels.card_gap",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.title_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.title_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.title_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_numbers",
+      "label": "t:text_cards.show_numbers",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:text_cards.card_color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "t:text_cards.card.name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "t:text_cards.card.title",
+          "default": "t:text_cards.defaults.title_1"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "t:text_cards.defaults.text_1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:text_cards.name",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "title": "t:text_cards.defaults.title_1",
+            "text": "t:text_cards.defaults.text_1"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "t:text_cards.defaults.title_2",
+            "text": "t:text_cards.defaults.text_2"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "t:text_cards.defaults.title_3",
+            "text": "t:text_cards.defaults.text_3"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,215 @@
+{%- liquid
+  assign image = section.settings.image
+  assign video = section.settings.video
+  assign focal_style = ''
+  if image.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+  assign parallax = 0
+  case section.settings.parallax
+    when 'subtle'
+      assign parallax = 6
+    when 'medium'
+      assign parallax = 10
+    when 'strong'
+      assign parallax = 16
+  endcase
+  assign loading = 'lazy'
+  if section.index <= 2
+    assign loading = 'eager'
+  endif
+  assign video_label = section.settings.video_alt | default: video.alt
+  if video_label == blank
+    assign video_label = 'media_banner.video_label' | t
+  endif
+-%}
+
+{{ 'media-banner.css' | asset_url | stylesheet_tag }}
+{%- if video -%}
+  <script src="{{ 'media-banner.js' | asset_url }}" type="module"></script>
+{%- elsif parallax > 0 -%}
+  <script src="{{ 'parallax.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+<div
+  class="media-banner block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--media-height: {{ section.settings.height }}px; --media-height-mobile: {{ section.settings.height_mobile }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <media-banner class="media-banner__frame{% if section.settings.full_width %} full-width media-banner__frame--full{% endif %}" data-motion-card>
+    {%- if video -%}
+      <div class="media-banner__layer" role="img" aria-label="{{ video_label | escape }}">
+        {{
+          video
+          | video_tag:
+            autoplay: true,
+            loop: true,
+            muted: true,
+            playsinline: true,
+            controls: false,
+            preload: 'metadata',
+            image_size: '2000x',
+            class: 'media-banner__media'
+        }}
+      </div>
+      <button
+        type="button"
+        class="media-banner__toggle media-toggle"
+        aria-label="{{ 'media_banner.pause_video' | t }}"
+        data-label-pause="{{ 'media_banner.pause_video' | t }}"
+        data-label-play="{{ 'media_banner.play_video' | t }}"
+        data-video-toggle
+        hidden
+      >
+        <span class="media-toggle__pause">{{- 'icon-pause.svg' | inline_asset_content -}}</span>
+        <span class="media-toggle__play">{{- 'icon-play.svg' | inline_asset_content -}}</span>
+      </button>
+    {%- else -%}
+      {%- if parallax > 0 -%}
+        <parallax-media class="media-banner__layer" data-strength="{{ parallax }}" data-motion="none">
+      {%- else -%}
+        <div class="media-banner__layer">
+      {%- endif -%}
+        {%- if image -%}
+          {{
+            image
+            | image_url: width: 2880
+            | image_tag:
+              alt: image.alt,
+              class: 'media-banner__media',
+              sizes: '100vw',
+              widths: '750, 1100, 1500, 2000, 2880',
+              loading: loading,
+              style: focal_style
+          }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'media-banner__media media-banner__media--placeholder' }}
+        {%- endif -%}
+      {%- if parallax > 0 -%}
+        </parallax-media>
+      {%- else -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </media-banner>
+</div>
+
+{% schema %}
+{
+  "name": "t:media_banner.name",
+  "tag": "section",
+  "class": "media-banner-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:media_banner.media_header"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:media_banner.image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:media_banner.video",
+      "info": "t:media_banner.video_info"
+    },
+    {
+      "type": "text",
+      "id": "video_alt",
+      "label": "t:media_banner.video_alt",
+      "visible_if": "{{ section.settings.video != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "parallax",
+      "label": "t:labels.parallax",
+      "options": [
+        {
+          "value": "off",
+          "label": "t:labels.parallax_options.off"
+        },
+        {
+          "value": "subtle",
+          "label": "t:labels.parallax_options.subtle"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.parallax_options.medium"
+        },
+        {
+          "value": "strong",
+          "label": "t:labels.parallax_options.strong"
+        }
+      ],
+      "default": "off",
+      "visible_if": "{{ section.settings.video == blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.layout_header"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "t:media_banner.height",
+      "min": 240,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "t:media_banner.height_mobile",
+      "min": 200,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "default": 360
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:labels.full_width",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:media_banner.name"
+    }
+  ]
+}
+{% endschema %}

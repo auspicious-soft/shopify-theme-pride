@@ -1,0 +1,134 @@
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "image": "shopify://shop_images/Frame_215.png",
+        "heading": "More Than What You Wear",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "text": "<p>Pride is about feeling good in what you wear, embracing your individuality and expressing yourself through everyday style. We believe the right pieces don’t just complete an outfit, they become part of your story.</p>",
+        "text_size": "medium",
+        "content_position": "bottom_left",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collections": [],
+        "sub_collection_scheme": "",
+        "full_width": false,
+        "height": 410,
+        "height_mobile": 320,
+        "overlay_opacity": 50,
+        "transparent_header": "off",
+        "header_custom_scheme": false,
+        "header_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "heading": "Style Should Feel Like You",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text": "<p>We believe great style isn’t about following every trend. It’s about finding what feels right for you. The pieces you reach for without thinking, the outfits that make you feel confident, and the little details that reflect who you are.</p><p>At Pride, we celebrate personal expression and the freedom to define your own style. We believe clothing should feel natural, comfortable and effortless, while giving you the confidence to show up as yourself. From everyday essentials to pieces that bring something different to your wardrobe, every choice is an opportunity to express a little more of who you are.</p><p>Our approach is simple: make getting dressed feel less like a routine and more like a reflection of you. Because style isn’t about being someone else. It’s about feeling good being yourself.</p>",
+        "text_size": "medium",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "button_size": "medium",
+        "image_position": "left",
+        "image_height": 430,
+        "image_height_mobile": 320,
+        "color_scheme": "",
+        "padding_top": 60,
+        "padding_bottom": 30
+      }
+    },
+    "approach": {
+      "type": "text-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Timeless Style",
+            "text": "<p>Pieces that feel relevant beyond a single season, giving your wardrobe room to evolve.</p>"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Everyday Ease",
+            "text": "<p>Style should fit into your life. We appreciate pieces that feel as good as they look.</p>"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Personal Expression",
+            "text": "<p>Your style is yours alone. We believe in making space for individuality, not fitting into expectations.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "heading": "Our Approach",
+        "heading_size": "medium",
+        "heading_tag": "h2",
+        "text_size": "medium",
+        "columns": 3,
+        "card_gap": 30,
+        "title_size": "medium",
+        "show_numbers": true,
+        "color_scheme": "",
+        "card_color_scheme": "scheme-3",
+        "padding_top": 30,
+        "padding_bottom": 60
+      }
+    },
+    "statement": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Designed for the way you live and express yourself. Personal style is about feeling confident and completely yourself.",
+        "heading_size": "large",
+        "heading_tag": "h2",
+        "text": "<p>We believe clothing should feel as good as it looks. Explore thoughtfully selected styles that bring together everyday comfort, effortless versatility, and the freedom to express yourself.</p>",
+        "text_size": "large",
+        "alignment": "left",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "button_size": "medium",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "video": {
+      "type": "media-banner",
+      "settings": {
+        "video": "shopify://files/videos/6010467_4k_Beautiful_1920x1080 1 (1).mp4",
+        "video_alt": "",
+        "parallax": "off",
+        "height": 560,
+        "height_mobile": 360,
+        "full_width": false,
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "story",
+    "approach",
+    "statement",
+    "video"
+  ]
+}

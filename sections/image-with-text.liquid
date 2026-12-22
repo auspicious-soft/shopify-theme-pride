@@ -1,0 +1,288 @@
+{%- liquid
+  assign image = section.settings.image
+  assign focal_style = ''
+  if image.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+  assign loading = 'lazy'
+  if section.index <= 2
+    assign loading = 'eager'
+  endif
+-%}
+
+{{ 'image-with-text.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="image-with-text block-container section-padding color-{{ section.settings.color_scheme.id }}"
+  style="--image-height: {{ section.settings.image_height }}px; --image-height-mobile: {{ section.settings.image_height_mobile }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="image-with-text__layout image-with-text__layout--{{ section.settings.image_position }}">
+    <div class="image-with-text__media" data-motion-card>
+      {%- if image -%}
+        {{
+          image
+          | image_url: width: 1600
+          | image_tag:
+            alt: image.alt,
+            class: 'image-with-text__image',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            widths: '500, 800, 1100, 1400, 1600',
+            loading: loading,
+            style: focal_style
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'image-with-text__image image-with-text__image--placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="image-with-text__content">
+      {%- if section.settings.heading != blank -%}
+        <{{ section.settings.heading_tag }} class="section-heading heading-size--{{ section.settings.heading_size }}">
+      {{- section.settings.heading -}}
+    </{{ section.settings.heading_tag }}>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="image-with-text__text text-size--{{ section.settings.text_size }}">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+      {%- if section.settings.button_link != blank -%}
+        <a href="{{ section.settings.button_link }}" class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- elsif request.design_mode -%}
+        <span class="button button--{{ section.settings.button_style }} button--{{ section.settings.button_size }}">
+          {{- section.settings.button_label | escape -}}
+        </span>
+      {%- endif -%}
+    {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:image_with_text.name",
+  "tag": "section",
+  "class": "image-with-text-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:image_with_text.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "t:image_with_text.defaults.text"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.text_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.text_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.text_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.button_header"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:labels.button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:labels.button_styles.primary"
+        },
+        {
+          "value": "secondary",
+          "label": "t:labels.button_styles.secondary"
+        },
+        {
+          "value": "link",
+          "label": "t:labels.button_styles.link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:labels.button_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.button_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.button_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.button_sizes.large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:image_with_text.image_header"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:image_with_text.image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:image_with_text.image_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.alignment.left"
+        },
+        {
+          "value": "right",
+          "label": "t:options.alignment.right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "t:image_with_text.image_height",
+      "min": 240,
+      "max": 840,
+      "step": 10,
+      "unit": "px",
+      "default": 430
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile",
+      "label": "t:image_with_text.image_height_mobile",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:image_with_text.name"
+    }
+  ]
+}
+{% endschema %}

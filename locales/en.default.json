@@ -4,6 +4,11 @@
     "not_found": "Page not found.",
     "back_to_shopping": "Back to shopping"
   },
+  "media_banner": {
+    "video_label": "Video",
+    "pause_video": "Pause video",
+    "play_video": "Play video"
+  },
   "recently_viewed": {
     "label": "Recently viewed products"
   },

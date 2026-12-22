@@ -1267,6 +1267,55 @@
       "answer_5": "<p>Once your order ships, you’ll receive an email with tracking details.</p>"
     }
   },
+  "image_with_text": {
+    "name": "Image with text",
+    "image_header": "Image",
+    "image": "Image",
+    "image_position": "Image position",
+    "image_height": "Image height",
+    "image_height_mobile": "Image height on mobile",
+    "defaults": {
+      "heading": "Style Should Feel Like You",
+      "text": "<p>We believe great style isn’t about following every trend. It’s about finding what feels right for you.</p>"
+    }
+  },
+  "text_cards": {
+    "name": "Text cards",
+    "cards_header": "Cards",
+    "columns": "Columns on desktop",
+    "show_numbers": "Show numbers",
+    "card_color_scheme": "Card color scheme",
+    "card": {
+      "name": "Card",
+      "title": "Title"
+    },
+    "defaults": {
+      "heading": "Our Approach",
+      "title_1": "Timeless Style",
+      "text_1": "<p>Pieces that feel relevant beyond a single season, giving your wardrobe room to evolve.</p>",
+      "title_2": "Everyday Ease",
+      "text_2": "<p>Style should fit into your life. We appreciate pieces that feel as good as they look.</p>",
+      "title_3": "Personal Expression",
+      "text_3": "<p>Your style is yours alone. We believe in making space for individuality, not fitting into expectations.</p>"
+    }
+  },
+  "rich_text": {
+    "name": "Rich text",
+    "defaults": {
+      "heading": "Designed for the way you live and express yourself.",
+      "text": "<p>We believe clothing should feel as good as it looks.</p>"
+    }
+  },
+  "media_banner": {
+    "name": "Media banner",
+    "media_header": "Media",
+    "image": "Image",
+    "video": "Video",
+    "video_info": "Plays muted on a loop in place of the image.",
+    "video_alt": "Video description",
+    "height": "Height",
+    "height_mobile": "Height on mobile"
+  },
   "recently_viewed": {
     "name": "Recently viewed",
     "info": "Hidden until a shopper has opened another product.",
