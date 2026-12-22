@@ -1,5 +1,6 @@
 /**
- * Collection list pagination (sections/main-list-collections.liquid).
+ * Collection list pagination (sections/main-list-collections.liquid; also main-blog,
+ * which sets data-focus to its card links).
  *
  * Both modes fetch pages through the Section Rendering API and keep working
  * as plain links without JavaScript.
@@ -95,7 +96,7 @@ class CollectionList extends HTMLElement {
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       this.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      this.querySelector(".collection-list__card[href]")?.focus({ preventScroll: true });
+      this.querySelector(this.dataset.focus || ".collection-list__card[href]")?.focus({ preventScroll: true });
 
       const current = this.querySelector("[data-current-label]");
       if (this.announcer && current) this.announcer.textContent = current.dataset.currentLabel;

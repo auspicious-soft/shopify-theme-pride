@@ -1,6 +1,6 @@
 {%- liquid
   # Content falls back to the current page: a collection's title, description
-  # and image on collection pages, the search terms on search, the page title elsewhere.
+  # and image on collection pages, the blog title on blogs, the search terms on search, the page title elsewhere.
   assign image = section.settings.image
   assign heading = section.settings.heading
   assign text = section.settings.text
@@ -18,6 +18,13 @@
     endif
     if current_label == blank
       assign current_label = collection.title
+    endif
+  elsif template.name == 'blog' and blog
+    if heading == blank
+      assign heading = blog.title | escape
+    endif
+    if current_label == blank
+      assign current_label = blog.title
     endif
   elsif template.name == 'search'
     if heading == blank

@@ -1408,6 +1408,41 @@
       "ribbon_text": "Opening soon"
     }
   },
+  "main_blog": {
+    "name": "Blog posts",
+    "tags_header": "Tags",
+    "show_tags": "Show tag filter",
+    "all_label": "All posts label",
+    "tags_label": "Tag filter name for screen readers",
+    "featured_header": "Featured story",
+    "show_featured": "Feature the newest post",
+    "featured_label": "Featured label",
+    "cards_header": "Cards",
+    "columns": "Columns on desktop",
+    "image_ratio": "Image shape",
+    "image_ratios": {
+      "portrait": "Portrait",
+      "square": "Square",
+      "landscape": "Landscape"
+    },
+    "show_number": "Show issue number",
+    "show_excerpt": "Show excerpt",
+    "show_date": "Show date",
+    "show_author": "Show author",
+    "show_read_time": "Show reading time",
+    "read_time_label": "Reading time label",
+    "empty_text": "Text when there are no posts",
+    "per_page": "Posts per page",
+    "featured_color_scheme": "Featured story color scheme",
+    "defaults": {
+      "all_label": "All stories",
+      "tags_label": "Filter stories by tag",
+      "featured_label": "Featured story",
+      "button_label": "Read the story",
+      "read_time_label": "min read",
+      "empty_text": "No stories here yet. Check back soon."
+    }
+  },
   "rich_text": {
     "name": "Rich text",
     "defaults": {

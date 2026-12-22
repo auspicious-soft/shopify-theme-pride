@@ -1,0 +1,78 @@
+{%- doc -%}
+  Article card for the blog grid: image with an issue number, meta line, title,
+  excerpt and a read-more cue. The whole card is one link. Reads the calling
+  section's card settings. Styles: assets/main-blog.css.
+
+  @param {object} article - The article to show.
+  @param {number} number - Position in the whole blog, shown as the issue number.
+  @param {string} [loading] - Image loading: 'eager' or 'lazy'. Default: lazy.
+
+  @example
+  {% render 'blog-card', article: article, number: 4, loading: 'lazy' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = section.settings
+  assign image = article.image
+  assign image_loading = loading | default: 'lazy'
+  if number < 10
+    assign number_label = number | prepend: '0'
+  else
+    assign number_label = number
+  endif
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | floor | at_least: 1
+-%}
+
+<article class="blog-card" data-motion-card>
+  <div class="blog-card__media">
+    {%- if image -%}
+      {{
+        image
+        | image_url: width: 1000
+        | image_tag:
+          class: 'blog-card__image',
+          alt: image.alt,
+          loading: image_loading,
+          widths: '360, 540, 720, 1000',
+          sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'blog-card__image blog-card__image--placeholder' }}
+    {%- endif -%}
+    {%- if s.show_number -%}
+      <span class="blog-card__number" aria-hidden="true">Nº {{ number_label }}</span>
+    {%- endif -%}
+  </div>
+
+  <div class="blog-card__body">
+    {%- if s.show_date or s.show_read_time or article.tags.size > 0 -%}
+      <p class="blog-card__meta">
+        {%- if article.tags.size > 0 -%}
+          <span class="blog-card__tag">{{ article.tags.first | escape }}</span>
+        {%- endif -%}
+        {%- if s.show_date -%}
+          <span>{{ article.published_at | time_tag: format: 'date' }}</span>
+        {%- endif -%}
+        {%- if s.show_read_time -%}
+          <span>{{ minutes }} {{ s.read_time_label | escape }}</span>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    <h3 class="blog-card__title title-size--{{ s.title_size }}">
+      <a href="{{ article.url }}" class="blog-card__link">{{ article.title | escape }}</a>
+    </h3>
+
+    {%- if s.show_excerpt -%}
+      <p class="blog-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+    {%- endif -%}
+
+    <div class="blog-card__foot">
+      {%- if s.show_author and article.author != blank -%}
+        <span class="blog-card__author">{{ article.author | escape }}</span>
+      {%- endif -%}
+      <span class="blog-card__more" aria-hidden="true"><span class="link-dash">{{ 'search.read_more' | t }}</span></span>
+    </div>
+  </div>
+</article>
