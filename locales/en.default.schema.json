@@ -1289,6 +1289,7 @@
       "icon": "Icon or image",
       "none": "None"
     },
+    "show_number": "Show number",
     "media_size": "Icon and image size",
     "icons": {
       "shipping": "Shipping",

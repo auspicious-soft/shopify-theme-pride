@@ -1,4 +1,10 @@
-{%- assign marker = section.settings.marker -%}
+{%- liquid
+  assign marker = section.settings.marker
+  assign show_number = false
+  if marker == 'number' or marker == 'icon' and section.settings.show_number
+    assign show_number = true
+  endif
+-%}
 
 {{ 'text-cards.css' | asset_url | stylesheet_tag }}
 
@@ -23,12 +29,8 @@
   >
     {%- for block in section.blocks -%}
       <li class="text-cards__card color-{{ section.settings.card_color_scheme.id }}" data-motion-card {{ block.shopify_attributes }}>
-        {%- case marker -%}
-          {%- when 'number' -%}
-            <span class="text-cards__number title-size--{{ section.settings.title_size }}" aria-hidden="true">
-              {%- if forloop.index < 10 %}0{% endif %}{{ forloop.index -}}
-            </span>
-          {%- when 'icon' -%}
+        {%- capture media -%}
+          {%- if marker == 'icon' -%}
             {%- if block.settings.image -%}
               {{
                 block.settings.image
@@ -44,7 +46,18 @@
               {%- assign icon_file = 'icon-' | append: block.settings.icon | append: '.svg' -%}
               <span class="text-cards__icon" aria-hidden="true">{{- icon_file | inline_asset_content -}}</span>
             {%- endif -%}
-        {%- endcase -%}
+          {%- endif -%}
+        {%- endcapture -%}
+        {%- if media != blank or show_number -%}
+          <div class="text-cards__top">
+            {{- media -}}
+            {%- if show_number -%}
+              <span class="text-cards__number title-size--{{ section.settings.title_size }}" aria-hidden="true">
+                {%- if forloop.index < 10 %}0{% endif %}{{ forloop.index -}}
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
         <div class="text-cards__body">
           {%- if block.settings.title != blank -%}
             <h3 class="text-cards__title section-heading title-size--{{ section.settings.title_size }}">{{ block.settings.title }}</h3>
@@ -205,6 +218,13 @@
         }
       ],
       "default": "number"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_number",
+      "label": "t:text_cards.show_number",
+      "default": true,
+      "visible_if": "{{ section.settings.marker == 'icon' }}"
     },
     {
       "type": "range",
