@@ -1,8 +1,10 @@
+{%- assign marker = section.settings.marker -%}
+
 {{ 'text-cards.css' | asset_url | stylesheet_tag }}
 
 <div
   class="text-cards block-container section-padding color-{{ section.settings.color_scheme.id }}"
-  style="--text-cards-columns: {{ section.settings.columns }}; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  style="--text-cards-columns: {{ section.settings.columns }}; --text-cards-media-size: {{ section.settings.media_size }}px; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
   {%- if section.settings.heading != blank -%}
     <div class="section-header">
@@ -21,11 +23,32 @@
   >
     {%- for block in section.blocks -%}
       <li class="text-cards__card color-{{ section.settings.card_color_scheme.id }}" data-motion-card {{ block.shopify_attributes }}>
-        {%- if section.settings.show_numbers -%}
-          <span class="text-cards__number title-size--{{ section.settings.title_size }}" aria-hidden="true">
-            {%- if forloop.index < 10 %}0{% endif %}{{ forloop.index -}}
-          </span>
-        {%- endif -%}
+        {%- case marker -%}
+          {%- when 'number' -%}
+            <span class="text-cards__number title-size--{{ section.settings.title_size }}" aria-hidden="true">
+              {%- if forloop.index < 10 %}0{% endif %}{{ forloop.index -}}
+            </span>
+          {%- when 'icon' -%}
+            {%- if block.settings.icon != 'none' -%}
+              {%- assign icon_file = 'icon-' | append: block.settings.icon | append: '.svg' -%}
+              <span class="text-cards__icon" aria-hidden="true">{{- icon_file | inline_asset_content -}}</span>
+            {%- endif -%}
+          {%- when 'image' -%}
+            {%- if block.settings.image -%}
+              {{
+                block.settings.image
+                | image_url: width: 400
+                | image_tag:
+                  alt: block.settings.image.alt,
+                  class: 'text-cards__image',
+                  widths: '100, 200, 300, 400',
+                  sizes: '160px',
+                  loading: 'lazy'
+              }}
+            {%- elsif request.design_mode -%}
+              {{ 'image' | placeholder_svg_tag: 'text-cards__image text-cards__image--placeholder' }}
+            {%- endif -%}
+        {%- endcase -%}
         <div class="text-cards__body">
           {%- if block.settings.title != blank -%}
             <h3 class="text-cards__title section-heading title-size--{{ section.settings.title_size }}">{{ block.settings.title }}</h3>
@@ -168,10 +191,39 @@
       "default": "medium"
     },
     {
-      "type": "checkbox",
-      "id": "show_numbers",
-      "label": "t:text_cards.show_numbers",
-      "default": true
+      "type": "select",
+      "id": "marker",
+      "label": "t:text_cards.marker",
+      "options": [
+        {
+          "value": "number",
+          "label": "t:text_cards.markers.number"
+        },
+        {
+          "value": "icon",
+          "label": "t:text_cards.markers.icon"
+        },
+        {
+          "value": "image",
+          "label": "t:text_cards.markers.image"
+        },
+        {
+          "value": "none",
+          "label": "t:text_cards.markers.none"
+        }
+      ],
+      "default": "number"
+    },
+    {
+      "type": "range",
+      "id": "media_size",
+      "label": "t:text_cards.media_size",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.marker == 'icon' or section.settings.marker == 'image' }}"
     },
     {
       "type": "header",
@@ -215,6 +267,69 @@
       "type": "card",
       "name": "t:text_cards.card.name",
       "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:text_cards.card.icon",
+          "options": [
+            {
+              "value": "shipping",
+              "label": "t:text_cards.icons.shipping"
+            },
+            {
+              "value": "discount",
+              "label": "t:text_cards.icons.discount"
+            },
+            {
+              "value": "star",
+              "label": "t:text_cards.icons.star"
+            },
+            {
+              "value": "chat",
+              "label": "t:text_cards.icons.chat"
+            },
+            {
+              "value": "clock",
+              "label": "t:text_cards.icons.clock"
+            },
+            {
+              "value": "bag",
+              "label": "t:text_cards.icons.bag"
+            },
+            {
+              "value": "account",
+              "label": "t:text_cards.icons.account"
+            },
+            {
+              "value": "email",
+              "label": "t:text_cards.icons.email"
+            },
+            {
+              "value": "phone",
+              "label": "t:text_cards.icons.phone"
+            },
+            {
+              "value": "location",
+              "label": "t:text_cards.icons.location"
+            },
+            {
+              "value": "note",
+              "label": "t:text_cards.icons.note"
+            },
+            {
+              "value": "none",
+              "label": "t:text_cards.icons.none"
+            }
+          ],
+          "default": "star",
+          "visible_if": "{{ section.settings.marker == 'icon' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:text_cards.card.image",
+          "visible_if": "{{ section.settings.marker == 'image' }}"
+        },
         {
           "type": "inline_richtext",
           "id": "title",

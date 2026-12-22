@@ -1283,10 +1283,33 @@
     "name": "Text cards",
     "cards_header": "Cards",
     "columns": "Columns on desktop",
-    "show_numbers": "Show numbers",
+    "marker": "Above the title",
+    "markers": {
+      "number": "Number",
+      "icon": "Icon",
+      "image": "Image",
+      "none": "None"
+    },
+    "media_size": "Icon and image size",
+    "icons": {
+      "shipping": "Shipping",
+      "discount": "Discount",
+      "star": "Star",
+      "chat": "Chat",
+      "clock": "Clock",
+      "bag": "Bag",
+      "account": "Person",
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "note": "Note",
+      "none": "None"
+    },
     "card_color_scheme": "Card color scheme",
     "card": {
       "name": "Card",
+      "icon": "Icon",
+      "image": "Image",
       "title": "Title"
     },
     "defaults": {
