@@ -1,0 +1,324 @@
+{%- liquid
+  assign marquee = false
+  if section.settings.autoplay and section.blocks.size > 1
+    assign marquee = true
+  endif
+-%}
+
+{{ 'logo-carousel.css' | asset_url | stylesheet_tag }}
+
+<scroll-slider
+  class="logo-carousel block-container section-padding color-{{ section.settings.color_scheme.id }}{% if section.settings.show_cards %} logo-carousel--cards{% endif %}{% if section.settings.grayscale %} logo-carousel--grayscale{% endif %}{% if section.settings.edge_fade %} logo-carousel--fade{% endif %}"
+  style="--logo-height: {{ section.settings.logo_height }}px; --logo-card-width: {{ section.settings.card_width }}px; --card-gap: {{ section.settings.card_gap }}px; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  data-drag
+  {% if marquee %}
+    data-marquee="{{ section.settings.speed }}"
+  {% endif %}
+>
+  {%- if section.settings.heading != blank -%}
+    <div class="section-header">
+      <{{ section.settings.heading_tag }} class="section-heading heading-size--{{ section.settings.heading_size }}" id="LogoCarouselHeading-{{ section.id }}">
+        {{- section.settings.heading -}}
+      </{{ section.settings.heading_tag }}>
+    </div>
+  {%- endif -%}
+
+  <ul
+    class="logo-carousel__track{% if section.settings.full_width %} full-width logo-carousel__track--full{% endif %}"
+    role="list"
+    tabindex="0"
+    {% if section.settings.heading != blank %}
+      aria-labelledby="LogoCarouselHeading-{{ section.id }}"
+    {% else %}
+      aria-label="{{ 'logo_carousel.label' | t }}"
+    {% endif %}
+    data-motion="none"
+    data-track
+  >
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign image = block.settings.image
+        assign label = block.settings.name | default: image.alt
+      -%}
+      <li class="logo-carousel__item{% if section.settings.show_cards %} color-{{ section.settings.card_color_scheme.id }}{% endif %}" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="logo-carousel__logo" aria-label="{{ label | escape }}">
+        {%- else -%}
+          <div class="logo-carousel__logo">
+        {%- endif -%}
+          {%- if image -%}
+            {{
+              image
+              | image_url: width: 600
+              | image_tag:
+                alt: label,
+                class: 'logo-carousel__image',
+                widths: '150, 300, 450, 600',
+                sizes: '240px',
+                loading: 'lazy'
+            }}
+          {%- else -%}
+            <span class="logo-carousel__name">{{ label | default: forloop.index | escape }}</span>
+          {%- endif -%}
+        {%- if block.settings.link != blank -%}
+          </a>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+
+  {%- if marquee -%}
+    <div class="logo-carousel__controls">
+      <button
+        type="button"
+        class="media-toggle"
+        aria-label="{{ 'logo_carousel.pause' | t }}"
+        data-label-pause="{{ 'logo_carousel.pause' | t }}"
+        data-label-play="{{ 'logo_carousel.play' | t }}"
+        data-marquee-toggle
+        hidden
+      >
+        <span class="media-toggle__pause">{{- 'icon-pause.svg' | inline_asset_content -}}</span>
+        <span class="media-toggle__play">{{- 'icon-play.svg' | inline_asset_content -}}</span>
+      </button>
+    </div>
+  {%- endif -%}
+</scroll-slider>
+
+{% schema %}
+{
+  "name": "t:logo_carousel.name",
+  "tag": "section",
+  "class": "logo-carousel-section",
+  "max_blocks": 30,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "t:logo_carousel.defaults.heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:labels.heading_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:labels.heading_sizes.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:labels.heading_sizes.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:labels.heading_sizes.large"
+        },
+        {
+          "value": "xlarge",
+          "label": "t:labels.heading_sizes.xlarge"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "t:labels.heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:labels.heading_tags.h1"
+        },
+        {
+          "value": "h2",
+          "label": "t:labels.heading_tags.h2"
+        },
+        {
+          "value": "h3",
+          "label": "t:labels.heading_tags.h3"
+        },
+        {
+          "value": "h4",
+          "label": "t:labels.heading_tags.h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "header",
+      "content": "t:logo_carousel.logos_header"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "t:logo_carousel.logo_height",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "t:logo_carousel.card_width",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 220
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "t:labels.card_gap",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cards",
+      "label": "t:logo_carousel.show_cards",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "grayscale",
+      "label": "t:logo_carousel.grayscale",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:logo_carousel.motion_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:logo_carousel.autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:logo_carousel.speed",
+      "info": "t:logo_carousel.speed_info",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.autoplay }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "edge_fade",
+      "label": "t:logo_carousel.edge_fade",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:labels.full_width",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:logo_carousel.card_color_scheme",
+      "default": "scheme-3",
+      "visible_if": "{{ section.settings.show_cards }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "t:logo_carousel.logo.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:logo_carousel.logo.image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:logo_carousel.logo.label",
+          "info": "t:logo_carousel.logo.label_info",
+          "default": "t:logo_carousel.defaults.name"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:logo_carousel.logo.link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:logo_carousel.name",
+      "blocks": [
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

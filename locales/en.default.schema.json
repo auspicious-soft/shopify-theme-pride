@@ -1342,6 +1342,31 @@
     "height": "Height",
     "height_mobile": "Height on mobile"
   },
+  "logo_carousel": {
+    "name": "Logo carousel",
+    "logos_header": "Logos",
+    "logo_height": "Logo height",
+    "card_width": "Logo width",
+    "show_cards": "Show logos on cards",
+    "grayscale": "Grayscale logos",
+    "motion_header": "Motion",
+    "autoplay": "Scroll automatically",
+    "speed": "Scroll speed",
+    "speed_info": "Distance moved each second.",
+    "edge_fade": "Fade the edges",
+    "card_color_scheme": "Card color scheme",
+    "logo": {
+      "name": "Logo",
+      "image": "Image",
+      "label": "Name",
+      "label_info": "Read by screen readers. Shows when there's no image.",
+      "link": "Link"
+    },
+    "defaults": {
+      "heading": "As Seen In",
+      "name": "Brand name"
+    }
+  },
   "recently_viewed": {
     "name": "Recently viewed",
     "info": "Hidden until a shopper has opened another product.",

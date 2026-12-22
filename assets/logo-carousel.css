@@ -1,0 +1,105 @@
+/* Logo carousel: equal-width logo tiles that glide in a loop (shared <scroll-slider data-marquee>). */
+.logo-carousel {
+  --logo-gap: var(--card-gap, 16px);
+  --logo-inset: calc((100% - var(--content-width)) / 2);
+}
+.logo-carousel__track {
+  display: flex;
+  gap: var(--logo-gap);
+  margin: 0;
+  padding: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  list-style: none;
+}
+.logo-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+.logo-carousel__track.is-dragging {
+  cursor: grabbing;
+}
+.logo-carousel__track:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+/* Without the marquee (reduced motion, autoplay off) the full-width strip starts at the content column */
+.logo-carousel:not([data-marquee]) .logo-carousel__track--full {
+  padding-inline: var(--logo-inset);
+  scroll-padding-inline: var(--logo-inset);
+}
+.logo-carousel--fade .logo-carousel__track {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.logo-carousel__item {
+  display: flex;
+  flex: 0 0 min(var(--logo-card-width), 45vw);
+}
+.logo-carousel__logo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--logo-height) + 24px);
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+.logo-carousel--cards .logo-carousel__logo {
+  min-height: calc(var(--logo-height) + 48px);
+  padding: 24px;
+  border-radius: var(--card-radius);
+  background-color: var(--color-background);
+}
+.logo-carousel__logo:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+.logo-carousel__image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: var(--logo-height);
+  object-fit: contain;
+  transition: filter var(--motion-duration) var(--motion-ease), opacity var(--motion-duration) var(--motion-ease);
+}
+.logo-carousel__name {
+  font-family: var(--font-heading--family);
+  font-style: var(--font-heading--style);
+  font-weight: var(--font-heading--weight);
+  font-size: var(--text-size-large);
+  line-height: var(--line-height-heading);
+  text-align: center;
+}
+/* Grayscale: logos take color on hover or focus */
+.logo-carousel--grayscale .logo-carousel__image {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+.logo-carousel--grayscale .logo-carousel__logo:is(:hover, :focus-visible) .logo-carousel__image {
+  filter: none;
+  opacity: 1;
+}
+.logo-carousel__controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.logo-carousel__controls:has(> [hidden]) {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .logo-carousel {
+    --logo-gap: calc(var(--card-gap, 16px) * 0.6);
+  }
+  .logo-carousel--cards .logo-carousel__logo {
+    min-height: calc(var(--logo-height) + 32px);
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-carousel__image {
+    transition: none;
+  }
+}

@@ -4,6 +4,11 @@
     "not_found": "Page not found.",
     "back_to_shopping": "Back to shopping"
   },
+  "logo_carousel": {
+    "label": "Logos",
+    "pause": "Pause logos",
+    "play": "Play logos"
+  },
   "media_banner": {
     "video_label": "Video",
     "pause_video": "Pause video",
