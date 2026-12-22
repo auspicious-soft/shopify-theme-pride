@@ -1308,8 +1308,11 @@
     "card_color_scheme": "Card color scheme",
     "card": {
       "name": "Card",
+      "marker_header": "Above the title",
       "icon": "Icon",
+      "icon_info": "Shows when the section uses icons.",
       "image": "Image",
+      "image_info": "Shows when the section uses images.",
       "title": "Title"
     },
     "defaults": {
