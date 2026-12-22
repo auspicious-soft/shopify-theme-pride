@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -11,6 +20,7 @@
         "content_position": "bottom_left",
         "show_breadcrumb": true,
         "breadcrumb_label": "",
+        "sub_collections": [],
         "sub_collection_scheme": "scheme-1",
         "full_width": false,
         "height": 320,
@@ -26,7 +36,35 @@
     },
     "main": {
       "type": "main-blog",
-      "settings": {}
+      "settings": {
+        "show_tags": true,
+        "all_label": "All stories",
+        "tags_label": "Filter stories by tag",
+        "show_featured": true,
+        "featured_label": "Featured story",
+        "featured_heading_size": "medium",
+        "button_label": "Read the story",
+        "button_style": "primary",
+        "button_size": "medium",
+        "columns": "3",
+        "image_ratio": "portrait",
+        "title_size": "medium",
+        "show_number": false,
+        "show_excerpt": true,
+        "show_date": true,
+        "show_author": true,
+        "show_read_time": true,
+        "read_time_label": "min read",
+        "empty_text": "No stories here yet. Check back soon.",
+        "pagination_style": "numbers",
+        "per_page": 10,
+        "card_gap_x": 24,
+        "card_gap_y": 48,
+        "color_scheme": "",
+        "featured_color_scheme": "",
+        "padding_top": 48,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
