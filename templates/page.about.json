@@ -47,6 +47,7 @@
         "button_link": "",
         "button_style": "primary",
         "button_size": "medium",
+        "image": "shopify://shop_images/Rectangle_22.png",
         "image_position": "left",
         "image_height": 430,
         "image_height_mobile": 320,
