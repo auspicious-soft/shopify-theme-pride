@@ -1409,13 +1409,13 @@
     }
   },
   "main_blog": {
-    "name": "Blog posts",
+    "name": "Blog stories",
     "tags_header": "Tags",
     "show_tags": "Show tag filter",
-    "all_label": "All posts label",
+    "all_label": "All stories label",
     "tags_label": "Tag filter name for screen readers",
     "featured_header": "Featured story",
-    "show_featured": "Feature the newest post",
+    "show_featured": "Feature the newest story",
     "featured_label": "Featured label",
     "cards_header": "Cards",
     "columns": "Columns on desktop",
@@ -1431,8 +1431,8 @@
     "show_author": "Show author",
     "show_read_time": "Show reading time",
     "read_time_label": "Reading time label",
-    "empty_text": "Text when there are no posts",
-    "per_page": "Posts per page",
+    "empty_text": "Text when there are no stories",
+    "per_page": "Stories per page",
     "featured_color_scheme": "Featured story color scheme",
     "defaults": {
       "all_label": "All stories",
