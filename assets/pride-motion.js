@@ -452,6 +452,13 @@ export class ScrollEffect {
 }
 
 /** Whether an element clips its overflow, so a scaled child stays inside. */
+/** The image's frame: its nearest ancestor with a box (a <picture> with display: contents has none). */
+export function frameOf(el) {
+  let frame = el.parentElement;
+  while (frame?.parentElement && getComputedStyle(frame).display === "contents") frame = frame.parentElement;
+  return frame;
+}
+
 export function clipsOverflow(el) {
   if (!el) return false;
   const { overflow, overflowY } = getComputedStyle(el);
@@ -538,7 +545,7 @@ function initStorefront(config) {
         if (SCROLL_EFFECTS.includes(effect)) {
           if (reduced) continue;
           const image = kind === "image";
-          if (image && !clipsOverflow(el.parentElement)) continue;
+          if (image && !clipsOverflow(frameOf(el))) continue;
           new ScrollEffect(el, effect, { distance, index: index++, image });
           continue;
         }
@@ -548,7 +555,7 @@ function initStorefront(config) {
         // circular) start fully clipped, and some browsers never report a fully
         // clipped element as visible. The frame also starts a desktop/mobile
         // image pair together, so the one hidden at this width still plays.
-        const watched = kind === "image" ? (el.parentElement ?? el) : el;
+        const watched = kind === "image" ? (frameOf(el) ?? el) : el;
         const run = new MotionRun(el, effect, timing).prepare();
         if (!pending.has(watched)) added.push(watched);
         pending.set(watched, [...(pending.get(watched) ?? []), run]);
