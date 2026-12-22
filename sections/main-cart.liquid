@@ -145,7 +145,7 @@
                 endif
               -%}
               <li class="cart-item main-cart__item" data-line="{{ line }}" data-motion-card>
-                <a href="{{ item.url }}" class="cart-item__media main-cart__media" tabindex="-1" aria-hidden="true">
+                <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
                   {%- if item.image -%}
                     {{
                       item.image
@@ -157,11 +157,11 @@
                   {%- endif -%}
                 </a>
 
-                <div class="cart-item__info main-cart__info">
+                <div class="cart-item__info">
                   {%- if section.settings.show_vendor and item.vendor != blank -%}
                     <p class="cart-item__meta main-cart__vendor">{{ item.vendor | escape }}</p>
                   {%- endif -%}
-                  <h3 class="cart-item__title main-cart__title title-size--{{ section.settings.title_size }}">
+                  <h3 class="cart-item__title">
                     <a href="{{ item.url }}" class="cart-item__link">{{ item_title | escape }}</a>
                   </h3>
                   {%- unless item.product.has_only_default_variant -%}
@@ -181,49 +181,17 @@
                       {{- allocation.discount_application.title | escape }} (-{{ allocation.amount | money -}})
                     </p>
                   {%- endfor -%}
-                  {%- if item.quantity > 1 -%}
-                    {%- assign unit_price = item.final_price | money -%}
-                    <p class="cart-item__meta main-cart__unit">{{ 'cart_drawer.each' | t: price: unit_price }}</p>
-                  {%- endif -%}
-                  <p class="cart-item__error" role="alert" data-line-error hidden></p>
-                </div>
-
-                <div class="main-cart__controls">
-                  <div class="quantity-stepper main-cart__stepper">
-                    <button
-                      type="button"
-                      id="MainCartQtyDown-{{ line }}"
-                      class="quantity-stepper__button"
-                      data-step="-1"
-                      aria-label="{{ 'cart_drawer.decrease' | t: title: item_title | escape }}"
-                    >
-                      {{- 'icon-minus.svg' | inline_asset_content -}}
-                    </button>
-                    <label for="MainCartQty-{{ line }}" class="visually-hidden">{{ 'cart_drawer.quantity' | t }}</label>
-                    <input
-                      id="MainCartQty-{{ line }}"
-                      class="quantity-stepper__input cart-item__input"
-                      type="number"
-                      name="updates[]"
-                      value="{{ item.quantity }}"
-                      min="0"
-                      {% if item.variant.quantity_rule.max %}
-                        max="{{ item.variant.quantity_rule.max }}"
-                      {% endif %}
-                      step="{{ item.variant.quantity_rule.increment | default: 1 }}"
-                      inputmode="numeric"
-                      data-quantity="{{ item.quantity }}"
-                    >
-                    <button
-                      type="button"
-                      id="MainCartQtyUp-{{ line }}"
-                      class="quantity-stepper__button"
-                      data-step="1"
-                      aria-label="{{ 'cart_drawer.increase' | t: title: item_title | escape }}"
-                    >
-                      {{- 'icon-plus.svg' | inline_asset_content -}}
-                    </button>
+                  <div class="cart-item__price">
+                    {%- if item.original_line_price > item.final_line_price -%}
+                      <span class="visually-hidden">{{ 'cart_drawer.sale_price' | t }}</span>
+                      <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
+                      <span class="visually-hidden">{{ 'cart_drawer.regular_price' | t }}</span>
+                      <s class="cart-item__price-compare">{{ item.original_line_price | money }}</s>
+                    {%- else -%}
+                      <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
+                    {%- endif -%}
                   </div>
+
                   <a
                     href="{{ item.url_to_remove }}"
                     class="cart-item__remove"
@@ -232,17 +200,43 @@
                   >
                     {{- 'cart_drawer.remove' | t -}}
                   </a>
+                  <p class="cart-item__error" role="alert" data-line-error hidden></p>
                 </div>
 
-                <div class="cart-item__price main-cart__price">
-                  {%- if item.original_line_price > item.final_line_price -%}
-                    <span class="visually-hidden">{{ 'cart_drawer.sale_price' | t }}</span>
-                    <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
-                    <span class="visually-hidden">{{ 'cart_drawer.regular_price' | t }}</span>
-                    <s class="cart-item__price-compare">{{ item.original_line_price | money }}</s>
-                  {%- else -%}
-                    <span class="cart-item__price-current">{{ item.final_line_price | money }}</span>
-                  {%- endif -%}
+                <div class="cart-item__quantity">
+                  <button
+                    type="button"
+                    id="MainCartQtyUp-{{ line }}"
+                    class="cart-item__step cart-item__step--up"
+                    data-step="1"
+                    aria-label="{{ 'cart_drawer.increase' | t: title: item_title | escape }}"
+                  >
+                    {{- 'icon-plus.svg' | inline_asset_content -}}
+                  </button>
+                  <label for="MainCartQty-{{ line }}" class="visually-hidden">{{ 'cart_drawer.quantity' | t }}</label>
+                  <input
+                    id="MainCartQty-{{ line }}"
+                    class="cart-item__input"
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    {% if item.variant.quantity_rule.max %}
+                      max="{{ item.variant.quantity_rule.max }}"
+                    {% endif %}
+                    step="{{ item.variant.quantity_rule.increment | default: 1 }}"
+                    inputmode="numeric"
+                    data-quantity="{{ item.quantity }}"
+                  >
+                  <button
+                    type="button"
+                    id="MainCartQtyDown-{{ line }}"
+                    class="cart-item__step cart-item__step--down"
+                    data-step="-1"
+                    aria-label="{{ 'cart_drawer.decrease' | t: title: item_title | escape }}"
+                  >
+                    {{- 'icon-minus.svg' | inline_asset_content -}}
+                  </button>
                 </div>
               </li>
             {%- endfor -%}
@@ -501,17 +495,6 @@
     {
       "type": "header",
       "content": "t:main_cart.items_header"
-    },
-    {
-      "type": "select",
-      "id": "title_size",
-      "label": "t:labels.title_size",
-      "options": [
-        { "value": "small", "label": "t:labels.title_sizes.small" },
-        { "value": "medium", "label": "t:labels.title_sizes.medium" },
-        { "value": "large", "label": "t:labels.title_sizes.large" }
-      ],
-      "default": "small"
     },
     {
       "type": "checkbox",
