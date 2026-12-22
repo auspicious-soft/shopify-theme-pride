@@ -1,9 +1,13 @@
 {%- liquid
   assign image = section.settings.image
   assign video = section.settings.video
+  assign image_mobile = section.settings.image_mobile
   assign focal_style = ''
   if image.presentation.focal_point
-    assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+    assign focal_style = '--focal: ' | append: image.presentation.focal_point | append: ';'
+  endif
+  if image_mobile.presentation.focal_point
+    assign focal_style = focal_style | append: ' --focal-mobile: ' | append: image_mobile.presentation.focal_point | append: ';'
   endif
   assign parallax = 0
   case section.settings.parallax
@@ -70,17 +74,28 @@
         <div class="media-banner__layer">
       {%- endif -%}
         {%- if image -%}
-          {{
-            image
-            | image_url: width: 2880
-            | image_tag:
-              alt: image.alt,
-              class: 'media-banner__media',
-              sizes: '100vw',
-              widths: '750, 1100, 1500, 2000, 2880',
-              loading: loading,
-              style: focal_style
-          }}
+          <picture class="media-banner__picture">
+            {%- if image_mobile -%}
+              <source
+                media="(max-width: 749px)"
+                srcset="{{ image_mobile | image_url: width: 750 }} 750w, {{ image_mobile | image_url: width: 1100 }} 1100w, {{ image_mobile | image_url: width: 1500 }} 1500w"
+                sizes="100vw"
+                width="{{ image_mobile.width }}"
+                height="{{ image_mobile.height }}"
+              >
+            {%- endif -%}
+            {{
+              image
+              | image_url: width: 2880
+              | image_tag:
+                alt: image.alt,
+                class: 'media-banner__media',
+                sizes: '100vw',
+                widths: '750, 1100, 1500, 2000, 2880',
+                loading: loading,
+                style: focal_style
+            }}
+          </picture>
         {%- else -%}
           {{ 'lifestyle-2' | placeholder_svg_tag: 'media-banner__media media-banner__media--placeholder' }}
         {%- endif -%}
@@ -107,6 +122,11 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:media_banner.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:labels.image_mobile"
     },
     {
       "type": "video",

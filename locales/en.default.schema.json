@@ -18,9 +18,7 @@
     "footer": "Footer",
     "group": "Group",
     "header": "Header",
-    "hello_world": "Hello world",
     "layout": "Layout",
-    "liquid_tips": "Liquid tips",
     "main": "Main",
     "page": "Page",
     "password": "Password",
@@ -44,7 +42,6 @@
     },
     "inset": "Inset with rounded corners",
     "alignment": "Content alignment",
-    "alignment_info": "For static and slider modes.",
     "display": "Display",
     "display_mode": "Display mode",
     "display_mode_info": "Static shows the first announcement only.",
@@ -111,7 +108,7 @@
     "menu_color_scheme": "Menu color scheme",
     "customer_account_menu": "Account popup menu",
     "show_view_all": "Show \"View all\" link",
-    "show_view_all_info": "Links to the top-level page, since its title opens the menu.",
+    "show_view_all_info": "Links to the top-level page.",
     "mega_menu_info": "Items with sub-links open a dropdown. Add a Mega menu block to turn one into a mega menu.",
     "mega_menu": {
       "name": "Mega menu",
@@ -122,7 +119,7 @@
       "left_image": "Image",
       "left_image_layout": "Image layout",
       "left_image_height": "Image height",
-      "left_image_height_info": "In % of the panel width. Full background sets the whole panel's height.",
+      "left_image_height_info": "In % of the panel width.",
       "left_image_layouts": {
         "banner": "Banner card (box over the image)",
         "top": "Above the text",
@@ -134,8 +131,8 @@
       "left_heading_info": "Leave blank to use the menu item's title.",
       "show_count": "Show link count",
       "count_label": "Count label",
-      "count_label_info": "Shown after the number of sub-links, e.g. Styles. Leave blank for \"categories\".",
-      "button_label_info": "Leave blank for \"View all\". Hidden when the header's View all link is off.",
+      "count_label_info": "Shown after the number, e.g. Styles.",
+      "button_label_info": "Empty shows “View all”.",
       "button_link_info": "Leave blank for the menu item's page.",
       "cards_header": "Right side",
       "promo_type": "Cards beside the links",
@@ -145,7 +142,6 @@
         "images": "Images"
       },
       "products": "Products",
-      "products_info": "Up to 8, each with its image and title, in a slider.",
       "image_1": "Image 1",
       "image_2": "Image 2",
       "image_3": "Image 3",
@@ -267,7 +263,7 @@
     },
     "color_scheme": "Color scheme",
     "desktop_only": "Desktop only.",
-    "optional": "Optional.",
+    "image_mobile": "Mobile image",
     "parallax": "Image parallax",
     "parallax_options": {
       "off": "Off",
@@ -413,7 +409,6 @@
     },
     "animation": {
       "enabled": "Enable animations",
-      "enabled_info": "Turns all animations on or off.",
       "elements": "Elements",
       "heading": "Heading animation",
       "paragraph": "Paragraph animation",
@@ -458,9 +453,9 @@
       "small": "Small",
       "small_info": "Thumbnails, images inside cards and small boxes.",
       "medium": "Medium",
-      "medium_info": "Cards: product, category and collection cards, editorial tiles, quick view.",
+      "medium_info": "Product, collection and editorial cards.",
       "large": "Large",
-      "large_info": "Banners: carousel, page banner, countdown, scroll showcase, footer."
+      "large_info": "Banners and the footer."
     },
     "badges": {
       "position": "Badge position",
@@ -545,7 +540,7 @@
       "overlay_header": "Page overlay",
       "overlay_opacity": "Overlay opacity",
       "overlay_blur": "Blur the page behind",
-      "color_scheme_info": "Used by every drawer: menu, search, cart, quick view, filters, account sign-in, country and language.",
+      "color_scheme_info": "Used by every drawer.",
       "heading_size": "Heading size",
       "menu_header": "Menu",
       "menu_position": "Position",
@@ -1076,7 +1071,6 @@
     "height_mobile": "Minimum height on mobile",
     "overlay_opacity": "Overlay opacity",
     "overlay_opacity_info": "The color scheme’s background, laid over the image.",
-    "color_scheme_info": "Text sets the copy color, background the overlay.",
     "content_position": "Content position",
     "content_positions": {
       "top_left": "Top left",
@@ -1102,7 +1096,6 @@
     "ratio_info": "In % of the image width.",
     "show_description": "Show description",
     "description_words": "Description length (words)",
-    "color_scheme_info": "Cards use the scheme’s secondary background; pagination uses the button color.",
     "collections": "Collections",
     "pagination_header": "Pagination",
     "pagination_style": "Pagination style",
@@ -1179,7 +1172,6 @@
     "show_quantity": "Show quantity",
     "show_checkout_button": "Show express checkout button",
     "show_description": "Show description",
-    "show_description_info": "Product tabs can show it too.",
     "size_guide": {
       "name": "Size guide",
       "title": "Guide title",
@@ -1312,7 +1304,6 @@
       "icon": "Icon",
       "icon_info": "Shows when the card has no image.",
       "image": "Image",
-      "image_info": "Shows in place of the icon.",
       "title": "Title"
     },
     "defaults": {

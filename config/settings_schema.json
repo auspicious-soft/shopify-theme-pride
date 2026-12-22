@@ -1623,7 +1623,6 @@
         "type": "checkbox",
         "id": "animations_enabled",
         "label": "t:theme_settings.animation.enabled",
-        "info": "t:theme_settings.animation.enabled_info",
         "default": true
       },
       {

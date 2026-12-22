@@ -40,11 +40,15 @@ banner-carousel {
   );
   opacity: var(--carousel-overlay);
 }
+.banner-carousel__picture {
+  display: contents;
+}
 .banner-carousel__image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--focal, 50% 50%);
 }
 .banner-carousel__image--placeholder {
   fill: var(--color-foreground-secondary);
@@ -371,6 +375,9 @@ banner-carousel {
 @media screen and (max-width: 749px) {
   .banner-carousel__viewport {
     height: calc(var(--carousel-height-mobile) + var(--header-offset, 0px));
+  }
+  .banner-carousel__image {
+    object-position: var(--focal-mobile, var(--focal, 50% 50%));
   }
   .banner-carousel__image--desktop {
     display: none;

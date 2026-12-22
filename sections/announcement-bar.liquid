@@ -273,7 +273,7 @@
       "type": "select",
       "id": "alignment",
       "label": "t:announcement_bar.alignment",
-      "info": "t:announcement_bar.alignment_info",
+      "visible_if": "{{ section.settings.display_mode != 'marquee' }}",
       "options": [
         {
           "value": "start",

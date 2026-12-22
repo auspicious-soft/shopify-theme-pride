@@ -82,9 +82,8 @@ to use `block.settings.<id>` for schema-backed controls in block implementations
 `{% doc %}` documents parameters; it does not declare, validate, or bind them.
 A parameter documented only in LiquidDoc is read as a plain variable and does
 not become a schema setting. Use `{% schema %}` for merchant-editable controls.
-Inline literal arrays are supported in `{% block %}` arguments, as shown by
-`tips` in `templates/index.liquid`; `{% render %}` and `{% partial %}` do not
-accept inline literal arrays.
+Inline literal arrays are supported in `{% block %}` arguments;
+`{% render %}` and `{% partial %}` do not accept inline literal arrays.
 
 The content between `{% block %}` and `{% endblock %}` is available inside the
 block as `{{ content }}`. Always include the closing `{% endblock %}` tag,
@@ -109,10 +108,7 @@ Partials name inline regions of server-rendered HTML. JavaScript can request a
 region by name and replace the matching region in the DOM. The name in the
 Liquid template and the name in JavaScript must match.
 
-The `liquid-tips` block is the theme's canonical partial-refresh example: its
-tip sentence lives in a `{% partial 'liquid-tip' %}` region, and
-`assets/liquid-tips.js` calls `partials.refresh("liquid-tip")` to swap in a
-fresh server-rendered tip. Import `partials` from
+No theme file uses partials yet. Import `partials` from
 `@shopify/partial-rendering`. Use `refresh()` to fetch and apply regions from
 the current page URL, or `fetch()` followed by `apply()` when you need control
 over the request URL, method, body, or when the update appears. Fetch related
@@ -153,7 +149,7 @@ Skeleton keeps `.theme-check.yml` as a pristine
 `extends: theme-check:recommended` with **zero overrides**. Fix Theme Check
 errors in the Liquid instead of adding configuration exceptions.
 
-Current blocks: `container`, `hello-world`, `liquid-tips`.
+Current blocks: `container`.
 
 ## Theme settings, tokens and motion
 
@@ -311,7 +307,7 @@ Current blocks: `container`, `hello-world`, `liquid-tips`.
 ## Theme map
 
 ```
-blocks/               container, hello-world, liquid-tips
+blocks/               container
 sections/             announcement-bar, header, footer (static), hotspot-banner, browse-by-category, sale-countdown, multi-collection, editorial-grid, banner-carousel, featured-collection, scroll-showcase, instagram (homepage), predictive-search (no presets: live search results), cart-drawer and cart-recommendations (no presets: fetched by cart-drawer.js), page-banner (reusable page banner with breadcrumb), main-list-collections (list-collections only), main-collection (collection only: toolbar, product-card grid, pagination, filter drawer; main-collection.js swaps regions via the Section Rendering API), main-product (product only: `layout` select, showcase (default: media strip, floating `.purchase-bar`) or simple (`.thumb-gallery` beside a static `.product-info`, with quantity, express checkout and description switches), size guide drawer from its `size_guide` block; main-product.js swaps variants via the Section Rendering API and adds through `window.themeCart` from quick-view.js), product-tabs (product only: description, text and page tabs beside an image), promo-cards (wide cards over a parallax background; `pin_on_scroll` pins the section and promo-cards.js moves the cards with the page scroll, swipe slider otherwise), faq (`<details>` questions beside a contact card), image-with-text (image beside heading, text and button), text-cards (numbered cards), rich-text (large statement heading and text), media-banner (one image or looping video; media-banner.js pause button), logo-carousel (logo tiles on the shared `<scroll-slider data-marquee>` loop, pause button), contact (page.contact: `layout` select, split (contact card beside the form) or cards (form and image in one card, details as cards below), under a page-banner; `detail` blocks fall back to the store's email, phone and address), related-products (product only: recommendations fetched by related-products.js, featured-collection.css slider), recently-viewed (product only: the same slider and script; viewed product ids are kept in localStorage and fetched from the search page), quick-view (no presets: fetched by quick-view.js via the Section Rendering API; keeps the look of the main-product Simple layout), main-search (search only: search field, type tabs from Theme settings › Search (`data-collection-replace` links: main-collection.js swaps the whole section in place), then the main-collection toolbar, grid, filters and pagination; it loads main-collection.css/.js and renders `<main-collection>`); new storefront UI goes here
 templates/            index.json, list-collections.json, collection.json, product.json, search.json, page.contact.json, page.faq.json, page.about.json (sections); other *.liquid page structure (JSON once a page has sections), incl. page.theme-studio
 layout/               theme.liquid document shell: announcement-bar + header sections + <main> + footer section

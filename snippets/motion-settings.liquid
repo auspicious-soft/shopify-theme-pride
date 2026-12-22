@@ -19,7 +19,7 @@
 
 {%- if settings.animations_enabled and template.suffix != 'theme-studio' -%}
 {%- liquid
-  assign card_list = '.highlight, .collection-card, .collection-product, .search-result, [data-motion-card]'
+  assign card_list = '.collection-card, .collection-product, .search-result, [data-motion-card]'
   assign opt_out = ':not([data-motion="none"], [data-motion="none"] *)'
 
   assign inside_card = ''

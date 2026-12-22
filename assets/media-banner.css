@@ -14,11 +14,20 @@
   position: absolute;
   inset: 0;
 }
+.media-banner__picture {
+  display: contents;
+}
 .media-banner__media {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--focal, 50% 50%);
+}
+@media screen and (max-width: 749px) {
+  .media-banner__media {
+    object-position: var(--focal-mobile, var(--focal, 50% 50%));
+  }
 }
 .media-banner__media--placeholder {
   fill: var(--color-foreground-secondary);
