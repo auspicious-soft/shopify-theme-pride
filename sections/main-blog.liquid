@@ -31,8 +31,13 @@
     <div class="main-blog__results" data-results>
       {%- liquid
         assign offset = paginate.current_offset
+        # Featured story stays fixed under every tag: the chosen story, else the newest in the whole blog.
+        assign featured = section.settings.featured_article
+        if featured == blank
+          assign featured = blogs[blog.handle].articles.first
+        endif
         assign show_featured = false
-        if section.settings.show_featured and paginate.current_page == 1 and blog.articles.size > 0
+        if section.settings.show_featured and paginate.current_page == 1 and featured != blank
           assign show_featured = true
         endif
       -%}
@@ -42,7 +47,6 @@
       {%- endif -%}
 
       {%- if show_featured -%}
-        {%- assign featured = blog.articles.first -%}
         <article class="blog-featured color-{{ section.settings.featured_color_scheme.id }}" data-motion-card>
           <div class="blog-featured__media">
             {%- if featured.image -%}
@@ -125,7 +129,7 @@
 
       <ul class="main-blog__grid" role="list" data-column="grid">
         {%- for article in blog.articles -%}
-          {%- if show_featured and forloop.first -%}{%- continue -%}{%- endif -%}
+          {%- if show_featured and article.id == featured.id -%}{%- continue -%}{%- endif -%}
           {%- liquid
             assign number = offset | plus: forloop.index
             assign loading = 'lazy'
@@ -221,6 +225,11 @@
       "label": "t:main_blog.featured_label",
       "default": "t:main_blog.defaults.featured_label",
       "visible_if": "{{ section.settings.show_featured }}"
+    },
+    {
+      "type": "article",
+      "id": "featured_article",
+      "label": "t:main_blog.featured_article"
     },
     {
       "type": "select",
