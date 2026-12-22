@@ -27,11 +27,6 @@
 .main-cart__count {
   font-family: var(--font-body--family);
 }
-.main-cart__continue {
-  color: var(--color-foreground);
-  font-size: var(--text-size-medium);
-  text-decoration: none;
-}
 /* Free shipping bar: a card the width of the items column */
 .main-cart__shipping-bar {
   padding: 16px 20px 20px;

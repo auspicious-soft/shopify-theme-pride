@@ -85,8 +85,8 @@
         {%- endif -%}
       </div>
       {%- if section.settings.show_continue and count > 0 -%}
-        <a href="{{ continue_link }}" class="main-cart__continue link-dash">
-          <span>{{ 'main_cart.continue' | t }}</span>
+        <a href="{{ continue_link }}" class="button button--{{ section.settings.continue_style }} button--{{ section.settings.continue_size }}">
+          {{- 'main_cart.continue' | t -}}
         </a>
       {%- endif -%}
     </div>
@@ -532,6 +532,30 @@
       "type": "url",
       "id": "continue_link",
       "label": "t:main_cart.continue_link",
+      "visible_if": "{{ section.settings.show_continue }}"
+    },
+    {
+      "type": "select",
+      "id": "continue_style",
+      "label": "t:labels.button_style",
+      "options": [
+        { "value": "primary", "label": "t:labels.button_styles.primary" },
+        { "value": "secondary", "label": "t:labels.button_styles.secondary" },
+        { "value": "link", "label": "t:labels.button_styles.link" }
+      ],
+      "default": "secondary",
+      "visible_if": "{{ section.settings.show_continue }}"
+    },
+    {
+      "type": "select",
+      "id": "continue_size",
+      "label": "t:labels.button_size",
+      "options": [
+        { "value": "small", "label": "t:labels.button_sizes.small" },
+        { "value": "medium", "label": "t:labels.button_sizes.medium" },
+        { "value": "large", "label": "t:labels.button_sizes.large" }
+      ],
+      "default": "small",
       "visible_if": "{{ section.settings.show_continue }}"
     },
     {
