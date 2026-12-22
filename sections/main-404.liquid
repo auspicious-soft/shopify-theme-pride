@@ -39,7 +39,7 @@
               class="search-field__input"
               type="search"
               name="q"
-              placeholder="{{ '404.search_placeholder' | t }}"
+              placeholder="{{ section.settings.search_placeholder | escape }}"
               autocomplete="off"
             >
             <button type="submit" class="search-field__button">
@@ -189,6 +189,13 @@
       "id": "show_search",
       "label": "t:main_404.show_search",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "t:main_404.search_placeholder",
+      "default": "t:main_404.defaults.search_placeholder",
+      "visible_if": "{{ section.settings.show_search }}"
     },
     {
       "type": "link_list",
