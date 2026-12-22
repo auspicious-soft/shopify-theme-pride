@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -52,6 +61,7 @@
         "card_1": {
           "type": "card",
           "settings": {
+            "icon": "star",
             "title": "Timeless Style",
             "text": "<p>Pieces that feel relevant beyond a single season, giving your wardrobe room to evolve.</p>"
           }
@@ -59,6 +69,7 @@
         "card_2": {
           "type": "card",
           "settings": {
+            "icon": "star",
             "title": "Everyday Ease",
             "text": "<p>Style should fit into your life. We appreciate pieces that feel as good as they look.</p>"
           }
@@ -66,6 +77,7 @@
         "card_3": {
           "type": "card",
           "settings": {
+            "icon": "star",
             "title": "Personal Expression",
             "text": "<p>Your style is yours alone. We believe in making space for individuality, not fitting into expectations.</p>"
           }
@@ -84,7 +96,7 @@
         "columns": 3,
         "card_gap": 30,
         "title_size": "medium",
-        "marker": "number",
+        "marker": "icon",
         "media_size": 40,
         "color_scheme": "",
         "card_color_scheme": "scheme-3",
