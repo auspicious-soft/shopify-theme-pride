@@ -12,6 +12,7 @@
     "banner": {
       "type": "page-banner",
       "settings": {
+        "image": "shopify://shop_images/Frame_238.png",
         "heading": "",
         "heading_size": "medium",
         "heading_tag": "h1",
