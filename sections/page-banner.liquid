@@ -142,8 +142,8 @@
                   {%- if link_image -%}
                     {{
                       link_image
-                      | image_url: width: 96
-                      | image_tag: alt: '', class: 'page-banner__link-image', width: 48, height: 48, loading: 'lazy'
+                      | image_url: width: 160, height: 160, crop: 'center'
+                      | image_tag: alt: '', class: 'page-banner__link-image', width: 40, height: 40, widths: '80, 120, 160', sizes: '40px', loading: 'lazy'
                     }}
                   {%- else -%}
                     {{ 'collection-1' | placeholder_svg_tag: 'page-banner__link-image page-banner__link-image--placeholder' }}
