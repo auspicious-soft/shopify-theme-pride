@@ -110,42 +110,78 @@
       </ul>
     {%- endif -%}
 
-    {%- if s.show_author_card and author_name != blank -%}
-      <div class="main-article__author color-{{ s.card_color_scheme.id }}">
-        <div class="main-article__avatar" aria-hidden="true">
-          {%- if article.user.image -%}
-            {{ article.user.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
-          {%- else -%}
-            <span>{{ author_name | slice: 0 }}</span>
-          {%- endif -%}
-        </div>
-        <div class="main-article__author-text">
-          {%- if s.written_by_label != blank -%}
-            <p class="main-article__rail-title">{{ s.written_by_label | escape }}</p>
-          {%- endif -%}
-          <p class="main-article__author-name">{{ author_name | escape }}</p>
-          {%- if article.user.bio != blank -%}
-            <p class="main-article__author-bio">{{ article.user.bio | strip_html | escape }}</p>
-          {%- endif -%}
-        </div>
-      </div>
-    {%- endif -%}
+    {%- liquid
+      assign has_author = false
+      if s.show_author_card and author_name != blank
+        assign has_author = true
+      endif
+      assign has_pager = false
+      if s.show_prev_next
+        if blog.previous_article or blog.next_article
+          assign has_pager = true
+        endif
+      endif
+    -%}
+    {%- if has_author or has_pager -%}
+      <div class="main-article__sign">
+        {%- if has_author -%}
+          <div class="main-article__author">
+            <div class="main-article__avatar color-{{ s.card_color_scheme.id }}" aria-hidden="true">
+              {%- if article.user.image -%}
+                {{ article.user.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              {%- else -%}
+                <span>{{ author_name | slice: 0 }}</span>
+              {%- endif -%}
+            </div>
+            <div class="main-article__author-text">
+              {%- if s.written_by_label != blank -%}
+                <p class="main-article__eyebrow">{{ s.written_by_label | escape }}</p>
+              {%- endif -%}
+              <p class="main-article__author-name">{{ author_name | escape }}</p>
+              {%- if article.user.bio != blank -%}
+                <p class="main-article__author-bio">{{ article.user.bio | strip_html | escape }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
 
-    {%- if s.show_prev_next and blog.previous_article or s.show_prev_next and blog.next_article -%}
-      <nav class="main-article__pager" aria-label="{{ 'pagination.label' | t }}">
-        {%- if blog.previous_article -%}
-          <a href="{{ blog.previous_article.url }}" class="main-article__pager-link main-article__pager-link--prev color-{{ s.card_color_scheme.id }}">
-            <span class="main-article__pager-label">{{- 'icon-chevron.svg' | inline_asset_content -}}{{ s.prev_label | escape }}</span>
-            <span class="main-article__pager-title">{{ blog.previous_article.title | escape }}</span>
-          </a>
+        {%- if has_pager -%}
+          <nav class="main-article__pager" aria-label="{{ 'pagination.label' | t }}">
+            {%- for side in (1..2) -%}
+              {%- liquid
+                if side == 1
+                  assign item = blog.previous_article
+                  assign dir = 'prev'
+                  assign label = s.prev_label
+                else
+                  assign item = blog.next_article
+                  assign dir = 'next'
+                  assign label = s.next_label
+                endif
+              -%}
+              {%- if item -%}
+                <a href="{{ item.url }}" class="main-article__pager-link main-article__pager-link--{{ dir }}">
+                  <span class="main-article__pager-thumb color-{{ s.card_color_scheme.id }}" aria-hidden="true">
+                    {%- if item.image -%}
+                      {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', sizes: '96px' }}
+                    {%- else -%}
+                      <span>{{ item.title | slice: 0 }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span class="main-article__pager-text">
+                    <span class="main-article__eyebrow main-article__pager-label">
+                      {%- if dir == 'prev' -%}{{- 'icon-chevron.svg' | inline_asset_content -}}{%- endif -%}
+                      {{- label | escape -}}
+                      {%- if dir == 'next' -%}{{- 'icon-chevron.svg' | inline_asset_content -}}{%- endif -%}
+                    </span>
+                    <span class="main-article__pager-title">{{ item.title | escape }}</span>
+                  </span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </nav>
         {%- endif -%}
-        {%- if blog.next_article -%}
-          <a href="{{ blog.next_article.url }}" class="main-article__pager-link main-article__pager-link--next color-{{ s.card_color_scheme.id }}">
-            <span class="main-article__pager-label">{{ s.next_label | escape }}{{- 'icon-chevron.svg' | inline_asset_content -}}</span>
-            <span class="main-article__pager-title">{{ blog.next_article.title | escape }}</span>
-          </a>
-        {%- endif -%}
-      </nav>
+      </div>
     {%- endif -%}
   </footer>
 
