@@ -250,6 +250,10 @@
 }
 
 /* End of story: tags, author, previous / next */
+.main-article__tags .search-tag {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .main-article__end,
 .main-article__comments {
   width: min(100%, 720px);
