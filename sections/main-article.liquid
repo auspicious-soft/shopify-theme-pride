@@ -81,7 +81,7 @@
       {%- if s.toc_label != blank -%}
         <nav class="main-article__toc" aria-labelledby="ArticleToc-{{ section.id }}" hidden data-toc-wrap>
           <p class="main-article__rail-title" id="ArticleToc-{{ section.id }}">{{ s.toc_label | escape }}</p>
-          <ol class="main-article__toc-list" role="list" data-toc></ol>
+          <ol class="main-article__toc-list main-article__toc-list--{{ s.toc_size }}" role="list" data-toc></ol>
         </nav>
       {%- endif -%}
       {%- if s.show_share -%}
@@ -102,7 +102,7 @@
 
   <footer class="main-article__end">
     {%- if s.show_tags and article.tags.size > 0 -%}
-      <ul class="search-tags main-article__tags main-article__tags--{{ s.tags_size }}" role="list">
+      <ul class="search-tags main-article__tags" role="list">
         {%- for tag in article.tags -%}
           {%- assign tag_handle = tag | handleize -%}
           <li><a href="{{ blog.url }}/tagged/{{ tag_handle }}" class="search-tag">{{ tag | escape }}</a></li>
@@ -383,6 +383,18 @@
       "default": "t:main_article.defaults.toc_label"
     },
     {
+      "type": "select",
+      "id": "toc_size",
+      "label": "t:main_article.toc_size",
+      "options": [
+        { "value": "small", "label": "t:labels.text_sizes.small" },
+        { "value": "medium", "label": "t:labels.text_sizes.medium" },
+        { "value": "large", "label": "t:labels.text_sizes.large" }
+      ],
+      "default": "small",
+      "visible_if": "{{ section.settings.toc_label != blank }}"
+    },
+    {
       "type": "checkbox",
       "id": "show_share",
       "label": "t:main_article.show_share",
@@ -411,18 +423,6 @@
       "id": "show_tags",
       "label": "t:main_article.show_tags",
       "default": true
-    },
-    {
-      "type": "select",
-      "id": "tags_size",
-      "label": "t:main_article.tags_size",
-      "options": [
-        { "value": "small", "label": "t:labels.text_sizes.small" },
-        { "value": "medium", "label": "t:labels.text_sizes.medium" },
-        { "value": "large", "label": "t:labels.text_sizes.large" }
-      ],
-      "default": "small",
-      "visible_if": "{{ section.settings.show_tags }}"
     },
     {
       "type": "checkbox",

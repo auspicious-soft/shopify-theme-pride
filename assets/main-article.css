@@ -158,6 +158,12 @@
   border-color: var(--color-button);
   color: var(--color-foreground);
 }
+.main-article__toc-list--medium a {
+  font-size: var(--text-size-medium);
+}
+.main-article__toc-list--large a {
+  font-size: var(--text-size-large);
+}
 .main-article__toc-list .is-sub a {
   padding-inline-start: 28px;
 }
@@ -253,14 +259,6 @@
 .main-article__tags .search-tag {
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-.main-article__tags--medium .search-tag {
-  padding: 7px 16px;
-  font-size: var(--text-size-medium);
-}
-.main-article__tags--large .search-tag {
-  padding: 9px 20px;
-  font-size: var(--text-size-large);
 }
 .main-article__end,
 .main-article__comments {
