@@ -13,10 +13,10 @@
       "type": "page-banner",
       "settings": {
         "image": "shopify://shop_images/Frame_225.png",
-        "heading": "",
+        "heading": "Your Questions, Our Priority",
         "heading_size": "medium",
         "heading_tag": "h1",
-        "text": "<p>We’re here to help with sizing, orders and finding the right piece.</p>",
+        "text": "<p>Have a question, need a little help or just want to get in touch? We're here to make your experience with Pride as effortless as getting dressed.<br/><br/></p>",
         "text_size": "medium",
         "content_position": "bottom_left",
         "show_breadcrumb": true,
