@@ -22,7 +22,7 @@
         "read_time_label": "min read",
         "show_image": true,
         "image_width": "page",
-        "text_size": "large",
+        "text_size": "medium",
         "drop_cap": true,
         "show_progress": true,
         "show_toc": true,
