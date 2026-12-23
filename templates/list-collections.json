@@ -12,7 +12,7 @@
     "banner": {
       "type": "page-banner",
       "settings": {
-        "image": "shopify://shop_images/Frame_215.png",
+        "image": "shopify://shop_images/Frame_256.png",
         "heading": "Explore Our Collections",
         "heading_size": "medium",
         "heading_tag": "h1",
@@ -21,6 +21,8 @@
         "content_position": "bottom_left",
         "show_breadcrumb": true,
         "breadcrumb_label": "Shop by Collection",
+        "sub_collections": [],
+        "sub_collection_scheme": "",
         "full_width": false,
         "height": 410,
         "height_mobile": 320,
