@@ -121,7 +121,7 @@
         "card_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Rectangle_21.png",
+            "image": "shopify://shop_images/Rectangle_21_1.png",
             "heading": "Meet Your New Favorites.",
             "text": "<p>Explore the latest additions, featuring fresh styles, considered details and versatile pieces for the season ahead.</p>",
             "button_label": "Shop New Arrivals",
@@ -139,7 +139,7 @@
         "text_size": "medium",
         "button_style": "primary",
         "button_size": "medium",
-        "image": "shopify://shop_images/Container_3.png",
+        "image": "shopify://shop_images/Container_4.png",
         "parallax": "subtle",
         "overlay_opacity": 20,
         "pin_on_scroll": true,
