@@ -254,6 +254,14 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.main-article__tags--medium .search-tag {
+  padding: 7px 16px;
+  font-size: var(--text-size-medium);
+}
+.main-article__tags--large .search-tag {
+  padding: 9px 20px;
+  font-size: var(--text-size-large);
+}
 .main-article__end,
 .main-article__comments {
   width: min(100%, 720px);
