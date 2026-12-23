@@ -63,7 +63,7 @@
     {%- endif -%}
 
     {%- if s.show_date or s.show_read_time or s.show_author and article.author != blank -%}
-      <p class="blog-card__meta blog-card__meta--foot">
+      <div class="blog-card__meta blog-card__meta--foot">
         {%- if s.show_author and article.author != blank -%}
           <span class="blog-card__author">{{ article.author | escape }}</span>
         {%- endif -%}
@@ -73,7 +73,7 @@
         {%- if s.show_read_time -%}
           <span>{{ minutes }} {{ s.read_time_label | escape }}</span>
         {%- endif -%}
-      </p>
+      </div>
     {%- endif -%}
   </div>
 </article>

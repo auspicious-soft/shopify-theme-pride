@@ -47,7 +47,7 @@
       <p class="main-article__standfirst text-size--large">{{ article.excerpt | strip_html | escape }}</p>
     {%- endif -%}
 
-    <p class="main-article__meta">
+    <div class="main-article__meta">
       {%- if s.show_author and author_name != blank -%}
         <span>{{ author_name | escape }}</span>
       {%- endif -%}
@@ -57,7 +57,7 @@
       {%- if s.show_read_time -%}
         <span>{{ minutes }} {{ s.read_time_label | escape }}</span>
       {%- endif -%}
-    </p>
+    </div>
   </header>
 
   {%- if s.show_image and article.image -%}
@@ -160,10 +160,10 @@
           <ol class="main-article__comment-list" role="list">
             {%- for comment in article.comments -%}
               <li class="main-article__comment">
-                <p class="main-article__comment-meta">
+                <div class="main-article__comment-meta">
                   <span class="main-article__comment-author">{{ comment.author | escape }}</span>
                   <span>{{ comment.created_at | time_tag: format: 'date' }}</span>
-                </p>
+                </div>
                 <div class="main-article__comment-body">{{ comment.content }}</div>
               </li>
             {%- endfor -%}

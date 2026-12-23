@@ -69,7 +69,7 @@
             {%- if section.settings.featured_label != blank -%}
               <span class="blog-featured__label">{{ section.settings.featured_label | escape }}</span>
             {%- endif -%}
-            <p class="blog-card__meta">
+            <div class="blog-card__meta">
               {%- if featured.tags.size > 0 -%}
                 <span class="blog-card__tag">{{ featured.tags.first | escape }}</span>
               {%- endif -%}
@@ -80,7 +80,7 @@
                 {%- assign words = featured.content | strip_html | split: ' ' | size -%}
                 <span>{{ words | divided_by: 200 | floor | at_least: 1 }} {{ section.settings.read_time_label | escape }}</span>
               {%- endif -%}
-            </p>
+            </div>
             <h2 class="blog-featured__title section-heading heading-size--{{ section.settings.featured_heading_size }}">
               <a href="{{ featured.url }}" class="blog-featured__link">{{ featured.title | escape }}</a>
             </h2>
