@@ -1456,6 +1456,52 @@
       "empty_text": "No stories here yet. Check back soon."
     }
   },
+  "main_article": {
+    "name": "Blog story",
+    "back_label": "Back link label",
+    "show_tag": "Show tag above the title",
+    "show_excerpt": "Show excerpt",
+    "story_header": "Story",
+    "show_image": "Show story image",
+    "image_width": "Image width",
+    "image_widths": {
+      "page": "Page width",
+      "full": "Full width"
+    },
+    "drop_cap": "Large first letter",
+    "show_progress": "Show reading progress line",
+    "show_toc": "Show contents from story headings",
+    "toc_label": "Contents heading",
+    "show_share": "Show share button",
+    "share_label": "Share button label",
+    "copied_label": "Link copied message",
+    "end_header": "End of story",
+    "show_tags": "Show all tags",
+    "show_author_card": "Show author card",
+    "written_by_label": "Author card label",
+    "show_prev_next": "Show previous and next stories",
+    "prev_label": "Previous label",
+    "next_label": "Next label",
+    "comments_header": "Comments",
+    "comment_success": "Message after a comment is posted",
+    "comment_moderated": "Message when comments need approval",
+    "more_header": "More stories",
+    "show_more": "Show more stories",
+    "more_count": "Number of stories",
+    "card_color_scheme": "Card color scheme",
+    "defaults": {
+      "back_label": "All stories",
+      "toc_label": "In this story",
+      "share_label": "Share story",
+      "copied_label": "Link copied",
+      "written_by_label": "Written by",
+      "prev_label": "Previous story",
+      "next_label": "Next story",
+      "comment_success": "Thanks, your comment is posted.",
+      "comment_moderated": "Thanks, your comment will appear once it is approved.",
+      "more_heading": "More stories"
+    }
+  },
   "rich_text": {
     "name": "Rich text",
     "defaults": {
