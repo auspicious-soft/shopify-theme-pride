@@ -19,7 +19,7 @@
 -%}
 
 <article-page
-  class="main-article block-container section-padding color-{{ s.color_scheme.id }}{% if s.drop_cap %} main-article--drop-cap{% endif %}"
+  class="main-article block-container section-padding color-{{ s.color_scheme.id }}"
   style="--section-padding-top: {{ s.padding_top }}px; --section-padding-bottom: {{ s.padding_bottom }}px;"
   data-copied="{{ s.copied_label | escape }}"
 >
@@ -96,7 +96,17 @@
     </aside>
 
     <div class="main-article__content text-size--{{ s.text_size }}" data-article-content>
-      {{ article.content }}
+      {%- liquid
+        # The drop cap paragraph skips the word animation, which would break ::first-letter
+        assign body = article.content
+        if s.drop_cap
+          assign body = article.content | replace_first: '<p>', '<p data-drop-cap data-motion="none">'
+          if body == article.content
+            assign body = article.content | replace_first: '<p ', '<p data-drop-cap data-motion="none" '
+          endif
+        endif
+      -%}
+      {{ body }}
     </div>
   </div>
 

@@ -24,14 +24,16 @@ class ArticlePage extends HTMLElement {
     const list = this.querySelector("[data-toc]");
     if (!wrap || !list) return;
 
-    const headings = [...this.content.querySelectorAll("h2, h3")].filter((h) => h.textContent.trim());
+    // Animated headings hold a visual copy and a .motion-sr copy; read the plain one
+    const label = (h) => (h.querySelector(".motion-sr") || h).textContent.trim();
+    const headings = [...this.content.querySelectorAll("h2, h3")].filter((h) => label(h));
     if (headings.length < 2) return;
 
     const used = new Set();
     const links = new Map();
     for (const heading of headings) {
       if (!heading.id) {
-        const base = heading.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
+        const base = label(heading).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
         let id = base;
         for (let n = 2; used.has(id) || document.getElementById(id); n++) id = `${base}-${n}`;
         heading.id = id;
@@ -42,7 +44,7 @@ class ArticlePage extends HTMLElement {
       if (heading.tagName === "H3") item.className = "is-sub";
       const link = document.createElement("a");
       link.href = `#${heading.id}`;
-      link.textContent = heading.textContent.trim();
+      link.textContent = label(heading);
       item.append(link);
       list.append(item);
       links.set(heading, link);
