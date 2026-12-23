@@ -26,7 +26,7 @@
         "drop_cap": true,
         "show_progress": true,
         "toc_label": "In this story",
-        "toc_size": "medium",
+        "toc_size": "small",
         "show_share": true,
         "share_label": "Share story",
         "copied_label": "Link copied",
