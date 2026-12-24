@@ -50,7 +50,7 @@
         "button_style": "primary",
         "button_size": "medium",
         "layout": "grid",
-        "columns": "3",
+        "columns": "4",
         "image_ratio": "landscape",
         "title_size": "small",
         "show_number": false,
