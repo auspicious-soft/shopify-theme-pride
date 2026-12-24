@@ -308,7 +308,7 @@
             "title": "Born to Stand Out, Made to Move",
             "text": "<p>From everyday essentials to statement streetwear, discover styles that let your personality do the talking. Wear your attitude. Own your identity.</p>",
             "button_label": "Shop Now",
-            "button_link": "",
+            "button_link": "shopify://collections/all",
             "column_span": "1"
           }
         },
