@@ -240,6 +240,14 @@
   margin: 0 0 16px;
   white-space: normal;
 }
+/* Extra small: the large body text size, in the heading font */
+.main-policy__clause-heading.heading-size--xsmall {
+  margin-bottom: 10px;
+  font-size: var(--text-size-large);
+}
+.main-policy__clause:has(.heading-size--xsmall) .main-policy__clause-number {
+  font-size: var(--text-size-large);
+}
 .main-policy__clause:not(:has(.main-policy__clause-number)) {
   grid-template-columns: minmax(0, 1fr);
 }

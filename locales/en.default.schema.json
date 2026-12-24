@@ -1507,6 +1507,7 @@
     "updated_date": "Last updated date",
     "intro": "Introduction",
     "heading_size": "Clause heading size",
+    "heading_xsmall": "Extra small",
     "show_numbers": "Show clause numbers",
     "rail_header": "Contents and help",
     "toc_label": "Contents heading (leave empty to hide)",
