@@ -240,6 +240,8 @@
           "brand_text": "<p>Every piece is crafted with attention to detail, quality materials, and a belief that true style never needs to be complicated. Made to be worn, lived in, and loved beyond seasons.</p>",
           "brand_text_size": "medium",
           "show_policies": true,
+          "policy_source": "menu",
+          "policy_menu": "policy-menu",
           "show_payment_icons": true,
           "show_powered_by": false,
           "padding_top": 48,
