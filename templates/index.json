@@ -408,7 +408,7 @@
             "show_badge": true,
             "badge_text": "Crafted",
             "badge_text_2": "Made to Last",
-            "badge_link": "",
+            "badge_link": "shopify://collections",
             "badge_icon": "shopify://shop_images/logo-icon.svg",
             "badge_circle_color": "",
             "badge_icon_color": "#6b2230"
