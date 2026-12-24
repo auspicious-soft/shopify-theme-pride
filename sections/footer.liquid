@@ -244,7 +244,32 @@
         {{ shop.name | link_to: routes.root_url }}
         {%- if section.settings.show_powered_by %}, {{ powered_by_link }}{% endif -%}
       </p>
-      {%- if section.settings.show_policies and shop.policies.size > 0 -%}
+      {%- liquid
+        # Policy links: the chosen menu (e.g. the theme's own policy pages), else Shopify's policies
+        assign policy_menu = blank
+        if section.settings.policy_source == 'menu' and section.settings.policy_menu.links.size > 0
+          assign policy_menu = section.settings.policy_menu
+        endif
+      -%}
+      {%- if section.settings.show_policies and policy_menu != blank -%}
+        <nav class="site-footer__policies-nav" aria-label="{{ policy_menu.title | escape }}">
+          <ul class="site-footer__policies" role="list">
+            {%- for link in policy_menu.links -%}
+              <li>
+                <a
+                  href="{{ link.url }}"
+                  class="site-footer__policy"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- elsif section.settings.show_policies and shop.policies.size > 0 -%}
         <nav class="site-footer__policies-nav" aria-label="{{ 'footer.policies' | t }}">
           <ul class="site-footer__policies" role="list">
             {%- for policy in shop.policies -%}
@@ -466,6 +491,23 @@
       "id": "show_policies",
       "label": "t:footer.show_policies",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "policy_source",
+      "label": "t:footer.policy_source",
+      "options": [
+        { "value": "shopify", "label": "t:footer.policy_sources.shopify" },
+        { "value": "menu", "label": "t:footer.policy_sources.menu" }
+      ],
+      "default": "shopify",
+      "visible_if": "{{ section.settings.show_policies }}"
+    },
+    {
+      "type": "link_list",
+      "id": "policy_menu",
+      "label": "t:footer.policy_menu",
+      "visible_if": "{{ section.settings.show_policies and section.settings.policy_source == 'menu' }}"
     },
     {
       "type": "checkbox",

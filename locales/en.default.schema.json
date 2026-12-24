@@ -940,6 +940,12 @@
     "brand_text_size": "Text size",
     "bottom_header": "Bottom bar",
     "show_policies": "Show policy links",
+    "policy_source": "Policy links from",
+    "policy_sources": {
+      "shopify": "Shopify policies (Settings › Policies)",
+      "menu": "A menu (your policy pages)"
+    },
+    "policy_menu": "Policy menu",
     "show_powered_by": "Show “Powered by Shopify”",
     "spacing_header": "Spacing",
     "menu_block": "Menu",
