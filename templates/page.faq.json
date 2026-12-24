@@ -12,7 +12,7 @@
     "banner": {
       "type": "page-banner",
       "settings": {
-        "image": "shopify://shop_images/Frame_215.png",
+        "image": "shopify://shop_images/Frame_237.png",
         "heading": "Here’s What You Need to Know",
         "heading_size": "medium",
         "heading_tag": "h1",
@@ -128,7 +128,7 @@
         "text_size": "medium",
         "open_first": true,
         "show_card": true,
-        "card_image": "shopify://shop_images/Rectangle_13.png",
+        "card_image": "shopify://shop_images/Rectangle_23.png",
         "card_heading": "Still Have Questions?",
         "card_text": "<p>We're here to help. Feel free to reach out to us.</p>",
         "card_color_scheme": "",
