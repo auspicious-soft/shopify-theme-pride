@@ -100,7 +100,7 @@
       {%- endif -%}
 
       {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
-        <nav class="main-blog__tags main-blog__tags--{{ section.settings.tags_case }}" aria-label="{{ section.settings.tags_label | default: blog.title | escape }}">
+        <nav class="main-blog__tags main-blog__tags--{{ section.settings.tags_case }}" data-filter aria-label="{{ section.settings.tags_label | default: blog.title | escape }}">
           <div class="pill-tabs">
             <a
               href="{{ blog.url }}"

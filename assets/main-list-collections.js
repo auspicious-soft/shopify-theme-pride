@@ -8,6 +8,8 @@
  * - numbers: clicking a page link swaps the results region in place, pushes
  *   the page URL to the history (Back / Forward fetch again), scrolls to the
  *   top of the list, moves focus to the first card and announces the page.
+ * - filters: links inside [data-filter] (main-blog tags) swap the results the
+ *   same way, without scrolling, and keep focus on the chosen tag.
  * - infinite: when the end of the list comes near the viewport, the next
  *   page's cards are appended to their columns (the server numbers them from
  *   the page offset, so the tall/short pattern continues).
@@ -21,6 +23,20 @@ class CollectionList extends HTMLElement {
     this.announcer = this.querySelector("[data-announce]");
     this.controller = new AbortController();
     const { signal } = this.controller;
+
+    this.addEventListener(
+      "click",
+      (event) => {
+        const link = event.target.closest("[data-filter] a[href]");
+        if (!link || !this.contains(link)) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        if (link.getAttribute("aria-current") === "page") return;
+        this.goTo(link.href, { push: true, filter: true });
+      },
+      { signal },
+    );
+    window.addEventListener("popstate", () => this.goTo(window.location.href, { push: false }), { signal });
 
     if (this.dataset.mode === "infinite") {
       this.setAttribute("data-ready", "");
@@ -41,11 +57,6 @@ class CollectionList extends HTMLElement {
           event.preventDefault();
           this.goTo(link.href, { push: true });
         },
-        { signal },
-      );
-      window.addEventListener(
-        "popstate",
-        () => this.goTo(window.location.href, { push: false }),
         { signal },
       );
     }
@@ -78,7 +89,7 @@ class CollectionList extends HTMLElement {
 
   /* Page numbers ------------------------------------------------------- */
 
-  async goTo(href, { push }) {
+  async goTo(href, { push, filter = false }) {
     this.setAttribute("aria-busy", "true");
     try {
       const next = await this.fetchSection(href);
@@ -87,11 +98,19 @@ class CollectionList extends HTMLElement {
 
       this.results.replaceChildren(...[...results.childNodes].map((node) => document.importNode(node, true)));
       this.animateNew();
+      if (this.observer) this.observeSentinel();
 
       if (push) {
         const url = new URL(href, window.location.href);
         url.searchParams.delete("section_id");
         history.pushState({}, "", url);
+      }
+
+      if (filter) {
+        const current = this.querySelector('[data-filter] [aria-current="page"]');
+        current?.focus({ preventScroll: true });
+        if (this.announcer && current) this.announcer.textContent = current.textContent.trim();
+        return;
       }
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

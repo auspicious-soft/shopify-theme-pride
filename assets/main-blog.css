@@ -225,6 +225,27 @@
   color: var(--color-foreground);
 }
 
+/* Grid cards: the product card panel (product-card.css), image inset, text padded below */
+.main-blog--grid .blog-card {
+  gap: 0;
+  padding: 10px;
+  border-radius: var(--card-radius);
+  background-color: var(--color-background-secondary);
+}
+.main-blog--grid .blog-card__media {
+  border-radius: var(--radius-small);
+  background-color: var(--color-background);
+}
+.main-blog--grid .blog-card__body {
+  padding: 20px 10px 10px;
+}
+.main-blog--grid .blog-card__link::after {
+  border-radius: var(--card-radius);
+}
+.main-blog--grid .blog-card:has(.blog-card__link:focus-visible) {
+  border-radius: var(--card-radius);
+}
+
 /* Big index: list layout only (the grid uses the badge on the image) */
 .blog-card__index {
   display: none;
