@@ -1,0 +1,151 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "image": "shopify://shop_images/Frame_237.png",
+        "heading": "",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "text": "<p>From pattern table to front door: how we prepare, ship and track every order.</p>",
+        "text_size": "medium",
+        "content_position": "bottom_left",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collections": [],
+        "full_width": false,
+        "height": 340,
+        "height_mobile": 280,
+        "overlay_opacity": 50,
+        "transparent_header": "off",
+        "header_custom_scheme": false,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "main": {
+      "type": "main-policy",
+      "blocks": {
+        "fact_1": {
+          "type": "highlight",
+          "settings": {
+            "icon": "shipping",
+            "value": "Free shipping",
+            "label": "On orders over $150"
+          }
+        },
+        "fact_2": {
+          "type": "highlight",
+          "settings": {
+            "icon": "clock",
+            "value": "1–2 days",
+            "label": "To prepare and dispatch"
+          }
+        },
+        "fact_3": {
+          "type": "highlight",
+          "settings": {
+            "icon": "location",
+            "value": "Worldwide",
+            "label": "We ship to most countries"
+          }
+        },
+        "clause_1": {
+          "type": "clause",
+          "settings": {
+            "heading": "Order processing",
+            "text": "<p>Orders are prepared and dispatched within <strong>1–2 business days</strong>. Orders placed after 2 pm, at weekends or on public holidays are processed on the next business day.</p><p>During launches and seasonal sales, preparation can take up to 4 business days. We will always email you if your order is delayed.</p>"
+          }
+        },
+        "clause_2": {
+          "type": "clause",
+          "settings": {
+            "heading": "Delivery options and times",
+            "text": "<p>Available options and prices are shown at checkout before you pay.</p><ul><li><strong>Standard delivery:</strong> 3–7 business days</li><li><strong>Express delivery:</strong> 1–3 business days</li><li><strong>International delivery:</strong> 7–14 business days, depending on the destination</li></ul><p>Delivery times are estimates from the day of dispatch and are not guaranteed.</p>"
+          }
+        },
+        "clause_3": {
+          "type": "clause",
+          "settings": {
+            "heading": "Shipping costs",
+            "text": "<p>Standard delivery is free on orders over $150. Below that, and for express or international delivery, the cost is calculated at checkout from the weight of your order and the delivery address.</p>"
+          }
+        },
+        "clause_4": {
+          "type": "clause",
+          "settings": {
+            "heading": "Order tracking",
+            "text": "<p>As soon as your order leaves the studio, we send a confirmation email with a tracking link. If you have an account, you can also follow your order from your account page.</p>"
+          }
+        },
+        "clause_5": {
+          "type": "clause",
+          "settings": {
+            "heading": "International orders, duties and taxes",
+            "text": "<p>International orders may be charged import duties and taxes when they reach the destination country. These charges are set by local customs, are not included in our prices and are paid by the recipient.</p><p>Please check your country's customs rules before ordering. Parcels refused because of unpaid duties are returned to us, and the original shipping cost is not refunded.</p>"
+          }
+        },
+        "clause_6": {
+          "type": "clause",
+          "settings": {
+            "heading": "Delivery address",
+            "text": "<p>Please check your address carefully at checkout. We can change it only before your order is dispatched. We are not responsible for parcels sent to an incorrect address supplied at checkout.</p>"
+          }
+        },
+        "clause_7": {
+          "type": "clause",
+          "settings": {
+            "heading": "Lost, late or damaged parcels",
+            "text": "<p>If your tracking has not moved for 7 business days, or your parcel arrives damaged, contact us within <strong>7 days</strong> of the expected delivery date with your order number and, for damage, photos of the parcel and the piece. We will open a claim with the carrier and send a replacement or a refund once it is resolved.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "clause_1",
+        "clause_2",
+        "clause_3",
+        "clause_4",
+        "clause_5",
+        "clause_6",
+        "clause_7"
+      ],
+      "settings": {
+        "updated_label": "Last updated",
+        "updated_date": "1 December 2026",
+        "intro": "<p>Every Pride piece is checked, folded in tissue and packed by hand in our studio before it leaves. This policy explains how and when your order reaches you.</p>",
+        "heading_size": "small",
+        "text_size": "medium",
+        "show_numbers": true,
+        "toc_label": "On this page",
+        "show_help": true,
+        "help_heading": "Still have a question?",
+        "help_text": "<p>Our client care team replies within one business day, Monday to Friday.</p>",
+        "show_email": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact",
+        "button_style": "primary",
+        "button_size": "small",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-3",
+        "padding_top": 48,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main"
+  ]
+}

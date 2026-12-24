@@ -1,0 +1,360 @@
+{%- liquid
+  assign s = section.settings
+  assign clauses = section.blocks | where: 'type', 'clause'
+  assign highlights = section.blocks | where: 'type', 'highlight'
+  assign show_toc = false
+  if s.toc_label != blank and clauses.size > 1
+    assign show_toc = true
+  endif
+  assign show_rail = false
+  if show_toc or s.show_help
+    assign show_rail = true
+  endif
+-%}
+
+{{ 'main-policy.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'main-policy.js' | asset_url }}" type="module"></script>
+
+<policy-page
+  class="main-policy block-container section-padding color-{{ s.color_scheme.id }}{% unless show_rail %} main-policy--no-rail{% endunless %}"
+  style="--section-padding-top: {{ s.padding_top }}px; --section-padding-bottom: {{ s.padding_bottom }}px;"
+>
+  {%- if s.updated_date != blank or highlights.size > 0 -%}
+    <div class="main-policy__top">
+      {%- if s.updated_date != blank -%}
+        <p class="main-policy__updated">
+          <span>{{ s.updated_label | escape }}</span>
+          <span class="main-policy__updated-date">{{ s.updated_date | escape }}</span>
+        </p>
+      {%- endif -%}
+
+      {%- if highlights.size > 0 -%}
+        <ul class="main-policy__highlights" role="list">
+          {%- for block in highlights -%}
+            <li class="main-policy__highlight color-{{ s.card_color_scheme.id }}" data-motion-card {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != 'none' -%}
+                <span class="main-policy__highlight-icon">
+                  {%- case block.settings.icon -%}
+                    {%- when 'shipping' -%}{{ 'icon-shipping.svg' | inline_asset_content }}
+                    {%- when 'clock' -%}{{ 'icon-clock.svg' | inline_asset_content }}
+                    {%- when 'lock' -%}{{ 'icon-lock.svg' | inline_asset_content }}
+                    {%- when 'discount' -%}{{ 'icon-discount.svg' | inline_asset_content }}
+                    {%- when 'email' -%}{{ 'icon-email.svg' | inline_asset_content }}
+                    {%- when 'location' -%}{{ 'icon-location.svg' | inline_asset_content }}
+                    {%- when 'bag' -%}{{ 'icon-bag.svg' | inline_asset_content }}
+                  {%- endcase -%}
+                </span>
+              {%- endif -%}
+              <span class="main-policy__highlight-value">{{ block.settings.value | escape }}</span>
+              {%- if block.settings.label != blank -%}
+                <span class="main-policy__highlight-label">{{ block.settings.label | escape }}</span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="main-policy__layout">
+    {%- if show_rail -%}
+      <aside class="main-policy__rail">
+        {%- if show_toc -%}
+          <details class="main-policy__toc" open data-toc>
+            <summary class="main-policy__toc-title">
+              <span>{{ s.toc_label | escape }}</span>
+              {{- 'icon-chevron.svg' | inline_asset_content -}}
+            </summary>
+            <ol class="main-policy__toc-list" role="list">
+              {%- for block in clauses -%}
+                <li>
+                  <a href="#Clause-{{ block.id }}" class="main-policy__toc-link">
+                    {%- if s.show_numbers -%}
+                      <span class="main-policy__toc-number">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                    {%- endif -%}
+                    <span>{{ block.settings.heading | escape }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ol>
+          </details>
+        {%- endif -%}
+
+        {%- if s.show_help -%}
+          <div class="main-policy__help color-{{ s.card_color_scheme.id }}">
+            {%- if s.help_heading != blank -%}
+              <p class="main-policy__help-title">{{ s.help_heading | escape }}</p>
+            {%- endif -%}
+            {%- if s.help_text != blank -%}
+              <div class="main-policy__help-text">{{ s.help_text }}</div>
+            {%- endif -%}
+            {%- if s.show_email and shop.email != blank -%}
+              <a href="mailto:{{ shop.email }}" class="main-policy__help-email">
+                {{- 'icon-email.svg' | inline_asset_content -}}
+                <span>{{ shop.email }}</span>
+              </a>
+            {%- endif -%}
+            {%- if s.button_label != blank and s.button_link != blank -%}
+              <a href="{{ s.button_link }}" class="button button--{{ s.button_style }} button--{{ s.button_size }}">
+                {{- s.button_label | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </aside>
+    {%- endif -%}
+
+    <div class="main-policy__body text-size--{{ s.text_size }}">
+      {%- if s.intro != blank -%}
+        <div class="main-policy__intro">{{ s.intro }}</div>
+      {%- endif -%}
+
+      {%- if clauses.size > 0 -%}
+        {%- for block in clauses -%}
+          <section class="main-policy__clause" id="Clause-{{ block.id }}" {{ block.shopify_attributes }}>
+            {%- if s.show_numbers -%}
+              <span class="main-policy__clause-number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            {%- endif -%}
+            <h2 class="main-policy__clause-heading section-heading heading-size--{{ s.heading_size }}">{{ block.settings.heading | escape }}</h2>
+            <div class="main-policy__clause-text">{{ block.settings.text }}</div>
+          </section>
+        {%- endfor -%}
+      {%- elsif page.content != blank -%}
+        <div class="main-policy__page-content">{{ page.content }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</policy-page>
+
+{% schema %}
+{
+  "name": "t:main_policy.name",
+  "tag": "section",
+  "class": "main-policy-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.content_header"
+    },
+    {
+      "type": "text",
+      "id": "updated_label",
+      "label": "t:main_policy.updated_label",
+      "default": "t:main_policy.defaults.updated_label"
+    },
+    {
+      "type": "text",
+      "id": "updated_date",
+      "label": "t:main_policy.updated_date"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:main_policy.intro"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:main_policy.heading_size",
+      "options": [
+        { "value": "small", "label": "t:labels.heading_sizes.small" },
+        { "value": "medium", "label": "t:labels.heading_sizes.medium" },
+        { "value": "large", "label": "t:labels.heading_sizes.large" }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "t:labels.text_size",
+      "options": [
+        { "value": "small", "label": "t:labels.text_sizes.small" },
+        { "value": "medium", "label": "t:labels.text_sizes.medium" },
+        { "value": "large", "label": "t:labels.text_sizes.large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_numbers",
+      "label": "t:main_policy.show_numbers",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:main_policy.rail_header"
+    },
+    {
+      "type": "text",
+      "id": "toc_label",
+      "label": "t:main_policy.toc_label",
+      "default": "t:main_policy.defaults.toc_label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_help",
+      "label": "t:main_policy.show_help",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "t:labels.heading",
+      "default": "t:main_policy.defaults.help_heading",
+      "visible_if": "{{ section.settings.show_help }}"
+    },
+    {
+      "type": "richtext",
+      "id": "help_text",
+      "label": "t:labels.text",
+      "default": "t:main_policy.defaults.help_text",
+      "visible_if": "{{ section.settings.show_help }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_email",
+      "label": "t:main_policy.show_email",
+      "default": true,
+      "visible_if": "{{ section.settings.show_help }}"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "t:main_policy.defaults.button_label",
+      "visible_if": "{{ section.settings.show_help }}"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link",
+      "visible_if": "{{ section.settings.show_help }}"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "t:labels.button_style",
+      "options": [
+        { "value": "primary", "label": "t:labels.button_styles.primary" },
+        { "value": "secondary", "label": "t:labels.button_styles.secondary" },
+        { "value": "link", "label": "t:labels.button_styles.link" }
+      ],
+      "default": "primary",
+      "visible_if": "{{ section.settings.show_help }}"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:labels.button_size",
+      "options": [
+        { "value": "small", "label": "t:labels.button_sizes.small" },
+        { "value": "medium", "label": "t:labels.button_sizes.medium" },
+        { "value": "large", "label": "t:labels.button_sizes.large" }
+      ],
+      "default": "small",
+      "visible_if": "{{ section.settings.show_help }}"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.style_header"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:main_policy.card_color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "t:main_policy.blocks.highlight",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:main_policy.icon",
+          "options": [
+            { "value": "none", "label": "t:main_policy.icons.none" },
+            { "value": "shipping", "label": "t:main_policy.icons.shipping" },
+            { "value": "clock", "label": "t:main_policy.icons.clock" },
+            { "value": "bag", "label": "t:main_policy.icons.bag" },
+            { "value": "discount", "label": "t:main_policy.icons.discount" },
+            { "value": "lock", "label": "t:main_policy.icons.lock" },
+            { "value": "email", "label": "t:main_policy.icons.email" },
+            { "value": "location", "label": "t:main_policy.icons.location" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:main_policy.value",
+          "default": "t:main_policy.defaults.value"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:main_policy.label",
+          "default": "t:main_policy.defaults.label"
+        }
+      ]
+    },
+    {
+      "type": "clause",
+      "name": "t:main_policy.blocks.clause",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:labels.heading",
+          "default": "t:main_policy.defaults.clause_heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "t:main_policy.defaults.clause_text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:main_policy.name",
+      "blocks": [
+        { "type": "clause" },
+        { "type": "clause" },
+        { "type": "clause" }
+      ]
+    }
+  ]
+}
+{% endschema %}

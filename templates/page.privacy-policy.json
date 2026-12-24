@@ -1,0 +1,150 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "image": "shopify://shop_images/Frame_237.png",
+        "heading": "",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "text": "<p>How we collect, use and protect your personal information.</p>",
+        "text_size": "medium",
+        "content_position": "bottom_left",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collections": [],
+        "full_width": false,
+        "height": 340,
+        "height_mobile": 280,
+        "overlay_opacity": 50,
+        "transparent_header": "off",
+        "header_custom_scheme": false,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "main": {
+      "type": "main-policy",
+      "blocks": {
+        "fact_1": {
+          "type": "highlight",
+          "settings": {
+            "icon": "lock",
+            "value": "Secure checkout",
+            "label": "Payments are encrypted"
+          }
+        },
+        "fact_2": {
+          "type": "highlight",
+          "settings": {
+            "icon": "email",
+            "value": "No spam",
+            "label": "Unsubscribe at any time"
+          }
+        },
+        "clause_1": {
+          "type": "clause",
+          "settings": {
+            "heading": "Information we collect",
+            "text": "<p>We collect information you give us and information gathered automatically when you use our website:</p><ul><li><strong>Contact and order details:</strong> your name, email, phone number, billing and delivery addresses</li><li><strong>Payment details:</strong> processed securely by our payment providers; we do not store full card numbers</li><li><strong>Account details:</strong> your order history and saved preferences</li><li><strong>Device and usage data:</strong> IP address, browser type and the pages you visit, collected through cookies</li></ul>"
+          }
+        },
+        "clause_2": {
+          "type": "clause",
+          "settings": {
+            "heading": "How we use your information",
+            "text": "<ul><li>To process, deliver and support your orders</li><li>To manage your account and reply to your questions</li><li>To send newsletters and offers, only if you have agreed</li><li>To prevent fraud and keep our website secure</li><li>To understand how our website is used and improve it</li></ul>"
+          }
+        },
+        "clause_3": {
+          "type": "clause",
+          "settings": {
+            "heading": "Cookies",
+            "text": "<p>We use cookies to keep your cart, remember your preferences and understand how visitors use our website. You can control cookies through your browser settings or the cookie banner; blocking some cookies may affect how the website works.</p>"
+          }
+        },
+        "clause_4": {
+          "type": "clause",
+          "settings": {
+            "heading": "Sharing your information",
+            "text": "<p>We never sell your personal information. We share it only with trusted partners who help us run our business, such as our e-commerce platform, payment providers, delivery carriers and email service, and only as needed to provide their services. We may also share information when required by law.</p>"
+          }
+        },
+        "clause_5": {
+          "type": "clause",
+          "settings": {
+            "heading": "Keeping your information",
+            "text": "<p>We keep your information only for as long as we need it for the purposes above, or as required by law, for example for tax and accounting records.</p>"
+          }
+        },
+        "clause_6": {
+          "type": "clause",
+          "settings": {
+            "heading": "Your rights",
+            "text": "<p>Depending on where you live, you may have the right to access, correct, delete or move the personal information we hold about you, and to object to or restrict how we use it. To make a request, contact us using the details on this page.</p>"
+          }
+        },
+        "clause_7": {
+          "type": "clause",
+          "settings": {
+            "heading": "Marketing emails",
+            "text": "<p>If you sign up to our newsletter, we will send you news about collections, events and offers. Every email has an unsubscribe link, and you can opt out at any time.</p>"
+          }
+        },
+        "clause_8": {
+          "type": "clause",
+          "settings": {
+            "heading": "Changes to this policy",
+            "text": "<p>We may update this policy from time to time. The latest version, with its last updated date, is always available on this page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "clause_1",
+        "clause_2",
+        "clause_3",
+        "clause_4",
+        "clause_5",
+        "clause_6",
+        "clause_7",
+        "clause_8"
+      ],
+      "settings": {
+        "updated_label": "Last updated",
+        "updated_date": "1 December 2026",
+        "intro": "<p>Your privacy matters to us. This policy explains what personal information Pride collects, how we use it, and the choices you have.</p>",
+        "heading_size": "small",
+        "text_size": "medium",
+        "show_numbers": true,
+        "toc_label": "On this page",
+        "show_help": true,
+        "help_heading": "Still have a question?",
+        "help_text": "<p>Our client care team replies within one business day, Monday to Friday.</p>",
+        "show_email": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact",
+        "button_style": "primary",
+        "button_size": "small",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-3",
+        "padding_top": 48,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main"
+  ]
+}

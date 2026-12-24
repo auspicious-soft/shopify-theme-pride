@@ -1,0 +1,151 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "image": "shopify://shop_images/Frame_237.png",
+        "heading": "",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "text": "<p>Returns, exchanges and refunds, explained simply.</p>",
+        "text_size": "medium",
+        "content_position": "bottom_left",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collections": [],
+        "full_width": false,
+        "height": 340,
+        "height_mobile": 280,
+        "overlay_opacity": 50,
+        "transparent_header": "off",
+        "header_custom_scheme": false,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "main": {
+      "type": "main-policy",
+      "blocks": {
+        "fact_1": {
+          "type": "highlight",
+          "settings": {
+            "icon": "bag",
+            "value": "30 days",
+            "label": "To return unworn pieces"
+          }
+        },
+        "fact_2": {
+          "type": "highlight",
+          "settings": {
+            "icon": "discount",
+            "value": "Free exchanges",
+            "label": "On your first size swap"
+          }
+        },
+        "fact_3": {
+          "type": "highlight",
+          "settings": {
+            "icon": "clock",
+            "value": "5–10 days",
+            "label": "For your refund to arrive"
+          }
+        },
+        "clause_1": {
+          "type": "clause",
+          "settings": {
+            "heading": "Return window",
+            "text": "<p>You can return items within <strong>30 days</strong> of the delivery date. Returns requested after 30 days cannot be accepted.</p>"
+          }
+        },
+        "clause_2": {
+          "type": "clause",
+          "settings": {
+            "heading": "Condition of returns",
+            "text": "<p>To be eligible for a return, items must be:</p><ul><li>Unworn, unwashed and unaltered</li><li>In their original condition, with all tags attached</li><li>Returned in their original packaging, including dust bags and boxes where supplied</li></ul><p>We inspect every return. Items that show signs of wear, perfume, make-up or damage may be sent back to you.</p>"
+          }
+        },
+        "clause_3": {
+          "type": "clause",
+          "settings": {
+            "heading": "Items that cannot be returned",
+            "text": "<ul><li>Pieces marked <strong>Final sale</strong></li><li>Gift cards</li><li>Made-to-order or personalised pieces, including numbered limited editions that have been monogrammed</li><li>Underwear, swimwear and earrings, for hygiene reasons</li></ul>"
+          }
+        },
+        "clause_4": {
+          "type": "clause",
+          "settings": {
+            "heading": "How to start a return",
+            "text": "<p>Email us with your order number and the items you would like to return. We will send you a return label and instructions. Please do not send items back without contacting us first, as unannounced returns cannot be processed.</p>"
+          }
+        },
+        "clause_5": {
+          "type": "clause",
+          "settings": {
+            "heading": "Exchanges",
+            "text": "<p>Need a different size? Your first size exchange on each order is free, subject to stock. If the size you need is not available, we will refund the item instead.</p>"
+          }
+        },
+        "clause_6": {
+          "type": "clause",
+          "settings": {
+            "heading": "Refunds",
+            "text": "<p>Once your return arrives and passes inspection, we will email you to confirm. Refunds are issued to the original payment method within <strong>5–10 business days</strong>; your bank may take a few extra days to show it.</p><p>Original shipping costs are not refunded, except when the item was faulty or we sent the wrong piece. A return shipping fee may be deducted from refunds for international returns.</p>"
+          }
+        },
+        "clause_7": {
+          "type": "clause",
+          "settings": {
+            "heading": "Faulty or incorrect items",
+            "text": "<p>If your piece arrives faulty, damaged or is not what you ordered, contact us within 7 days of delivery with photos. We will cover the return shipping and send a replacement or a full refund.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "clause_1",
+        "clause_2",
+        "clause_3",
+        "clause_4",
+        "clause_5",
+        "clause_6",
+        "clause_7"
+      ],
+      "settings": {
+        "updated_label": "Last updated",
+        "updated_date": "1 December 2026",
+        "intro": "<p>We want you to love every piece you choose. If something is not right, you can return it within 30 days of delivery for a refund or an exchange.</p>",
+        "heading_size": "small",
+        "text_size": "medium",
+        "show_numbers": true,
+        "toc_label": "On this page",
+        "show_help": true,
+        "help_heading": "Still have a question?",
+        "help_text": "<p>Our client care team replies within one business day, Monday to Friday.</p>",
+        "show_email": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact",
+        "button_style": "primary",
+        "button_size": "small",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-3",
+        "padding_top": 48,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main"
+  ]
+}

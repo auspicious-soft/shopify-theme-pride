@@ -1501,6 +1501,47 @@
       "more_heading": "More stories"
     }
   },
+  "main_policy": {
+    "name": "Policy page",
+    "updated_label": "Last updated label",
+    "updated_date": "Last updated date",
+    "intro": "Introduction",
+    "heading_size": "Clause heading size",
+    "show_numbers": "Show clause numbers",
+    "rail_header": "Contents and help",
+    "toc_label": "Contents heading (leave empty to hide)",
+    "show_help": "Show help card",
+    "show_email": "Show store email",
+    "card_color_scheme": "Card color scheme",
+    "icon": "Icon",
+    "icons": {
+      "none": "None",
+      "shipping": "Delivery",
+      "clock": "Clock",
+      "bag": "Bag",
+      "discount": "Tag",
+      "lock": "Lock",
+      "email": "Email",
+      "location": "Location"
+    },
+    "value": "Key fact",
+    "label": "Detail",
+    "blocks": {
+      "highlight": "Key fact",
+      "clause": "Clause"
+    },
+    "defaults": {
+      "updated_label": "Last updated",
+      "toc_label": "On this page",
+      "help_heading": "Still have a question?",
+      "help_text": "<p>Our client care team replies within one business day.</p>",
+      "button_label": "Contact us",
+      "value": "30 days",
+      "label": "To return unworn pieces",
+      "clause_heading": "Clause heading",
+      "clause_text": "<p>Write the terms for this part of the policy.</p>"
+    }
+  },
   "rich_text": {
     "name": "Rich text",
     "defaults": {

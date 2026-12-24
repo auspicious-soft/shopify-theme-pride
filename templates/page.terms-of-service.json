@@ -1,0 +1,148 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "page-banner",
+      "settings": {
+        "image": "shopify://shop_images/Frame_237.png",
+        "heading": "",
+        "heading_size": "medium",
+        "heading_tag": "h1",
+        "text": "<p>The terms that apply when you shop with Pride.</p>",
+        "text_size": "medium",
+        "content_position": "bottom_left",
+        "show_breadcrumb": true,
+        "breadcrumb_label": "",
+        "sub_collections": [],
+        "full_width": false,
+        "height": 340,
+        "height_mobile": 280,
+        "overlay_opacity": 50,
+        "transparent_header": "off",
+        "header_custom_scheme": false,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "main": {
+      "type": "main-policy",
+      "blocks": {
+        "clause_1": {
+          "type": "clause",
+          "settings": {
+            "heading": "About us",
+            "text": "<p>This website is operated by Pride. Throughout these terms, “we”, “us” and “our” refer to Pride, and “you” refers to anyone using our website or buying from us.</p>"
+          }
+        },
+        "clause_2": {
+          "type": "clause",
+          "settings": {
+            "heading": "Using our website",
+            "text": "<p>You agree to use this website only for lawful purposes. You must not misuse it, try to gain unauthorised access to it, or upload anything harmful. We may suspend access to the website at any time, for example for maintenance.</p>"
+          }
+        },
+        "clause_3": {
+          "type": "clause",
+          "settings": {
+            "heading": "Products and pricing",
+            "text": "<p>We take care to show our pieces accurately, but colours can vary slightly from screen to screen, and natural fabrics carry small variations that are part of their character.</p><p>Prices are shown in the currency selected and include or exclude taxes as stated at checkout. We may change prices at any time, but changes will not affect orders already confirmed.</p>"
+          }
+        },
+        "clause_4": {
+          "type": "clause",
+          "settings": {
+            "heading": "Orders",
+            "text": "<p>Your order is an offer to buy. A contract is formed only when we send the shipping confirmation email. We may refuse or cancel an order, for example if an item is out of stock, a pricing error has been made or we suspect fraud. If we cancel after you have paid, we will refund you in full.</p>"
+          }
+        },
+        "clause_5": {
+          "type": "clause",
+          "settings": {
+            "heading": "Payment",
+            "text": "<p>Payment is taken when you place your order. We accept the payment methods shown at checkout. All payments are processed securely; we never store your full card details.</p>"
+          }
+        },
+        "clause_6": {
+          "type": "clause",
+          "settings": {
+            "heading": "Shipping and returns",
+            "text": "<p>Delivery is described in our Shipping policy, and returns, exchanges and refunds in our Refund policy. Both form part of these terms.</p>"
+          }
+        },
+        "clause_7": {
+          "type": "clause",
+          "settings": {
+            "heading": "Intellectual property",
+            "text": "<p>All content on this website, including designs, photographs, text, logos and patterns, belongs to Pride or its licensors. You may not copy, reproduce or use it without our written permission.</p>"
+          }
+        },
+        "clause_8": {
+          "type": "clause",
+          "settings": {
+            "heading": "Limitation of liability",
+            "text": "<p>To the extent permitted by law, we are not liable for any indirect or consequential loss arising from your use of this website or our products. Nothing in these terms limits liability that cannot be limited by law, or your statutory rights as a consumer.</p>"
+          }
+        },
+        "clause_9": {
+          "type": "clause",
+          "settings": {
+            "heading": "Changes to these terms",
+            "text": "<p>We may update these terms from time to time. The version shown on this page, with its last updated date, applies to your visit and to any order you place.</p>"
+          }
+        },
+        "clause_10": {
+          "type": "clause",
+          "settings": {
+            "heading": "Governing law",
+            "text": "<p>These terms are governed by the laws of the country in which Pride is registered, and any disputes will be handled by its courts, without affecting your rights as a consumer in your country of residence.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "clause_1",
+        "clause_2",
+        "clause_3",
+        "clause_4",
+        "clause_5",
+        "clause_6",
+        "clause_7",
+        "clause_8",
+        "clause_9",
+        "clause_10"
+      ],
+      "settings": {
+        "updated_label": "Last updated",
+        "updated_date": "1 December 2026",
+        "intro": "<p>These terms apply to every visit to the Pride online store and every order placed through it. By using our website or buying from us, you agree to them.</p>",
+        "heading_size": "small",
+        "text_size": "medium",
+        "show_numbers": true,
+        "toc_label": "On this page",
+        "show_help": true,
+        "help_heading": "Still have a question?",
+        "help_text": "<p>Our client care team replies within one business day, Monday to Friday.</p>",
+        "show_email": true,
+        "button_label": "Contact us",
+        "button_link": "/pages/contact",
+        "button_style": "primary",
+        "button_size": "small",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-3",
+        "padding_top": 48,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "main"
+  ]
+}
