@@ -244,6 +244,7 @@
     },
     "recently_viewed": {
       "type": "recently-viewed",
+      "disabled": true,
       "settings": {
         "heading": "Recently Viewed",
         "heading_size": "medium",
