@@ -229,6 +229,7 @@
     },
     "related": {
       "type": "related-products",
+      "disabled": true,
       "settings": {
         "heading": "You May Also Like",
         "heading_size": "medium",
